@@ -4,7 +4,7 @@
 
 An independently maintained, local-first mobile AI project by Castel Noleal, derived from [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai).
 
-**Migration status:** Only selected source files have been copied; this repository is not yet buildable. The full Git source and history must still be imported.
+**Migration status:** Full selected source tree and commit ancestry imported successfully. Native builds, service isolation, and release readiness are not yet verified.
 
 ## Current foundation
 
