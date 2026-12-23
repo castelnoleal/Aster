@@ -1,0 +1,3 @@
+# Aster AI preview privacy notice
+
+Development preview only. Local inference and stored conversations are intended to stay on the device when local models are used. Model downloads contact model hosts. Remote inference, web tools and other optional online features may send content to their selected providers. Inherited integrations have not yet completed a network-flow audit; do not use confidential information in this preview. Account, marketplace and feedback backend configuration is disabled or absent by default. Report issues through GitHub without including private conversations or credentials. A final privacy policy is required before public release.
