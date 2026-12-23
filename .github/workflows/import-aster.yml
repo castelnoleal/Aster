@@ -1,0 +1,48 @@
+name: Import Aster source history
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-aster.yml']
+permissions:
+  contents: write
+concurrency:
+  group: aster-source-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Import pinned source without executing upstream code
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse HEAD)
+          source=98e067468a1a22c18dbb6fbcc2f26edd23e5b51a
+          if git merge-base --is-ancestor "$source" "$base" 2>/dev/null; then
+            echo "Source already imported"
+            exit 0
+          fi
+          git fetch --no-tags https://github.com/castelnoleal/pocket.git refs/heads/astel/independent-foundation
+          git cat-file -e "$source^{commit}"
+          git read-tree --reset -u "$source"
+          # Restore every existing Aster file from the pre-import commit.
+          git ls-tree -r --name-only -z "$base" | while IFS= read -r -d '' path; do
+            git restore --source="$base" --staged --worktree -- "$path"
+          done
+          git rm -f --ignore-unmatch docs/astel-roadmap.md
+          # Inherited publishing workflows are retained in source history only.
+          git ls-files -z .github/workflows | while IFS= read -r -d '' path; do
+            if [ "$path" != ".github/workflows/import-aster.yml" ]; then
+              git rm -f -- "$path"
+            fi
+          done
+          git config user.name "Aster migration"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tree=$(git write-tree)
+          imported=$(printf '%s\n' 'Import PocketPal-derived foundation and preserve Aster branding' | git commit-tree "$tree" -p "$base" -p "$source")
+          git diff --stat "$base" "$imported"
+          git push origin "$imported:refs/heads/main"
