@@ -64,7 +64,7 @@ export const AboutScreen: React.FC = () => {
       id: 'terms',
       label: l10n.about.termsOfService,
       role: 'link',
-      onPress: () => Linking.openURL('https://github.com/castelnoleal/Aster/blob/main/LICENSE'),
+      onPress: () => Linking.openURL('https://github.com/castelnoleal/Aster/blob/main/docs/preview-terms.md'),
     },
     {
       id: 'notices',
