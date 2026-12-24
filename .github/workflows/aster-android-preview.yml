@@ -28,7 +28,21 @@ jobs:
       - name: Install Android SDK
         run: |
           command -v sdkmanager
-          sdkmanager "platforms;android-37" "build-tools;37.0.0" "ndk;27.3.13750724" "cmake;3.22.1"
+          # Inspect all published channels before choosing the compile SDK.
+          sdkmanager --list --channel=3 > "$RUNNER_TEMP/aster-sdk-packages.txt"
+          grep -E '^[[:space:]]*(platforms;android-3[67]|build-tools;3[67][^|]*)[[:space:]]*\|' "$RUNNER_TEMP/aster-sdk-packages.txt" || true
+          if grep -Eq '^[[:space:]]*platforms;android-37[[:space:]]*\|' "$RUNNER_TEMP/aster-sdk-packages.txt" &&
+             grep -Eq '^[[:space:]]*build-tools;37\.0\.0[[:space:]]*\|' "$RUNNER_TEMP/aster-sdk-packages.txt"; then
+            compile_sdk=37
+            build_tools=37.0.0
+          else
+            echo "::notice::API 37 and its matching build tools are not both available; using API 36 for the test-only preview."
+            compile_sdk=36
+            build_tools=36.0.0
+          fi
+          sdkmanager --channel=3 "platforms;android-${compile_sdk}" "build-tools;${build_tools}" "ndk;27.3.13750724" "cmake;3.22.1"
+          echo "ASTER_PREVIEW_COMPILE_SDK=${compile_sdk}" >> "$GITHUB_ENV"
+          echo "ASTER_PREVIEW_BUILD_TOOLS=${build_tools}" >> "$GITHUB_ENV"
       - name: Install dependencies
         run: |
           npm install -g yarn@1.22.22
