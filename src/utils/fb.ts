@@ -1,10 +1,8 @@
-import {getApp} from '@react-native-firebase/app';
 import {
-  ReactNativeFirebaseAppCheckProvider,
-  initializeAppCheck as fbInitializeAppCheck,
-} from '@react-native-firebase/app-check';
-
-import {APPCHECK_DEBUG_TOKEN_ANDROID, APPCHECK_DEBUG_TOKEN_IOS} from '@env';
+  APPCHECK_DEBUG_TOKEN_ANDROID,
+  APPCHECK_DEBUG_TOKEN_IOS,
+  FIREBASE_FUNCTIONS_URL,
+} from '@env';
 
 // Track initialization status
 let isAppCheckInitialized = false;
@@ -16,7 +14,12 @@ export const initializeAppCheck = async () => {
   }
 
   try {
-    // Ensure Firebase app is initialized first
+    // Offline previews have no Firebase backend or default native app.
+    // Do not load the optional App Check module at application startup.
+    if (!FIREBASE_FUNCTIONS_URL) {
+      throw new Error('Firebase services are unavailable in this offline build');
+    }
+    const {getApp} = await import('@react-native-firebase/app');
     const app = getApp();
     if (!app) {
       throw new Error('Firebase app is not initialized');
@@ -33,7 +36,10 @@ export const initializeAppCheck = async () => {
       return;
     }
 
-    // const rnfbProvider = appCheck().newReactNativeFirebaseAppCheckProvider();
+    const {
+      ReactNativeFirebaseAppCheckProvider,
+      initializeAppCheck: fbInitializeAppCheck,
+    } = await import('@react-native-firebase/app-check');
     const rnfbProvider = new ReactNativeFirebaseAppCheckProvider();
 
     rnfbProvider.configure({
@@ -46,7 +52,7 @@ export const initializeAppCheck = async () => {
         debugToken: APPCHECK_DEBUG_TOKEN_IOS,
       },
     });
-    appCheckInstance = await fbInitializeAppCheck(getApp(), {
+    appCheckInstance = await fbInitializeAppCheck(app, {
       provider: rnfbProvider,
       isTokenAutoRefreshEnabled: true,
     });
