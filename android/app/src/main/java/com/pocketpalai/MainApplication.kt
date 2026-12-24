@@ -12,6 +12,8 @@ import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
+import com.google.firebase.FirebaseApp
+import io.invertase.firebase.appcheck.ReactNativeFirebaseAppCheckPackage
 import com.pocketpal.KeepAwakePackage
 import com.pocketpal.HardwareInfoPackage
 import com.pocketpal.NavigationBarPackage
@@ -24,6 +26,12 @@ class MainApplication : Application(), ReactApplication {
       object : DefaultReactNativeHost(this@MainApplication) {
         override fun getPackages(): List<ReactPackage> =
             PackageList(this).packages.apply {
+              // Firebase App Check eagerly constructs its native module. Offline
+              // builds without google-services.json have no default Firebase app.
+              // Keep App Check registered only when a real default app exists.
+              if (FirebaseApp.getApps(this@MainApplication).none { it.name == FirebaseApp.DEFAULT_APP_NAME }) {
+                removeAll { it is ReactNativeFirebaseAppCheckPackage }
+              }
               // Packages that cannot be autolinked yet can be added manually here, for example:
               // add(MyReactNativePackage())
               add(KeepAwakePackage())
