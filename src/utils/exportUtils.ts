@@ -1,3 +1,4 @@
+import brand from '../config/brand.json';
 import {Platform, Alert} from 'react-native';
 
 import {format} from 'date-fns';
@@ -421,7 +422,7 @@ const shareJsonData = async (
                 try {
                   const options = {
                     title: `Share ${filename}`,
-                    message: 'PocketPal AI Chat Export',
+                    message: `${brand.name} Chat Export`,
                     url: `file://${savePath}`,
                     type: mimeType,
                     failOnCancel: false,

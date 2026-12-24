@@ -1,5 +1,6 @@
 import React, {useContext} from 'react';
-import {Image, View} from 'react-native';
+import AsterMark from '../../../scripts/app-icon/foreground-light.svg';
+import {View} from 'react-native';
 import {Text} from 'react-native-paper';
 import {observer} from 'mobx-react';
 
@@ -20,11 +21,7 @@ export const VideoPalEmptyPlaceholder = observer(
     return (
       <View
         style={[styles.container, {paddingBottom: bottomComponentHeight + 20}]}>
-        <Image
-          source={require('../../assets/pocketpal-dark-v2.png')}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <AsterMark width={96} height={96} />
 
         <View style={styles.content}>
           <Text style={styles.title}>{l10n.video.emptyPlaceholder.title}</Text>

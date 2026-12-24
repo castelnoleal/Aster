@@ -1,6 +1,7 @@
 import _ from 'lodash';
 import dayjs from 'dayjs';
 
+import brandIdentity from '../config/brand.json';
 import enData from './en.json';
 
 import type {Translations} from './types';
@@ -59,8 +60,26 @@ export const languageDisplayNames: Record<AvailableLanguage, string> = {
 };
 
 // ─── Lazy Loading ────────────────────────────────────────────────────
+function applyBrand(value: unknown): unknown {
+  if (typeof value === 'string') {
+    return value.replace(
+      /https?:\/\/[^\s]+|\b(?:PocketPal Plus|Aster Pro|PocketPal(?: AI)?|Aster AI)\b/gi,
+      match => {
+        if (/^https?:/i.test(match)) return match;
+        return /(?:plus|pro)$/i.test(match) ? brandIdentity.proName : brandIdentity.name;
+      },
+    );
+  }
+  if (Array.isArray(value)) return value.map(applyBrand);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, applyBrand(item)]));
+  }
+  return value;
+}
+
+const english = applyBrand(enData) as Translations;
 const cache: Partial<Record<AvailableLanguage, Translations>> = {
-  en: enData,
+  en: english,
 };
 
 // Metro bundles these at build time, but JS doesn't parse them until require() is called
@@ -111,22 +130,7 @@ function getTranslations(lang: AvailableLanguage): Translations {
   const merged: Translations = langData
     ? _.merge({}, enData, langData)
     : enData;
-  // Rebrand display strings without changing translation keys or service names.
-  const brand = (value: unknown): unknown => {
-    if (typeof value === 'string') {
-      return value.replace(/PocketPal Plus/g, 'Aster Pro')
-        .replace(/PocketPal AI/g, 'Aster AI')
-        .replace(/PocketPal/g, 'Aster AI');
-    }
-    if (Array.isArray(value)) {
-      return value.map(brand);
-    }
-    if (value && typeof value === 'object') {
-      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, brand(item)]));
-    }
-    return value;
-  };
-  const branded = brand(merged) as Translations;
+  const branded = applyBrand(merged) as Translations;
   cache[lang] = branded;
   return branded;
 }
@@ -141,7 +145,7 @@ export function _testGetCacheKeys(): string[] {
 // non-en languages on first property access.
 export const l10n = {
   get en(): Translations {
-    return enData;
+    return english;
   },
   get ar(): Translations {
     return getTranslations('ar');

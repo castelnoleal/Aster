@@ -1,6 +1,6 @@
 {
   "name": "aster-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "scripts": {
     "prepare": "husky",
@@ -21,7 +21,8 @@
     "typecheck": "tsc --noEmit",
     "l10n:validate": "node scripts/validate-l10n.js",
     "verify:fonts": "node scripts/verify-fonts.js",
-    "icons:generate": "node scripts/generate-app-icons.js",
+    "brand:sync": "node scripts/sync-brand.js",
+    "icons:generate": "node scripts/sync-brand.js && node scripts/generate-app-icons.js",
     "lint:fix": "eslint \"**/*.{js,ts,tsx}\" --fix",
     "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\"",
     "start": "react-native start",

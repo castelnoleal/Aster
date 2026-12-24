@@ -1,3 +1,4 @@
+import brand from '../../config/brand.json';
 import {ResponseChannel, serveChatCompletion} from './chatCompletion';
 import {
   createRequestReader,
@@ -98,7 +99,7 @@ function writeModels(channel: ResponseChannel, ctx: ConnectionContext) {
             id,
             object: 'model',
             created: ctx.listenerStartedAt,
-            owned_by: 'pocketpal',
+            owned_by: 'aster',
           },
         ]
       : [],
@@ -125,7 +126,7 @@ async function route(
       channel,
       403,
       invalidRequest(
-        'Web apps are off. Turn on "Allow web apps" in PocketPal, Local API server.',
+        `Web apps are off. Turn on "Allow web apps" in ${brand.name}, Local API server.`,
         'web_apps_off',
       ),
     );

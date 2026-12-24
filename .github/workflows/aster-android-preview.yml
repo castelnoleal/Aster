@@ -1,5 +1,10 @@
 name: Aster Android preview
 on:
+  workflow_call:
+    inputs:
+      source_revision:
+        required: true
+        type: string
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,6 +18,10 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: castelnoleal/Aster
+          ref: ${{ inputs.source_revision || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22.21.0'
@@ -57,7 +66,7 @@ jobs:
         run: ./gradlew assembleProdRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: Aster-0.1.0-Android-UNVERIFIED
+          name: Aster-0.1.1-Android-UNVERIFIED
           path: android/app/build/outputs/apk/prod/release/*.apk
           if-no-files-found: error
           retention-days: 1
@@ -67,9 +76,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: castelnoleal/Aster
+          ref: ${{ inputs.source_revision || github.sha }}
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: Aster-0.1.0-Android-UNVERIFIED
+          name: Aster-0.1.1-Android-UNVERIFIED
           path: preview-artifact
       - name: Enable KVM
         run: |
@@ -95,7 +108,7 @@ jobs:
       - name: Publish verified preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aster-0.1.0-Android-TEST-ONLY
+          name: Aster-0.1.1-Android-TEST-ONLY
           path: preview-artifact/**/*.apk
           if-no-files-found: error
           retention-days: 14

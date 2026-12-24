@@ -1,3 +1,4 @@
+import brand from '../../config/brand.json';
 import React, {useContext, useMemo, useState} from 'react';
 import {
   View,
@@ -141,7 +142,7 @@ export const AboutScreen: React.FC = () => {
           <View style={styles.header}>
             <View style={styles.headerContent}>
               <Text variant="titleLarge" style={styles.title}>
-                Aster AI
+                {brand.name}
               </Text>
               <Text variant="bodyMedium" style={styles.description}>
                 {l10n.about.description}

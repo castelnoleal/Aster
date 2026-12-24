@@ -1,3 +1,4 @@
+import brand from '../../config/brand.json';
 import React, {useState, useEffect, useRef, useContext} from 'react';
 import {
   View,
@@ -358,7 +359,7 @@ export const SettingsScreen: React.FC = observer(() => {
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled">
           <Card elevation={0} style={styles.card}>
-            <Card.Title title="Aster AI" subtitle="Model performance profiles" />
+            <Card.Title title={brand.name} subtitle="Model performance profiles" />
             <Card.Content>
               <Text variant="bodySmall">
                 Choose a context budget for your next model load. Larger

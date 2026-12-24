@@ -26,3 +26,11 @@ See [the migration plan](docs/aster-roadmap.md) for brand, service isolation, fe
 ## License and attribution
 
 MIT. Original PocketPal AI copyright (c) 2024 Asghar Ghorbani. See [LICENSE](LICENSE). Aster AI modifications are maintained by Castel Noleal. Third-party libraries and models retain their respective licenses. No affiliation with upstream is implied.
+
+## Editing Aster's identity
+
+Edit `src/config/brand.json` for the display name, premium tier, publisher and UI colors. Edit the light, dark and monochrome vector masters in `scripts/app-icon/` for the Aster mark. Run `yarn icons:generate` before a native build and commit generated native resources. English product copy lives in `src/locales/en.json`; translated copy uses the shared brand mapping.
+
+To build from instApped, open its factory's Owner tools and select **Build Aster Android**. Run the workflow with a GitHub account that can build instApped projects. The verified preview appears in the completed run after its Android 16 cold-launch check. The instApped workflow pins the native Aster source revision so maintainers can reproduce a build and select a reviewed revision for the next release.
+
+Existing chat databases, credential keys, package identifiers, model identifiers and external provider contracts are compatibility-sensitive. Preserve them across brand edits. Historic documentation/screenshots and third-party attribution are retained in source.
