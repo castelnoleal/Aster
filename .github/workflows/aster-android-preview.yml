@@ -57,7 +57,45 @@ jobs:
         run: ./gradlew assembleProdRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: Aster-0.1.0-Android-TEST-ONLY
+          name: Aster-0.1.0-Android-UNVERIFIED
           path: android/app/build/outputs/apk/prod/release/*.apk
+          if-no-files-found: error
+          retention-days: 1
+  launch-smoke:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Aster-0.1.0-Android-UNVERIFIED
+          path: preview-artifact
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify cold launch on Android 16
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/smoke-android-preview.sh
+      - name: Upload startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aster-Android-launch-diagnostics
+          path: smoke-results/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Publish verified preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aster-0.1.0-Android-TEST-ONLY
+          path: preview-artifact/**/*.apk
           if-no-files-found: error
           retention-days: 14
