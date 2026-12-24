@@ -279,14 +279,15 @@ const createStyles = (theme: Theme) =>
     headerWithoutDivider: {
       elevation: 0,
       shadowOpacity: 0,
-      borderBottomWidth: 0,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.primaryContainer,
       backgroundColor: theme.colors.background,
     },
     headerWithDivider: {
       backgroundColor: theme.colors.background,
     },
     headerTitle: {
-      ...theme.fonts.titleSmall,
+      ...theme.fonts.headlineSmall,
     },
   });
 

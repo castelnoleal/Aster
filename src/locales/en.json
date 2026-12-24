@@ -129,7 +129,7 @@
     "importError": "Failed to import chat sessions. Please check the file format.",
     "internetSearch": {
       "title": "Internet Search",
-      "description": "Let Pals search the web with their own tools. Bring your own API key — Aster AI never holds your keys or routes your queries.",
+      "description": "Let Familiars search the web with their own tools. Bring your own API key — Aster AI never holds your keys or routes your queries.",
       "providerLabel": "Search provider",
       "providerGated": "Coming soon",
       "keyLabel": "API key",
@@ -146,7 +146,7 @@
       "resultCountLabel": "Results per search",
       "resultCountDescription": "Fewer results keep more room in the model's context.",
       "consentTitle": "Searches leave your device",
-      "consentDescription": "When a Pal searches the web, your query is sent to the selected provider over the internet. When a Pal reads a page, the URL and page content may instead be sent to a default reader service (r.jina.ai) if the selected provider has no native reader. Keys and queries are never sent to Aster AI.",
+      "consentDescription": "When a Familiar searches the web, your query is sent to the selected provider over the internet. When a Familiar reads a page, the URL and page content may instead be sent to a default reader service (r.jina.ai) if the selected provider has no native reader. Keys and queries are never sent to Aster AI.",
       "consentAccept": "I understand",
       "consentRequired": "Accept the disclosure above to set a key and enable search.",
       "consentGivenTitle": "Searching the web is enabled",
@@ -162,10 +162,10 @@
     "useHfTokenDescription": "Enable to use token for API requests. Disable if token is causing authentication issues.",
     "cacheStorageTitle": "Cache & Storage",
     "clearPalCaches": "Clear Shortcuts Caches",
-    "clearPalCachesDescription": "Clears cached data used to speed up Shortcuts. This won't affect your Pals or chat history.",
+    "clearPalCachesDescription": "Clears cached data used to speed up Shortcuts. This won't affect your Familiars or chat history.",
     "clearCachesButton": "Clear Caches",
     "clearCachesConfirmTitle": "Clear Shortcuts Caches?",
-    "clearCachesConfirmMessage": "This will clear all cached session data ({{fileCount}} files, {{size}}). Shortcuts may be slower on first use after clearing. This won't affect your Pals or chat history.",
+    "clearCachesConfirmMessage": "This will clear all cached session data ({{fileCount}} files, {{size}}). Shortcuts may be slower on first use after clearing. This won't affect your Familiars or chat history.",
     "clearCachesSuccess": "Successfully cleared {{count}} cache file(s).",
     "clearCachesError": "Failed to clear caches. Please try again.",
     "noCachesToClear": "No caches to clear.",
@@ -240,7 +240,7 @@
       "title": "Account",
       "deleteAccount": "Delete account",
       "confirmTitle": "Delete account?",
-      "confirmMessage": "This permanently deletes your PalsHub account and its library. Pals bought through the App Store or Google Play stay restorable on this device with your store account. Purchase records are kept anonymised for legal reasons.",
+      "confirmMessage": "This permanently deletes your PalsHub account and its library. Familiars bought through the App Store or Google Play stay restorable on this device with your store account. Purchase records are kept anonymised for legal reasons.",
       "confirmWithoutApple": "Couldn't confirm with Apple. Delete your account anyway?",
       "deleted": "Your account has been deleted.",
       "signInAgain": "Please sign in again",
@@ -720,7 +720,7 @@
       "activateModelButton": "Select Model",
       "loading": "Loading...",
       "gettingReadyTitle": "{{name}} is getting ready",
-      "gettingReadyDescription": "We’ll let you know the moment your pal can chat. Tap the banner up top to see how it’s going."
+      "gettingReadyDescription": "We’ll let you know the moment your familiar can chat. Tap the banner up top to see how it’s going."
     },
     "chatInput": {
       "inputPlaceholder": "Message",
@@ -813,7 +813,7 @@
         "title": "Success",
         "message": "These settings will be applied to all future sessions"
       },
-      "palSettings": "Pal Settings",
+      "palSettings": "Familiar Settings",
       "settingsSource": "Settings Source"
     },
     "palGenerationSettingsSheet": {
@@ -823,10 +823,10 @@
       "pleaseCorrect": "Please correct the following:",
       "ok": "OK",
       "error": "Error",
-      "failedToSave": "Failed to save pal settings",
+      "failedToSave": "Failed to save familiar settings",
       "resetToGlobal": "Reset to Global Defaults",
       "resetToSystem": "Reset to System Defaults",
-      "clearPalSettings": "Clear Pal Settings",
+      "clearPalSettings": "Clear Familiar Settings",
       "customSettingsFor": "Custom settings for {{palName}}",
       "inheritedSettingsFor": "Inherited settings for {{palName}}"
     },
@@ -838,15 +838,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Models",
-      "palsTab": "Pals",
-      "noPal": "No Pal",
-      "disablePal": "Disable active pal",
+      "palsTab": "Familiars",
+      "noPal": "No Familiar",
+      "disablePal": "Disable active familiar",
       "noDescription": "No description",
       "assistantType": "Assistant",
       "roleplayType": "Roleplay",
       "videoType": "Video",
       "confirmationTitle": "Confirmation",
-      "modelSwitchMessage": "This pal has a different default model ({{modelName}}). Would you like to switch to the pal's default model?",
+      "modelSwitchMessage": "This familiar has a different default model ({{modelName}}). Would you like to switch to the familiar's default model?",
       "keepButton": "Keep",
       "switchButton": "Switch"
     },
@@ -948,12 +948,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Edit Pal",
-        "newPal": "New Pal",
-        "newVideoPal": "New Video Pal"
+        "edit": "Edit Familiar",
+        "newPal": "New Familiar",
+        "newVideoPal": "New Video Familiar"
       },
       "description": "Description",
-      "descriptionPlaceholder": "Enter a brief description of your pal",
+      "descriptionPlaceholder": "Enter a brief description of your familiar",
       "parameters": "Parameters",
       "generationSettings": "Generation Settings",
       "configureGenerationSettings": "Configure Generation Settings",
@@ -980,7 +980,7 @@
       "greeting": {
         "sectionLabel": "Greeting",
         "textLabel": "Greeting message",
-        "textPlaceholder": "What should this pal say on an empty chat?",
+        "textPlaceholder": "What should this familiar say on an empty chat?",
         "suggestedPromptsLabel": "Suggested prompts",
         "addPromptButton": "Add prompt",
         "promptPlaceholder": "A short prompt for the chip",
@@ -989,10 +989,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Create Assistant Pal",
-        "edit": "Edit Assistant Pal"
+        "create": "Create Assistant Familiar",
+        "edit": "Edit Assistant Familiar"
       },
-      "palName": "Pal Name",
+      "palName": "Familiar Name",
       "palNamePlaceholder": "Name",
       "defaultModel": "Default Model",
       "defaultModelPlaceholder": "Select model",
@@ -1005,7 +1005,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "You do not have any models downloaded yet. Please download a model first.",
       "downloadAModel": "Download a model",
-      "defaultModelNotDownloaded": "This pal recommends a specific model that needs to be downloaded, or you can select a different model.",
+      "defaultModelNotDownloaded": "This familiar recommends a specific model that needs to be downloaded, or you can select a different model.",
       "modelNotDownloadedShort": "Model not downloaded",
       "recommendedModel": "Recommended Model",
       "cancelDownload": "Cancel download",
@@ -1013,10 +1013,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Create Roleplay Pal",
-        "edit": "Edit Roleplay Pal"
+        "create": "Create Roleplay Familiar",
+        "edit": "Edit Roleplay Familiar"
       },
-      "palName": "Pal Name",
+      "palName": "Familiar Name",
       "palNamePlaceholder": "Name",
       "defaultModel": "Default Model",
       "defaultModelPlaceholder": "Select model",
@@ -1043,11 +1043,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Create Lookie Pal",
-        "edit": "Edit Lookie Pal"
+        "create": "Create vision familiar",
+        "edit": "Edit vision familiar"
       },
-      "palName": "Pal Name",
-      "palNamePlaceholder": "Enter a name for your Lookie Pal",
+      "palName": "Familiar Name",
+      "palNamePlaceholder": "Enter a name for your vision familiar",
       "visionModel": "Vision Model",
       "visionModelPlaceholder": "Select a vision model",
       "requiredModelsSection": "Required Models",
@@ -1068,7 +1068,7 @@
       },
       "generatingPrompt": {
         "label": "Purpose & Context",
-        "placeholder": "Describe the role, purpose, or scenario for this pal..."
+        "placeholder": "Describe the role, purpose, or scenario for this familiar..."
       },
       "buttons": {
         "loadingModel": "Loading model...",
@@ -1091,7 +1091,7 @@
       "menuItems": {
         "chat": "Chat",
         "models": "Models",
-        "pals": "Pals",
+        "pals": "Familiars",
         "benchmark": "Benchmark",
         "settings": "Settings",
         "appInfo": "App Info",
@@ -1132,7 +1132,12 @@
         "total": "Total: ",
         "usage": "Usage: "
       },
-      "byteSizes": ["Bytes", "KB", "MB", "GB"]
+      "byteSizes": [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+      ]
     },
     "chatView": {
       "menuItems": {
@@ -1144,17 +1149,17 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Export all pals",
-      "importPals": "Import pals",
-      "importSuccess": "Successfully imported {{count}} pal(s).",
-      "importError": "Failed to import pals. Please check the file format."
+      "exportAllPals": "Export all familiars",
+      "importPals": "Import familiars",
+      "importSuccess": "Successfully imported {{count}} familiar(s).",
+      "importError": "Failed to import familiars. Please check the file format."
     }
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "My Pals (local)",
+      "myPalsLocal": "My Familiars (local)",
       "myLibrary": "My Library (palshub.ai)",
-      "discoverPals": "Discover Pals (palshub.ai)"
+      "discoverPals": "Discover Familiars (palshub.ai)"
     },
     "systemPrompt": "System Prompt",
     "videoAnalysis": "Video Analysis",
@@ -1169,26 +1174,26 @@
     "assistant": "Assistant",
     "roleplay": "Roleplay",
     "video": "Video",
-    "deletePal": "Delete Pal",
-    "deletePalMessage": "Are you sure you want to delete this pal?",
+    "deletePal": "Delete Familiar",
+    "deletePalMessage": "Are you sure you want to delete this familiar?",
     "missingModel": "Missing Model",
-    "missingModelMessage": "The default model \"{{modelName}}\" for this pal is not available. Please download it in the edit sheet or select a different model.",
+    "missingModelMessage": "The default model \"{{modelName}}\" for this familiar is not available. Please download it in the edit sheet or select a different model.",
     "search": "Search",
     "profile": "Profile",
     "signIn": "Sign In",
-    "addPal": "Add Pal",
+    "addPal": "Add Familiar",
     "signInToAccessLibrary": "Sign in to access your library from palshub.ai",
     "signOut": "Sign Out",
     "signOutConfirmation": "Are you sure you want to sign out?",
     "signOutError": "Failed to sign out. Please try again.",
     "account": "Account",
     "signInToPalsHub": "Sign In to PalsHub",
-    "signInDescription": "Access your library, create private Pals, and sync across devices",
-    "searchAllPals": "Search all Pals...",
+    "signInDescription": "Access your library, create private Familiars, and sync across devices",
+    "searchAllPals": "Search all Familiars...",
     "deletePalConfirmation": "Are you sure you want to delete \"{{palName}}\"?",
     "filters": {
       "all": "All",
-      "myPals": "My Pals",
+      "myPals": "My Familiars",
       "local": "Local",
       "video": "Video",
       "free": "Free",
@@ -1220,10 +1225,10 @@
       "systemPrompt": "System Prompt",
       "downloaded": "Downloaded",
       "success": "Success",
-      "palAddedToCollection": "Pal has been added to your collection!",
+      "palAddedToCollection": "Familiar has been added to your collection!",
       "error": "Error",
-      "failedToLoadDetails": "Failed to load pal details",
-      "failedToDownload": "Failed to download pal",
+      "failedToLoadDetails": "Failed to load familiar details",
+      "failedToDownload": "Failed to download familiar",
       "notAvailable": "N/A"
     },
     "purchase": {
@@ -1235,17 +1240,17 @@
       "unlocking": "Unlocking",
       "retry": "Retry",
       "supportCode": "Support code: {{code}}",
-      "noLongerAvailable": "This Pal is no longer available. You can {{refundLink}}.",
+      "noLongerAvailable": "This Familiar is no longer available. You can {{refundLink}}.",
       "refundLink": "ask Apple for a refund",
       "notCompleted": "This purchase couldn't be completed. Google will refund you.",
-      "withdrawnRefunding": "This Pal was withdrawn. Contact support for a refund.",
+      "withdrawnRefunding": "This Familiar was withdrawn. Contact support for a refund.",
       "invalid": "We couldn't verify this purchase.",
       "heldInvalid": "We couldn't unlock this purchase. Contact support with this code.",
       "recommendedModel": "Recommended model",
       "sampleExchange": "Sample conversation",
       "signInLine": "Already own it? Sign in",
       "storeOnly": "Available in the Google Play / App Store version",
-      "licenseNotice": "You're buying a license to use this Pal.",
+      "licenseNotice": "You're buying a license to use this Familiar.",
       "termsOfSale": "Terms of Sale",
       "appleMediaTerms": "Apple Media Services Terms",
       "linkPrompt": "Sign in to use it on your other devices too",
@@ -1265,8 +1270,8 @@
       "modelStep": {
         "download": "Download · {{size}}",
         "startChat": "Start chat",
-        "needsMemory": "This Pal needs a device with at least {{size}} of memory for its smallest model.",
-        "noModelFits": "This device doesn't have enough memory for this Pal."
+        "needsMemory": "This Familiar needs a device with at least {{size}} of memory for its smallest model.",
+        "noModelFits": "This device doesn't have enough memory for this Familiar."
       }
     }
   },
@@ -1310,20 +1315,20 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "Live Commentary",
     "emptyPlaceholder": {
-      "title": "Welcome to Lookie",
+      "title": "Meet Argus",
       "subtitle": "Private On-Device Real-time Video Analysis",
       "experimentalNotice": "This is an experimental feature. Accuracy depends on the selected model, speed depends on your device specs, and some models might fail.",
       "howToUse": "How to use:",
       "step1": "• Edit the prompt (optional) to guide the analysis",
       "step2": "• Tap the camera button to start live video analysis",
       "step3": "• Adjust snapshot frequency while camera is active",
-      "step4": "• Switch to another pal for normal text chat"
+      "step4": "• Switch to another familiar for normal text chat"
     }
   },
   "screenTitles": {
     "chat": "Chat",
     "models": "Models",
-    "pals": "Pals (experimental)",
+    "pals": "Familiars",
     "benchmark": "Benchmark",
     "settings": "Settings",
     "appInfo": "App Info",
@@ -1379,7 +1384,7 @@
     "increaseContextReloading": "Reloading model with a larger context…",
     "increaseContextSuccess": "Context increased to {{target}} tokens.",
     "increaseContextFailure": "Could not increase the context size. Your previous setting was restored.",
-    "palLoadHint": "This pal tends to need more room than the current context size allows.",
+    "palLoadHint": "This familiar tends to need more room than the current context size allows.",
     "generatingPreview": "Generating preview… ({{tokens}} tokens)",
     "generatingPreviewPending": "Generating preview…",
     "toolUsedChip": "used {{name}}",
@@ -1775,15 +1780,15 @@
       "brand": "Aster AI"
     },
     "screen1": {
-      "title": "Meet your pals.",
-      "titleAccent": "pals.",
-      "body": "Smart little friends that live inside your phone.\nLet’s get you set up - it’ll take a minute.",
-      "cta": "Show me Around",
+      "title": "Meet your familiars.",
+      "titleAccent": "familiars.",
+      "body": "A moon fox for everyday questions. A forge drake for code. Choose the first familiar to join your grimoire.",
+      "cta": "Open the grimoire",
       "eyebrow": "Welcome to Aster AI"
     },
     "screen2": {
       "title": "Anytime,\nAnywhere.",
-      "body": "Your pals live inside your phone.\nNo internet, no signal - they work on planes, off-grid, in remote villages.",
+      "body": "Your familiars live inside your phone.\nNo internet, no signal - they work on planes, off-grid, in remote villages.",
       "highlight": "No internet, no signal",
       "cta": "Next",
       "eyebrow": "The idea",
@@ -1792,22 +1797,22 @@
     "screen3": {
       "title": "Smaller,\nbut yours.",
       "titleAccent": "Smaller,",
-      "body": "Pals on your phone are quick and private - but lighter than Cloud AI. Think pocket companion, not all-knowing oracle.",
+      "body": "Familiars on your phone are quick and private - but lighter than Cloud AI. Think pocket companion, not all-knowing oracle.",
       "highlight": "quick and private",
       "cta": "Got it",
       "eyebrow": "A heads-up"
     },
     "screen4": {
-      "title": "Nothing leaves your phone.",
-      "titleAccent": "leaves",
-      "body": "No accounts. No cloud. No tracking. Your conversations stay yours.",
-      "highlight": "No accounts. No cloud. No tracking.",
+      "title": "Your local grimoire.",
+      "titleAccent": "local",
+      "body": "Local chats stay on this device. You can summon a familiar and import a model without an account. Online tools connect only when used.",
+      "highlight": "Local chats stay on this device.",
       "cta": "Get Started",
-      "eyebrow": "Privacy promised"
+      "eyebrow": "Privacy"
     },
     "screen5": {
-      "title": "What’s your pal for?",
-      "body": "Pick what you’d like to discuss - we’ll match a pal that fits your phone.",
+      "title": "What will you ask of your familiar?",
+      "body": "Pick what you’d like to discuss - we’ll match a familiar that fits your phone.",
       "topic": {
         "smartchat": "Smart Chat",
         "coding": "Coding",
@@ -1822,7 +1827,7 @@
         "education": "Learn, explain, quiz",
         "roleplay": "Characters, scenarios",
         "creative_writing": "Stories, ideas, drafts",
-        "else": "Browse all pals later in the app"
+        "else": "Browse all familiars later in the app"
       }
     },
     "screen6": {
@@ -1841,19 +1846,19 @@
       "subtitleTemplate": "{{name}} thinks using a small AI model on your phone - pick one that fits.",
       "pal": {
         "pip": {
-          "body": "We found a perfect pal for you - a friendly everyday companion. Smart enough for most things, light enough for any phone."
+          "body": "A moon fox for everyday questions, plans, and quiet conversation."
         },
         "codie": {
-          "body": "Meet Codie — your local pair-programmer. Reads code, writes code, explains tricky bits without ever leaving your phone."
+          "body": "A forge drake who traces bugs and shapes working code."
         },
         "sage": {
-          "body": "Sage is patient, curious, and walks you through ideas step by step. A study buddy you keep in your pocket."
+          "body": "A sphinx who teaches through examples and thoughtful questions."
         },
         "echo": {
-          "body": "Echo is a versatile roleplay companion — stays in character, paints scenes, follows wherever your story leads."
+          "body": "A shapeshifter who plays characters and builds scenes around your choices."
         },
         "muse": {
-          "body": "Muse helps you write. Suggests phrasing, finds the rhythm, and keeps your tone intact."
+          "body": "A star phoenix who helps draft stories, verse, and dialogue."
         }
       }
     }
@@ -1912,5 +1917,17 @@
       "subtitleTwo": "{{first}}, {{second}}",
       "subtitleMore": "{{first}}, {{second}} & more"
     }
+  },
+  "grimoire": {
+    "title": "Your grimoire",
+    "subtitle": "These familiars answer to you. Choose one to edit its abilities.",
+    "search": "Find a familiar",
+    "empty": "No familiars match your search.",
+    "summon": "Summon a familiar",
+    "vision": "Vision",
+    "roleplay": "Roleplay",
+    "assistant": "Assistant",
+    "catalog": "Online catalog",
+    "back": "Return to grimoire"
   }
 }

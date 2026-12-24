@@ -603,7 +603,7 @@ export const ChatInput = observer(
                       },
                     ]}
                     onPress={onPalBtnPress}
-                    accessibilityLabel="Select Pal"
+                    accessibilityLabel="Select familiar"
                     accessibilityRole="button">
                     <Animated.View
                       style={{

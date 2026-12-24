@@ -27,20 +27,20 @@ import {TokenColors} from './types';
 
 // Light base colors (verbatim from src/utils/theme.ts:111-147).
 const LIGHT_PRIMARY = brand.primary;
-const LIGHT_SECONDARY = '#1E4DF6';
-const LIGHT_TERTIARY = '#7880FF';
+const LIGHT_SECONDARY = '#705626';
+const LIGHT_TERTIARY = '#7561A1';
 const LIGHT_ERROR = '#FF653F';
-const LIGHT_BACKGROUND = '#ffffff';
-const LIGHT_ON_BACKGROUND = '#111111';
-const LIGHT_SURFACE = '#F9FAFB';
-const LIGHT_ON_SURFACE = '#333333';
+const LIGHT_BACKGROUND = '#FAF7F0';
+const LIGHT_ON_BACKGROUND = '#201E32';
+const LIGHT_SURFACE = '#FFFCF6';
+const LIGHT_ON_SURFACE = '#312E44';
 const LIGHT_INVERSE_ON_SURFACE = '#fcfcfc';
 
 export const lightColors: TokenColors = {
   // MD3 base palette (light)
   primary: LIGHT_PRIMARY,
   onPrimary: '#FFFFFF',
-  primaryContainer: '#DEE0E6',
+  primaryContainer: '#E7E2FA',
   onPrimaryContainer: '#2D2F33',
   secondary: LIGHT_SECONDARY,
   onSecondary: '#FFFFFF',
@@ -62,18 +62,18 @@ export const lightColors: TokenColors = {
   onSurfaceVariant: '#646466',
   outline: withOpacity(LIGHT_PRIMARY, 0.05),
   outlineVariant: '#a1a1a1',
-  mutedLight: '#e5e3e1',
+  mutedLight: '#EBE4D6',
   // Figma `Color/Secondary/Default` — the secondary surface used by
   // small DS buttons (back chevron, audio glyph) over the muted canvas.
-  secondaryDefault: '#f3f2f2',
+  secondaryDefault: '#F1EBE0',
   // MD3 extras
   surfaceDisabled: withOpacity('#fcfcfc', 0.12),
-  onSurfaceDisabled: withOpacity('#333333', 0.38),
+  onSurfaceDisabled: withOpacity('#312E44', 0.38),
   inverseSurface: '#858585',
   inverseOnSurface: LIGHT_INVERSE_ON_SURFACE,
-  inversePrimary: '#DEE0E6',
+  inversePrimary: '#E7E2FA',
   inverseSecondary: '#95ABE6',
-  shadow: '#000000',
+  shadow: '#121222',
   scrim: 'rgba(0, 0, 0, 0.25)',
   backdrop: 'rgba(51, 51, 51, 0.6)',
 
@@ -108,12 +108,12 @@ export const lightColors: TokenColors = {
   menuBackgroundDimmed: withOpacity(LIGHT_SURFACE, 0.9),
   menuBackgroundActive: withOpacity(LIGHT_PRIMARY, 0.08),
   menuSeparator: withOpacity(LIGHT_PRIMARY, 0.5),
-  menuGroupSeparator: withOpacity('#000000', 0.08),
+  menuGroupSeparator: withOpacity('#121222', 0.08),
   menuText: LIGHT_ON_SURFACE,
   menuDangerText: LIGHT_ERROR,
 
   // Messages
-  authorBubbleBackground: '#f2f2f2',
+  authorBubbleBackground: '#EAE5F7',
   receivedMessageDocumentIcon: LIGHT_PRIMARY,
   sentMessageDocumentIcon: LIGHT_ON_SURFACE,
   userAvatarImageBackground: 'transparent',
@@ -156,7 +156,7 @@ export const lightColors: TokenColors = {
 
   // Accent — peach pill background (canonical Figma `Color/Accent/Peach`).
   accent: {
-    peach: '#FCE7CF',
+    peach: '#EAD8AE',
     // Progress-bar fill (canonical Figma `Color/Green/Strong`).
     greenStrong: '#7c8e8a',
   },
@@ -169,18 +169,18 @@ const DARK_PRIMARY = brand.primaryDark;
 const DARK_SECONDARY = '#95ABE6';
 const DARK_TERTIARY = '#80E6E4';
 const DARK_ERROR = '#FF653F';
-const DARK_BACKGROUND = '#000000';
-const DARK_ON_BACKGROUND = '#ffffff';
-const DARK_SURFACE = '#0E0E0E';
-const DARK_ON_SURFACE = '#E2E2E2';
-const DARK_INVERSE_ON_SURFACE = '#333333';
+const DARK_BACKGROUND = '#121222';
+const DARK_ON_BACKGROUND = '#FAF7F0';
+const DARK_SURFACE = '#201F34';
+const DARK_ON_SURFACE = '#EFEAF8';
+const DARK_INVERSE_ON_SURFACE = '#312E44';
 
 export const darkColors: TokenColors = {
   // MD3 base palette (dark) — verbatim from canonical Figma
   primary: DARK_PRIMARY,
-  onPrimary: '#44464C',
-  primaryContainer: '#5B5E66',
-  onPrimaryContainer: '#DEE0E6',
+  onPrimary: '#27213E',
+  primaryContainer: '#454064',
+  onPrimaryContainer: '#E7E2FA',
   secondary: DARK_SECONDARY,
   onSecondary: '#11214C',
   secondaryContainer: '#424242',
@@ -205,13 +205,13 @@ export const darkColors: TokenColors = {
   // Figma `Color/Secondary/Default` — dark binding from canonical file.
   secondaryDefault: '#2a2928',
   // MD3 extras
-  surfaceDisabled: withOpacity('#333333', 0.12),
+  surfaceDisabled: withOpacity('#312E44', 0.12),
   onSurfaceDisabled: withOpacity('#e5e5e6', 0.38),
   inverseSurface: '#e5e5e6',
   inverseOnSurface: DARK_INVERSE_ON_SURFACE,
-  inversePrimary: '#5B5E66',
+  inversePrimary: '#454064',
   inverseSecondary: LIGHT_SECONDARY, // md3BaseColors.secondary used in current code
-  shadow: '#ffffff',
+  shadow: '#FAF7F0',
   scrim: 'rgba(0, 0, 0, 0.25)',
   backdrop: 'rgba(66, 66, 66, 0.8)',
 

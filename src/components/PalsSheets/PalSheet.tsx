@@ -354,7 +354,7 @@ export const PalSheet: React.FC<PalSheetProps> = observer(
                   }}
                   name="name"
                   label={
-                    l10n.components.assistantPalSheet?.palName || 'Pal Name'
+                    l10n.components.assistantPalSheet?.palName || 'Familiar name'
                   }
                   placeholder={
                     l10n.components.assistantPalSheet?.palNamePlaceholder ||
@@ -474,7 +474,7 @@ export const PalSheet: React.FC<PalSheetProps> = observer(
         <PalGenerationSettingsSheet
           isVisible={showGenerationSettings}
           onClose={handleCloseGenerationSettings}
-          palName={pal.name || 'Pal'}
+          palName={pal.name || 'Familiar'}
           completionSettings={currentCompletionSettings}
           onUpdateSettings={handleUpdateCompletionSettings}
         />

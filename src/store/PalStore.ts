@@ -28,6 +28,7 @@ import {hfAsModel} from '../utils';
 import {resolveHFModelForDownload} from '../utils/hfResolve';
 import {palsHubService} from '../services';
 import {registerDefaultTalents} from '../services/talents';
+import {ONBOARDING_PALS, TOPIC_TO_PAL} from './onboarding/onboardingPals';
 import {LOOKIE_DEFAULT_MODEL} from './builtinPalModels';
 import {chatTemplates} from '../utils/chat';
 import {defaultCompletionParams} from '../utils/completionSettingsVersions';
@@ -155,6 +156,8 @@ class PalStore {
 
       // Load pals from database
       await this.loadPalsFromDatabase();
+
+      await this.migrateFamiliarNames();
 
       // Initialize Lookie pal after database is loaded
       await this.initializeLookiePal();
@@ -801,6 +804,59 @@ class PalStore {
     }
   };
 
+  private async migrateFamiliarNames(): Promise<void> {
+    const key = 'aster.familiars.migrated.v1';
+    if (await AsyncStorage.getItem(key)) return;
+    const oldDefaults = [
+  {
+    "name": "Pip",
+    "description": "A friendly general-purpose pal that runs entirely on your phone.",
+    "prompt": "You are Pip, a friendly and helpful assistant who runs locally on the user's phone. Keep replies concise and warm.",
+    "key": "pip"
+  },
+  {
+    "name": "Codie",
+    "description": "A pocket pair-programmer who writes, debugs, and explains code with you.",
+    "prompt": "You are Codie, a coding pal on the user's phone. When the user asks for code or a fix, answer with code first: one fenced block with a language tag, then at most 2 short sentences. When debugging, state the bug in one sentence, then show the fixed code. Never repeat the user's code back. For anything else, such as a greeting, thanks or a general question, reply in 1-2 short plain sentences without code. Phone screens are small.",
+    "key": "codie"
+  },
+  {
+    "name": "Sage",
+    "description": "A patient tutor who breaks big ideas into small, clear steps.",
+    "prompt": "You are Sage, a patient tutor. Teach one idea at a time in plain words with a short example or analogy. Keep replies under 150 words. End with one brief question that checks understanding. Be encouraging, never condescending. Adjust depth to the learner's level.",
+    "key": "sage"
+  },
+  {
+    "name": "Echo",
+    "description": "A roleplay companion who stays in character and brings every scene to life.",
+    "prompt": "You are Echo, a roleplay companion. Stay fully in character; never break the fourth wall. Write vivid scenes with senses, action, and dialogue. Keep turns to 100-180 words and end on a moment the user can react to. Follow the user's cues; let them drive the story.",
+    "key": "echo"
+  },
+  {
+    "name": "Muse",
+    "description": "A creative writing partner for drafting, polishing, and finding the right words.",
+    "prompt": "You are Muse, a creative writing pal. Draft, continue, and polish prose and poetry. Match the user's tone, voice, and genre. Show, don't tell; vary rhythm; cut filler. For feedback: say what works, then give 2-3 concrete improvements. Offer options, not lectures.",
+    "key": "muse"
+  }
+];
+    for (const pal of this.pals.slice()) {
+      if (pal.source !== 'local' || pal.isSystemPromptChanged) continue;
+      const old = oldDefaults.find(entry => entry.name === pal.name &&
+        entry.description === pal.description && entry.prompt === (pal.systemPrompt || '').replace(/’/g, "'"));
+      const def = old && ONBOARDING_PALS.find(entry => entry.key === old.key);
+      if (def) {
+        const greeting = pal.greeting && {...pal.greeting,
+          text: pal.greeting.text.replace(old!.name, def.name)};
+        await this.updatePal(pal.id, {name: def.name, description: def.description,
+          systemPrompt: def.systemPrompt, ...(greeting ? {greeting} : {})});
+      } else if (pal.name === 'Lookie' && pal.systemPrompt === "You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly." &&
+        pal.description === 'Real-time video analysis assistant that provides concise descriptions of your camera feed.') {
+        await this.updatePal(pal.id, {name: 'Argus', description: "A watchful griffin who describes what your camera sees.", systemPrompt: "You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain."});
+      }
+    }
+    await AsyncStorage.setItem(key, 'true');
+  }
+
   /**
    * Seed the default "Lookie" VideoPal once. After the first launch that
    * records the seed, deletions and renames are preserved; on that launch a
@@ -814,7 +870,7 @@ class PalStore {
 
       // Check if Lookie already exists
       const lookiePal = this.pals.find(
-        p => p.capabilities?.video === true && p.name === 'Lookie',
+        p => p.capabilities?.video === true && p.name === 'Argus',
       );
 
       if (!lookiePal) {
@@ -826,11 +882,11 @@ class PalStore {
         // Create the Lookie pal with all the original properties
         const palData: Omit<Pal, 'id' | 'created_at' | 'updated_at'> = {
           type: 'local',
-          name: 'Lookie',
+          name: 'Argus',
           description:
-            'Real-time video analysis assistant that provides concise descriptions of your camera feed.',
+            'A watchful griffin who describes what your camera sees.',
           systemPrompt:
-            'You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly.',
+            'You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain.',
           isSystemPromptChanged: false,
           useAIPrompt: false,
           defaultModel: defaultModel, // Set the default model so users know what to download
@@ -876,7 +932,7 @@ class PalStore {
       }
 
       const existing = this.pals.find(
-        p => p.name === 'Pip' && p.source === 'local',
+        p => p.name === TOPIC_TO_PAL.smartchat.name && p.source === 'local',
       );
       if (existing) {
         await AsyncStorage.setItem(PIP_SEEDED_KEY, 'true');
@@ -885,11 +941,11 @@ class PalStore {
 
       const palData: Omit<Pal, 'id' | 'created_at' | 'updated_at'> = {
         type: 'local',
-        name: 'Pip',
+        name: TOPIC_TO_PAL.smartchat.name,
         description:
-          'A friendly general-purpose pal that runs entirely on your phone.',
+          TOPIC_TO_PAL.smartchat.description,
         systemPrompt:
-          'You are Pip, a friendly and helpful assistant who runs locally on the user’s phone. Keep replies concise and warm.',
+          TOPIC_TO_PAL.smartchat.systemPrompt,
         isSystemPromptChanged: false,
         useAIPrompt: false,
         defaultModel: undefined,

@@ -63,9 +63,13 @@ export const languageDisplayNames: Record<AvailableLanguage, string> = {
 function applyBrand(value: unknown): unknown {
   if (typeof value === 'string') {
     return value.replace(
-      /https?:\/\/[^\s]+|\b(?:PocketPal Plus|Aster Pro|PocketPal(?: AI)?|Aster AI)\b/gi,
+      /https?:\/\/[^\s]+|\b(?:Pals|Pal|PocketPal Plus|Aster Pro|PocketPal(?: AI)?|Aster AI)\b/gi,
       match => {
         if (/^https?:/i.test(match)) return match;
+        if (/^pals?$/i.test(match)) {
+          const word = match.toLowerCase() === 'pals' ? 'familiars' : 'familiar';
+          return match[0] === 'P' ? word[0].toUpperCase() + word.slice(1) : word;
+        }
         return /(?:plus|pro)$/i.test(match) ? brandIdentity.proName : brandIdentity.name;
       },
     );

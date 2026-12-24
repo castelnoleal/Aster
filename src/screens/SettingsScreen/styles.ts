@@ -17,7 +17,9 @@ export const createStyles = (theme: Theme) =>
     },
     card: {
       marginVertical: 8,
-      borderRadius: 12,
+      borderRadius: 18,
+      borderLeftWidth: 3,
+      borderLeftColor: theme.colors.primaryContainer,
       backgroundColor: theme.colors.background,
     },
     settingItemContainer: {

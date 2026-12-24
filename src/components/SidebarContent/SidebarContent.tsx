@@ -547,6 +547,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     const ListHeaderComponent = React.useMemo(
       () => (
         <View>
+          <Text variant="headlineMedium" style={{marginHorizontal: 20, marginVertical: 12}}>{l10n.onboarding.splash.brand}</Text>
           <Drawer.Section showDivider={false}>
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.chat}

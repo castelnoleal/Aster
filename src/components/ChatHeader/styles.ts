@@ -14,6 +14,8 @@ export const createStyles = ({
   StyleSheet.create({
     container: {
       height: headerHeight,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.primaryContainer,
       paddingTop: insets.top,
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -36,9 +38,9 @@ export const createStyles = ({
       elevation: 0,
       shadowOpacity: 0,
       borderBottomWidth: 0,
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.surface,
     },
     headerWithDivider: {
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.surface,
     },
   });

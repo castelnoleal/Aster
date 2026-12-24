@@ -161,7 +161,7 @@ export const exportAllPals = async (): Promise<void> => {
     const exportData = pals.map(transformExportPal);
 
     const timestamp = format(new Date(), 'yyyy-MM-dd_HH-mm-ss');
-    const filename = `all_pals_${timestamp}.json`;
+    const filename = `aster_familiars_${timestamp}.json`;
 
     const jsonData = JSON.stringify(exportData, null, 2);
 

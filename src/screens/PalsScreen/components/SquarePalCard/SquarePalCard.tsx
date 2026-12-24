@@ -241,7 +241,7 @@ export const SquarePalCard: React.FC<SquarePalCardProps> = observer(
           if (!localPal) {
             // Need to download first
             Alert.alert(
-              'Download Pal',
+              'Download familiar',
               `Download "${pal.title}" to start chatting?`,
               [
                 {text: 'Cancel', style: 'cancel'},

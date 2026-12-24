@@ -66,7 +66,7 @@ jobs:
         run: ./gradlew assembleProdRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: Aster-0.1.1-Android-UNVERIFIED
+          name: Aster-0.2.0-Android-UNVERIFIED
           path: android/app/build/outputs/apk/prod/release/*.apk
           if-no-files-found: error
           retention-days: 1
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: Aster-0.1.1-Android-UNVERIFIED
+          name: Aster-0.2.0-Android-UNVERIFIED
           path: preview-artifact
       - name: Enable KVM
         run: |
@@ -108,7 +108,7 @@ jobs:
       - name: Publish verified preview APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aster-0.1.1-Android-TEST-ONLY
+          name: Aster-0.2.0-Android-TEST-ONLY
           path: preview-artifact/**/*.apk
           if-no-files-found: error
           retention-days: 14
