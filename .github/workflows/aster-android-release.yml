@@ -167,7 +167,7 @@ jobs:
           path: out
       - name: Stop on anything that must not ship
         run: |
-          jq '{hosts, notes, problems}' out/bundle-scan.json
+          jq '{hosts, notes, native_lookups_absent, problems}' out/bundle-scan.json
           jq -e '.problems | length == 0' out/bundle-scan.json
   test:
     needs: build

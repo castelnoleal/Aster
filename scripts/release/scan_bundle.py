@@ -72,6 +72,7 @@ def main():
     args = parser.parse_args()
     problems, notes = [], []
     libraries, native_names, urls = {}, {}, set()
+    shipped_types = set()
     archive = zipfile.ZipFile(args.bundle)
     names = archive.namelist()
     javascript = archive.read('base/assets/index.android.bundle')
@@ -90,8 +91,10 @@ def main():
         if name.endswith(('.dex', '.bundle')):
             urls.update(
                 (m.group(1).decode(), name.rsplit('/', 1)[-1])
-                for m in re.finditer(rb'https?://([a-z0-9][a-z0-9.\-]+\.[a-z]{2,})', blob)
+                for m in re.finditer(rb'https?://([a-z0-9][a-z0-9.\-]+\.(?:com|org|net|io|ai|co|dev|app|site|me|gg|ph))(?![a-z])', blob)
             )
+        if name.endswith('.dex'):
+            shipped_types.update(re.findall(rb'L((?:[\w$]+/)+[\w$]+);', blob))
         lib = re.match(r'^base/lib/([^/]+)/(lib[^/]+\.so)$', name)
         if lib:
             aligned = load_alignments(blob)
@@ -104,18 +107,23 @@ def main():
         for lib, align in libs.items():
             if align < 16384:
                 problems.append(f'{abi}/{lib} is aligned to {align}, below 16 KB')
-    lost = {}
+    lost, absent = {}, {}
     if args.mapping:
         renamed = renamed_classes(args.mapping)
         lost = {n: [renamed[n], lib] for n, lib in native_names.items() if n in renamed}
         for original, (_, lib) in lost.items():
             problems.append(f'{lib} looks up {original}, which R8 renamed')
         notes.append(f'{len(renamed)} classes renamed by R8')
+        # Not a failure: libraries also name optional and platform classes.
+        absent = {n: lib for n, lib in native_names.items()
+                  if n not in renamed and n.replace('.', '/').encode() not in shipped_types
+                  and not n.startswith(('java.', 'javax.', 'android.', 'dalvik.', 'kotlin.'))}
     report = {
         'bundle_bytes': sum(i.compress_size for i in archive.infolist()),
         'libraries': libraries,
         'hosts': sorted({f'{host} ({where})' for host, where in urls}),
         'native_lookups_renamed': lost,
+        'native_lookups_absent': absent,
         'notes': notes,
         'problems': problems,
     }
