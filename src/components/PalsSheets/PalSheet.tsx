@@ -354,7 +354,8 @@ export const PalSheet: React.FC<PalSheetProps> = observer(
                   }}
                   name="name"
                   label={
-                    l10n.components.assistantPalSheet?.palName || 'Familiar name'
+                    l10n.components.assistantPalSheet?.palName ||
+                    'Familiar name'
                   }
                   placeholder={
                     l10n.components.assistantPalSheet?.palNamePlaceholder ||

@@ -36,7 +36,34 @@ jobs:
           cp .env.example .env
           yarn install --frozen-lockfile
       - name: Unit tests
-        run: npx jest --ci --shard=${{ matrix.shard }}/4 --silent
+        run: npx jest --ci --shard=${{ matrix.shard }}/4 --silent --coverageReporters=json --coverageDirectory=coverage-${{ matrix.shard }} --coverageThreshold='{}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.shard }}
+          path: coverage-${{ matrix.shard }}/coverage-final.json
+          retention-days: 3
+  coverage:
+    # The thresholds describe the whole suite, so they are checked on the four
+    # merged shards rather than on each quarter.
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: coverage-*
+          path: shards
+      - name: Check combined coverage
+        run: |
+          mkdir -p .nyc_output
+          for dir in shards/*; do cp "$dir/coverage-final.json" ".nyc_output/$(basename "$dir").json"; done
+          npx --yes nyc@17 report --reporter=text-summary
+          node -e '
+            const {coverageThreshold: {global: t}} = require("./jest.config.js");
+            const args = ["check-coverage", ...Object.entries(t).map(([k, v]) => `--${k}=${v}`)];
+            process.exit(require("child_process").spawnSync("npx", ["--yes", "nyc@17", ...args], {stdio: "inherit"}).status);'
   static:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

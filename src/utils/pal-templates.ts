@@ -20,7 +20,8 @@ export const createNewAssistantPal = (): Partial<Pal> => ({
   type: 'local',
   name: '',
   description: '',
-  systemPrompt: 'You are a familiar of Aster AI. Help your master with clear, practical answers.',
+  systemPrompt:
+    'You are a familiar of Aster AI. Help your master with clear, practical answers.',
   originalSystemPrompt: '',
   isSystemPromptChanged: false,
   useAIPrompt: false,

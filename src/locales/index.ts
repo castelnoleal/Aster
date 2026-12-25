@@ -67,16 +67,23 @@ function applyBrand(value: unknown): unknown {
       match => {
         if (/^https?:/i.test(match)) return match;
         if (/^pals?$/i.test(match)) {
-          const word = match.toLowerCase() === 'pals' ? 'familiars' : 'familiar';
-          return match[0] === 'P' ? word[0].toUpperCase() + word.slice(1) : word;
+          const word =
+            match.toLowerCase() === 'pals' ? 'familiars' : 'familiar';
+          return match[0] === 'P'
+            ? word[0].toUpperCase() + word.slice(1)
+            : word;
         }
-        return /(?:plus|pro)$/i.test(match) ? brandIdentity.proName : brandIdentity.name;
+        return /(?:plus|pro)$/i.test(match)
+          ? brandIdentity.proName
+          : brandIdentity.name;
       },
     );
   }
   if (Array.isArray(value)) return value.map(applyBrand);
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, applyBrand(item)]));
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, applyBrand(item)]),
+    );
   }
   return value;
 }

@@ -17,7 +17,9 @@ export const initializeAppCheck = async () => {
     // Offline previews have no Firebase backend or default native app.
     // Do not load the optional App Check module at application startup.
     if (!FIREBASE_FUNCTIONS_URL) {
-      throw new Error('Firebase services are unavailable in this offline build');
+      throw new Error(
+        'Firebase services are unavailable in this offline build',
+      );
     }
     const {getApp} = await import('@react-native-firebase/app');
     const app = getApp();
