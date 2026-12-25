@@ -20,7 +20,9 @@ import {
   ShareIcon,
 } from '../../../../assets/icons';
 
+import {familiarFrames} from '../../../../assets/familiars';
 import {useTheme} from '../../../../hooks';
+import {familiarKeyFor} from '../../../../utils/familiars';
 
 import {createStyles} from './styles';
 
@@ -175,6 +177,8 @@ const PalThumbnail: React.FC<{
       }
     : {};
 
+  const familiar = isLocalPal(pal) ? familiarKeyFor(pal) : undefined;
+
   const thumbnailStyle = [styles.thumbnail, gradientStyle];
 
   const textColor = palColors
@@ -183,7 +187,14 @@ const PalThumbnail: React.FC<{
 
   return (
     <View style={thumbnailStyle}>
-      {thumbnailUrl ? (
+      {familiar && !thumbnailUrl ? (
+        <Image
+          source={familiarFrames[familiar].light.idle}
+          style={styles.thumbnailImage}
+          resizeMode="cover"
+          accessibilityLabel={palName}
+        />
+      ) : thumbnailUrl ? (
         <Image
           source={{uri: thumbnailUrl}}
           style={styles.thumbnailImage}

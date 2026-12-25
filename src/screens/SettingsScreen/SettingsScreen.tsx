@@ -359,7 +359,10 @@ export const SettingsScreen: React.FC = observer(() => {
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled">
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={brand.name} subtitle="Model performance profiles" />
+            <Card.Title
+              title={brand.name}
+              subtitle="Model performance profiles"
+            />
             <Card.Content>
               <Text variant="bodySmall">
                 Choose a context budget for your next model load. Larger
@@ -367,7 +370,11 @@ export const SettingsScreen: React.FC = observer(() => {
               </Text>
               <SegmentedButtons
                 style={styles.segmentedButtons}
-                value={['1024', '2048', '4096'].includes(contextSize) ? contextSize : ''}
+                value={
+                  ['1024', '2048', '4096'].includes(contextSize)
+                    ? contextSize
+                    : ''
+                }
                 onValueChange={value => {
                   const size = Number(value);
                   if (size < modelStore.MIN_CONTEXT_SIZE) {
@@ -379,15 +386,27 @@ export const SettingsScreen: React.FC = observer(() => {
                   setIsValidInput(true);
                 }}
                 buttons={[
-                  {value: '1024', label: 'Lite', disabled: modelStore.MIN_CONTEXT_SIZE > 1024},
-                  {value: '2048', label: 'Balanced', disabled: modelStore.MIN_CONTEXT_SIZE > 2048},
-                  {value: '4096', label: 'Extended', disabled: modelStore.MIN_CONTEXT_SIZE > 4096},
+                  {
+                    value: '1024',
+                    label: 'Lite',
+                    disabled: modelStore.MIN_CONTEXT_SIZE > 1024,
+                  },
+                  {
+                    value: '2048',
+                    label: 'Balanced',
+                    disabled: modelStore.MIN_CONTEXT_SIZE > 2048,
+                  },
+                  {
+                    value: '4096',
+                    label: 'Extended',
+                    disabled: modelStore.MIN_CONTEXT_SIZE > 4096,
+                  },
                 ]}
               />
               <Text variant="bodySmall">
-                Lite: 1K · Balanced: 2K · Extended: 4K tokens.
-                Reload the model to apply changes. Hardware compatibility
-                depends on the selected model and available memory.
+                Lite: 1K · Balanced: 2K · Extended: 4K tokens. Reload the model
+                to apply changes. Hardware compatibility depends on the selected
+                model and available memory.
               </Text>
             </Card.Content>
           </Card>
@@ -1072,6 +1091,24 @@ export const SettingsScreen: React.FC = observer(() => {
                     onValueChange={value =>
                       uiStore.setAutoNavigateToChat(value)
                     }
+                  />
+                </View>
+                <Divider />
+
+                {/* Familiar handoffs */}
+                <View style={styles.switchContainer}>
+                  <View style={styles.textContainer}>
+                    <Text variant="titleMedium" style={styles.textLabel}>
+                      {l10n.handoff.setting}
+                    </Text>
+                    <Text variant="labelSmall" style={styles.textDescription}>
+                      {l10n.handoff.settingDescription}
+                    </Text>
+                  </View>
+                  <Switch
+                    testID="handoff-hints-switch"
+                    value={uiStore.handoffHints}
+                    onValueChange={value => uiStore.setHandoffHints(value)}
                   />
                 </View>
               </View>

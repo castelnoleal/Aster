@@ -8,12 +8,14 @@ import {
   Bubble,
   ChatView,
   ErrorSnackbar,
+  HandoffDialog,
   ModelErrorReportSheet,
   VoiceMemorySheet,
   VoiceModeControlsContext,
   VoiceModeView,
   VoiceSetupSheet,
   VoiceTeaser,
+  useHandoff,
 } from '../../components';
 import {PalSheet} from '../../components/PalsSheets';
 
@@ -85,6 +87,8 @@ export const ChatScreen: React.FC = observer(() => {
     user,
     assistant,
   );
+
+  const handoff = useHandoff(activePal);
 
   const voiceMode = useVoiceMode({
     port: {
@@ -314,6 +318,7 @@ export const ChatScreen: React.FC = observer(() => {
           messages={chatSessionStore.currentSessionMessages}
           activePal={activePal}
           onSendPress={handleSendPress}
+          beforeSend={handoff.beforeSend}
           onStopPress={handleStopPress}
           onPalSettingsSelect={handleOpenPalSheet}
           user={user}
@@ -343,6 +348,7 @@ export const ChatScreen: React.FC = observer(() => {
           }}
         />
       </View>
+      <HandoffDialog offer={handoff.offer} onAnswer={handoff.answer} />
       {voiceModeStore.isFullViewOpen && <VoiceModeView />}
       {teaserOpen && (
         <VoiceTeaser

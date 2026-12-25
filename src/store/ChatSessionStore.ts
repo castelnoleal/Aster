@@ -16,7 +16,13 @@ import {
 import {chatSessionRepository} from '../repositories/ChatSessionRepository';
 import {defaultCompletionParams} from '../utils/completionSettingsVersions';
 import {derivedText} from '../utils/chat';
+import {
+  DEFAULT_FORM,
+  isFamiliarForm,
+  type FamiliarForm,
+} from '../utils/familiars';
 import {palStore} from './PalStore';
+import {uiStore} from './UIStore';
 import {deriveToolSchemas} from '../services/talents';
 import {AgentUiState, initialAgentUiState} from '../services/agent';
 
@@ -44,6 +50,8 @@ export interface SessionMetaData {
   completionSettings: CompletionParams;
   activePalId?: string;
   pinned?: boolean;
+  projectId?: string;
+  form?: string;
   settingsSource: 'pal' | 'custom'; // Explicit choice: use pal settings or custom settings
   messagesLoaded?: boolean; // Track if messages are loaded for lazy loading
 }
@@ -82,6 +90,8 @@ class ChatSessionStore {
   isStopping: boolean = false;
   newChatCompletionSettings: CompletionParams = defaultCompletionSettings;
   newChatPalId: string | undefined = undefined;
+  // Project the next new chat is filed in; undefined = unfiled.
+  newChatProjectId: string | undefined = undefined;
   newChatSettingsSource: 'pal' | 'custom' = 'pal';
   // User's manual thinking toggle in the no-session chat path. When set,
   // the resolver applies it as the last layer (after pal) so the toggle
@@ -297,6 +307,8 @@ class ChatSessionStore {
           activePalId: session.activePalId,
           settingsSource: (session.settingsSource as 'pal' | 'custom') || 'pal',
           pinned: session.pinned || false,
+          projectId: session.projectId || undefined,
+          form: session.form || undefined,
           messagesLoaded: false, // Mark as not loaded for lazy loading
         });
       }
@@ -353,6 +365,7 @@ class ChatSessionStore {
 
   resetActiveSession() {
     runInAction(() => {
+      this.newChatProjectId = this.activeProjectId;
       this.newChatPalId = this.activePalId;
       this.newChatSettingsSource = 'pal'; // Reset to default for new chat
       this.newChatThinkingOverride = undefined;
@@ -406,6 +419,7 @@ class ChatSessionStore {
       this.activeSessionId = sessionId;
       // Don't modify global settings when changing sessions
       this.newChatPalId = undefined;
+      this.newChatProjectId = undefined;
       this.newChatSettingsSource = 'pal'; // Reset for consistency
       this.newChatThinkingOverride = undefined;
       this.newChatReasoningEffort = undefined;
@@ -595,6 +609,7 @@ class ChatSessionStore {
         completionSettings,
         this.newChatPalId,
         birthSource,
+        {projectId: this.newChatProjectId},
       );
 
       // Get the full session data
@@ -632,6 +647,7 @@ class ChatSessionStore {
       if (this.newChatPalId) {
         metaData.activePalId = this.newChatPalId;
       }
+      metaData.projectId = this.newChatProjectId;
 
       await this.updateSessionTitle(metaData);
 
@@ -639,6 +655,7 @@ class ChatSessionStore {
         this.sessions.push(metaData);
         this.activeSessionId = newSession.id;
         this.newChatPalId = undefined;
+        this.newChatProjectId = undefined;
         this.newChatThinkingOverride = undefined;
         this.newChatReasoningEffort = undefined;
       });
@@ -1477,6 +1494,66 @@ class ChatSessionStore {
     } else {
       this.newChatPalId = palId;
     }
+  }
+
+  get activeProjectId(): string | undefined {
+    return this.activeSessionId
+      ? this.sessions.find(s => s.id === this.activeSessionId)?.projectId
+      : this.newChatProjectId;
+  }
+
+  /** Open a blank chat filed in `projectId`, led by `palId`. */
+  startProjectChat(projectId: string | undefined, palId?: string) {
+    this.resetActiveSession();
+    this.newChatProjectId = projectId;
+    if (palId) {
+      this.newChatPalId = palId;
+    }
+  }
+
+  async setSessionProject(
+    sessionId: string,
+    projectId: string | undefined,
+  ): Promise<void> {
+    const session = this.sessions.find(s => s.id === sessionId);
+    if (!session) {
+      return;
+    }
+    await chatSessionRepository.setSessionPlacement(sessionId, {
+      projectId: projectId ?? null,
+    });
+    runInAction(() => {
+      session.projectId = projectId;
+    });
+  }
+
+  /** A deleted project leaves its chats behind, unfiled. */
+  forgetProject(projectId: string) {
+    this.sessions
+      .filter(session => session.projectId === projectId)
+      .forEach(session => {
+        session.projectId = undefined;
+      });
+    if (this.newChatProjectId === projectId) {
+      this.newChatProjectId = undefined;
+    }
+  }
+
+  /** This chat's form, else the one last chosen for the familiar. */
+  formFor(palId: string): FamiliarForm {
+    const form =
+      this.sessions.find(s => s.id === this.activeSessionId)?.form ??
+      uiStore.familiarForms[palId];
+    return isFamiliarForm(form) ? form : DEFAULT_FORM;
+  }
+
+  async setSessionForm(form: FamiliarForm): Promise<void> {
+    const session = this.sessions.find(s => s.id === this.activeSessionId);
+    if (!session) {
+      return;
+    }
+    session.form = form;
+    await chatSessionRepository.setSessionPlacement(session.id, {form});
   }
 
   async togglePinSession(sessionId: string): Promise<void> {

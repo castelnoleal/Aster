@@ -1,0 +1,255 @@
+name: Aster Android release build
+# Builds one unsigned release bundle, inspects it, tests APKs generated from that
+# same bundle, and only then signs it. Called by instApped's "Build Aster release",
+# or run here on a release branch (which never signs).
+on:
+  workflow_call:
+    inputs:
+      source_revision:
+        description: Full commit SHA to build
+        required: true
+        type: string
+      sign:
+        description: Produce the signed Play bundle. Fails when the upload key is missing.
+        required: false
+        default: false
+        type: boolean
+    secrets:
+      ASTER_UPLOAD_KEYSTORE_B64: {required: false}
+      ASTER_UPLOAD_STORE_PASSWORD: {required: false}
+      ASTER_UPLOAD_KEY_ALIAS: {required: false}
+      ASTER_UPLOAD_KEY_PASSWORD: {required: false}
+      ASTER_UPLOAD_CERT_SHA256: {required: false}
+      ASTER_PRIVATE_FILES_PASSPHRASE: {required: false}
+  push:
+    branches: ['release/android-play']
+    paths-ignore: ['release/**', 'docs/**', '**.md']
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE_REPOSITORY: castelnoleal/Aster
+  BUNDLETOOL_VERSION: '1.18.1'
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+    env:
+      ORG_GRADLE_PROJECT_rnllamaBuildFromSource: 'true'
+      RNLLAMA_SKIP_POSTINSTALL: '1'
+    steps:
+      - name: Check signing inputs before compiling
+        if: inputs.sign
+        env:
+          KEYSTORE: ${{ secrets.ASTER_UPLOAD_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.ASTER_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ASTER_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ASTER_UPLOAD_KEY_PASSWORD }}
+          CERT: ${{ secrets.ASTER_UPLOAD_CERT_SHA256 }}
+          PASSPHRASE: ${{ secrets.ASTER_PRIVATE_FILES_PASSPHRASE }}
+        run: |
+          missing=()
+          for name in KEYSTORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD CERT PASSPHRASE; do
+            [[ -n "${!name}" ]] || missing+=("$name")
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::The approved upload key is not fully configured (missing: ${missing[*]}). Nothing was built or signed."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ inputs.source_revision || github.sha }}
+          persist-credentials: false
+      - name: Make room for the native toolchains
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.0'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: |
+          sdkmanager --list --channel=3 > "$RUNNER_TEMP/packages.txt"
+          if grep -Eq '^[[:space:]]*platforms;android-37[[:space:]]*\|' "$RUNNER_TEMP/packages.txt" &&
+             grep -Eq '^[[:space:]]*build-tools;37\.0\.0[[:space:]]*\|' "$RUNNER_TEMP/packages.txt"; then
+            sdk=37 tools=37.0.0
+          else
+            sdk=36 tools=36.0.0
+            echo "::notice::Compiling against API 36; the target API is 36 either way."
+          fi
+          sdkmanager --channel=3 "platforms;android-$sdk" "build-tools;$tools" "ndk;27.3.13750724" "cmake;3.22.1"
+          echo "ASTER_PREVIEW_COMPILE_SDK=$sdk" >> "$GITHUB_ENV"
+          echo "ASTER_PREVIEW_BUILD_TOOLS=$tools" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: |
+          npm install -g yarn@1.22.22
+          cp .env.example .env
+          yarn install --frozen-lockfile
+          INIT_CWD="$GITHUB_WORKSPACE" node node_modules/react-native-enriched-markdown/postinstall.mjs
+          VARIANTS=$(node scripts/verify-android-payload.js --print-variants)
+          echo "ORG_GRADLE_PROJECT_rnllamaVariants=$VARIANTS" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-hexagon-sdk
+      - uses: ./.github/actions/setup-ccache
+        if: ${{ !inputs.sign }}
+      - name: Record version
+        id: version
+        run: |
+          code=$(grep -oP 'versionCode \K\d+' android/app/build.gradle)
+          version=$(grep -oP 'versionName "\K[^"]+' android/app/build.gradle)
+          commit=$(git rev-parse HEAD)
+          echo "name=Aster-$version-$code-${commit:0:8}" >> "$GITHUB_OUTPUT"
+          mkdir -p out private
+          jq -n --arg v "$version" --argjson c "$code" --arg s "$commit" --arg r "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{app:"com.castelnoleal.asterai",versionName:$v,versionCode:$c,sourceCommit:$s,buildRun:$r}' | tee out/build-info.json
+      - name: Build unsigned release bundle
+        working-directory: android
+        run: |
+          set -o pipefail
+          ./gradlew bundleProdRelease --no-daemon 2>&1 | tee ../build.log | tail -400
+          grep -qF "Building rnllama variants: $ORG_GRADLE_PROJECT_rnllamaVariants" ../build.log
+      - name: Inspect the bundle
+        run: |
+          aab=android/app/build/outputs/bundle/prodRelease/app-prod-release.aab
+          mapping=android/app/build/outputs/mapping/prodRelease/mapping.txt
+          test -s "$mapping"
+          if unzip -Z1 "$aab" | grep -Eq '^META-INF/.*\.(RSA|EC|DSA)$'; then echo "::error::The bundle is unexpectedly signed"; exit 1; fi
+          node scripts/verify-android-payload.js --aab "$aab" --report out/native-payload.txt
+          scripts/verify-plus-gate.sh "$aab" --ungated
+          python3 scripts/release/strip_private_metadata.py "$aab" out/unsigned.aab private
+          cp "$mapping" private/mapping.txt
+          find android/app/build -name 'index.android.bundle*.map' -exec cp {} private/ \;
+          find android/app/build/outputs/mapping -name usage.txt -exec cp {} private/ \;
+          python3 scripts/release/scan_bundle.py out/unsigned.aab --mapping "$mapping" --report out/bundle-scan.json
+      - name: Generate test APKs from the same bundle
+        run: |
+          curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
+          key=(--ks=android/app/debug.keystore --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android)
+          java -jar bundletool.jar dump manifest --bundle=out/unsigned.aab > out/merged-manifest.xml
+          java -jar bundletool.jar build-apks --bundle=out/unsigned.aab --output=out/test.apks "${key[@]}"
+          java -jar bundletool.jar get-size total --apks=out/test.apks | tee out/download-size.csv
+          java -jar bundletool.jar build-apks --mode=universal --bundle=out/unsigned.aab --output=universal.apks "${key[@]}"
+          unzip -p universal.apks universal.apk > "out/${{ steps.version.outputs.name }}-TEST-ONLY.apk"
+          cp bundletool.jar out/
+      - name: Encrypt crash-diagnosis files
+        env:
+          PASSPHRASE: ${{ secrets.ASTER_PRIVATE_FILES_PASSPHRASE }}
+        run: |
+          if [[ -n "$PASSPHRASE" ]]; then
+            tar -C private -cz . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASSPHRASE -out out/private-crash-files.tar.gz.enc
+          else
+            echo "::notice::No passphrase is set, so mapping and source maps were not kept from this test build."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aster-build-files
+          path: out/
+          retention-days: 14
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ inputs.source_revision || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: aster-build-files
+          path: out
+      - name: Fetch the previous build and a small test model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 0.2.0 (code 3), commit 14994db: the last native build that passed its launch check.
+          gh run download 51827795748 -R castelnoleal/Aster -n Aster-R8-Android-TEST-ONLY -D old
+          find old -name '*.apk' -exec mv {} old.apk \;
+          curl -fsSL -o SmolLM2-135M-Instruct-Q4_K_M.gguf https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
+          ls -l old.apk ./*.gguf
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Acceptance on Android 16
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          cores: 4
+          ram-size: 6144M
+          disk-size: 8G
+          disable-animations: true
+          script: python3 scripts/release/acceptance.py --apks out/test.apks --bundletool out/bundletool.jar --old old.apk --model SmolLM2-135M-Instruct-Q4_K_M.gguf --out evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aster-android16-evidence
+          path: evidence/
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.name }}-TEST-ONLY
+          path: out/*-TEST-ONLY.apk
+          if-no-files-found: error
+          retention-days: 30
+  sign:
+    if: inputs.sign
+    needs: [build, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # No checkout, npm or Gradle here: nothing third-party runs beside the key.
+      - uses: actions/download-artifact@v4
+        with:
+          name: aster-build-files
+          path: out
+      - name: Sign with the approved upload key
+        env:
+          KEYSTORE: ${{ secrets.ASTER_UPLOAD_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.ASTER_UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ASTER_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ASTER_UPLOAD_KEY_PASSWORD }}
+          EXPECTED: ${{ secrets.ASTER_UPLOAD_CERT_SHA256 }}
+          NAME: ${{ needs.build.outputs.name }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/upload.keystore"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$key"
+          normalise() { tr -d ':[:space:]' | tr 'a-f' 'A-F'; }
+          expected=$(printf '%s' "$EXPECTED" | normalise)
+          actual=$(keytool -list -v -keystore "$key" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | sed -n 's/^.*SHA256: //p' | head -1 | normalise)
+          if [[ -z "$actual" || "$actual" != "$expected" ]]; then
+            echo "::error::This keystore is not the approved upload key. Nothing was signed."
+            exit 1
+          fi
+          mkdir -p release
+          cp out/unsigned.aab "release/$NAME.aab"
+          jarsigner -keystore "$key" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD \
+            -sigalg SHA256withRSA -digestalg SHA-256 "release/$NAME.aab" "$KEY_ALIAS" > /dev/null
+          jarsigner -verify "release/$NAME.aab" | grep -q 'jar verified'
+          signed=$(keytool -printcert -jarfile "release/$NAME.aab" | sed -n 's/^.*SHA256: //p' | head -1 | normalise)
+          [[ "$signed" == "$expected" ]]
+          (cd release && sha256sum "$NAME.aab" > "$NAME.aab.sha256" && cat "$NAME.aab.sha256")
+          jq --arg h "$(cut -d' ' -f1 "release/$NAME.aab.sha256")" --arg c "$signed" '. + {sha256:$h, uploadCertificateSha256:$c}' out/build-info.json > release/build-info.json
+          cp out/private-crash-files.tar.gz.enc release/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.name }}-PLAY-RELEASE
+          path: release/
+          if-no-files-found: error
+          retention-days: 90

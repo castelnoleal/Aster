@@ -1,7 +1,7 @@
 import {appSchema, tableSchema} from '@nozbe/watermelondb';
 
 export default appSchema({
-  version: 8,
+  version: 9,
   tables: [
     tableSchema({
       name: 'chat_sessions',
@@ -11,6 +11,19 @@ export default appSchema({
         {name: 'active_pal_id', type: 'string', isOptional: true},
         {name: 'settings_source', type: 'string', isOptional: true},
         {name: 'pinned', type: 'boolean'},
+        {name: 'project_id', type: 'string', isOptional: true},
+        {name: 'form', type: 'string', isOptional: true},
+        {name: 'created_at', type: 'number'},
+        {name: 'updated_at', type: 'number'},
+      ],
+    }),
+    tableSchema({
+      name: 'projects',
+      columns: [
+        {name: 'name', type: 'string'},
+        {name: 'owner_pal_id', type: 'string', isOptional: true},
+        {name: 'notes', type: 'string'},
+        {name: 'recall', type: 'boolean'},
         {name: 'created_at', type: 'number'},
         {name: 'updated_at', type: 'number'},
       ],

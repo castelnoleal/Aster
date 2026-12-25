@@ -1,7 +1,8 @@
 {
   "name": "Aster AI",
+  "shortName": "Aster",
   "proName": "Aster Pro",
   "publisher": "Castel Noleal",
-  "primary": "#5367D9",
-  "primaryDark": "#B6C2FF"
+  "primary": "#322225",
+  "primaryDark": "#EFA9AD"
 }

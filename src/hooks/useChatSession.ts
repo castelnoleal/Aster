@@ -11,6 +11,7 @@ import {
   modelStore,
   NEW_SESSION_TITLE,
   palStore,
+  projectStore,
   serverStore,
   ttsStore,
   uiStore,
@@ -47,6 +48,8 @@ import {
   removeThinkingParts,
   visibleStepContent,
 } from '../utils/chat';
+import {FORM_INSTRUCTIONS, familiarKeyFor} from '../utils/familiars';
+import {withExcerpts, type ProjectExcerpt} from '../utils/projectContext';
 import {acquireKeepAwake} from '../utils/keepAwake';
 import {vtrace} from '../utils/voiceTrace';
 import {LLAMARN_ERROR_PATTERNS} from '../utils/llamaRnErrors';
@@ -88,6 +91,8 @@ const prepareCompletion = async ({
   l10n,
   currentMessages,
   spoken,
+  promptFragments,
+  excerpts,
 }: {
   imageUris: string[];
   message: MessageType.PartialText;
@@ -99,6 +104,8 @@ const prepareCompletion = async ({
   l10n: any;
   currentMessages: MessageType.Any[];
   spoken: boolean;
+  promptFragments: string[];
+  excerpts: ProjectExcerpt[];
 }) => {
   const sessionCompletionSettings =
     await chatSessionStore.getCurrentCompletionSettings();
@@ -110,12 +117,13 @@ const prepareCompletion = async ({
   // Create user message content - use array format only for multimodal,
   // string for text-only.
   let userMessageContent: any;
+  const requestText = withExcerpts(message.text, excerpts);
 
   if (hasImages && isMultimodalEnabled) {
     userMessageContent = [
       {
         type: 'text',
-        text: message.text,
+        text: requestText,
       },
       ...imageUris.map(path => ({
         type: 'image_url',
@@ -123,7 +131,7 @@ const prepareCompletion = async ({
       })),
     ];
   } else {
-    userMessageContent = message.text;
+    userMessageContent = requestText;
 
     if (hasImages && !isMultimodalEnabled) {
       uiStore.setChatWarning(
@@ -168,10 +176,11 @@ const prepareCompletion = async ({
     maxToolTurns: DEFAULT_MAX_TURNS,
   });
 
-  const messages = assembleMessages(systemMessages, systemPromptFragments, [
-    ...chatMessages,
-    {role: 'user', content: userMessageContent},
-  ]);
+  const messages = assembleMessages(
+    systemMessages,
+    [...promptFragments, ...systemPromptFragments],
+    [...chatMessages, {role: 'user', content: userMessageContent}],
+  );
 
   // Reseed the read_url exfiltration allowlist for this run; the trust policy
   // (which sources count) lives in the talents module.
@@ -835,6 +844,14 @@ export const useChatSession = (
       model: modelStore.activeModel,
     });
 
+    const project = await projectStore.contextFor(message.text);
+    const promptFragments = [
+      ...(pal && familiarKeyFor(pal)
+        ? [FORM_INSTRUCTIONS[chatSessionStore.formFor(pal.id)]]
+        : []),
+      ...(project.notes ? [project.notes] : []),
+    ];
+
     const {cleanCompletionParams, messageInfo} = await prepareCompletion({
       imageUris: imageUris || [],
       message,
@@ -846,6 +863,8 @@ export const useChatSession = (
       l10n,
       currentMessages,
       spoken: !!opts.spoken,
+      promptFragments,
+      excerpts: project.excerpts,
     });
 
     currentMessageInfo.current = messageInfo;

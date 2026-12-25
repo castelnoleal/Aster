@@ -352,6 +352,8 @@ export interface SemanticColors {
   // powers the download progress-bar fill.
   accent: {
     peach: string;
+    rose: string;
+    onRose: string;
     greenStrong: string;
   };
 }

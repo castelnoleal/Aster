@@ -65,7 +65,7 @@ react {
 /**
  * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
  */
-def enableProguardInReleaseBuilds = false
+def enableProguardInReleaseBuilds = true
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -80,6 +80,19 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// Upload-key settings come only from the environment of the signing job.
+def releaseSigning = [
+    storeFile    : System.getenv("APP_RELEASE_STORE_FILE") ?: "aster-release-key.keystore",
+    storePassword: System.getenv("APP_RELEASE_STORE_PASSWORD"),
+    keyAlias     : System.getenv("APP_RELEASE_KEY_ALIAS") ?: "aster",
+    keyPassword  : System.getenv("APP_RELEASE_KEY_PASSWORD"),
+]
+def releaseSigningReady = releaseSigning.storePassword && releaseSigning.keyPassword &&
+    file(releaseSigning.storeFile).exists()
+if (!releaseSigningReady && System.getenv("ASTER_REQUIRE_RELEASE_SIGNING") == "true") {
+    throw new GradleException("Release signing was required, but the approved upload key is not available.")
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -90,8 +103,8 @@ android {
         applicationId "com.castelnoleal.asterai"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "0.2.0"
+        versionCode 4
+        versionName "0.3.0"
         ndk {
             abiFilters "arm64-v8a", "x86_64"
         }
@@ -113,14 +126,11 @@ android {
             keyPassword 'android'
         }
         release {
-            def releaseStorePassword = System.getenv("APP_RELEASE_STORE_PASSWORD")
-            def releaseKeyPassword = System.getenv("APP_RELEASE_KEY_PASSWORD")
-
-            if (releaseStorePassword && releaseKeyPassword) {
-                storeFile file("aster-release-key.keystore")
-                storePassword releaseStorePassword
-                keyAlias "aster"
-                keyPassword releaseKeyPassword
+            if (releaseSigningReady) {
+                storeFile file(releaseSigning.storeFile)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.keyAlias
+                keyPassword releaseSigning.keyPassword
             }
         }
     }
@@ -133,16 +143,11 @@ android {
             buildConfigField "boolean", "USE_DEV_SUPPORT", "true"
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            // Only use release signing config if credentials are available, otherwise use debug
-            if (signingConfigs.release.storeFile != null) {
-                signingConfig signingConfigs.release
-            } else {
-                // Fall back to debug signing for CI builds without credentials
-                signingConfig signingConfigs.debug
-                println "Warning: Release signing credentials not found, using debug keystore"
-            }
+            // Signed with the approved upload key, or not signed at all. There is
+            // no debug-key fallback: an unsigned bundle cannot be uploaded or
+            // installed, so it cannot be mistaken for a release. Test APKs are
+            // derived from the unsigned bundle by scripts/release/.
+            signingConfig releaseSigningReady ? signingConfigs.release : null
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             buildConfigField "boolean", "USE_DEV_SUPPORT", "false"

@@ -1,3 +1,4 @@
+import type {FamiliarForm} from '../utils/familiars';
 import {Appearance} from 'react-native';
 
 import {makePersistable} from 'mobx-persist-store';
@@ -108,6 +109,11 @@ export class UIStore {
     });
   }
 
+  // Last thinking-depth form chosen for each familiar, by pal id.
+  familiarForms: Record<string, FamiliarForm> = {};
+  // Offer a better-suited familiar before sending. Always asks first.
+  handoffHints = true;
+
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
@@ -122,6 +128,8 @@ export class UIStore {
         'toolCompatWarnedModels',
         'hasCompletedOnboarding',
         'onboardingTopicsSnapshot',
+        'familiarForms',
+        'handoffHints',
       ],
       storage: AsyncStorage,
     });
@@ -163,6 +171,18 @@ export class UIStore {
 
   get l10n() {
     return l10n[this.language];
+  }
+
+  setFamiliarForm(palId: string, form: FamiliarForm) {
+    runInAction(() => {
+      this.familiarForms = {...this.familiarForms, [palId]: form};
+    });
+  }
+
+  setHandoffHints(value: boolean) {
+    runInAction(() => {
+      this.handoffHints = value;
+    });
   }
 
   setAutoNavigateToChat(value: boolean) {

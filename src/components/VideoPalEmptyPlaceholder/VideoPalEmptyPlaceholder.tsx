@@ -1,5 +1,5 @@
 import React, {useContext} from 'react';
-import AsterMark from '../../../scripts/app-icon/foreground-light.svg';
+import AsterMark from '../../assets/aster-mark.svg';
 import {View} from 'react-native';
 import {Text} from 'react-native-paper';
 import {observer} from 'mobx-react';

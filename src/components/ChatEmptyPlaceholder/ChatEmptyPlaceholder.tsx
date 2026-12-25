@@ -1,12 +1,14 @@
 import React, {useContext} from 'react';
-import AsterMark from '../../../scripts/app-icon/foreground-light.svg';
+import AsterMark from '../../assets/aster-mark.svg';
 import {View} from 'react-native';
 import {Button, Text} from 'react-native-paper';
 import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';
 import {createStyles} from './styles';
-import {modelStore, palStore} from '../../store';
+import {chatSessionStore, modelStore, palStore} from '../../store';
+import {familiarKeyFor} from '../../utils/familiars';
+import {FamiliarForms} from '../FamiliarForms';
 import {useNavigation} from '@react-navigation/native';
 import {NavigationProp} from '@react-navigation/native';
 import {L10nContext} from '../../utils';
@@ -79,13 +81,31 @@ export const ChatEmptyPlaceholder = observer(
 
     const {title, description, buttonText, onPress} = getContent();
 
+    const activePal = palStore.pals.find(
+      pal => pal.id === chatSessionStore.activePalId,
+    );
+    const familiar = familiarKeyFor(activePal) ? activePal : undefined;
+
     if (hasActiveModel) {
-      return <View />;
+      return familiar ? (
+        <View style={[styles.container, {marginBottom: bottomComponentHeight}]}>
+          <FamiliarForms pal={familiar} />
+          <Text variant="headlineMedium" style={styles.begin}>
+            {l10n.familiarForms.begin}
+          </Text>
+        </View>
+      ) : (
+        <View />
+      );
     }
     return (
       <View
         style={[styles.container, {marginBottom: bottomComponentHeight + 100}]}>
-        <AsterMark width={112} height={112} />
+        {familiar ? (
+          <FamiliarForms pal={familiar} />
+        ) : (
+          <AsterMark width={112} height={112} />
+        )}
         <View>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.description}>{description}</Text>

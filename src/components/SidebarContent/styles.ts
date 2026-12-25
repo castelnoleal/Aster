@@ -8,6 +8,18 @@ export const createStyles = (theme: MD3Theme) =>
       flex: 1,
       backgroundColor: theme.colors.surface,
     },
+    brandRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      marginHorizontal: 20,
+      marginVertical: 14,
+    },
+    newChat: {
+      marginHorizontal: 14,
+      marginBottom: 12,
+      borderRadius: 10,
+    },
     divider: {
       marginHorizontal: 16,
       backgroundColor: theme.colors.onSurfaceVariant,

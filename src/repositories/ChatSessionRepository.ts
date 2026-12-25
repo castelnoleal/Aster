@@ -249,6 +249,7 @@ class ChatSessionRepository {
     completionSettings: CompletionParams = defaultCompletionSettings,
     activePalId?: string,
     settingsSource?: 'pal' | 'custom',
+    placement: {projectId?: string; form?: string} = {},
   ): Promise<ChatSession> {
     let newSession: any;
 
@@ -264,6 +265,12 @@ class ChatSessionRepository {
           }
           if (settingsSource) {
             record.settingsSource = settingsSource;
+          }
+          if (placement.projectId) {
+            record.projectId = placement.projectId;
+          }
+          if (placement.form) {
+            record.form = placement.form;
           }
         });
 
@@ -671,6 +678,25 @@ class ChatSessionRepository {
     await database.write(async () => {
       await session.update((record: any) => {
         record.activePalId = palId || null;
+      });
+    });
+  }
+
+  // File a chat in a project (null = unfiled) or remember its familiar form
+  async setSessionPlacement(
+    sessionId: string,
+    changes: {projectId?: string | null; form?: string},
+  ): Promise<void> {
+    const session = await database.collections
+      .get('chat_sessions')
+      .find(sessionId)
+      .catch(() => null);
+    if (!session) {
+      return;
+    }
+    await database.write(async () => {
+      await session.update((record: any) => {
+        Object.assign(record, changes);
       });
     });
   }

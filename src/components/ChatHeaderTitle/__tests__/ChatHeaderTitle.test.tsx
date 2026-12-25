@@ -10,13 +10,14 @@ describe('ChatHeaderTitle', () => {
     jest.clearAllMocks();
   });
 
-  it('renders "Chat" when no active session exists', () => {
+  it('always names the app "Aster", never "Aster Chat"', () => {
     runInAction(() => {
       chatSessionStore.resetActiveSession();
       chatSessionStore.sessions = [];
     });
-    const {getByText} = render(<ChatHeaderTitle />);
-    expect(getByText('Chat')).toBeTruthy();
+    const {getByText, queryByText} = render(<ChatHeaderTitle />);
+    expect(getByText('Aster')).toBeTruthy();
+    expect(queryByText(/Aster Chat/)).toBeNull();
   });
 
   it('renders session title when active session exists', () => {
@@ -34,7 +35,7 @@ describe('ChatHeaderTitle', () => {
     });
 
     const {getByText} = render(<ChatHeaderTitle />);
-    expect(getByText('Test Session')).toBeTruthy();
+    expect(getByText(/Test Session/)).toBeTruthy();
   });
 
   it('renders model name when active model exists', () => {
@@ -44,7 +45,7 @@ describe('ChatHeaderTitle', () => {
     });
 
     const {getByText} = render(<ChatHeaderTitle />);
-    expect(getByText('basic model')).toBeTruthy();
+    expect(getByText(/basic model/)).toBeTruthy();
   });
 
   it('updates when active model changes', () => {
@@ -55,7 +56,7 @@ describe('ChatHeaderTitle', () => {
     });
 
     const {getByText, rerender} = render(<ChatHeaderTitle />);
-    expect(getByText('basic model')).toBeTruthy();
+    expect(getByText(/basic model/)).toBeTruthy();
 
     // Change model
     runInAction(() => {
@@ -64,6 +65,6 @@ describe('ChatHeaderTitle', () => {
     });
 
     rerender(<ChatHeaderTitle />);
-    expect(getByText('downloaded model')).toBeTruthy();
+    expect(getByText(/downloaded model/)).toBeTruthy();
   });
 });

@@ -233,7 +233,7 @@ describe('submitFeedback', () => {
 });
 
 describe('submitContentReport', () => {
-  const mockReportData = {
+  const report = {
     category: 'hate',
     description: 'Test report description',
     includeModelInfo: true,
@@ -242,131 +242,53 @@ describe('submitContentReport', () => {
     isContentReport: true as const,
   };
 
-  const mockAppCheckToken = 'mock-app-check-token';
-  const mockResponse = {
-    data: {
-      message: 'Content report submitted successfully',
-    },
-  };
-
   beforeEach(() => {
     jest.clearAllMocks();
-
-    // Default mocks for success case
-    Platform.OS = 'ios';
     mockedUtils.checkConnectivity.mockResolvedValue(true);
-    mockedUtils.initializeAppCheck.mockResolvedValue();
-    mockedUtils.getAppCheckToken.mockResolvedValue(mockAppCheckToken);
     mockedDeviceInfo.getVersion.mockReturnValue('1.0.0');
     mockedDeviceInfo.getBuildNumber.mockReturnValue('100');
-    mockedAxios.post.mockResolvedValue(mockResponse);
-    mockedAxios.isAxiosError.mockReturnValue(true);
-  });
-
-  it('should successfully submit content report', async () => {
-    const result = await submitContentReport(mockReportData);
-
-    // Verify connectivity check
-    expect(mockedUtils.checkConnectivity).toHaveBeenCalled();
-
-    // Verify AppCheck initialization and token retrieval
-    expect(mockedUtils.initializeAppCheck).toHaveBeenCalled();
-    expect(mockedUtils.getAppCheckToken).toHaveBeenCalled();
-
-    // Verify API call
-    expect(mockedAxios.post).toHaveBeenCalledWith(
-      urls.feedbackSubmit(),
-      {
-        ...mockReportData,
-        appFeedbackId: 'mock-feedback-id',
-        appVersion: '1.0.0',
-        appBuild: '100',
-      },
-      {
-        headers: {
-          'X-Firebase-AppCheck': mockAppCheckToken,
-          'Content-Type': 'application/json',
-        },
-        timeout: 10000,
-      },
+    mockedAxios.post.mockResolvedValue({data: {ok: true}});
+    mockedAxios.isAxiosError.mockImplementation(
+      (e: any) => e?.isAxiosError === true,
     );
-
-    // Verify response
-    expect(result).toEqual({
-      message: 'Content report submitted successfully',
-    });
   });
 
-  it('should throw NetworkError when there is no internet connection', async () => {
+  it('sends the report without App Check or an install identifier', async () => {
+    await expect(submitContentReport(report)).resolves.toEqual({
+      message: 'Report received',
+    });
+    const [url, body] = mockedAxios.post.mock.calls[0];
+    expect(url).toBe(urls.contentReport());
+    expect(body).toEqual({
+      kind: 'other',
+      message:
+        '[Aster content report] hate\nTest report description\nModel: test-model-id\nFile: test-model-oid',
+      context: {edition: 'aster', appVersion: '1.0.0 (100)'},
+    });
+    expect(mockedUtils.initializeAppCheck).not.toHaveBeenCalled();
+  });
+
+  it('leaves the model out unless the user includes it', async () => {
+    await submitContentReport({...report, includeModelInfo: false});
+    const body = mockedAxios.post.mock.calls[0][1] as {message: string};
+    expect(body.message).not.toContain('test-model');
+  });
+
+  it('reports being offline without sending anything', async () => {
     mockedUtils.checkConnectivity.mockResolvedValue(false);
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrowError(
-      utils.NetworkError,
+    await expect(submitContentReport(report)).rejects.toThrow(
+      'No internet connection',
     );
-
     expect(mockedAxios.post).not.toHaveBeenCalled();
   });
 
-  it('should throw AppCheckError when AppCheck token is not available', async () => {
-    mockedUtils.getAppCheckToken.mockResolvedValue('');
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-
-    expect(mockedAxios.post).not.toHaveBeenCalled();
-  });
-
-  it('should handle axios network error', async () => {
-    const error = {
+  it('surfaces a refusal from the report service', async () => {
+    mockedAxios.post.mockRejectedValue({
       isAxiosError: true,
-      response: undefined,
-    };
-    mockedAxios.post.mockRejectedValue(error);
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrow();
-  });
-
-  it('should handle 401/403 responses', async () => {
-    const unauthorizedError = {
-      isAxiosError: true,
-      response: {
-        status: 401,
-        data: {},
-      },
-    };
-    mockedAxios.post.mockRejectedValue(unauthorizedError);
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrow();
-  });
-
-  it('should handle server errors', async () => {
-    const serverError = {
-      isAxiosError: true,
-      response: {
-        status: 500,
-        data: {
-          message: 'Internal Server Error',
-        },
-      },
-    };
-    mockedAxios.post.mockRejectedValue(serverError);
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrow();
-  });
-
-  it('should handle AppCheck initialization errors', async () => {
-    mockedUtils.initializeAppCheck.mockImplementation(() => {
-      throw new Error('AppCheck init error');
+      response: {status: 429, data: {error: 'Too many reports'}},
     });
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrow();
-  });
-
-  it('should handle different platform messages for Android', async () => {
-    Platform.OS = 'android';
-    mockedUtils.getAppCheckToken.mockResolvedValue('');
-
-    await expect(submitContentReport(mockReportData)).rejects.toThrow();
+    await expect(submitContentReport(report)).rejects.toThrow(
+      'Too many reports',
+    );
   });
 });

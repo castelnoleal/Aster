@@ -1,10 +1,12 @@
 import {Platform} from 'react-native';
+import {DEVICE_RULES_BASE_URL} from '@env';
 
-const JSDELIVR_BASE =
-  'https://cdn.jsdelivr.net/gh/a-ghorbani/pocketpal-device-rules@main';
-
-// The advisory rules repo serves one file per platform. iPadOS reports as
-// 'ios', so the iOS rules file covers iPad too.
+// The advisory rules serve one file per platform. iPadOS reports as 'ios', so
+// the iOS rules file covers iPad too. Null when no host is configured: Aster
+// then uses the bundled rules and makes no request at startup.
 export const getRulesUrl = (
   platform: 'ios' | 'android' = Platform.OS as 'ios' | 'android',
-): string => `${JSDELIVR_BASE}/rules.${platform}.v2.json`;
+): string | null =>
+  DEVICE_RULES_BASE_URL
+    ? `${DEVICE_RULES_BASE_URL}/rules.${platform}.v2.json`
+    : null;

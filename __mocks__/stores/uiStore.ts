@@ -21,6 +21,10 @@ export const mockUiStore = {
     setColorScheme(value);
   },
   autoNavigatetoChat: false,
+  familiarForms: {} as Record<string, string>,
+  handoffHints: true,
+  setFamiliarForm: jest.fn(),
+  setHandoffHints: jest.fn(),
   benchmarkShareDialog: {
     shouldShow: true,
   },

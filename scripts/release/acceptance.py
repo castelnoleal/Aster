@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Drive the release build on a rooted Android 16 emulator and record evidence.
+
+Usage: acceptance.py --apks NEW.apks --bundletool JAR --old OLD.apk --model M.gguf --out DIR
+
+Phases: upgrade over the previous build with chats and settings kept, offline
+inference in airplane mode, permission and voice controls, clean install.
+The previous build and the new one are both signed with the public test key.
+"""
+import argparse
+import json
+import pathlib
+import re
+import sqlite3
+import subprocess
+import time
+import traceback
+import xml.etree.ElementTree as ET
+
+PKG = 'com.castelnoleal.asterai'
+DATA = f'/data/data/{PKG}'
+SESSION, MESSAGE = 'asterkeepsess001', 'asterkeepmsg0001'
+TITLE = 'Upgrade keeps this chat'
+RESULTS = {}
+OUT = pathlib.Path('.')
+
+
+def adb(*args, check=True, timeout=300):
+    done = subprocess.run(['adb', *args], capture_output=True, text=True, timeout=timeout)
+    if check and done.returncode:
+        raise RuntimeError(f'adb {args}: {done.stdout[-600:]} {done.stderr[-600:]}')
+    return done.stdout
+
+
+def shell(command, check=True):
+    return adb('shell', command, check=check)
+
+
+def shot(name):
+    with open(OUT / f'{name}.png', 'wb') as handle:
+        subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=handle, check=False)
+
+
+def tree():
+    for _ in range(5):
+        shell('uiautomator dump /sdcard/ui.xml', check=False)
+        raw = adb('exec-out', 'cat', '/sdcard/ui.xml', check=False)
+        try:
+            return list(ET.fromstring(raw[raw.index('<?xml'):]).iter('node'))
+        except (ValueError, ET.ParseError):
+            time.sleep(2)
+    return []
+
+
+def find(test_id=None, text=None):
+    for node in tree():
+        ident = node.get('resource-id', '')
+        label = f"{node.get('text', '')} {node.get('content-desc', '')}"
+        if test_id and ident.split('/')[-1] == test_id:
+            return node
+        if text and re.search(text, label, re.I):
+            return node
+    return None
+
+
+def wait(seconds=60, **want):
+    end = time.time() + seconds
+    while time.time() < end:
+        node = find(**want)
+        if node is not None:
+            return node
+        time.sleep(2)
+    raise RuntimeError(f'never appeared: {want}')
+
+
+def tap(node):
+    left, top, right, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
+    shell(f'input tap {(left + right) // 2} {(top + bottom) // 2}')
+    time.sleep(2)
+
+
+def screen_text():
+    return ' | '.join(
+        t for n in tree() for t in (n.get('text'), n.get('content-desc')) if t
+    )
+
+
+def launch(settle=15):
+    shell(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
+    time.sleep(settle)
+    if not adb('shell', 'pidof', PKG, check=False).strip():
+        raise RuntimeError('process is not running after launch')
+
+
+def assert_no_crash():
+    crash = adb('logcat', '-b', 'crash', '-d', check=False)
+    if PKG in crash and re.search('FATAL EXCEPTION|Fatal signal', crash):
+        raise RuntimeError('crash recorded:\n' + crash[-3000:])
+
+
+def database(kind):
+    names = {'chats': 'pocketpalai.db', 'settings': 'RKStorage'}
+    paths = shell(f"find {DATA} -name '{names[kind]}'").split()
+    if not paths:
+        raise RuntimeError(f'{kind} database not found: ' + shell(f'find {DATA} -name "*.db*"', check=False))
+    return paths[0]
+
+
+def pull_db(kind):
+    remote = database(kind)
+    local = OUT / f'{kind}.sqlite'
+    for suffix in ('', '-wal', '-shm'):
+        pathlib.Path(f'{local}{suffix}').unlink(missing_ok=True)
+        adb('pull', remote + suffix, f'{local}{suffix}', check=False)
+    return remote, local
+
+
+def push_db(remote, local):
+    owner = shell(f'stat -c %u:%g {DATA}').strip()
+    adb('push', str(local), '/data/local/tmp/seed.db')
+    shell(f'rm -f {remote}-wal {remote}-shm {remote}-journal; cp /data/local/tmp/seed.db {remote}; '
+          f'chown {owner} {remote}; restorecon {remote}')
+
+
+def edit_settings(change):
+    remote, local = pull_db('settings')
+    db = sqlite3.connect(local)
+    rows = dict(db.execute('SELECT key, value FROM catalystLocalStorage'))
+    for key, update in change.items():
+        value = json.loads(rows.get(key) or '{}')
+        update(value)
+        db.execute('INSERT OR REPLACE INTO catalystLocalStorage (key, value) VALUES (?, ?)', (key, json.dumps(value)))
+    db.commit()
+    db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+    db.execute('PRAGMA journal_mode=DELETE')
+    db.close()
+    push_db(remote, local)
+
+
+def phase(name):
+    def wrap(function):
+        def run(*args):
+            print(f'== {name}', flush=True)
+            adb('logcat', '-c', check=False)
+            try:
+                RESULTS[name] = {'result': 'PASS', 'detail': function(*args)}
+            except Exception as error:  # evidence first: record and continue
+                RESULTS[name] = {'result': 'FAIL', 'detail': f'{error}'}
+                traceback.print_exc()
+            slug = re.sub(r'\W+', '-', name.lower())
+            shot(slug)
+            (OUT / f'{slug}.log').write_text(adb('logcat', '-d', '-v', 'time', check=False)[-400000:])
+            (OUT / f'{slug}.txt').write_text(screen_text())
+            print(json.dumps(RESULTS[name]), flush=True)
+            (OUT / 'results.json').write_text(json.dumps(RESULTS, indent=2))
+        return run
+    return wrap
+
+
+def install_new(args):
+    done = subprocess.run(['java', '-jar', args.bundletool, 'install-apks', f'--apks={args.apks}'],
+                          capture_output=True, text=True)
+    if done.returncode:
+        raise RuntimeError(done.stdout[-1500:] + done.stderr[-1500:])
+
+
+def seed_ui(value):
+    value['hasCompletedOnboarding'] = True
+    value['colorScheme'] = 'dark'
+
+
+@phase('Upgrade keeps chats and settings')
+def upgrade(args):
+    adb('install', '-r', args.old)
+    before = shell(f'dumpsys package {PKG} | grep -m1 versionCode').strip()
+    launch(25)
+    shell(f'am force-stop {PKG}')
+    remote, local = pull_db('chats')
+    db = sqlite3.connect(local)
+    old_schema = db.execute('PRAGMA user_version').fetchone()[0]
+    now = int(time.time() * 1000)
+
+    def insert(table, values):
+        columns = [c[1] for c in db.execute(f'PRAGMA table_info({table})')]
+        row = {c: values.get(c) for c in columns}
+        row.update({'_status': 'created', '_changed': ''})
+        db.execute(f"INSERT INTO {table} ({','.join(map(chr(34).__add__, (c + chr(34) for c in row)))}) "
+                   f"VALUES ({','.join('?' * len(row))})", list(row.values()))
+
+    insert('chat_sessions', {'id': SESSION, 'title': TITLE, 'date': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()),
+                             'pinned': 1, 'settings_source': 'pal', 'created_at': now, 'updated_at': now})
+    insert('completion_settings', {'id': 'asterkeepset0001', 'session_id': SESSION,
+                                   'settings': json.dumps({'version': 3, 'temperature': 0.42}), 'created_at': now, 'updated_at': now})
+    insert('messages', {'id': MESSAGE, 'session_id': SESSION, 'author': 'y9d7f8pgn', 'text': 'Written before the upgrade',
+                        'type': 'text', 'created_at': now, 'metadata': '{"copyable":true}', 'position': 1})
+    db.commit()
+    db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+    db.execute('PRAGMA journal_mode=DELETE')
+    db.close()
+    push_db(remote, local)
+    edit_settings({'UIStore': seed_ui})
+    launch(20)
+    shot('previous-build')
+    shell(f'am force-stop {PKG}')
+
+    install_new(args)
+    after = shell(f'dumpsys package {PKG} | grep -m1 versionCode').strip()
+    launch(25)
+    assert_no_crash()
+    shot('chat-dark')
+    tap(wait(test_id='menu-button'))
+    wait(text=re.escape(TITLE))
+    shot('drawer-dark')
+    tap(find(text=re.escape(TITLE)))
+    time.sleep(4)
+    wait(text='Written before the upgrade')
+    shot('kept-chat')
+    shell(f'am force-stop {PKG}')
+    _, local = pull_db('chats')
+    db = sqlite3.connect(local)
+    schema = db.execute('PRAGMA user_version').fetchone()[0]
+    title, pinned = db.execute('SELECT title, pinned FROM chat_sessions WHERE id=?', (SESSION,)).fetchone()
+    kept = db.execute('SELECT settings FROM completion_settings WHERE session_id=?', (SESSION,)).fetchone()[0]
+    db.close()
+    _, local = pull_db('settings')
+    db = sqlite3.connect(local)
+    ui = json.loads(db.execute("SELECT value FROM catalystLocalStorage WHERE key='UIStore'").fetchone()[0])
+    db.close()
+    assert title == TITLE and pinned, 'chat row changed'
+    assert '0.42' in kept, 'generation settings changed'
+    assert ui['colorScheme'] == 'dark' and ui['hasCompletedOnboarding'], 'app settings changed'
+    return {'before': before, 'after': after, 'database_schema': [old_schema, schema]}
+
+
+@phase('Offline chat in airplane mode')
+def offline(args):
+    model = pathlib.Path(args.model)
+    shell(f'am force-stop {PKG}')
+    folder = f'{DATA}/files/models/local'
+    owner = shell(f'stat -c %u:%g {DATA}').strip()
+    adb('push', str(model), '/data/local/tmp/model.gguf', timeout=900)
+    shell(f'mkdir -p {folder} && cp /data/local/tmp/model.gguf {folder}/{model.name} && '
+          f'chown -R {owner} {DATA}/files/models && restorecon -R {DATA}/files/models')
+    entry = {'id': 'acceptance-model', 'author': '', 'name': 'Acceptance model', 'size': model.stat().st_size, 'params': 0,
+             'isDownloaded': True, 'downloadUrl': '', 'hfUrl': '', 'progress': 0, 'filename': model.name,
+             'fullPath': f'{folder}/{model.name}', 'isLocal': True, 'origin': 'local',
+             'defaultChatTemplate': {'addBosToken': False, 'addEosToken': False, 'bosToken': '', 'eosToken': '',
+                                     'chatTemplate': '', 'addGenerationPrompt': True, 'systemPrompt': '', 'name': 'custom'},
+             'stopWords': ['<|im_end|>'], 'defaultStopWords': ['<|im_end|>'],
+             'defaultCompletionSettings': {'n_predict': 48}, 'completionSettings': {'n_predict': 48}}
+    entry['chatTemplate'] = dict(entry['defaultChatTemplate'])
+
+    def add(value):
+        value['models'] = [m for m in value.get('models', []) if m['id'] != entry['id']] + [entry]
+
+    edit_settings({'ModelStore': add})
+    shell('cmd connectivity airplane-mode enable')
+    time.sleep(5)
+    reachable = subprocess.run(['adb', 'shell', 'ping -c1 -W3 8.8.8.8'], capture_output=True).returncode == 0
+    assert not reachable, 'emulator still has a network'
+    launch(20)
+    if find(test_id='pal-selector') is None:
+        raise RuntimeError('chat screen not shown: ' + screen_text()[:600])
+    tap(find(test_id='pal-selector'))
+    time.sleep(3)
+    shot('model-picker')
+    tab = find(test_id='chat-pal-model-picker-tab-models') or find(text='^Models')
+    if tab is not None:
+        tap(tab)
+    tap(wait(text='Acceptance model'))
+    end = time.time() + 240
+    while time.time() < end:
+        for label in ('Continue', 'Load anyway', 'Load Anyway', 'Proceed'):
+            button = find(text=f'^\\s*{label}')
+            if button is not None:
+                tap(button)
+        field = find(test_id='chat-input')
+        if field is not None and not re.search('load|initiali', field.get('text', '') + field.get('hint', ''), re.I) and 'Acceptance model' in screen_text():
+            break
+        time.sleep(4)
+    time.sleep(8)
+    shot('model-loaded')
+    field = wait(test_id='chat-input')
+    tap(field)
+    shell("input text 'Say%shello%sin%sone%sshort%ssentence'")
+    time.sleep(2)
+    started = time.time()
+    tap(wait(test_id='send-button'))
+    reply = None
+    while time.time() - started < 240:
+        time.sleep(6)
+        shell(f'cp {database("chats")} /dev/null')
+        _, local = pull_db('chats')
+        db = sqlite3.connect(local)
+        rows = db.execute("SELECT text, metadata, type FROM messages WHERE session_id != ? ORDER BY created_at", (SESSION,)).fetchall()
+        db.close()
+        turns = [r for r in rows if r[2] == 'assistant_turn']
+        if turns and '"timings"' in turns[-1][1] and find(test_id='send-button') is not None:
+            reply = turns[-1]
+            break
+    assert_no_crash()
+    if reply is None:
+        raise RuntimeError('no completed reply: ' + screen_text()[:800])
+    content = re.findall(r'"content":"((?:[^"\\]|\\.)*)"', reply[1])
+    assert ''.join(content).strip() or reply[0], 'reply was empty'
+    shot('offline-reply')
+    return {'model': model.name, 'reply': (''.join(content) or reply[0])[:400], 'seconds': round(time.time() - started)}
+
+
+@phase('Voice controls')
+def voice(_args):
+    shell(f'pm revoke {PKG} android.permission.RECORD_AUDIO', check=False)
+    if find(test_id='chat-input') is None:
+        launch(20)
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
+    time.sleep(2)
+    node = find(test_id='mic-button') or find(test_id='mic-button-setup')
+    if node is None:
+        launch(10)
+        node = wait(test_id='mic-button-setup', seconds=20)
+    tap(node)
+    time.sleep(4)
+    assert_no_crash()
+    text = screen_text()
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
+    return {'opened': text[:500], 'not_covered': 'speech recognition and playback need a physical device'}
+
+
+@phase('Screens open without errors')
+def screens(_args):
+    shell('cmd connectivity airplane-mode disable')
+    edit = {'UIStore': lambda v: v.update(colorScheme='light')}
+    shell(f'am force-stop {PKG}')
+    edit_settings(edit)
+    launch(20)
+    shot('chat-light')
+    opened = []
+    for item in ('drawer-item-projects', 'drawer-item-pals', 'drawer-item-models', 'drawer-item-benchmark', 'drawer-item-settings'):
+        tap(wait(test_id='menu-button', seconds=20))
+        if item == 'drawer-item-projects':
+            shot('drawer-light')
+        tap(wait(test_id=item, seconds=20))
+        time.sleep(4)
+        assert_no_crash()
+        shot(item.replace('drawer-item', 'screen'))
+        opened.append(item)
+        header = next((n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'), None)
+        assert header is not None, f'{item} has no menu button'
+    return opened
+
+
+@phase('Clean install and cold launch')
+def clean(args):
+    adb('uninstall', PKG, check=False)
+    install_new(args)
+    out = shell(f'am start -W -n {PKG}/com.pocketpal.MainActivity')
+    for _ in range(6):
+        time.sleep(5)
+        assert adb('shell', 'pidof', PKG, check=False).strip(), 'process ended during cold launch'
+    assert_no_crash()
+    return {'launch': re.findall(r'(TotalTime|Status): (\S+)', out), 'screen': screen_text()[:300]}
+
+
+def main():
+    global OUT
+    parser = argparse.ArgumentParser()
+    for name in ('apks', 'bundletool', 'old', 'model', 'out'):
+        parser.add_argument(f'--{name}', required=True)
+    args = parser.parse_args()
+    OUT = pathlib.Path(args.out)
+    OUT.mkdir(parents=True, exist_ok=True)
+    adb('root')
+    time.sleep(3)
+    adb('wait-for-device')
+    shell('settings put system font_scale 1.0', check=False)
+    RESULTS['device'] = shell('getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.model').split()
+    for step in (upgrade, offline, voice, screens, clean):
+        step(args)
+    for leftover in OUT.glob('*.sqlite*'):
+        leftover.unlink()
+    failed = [k for k, v in RESULTS.items() if isinstance(v, dict) and v['result'] != 'PASS']
+    print(json.dumps(RESULTS, indent=2))
+    return 1 if failed else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

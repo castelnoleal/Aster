@@ -1,4 +1,4 @@
-import {FIREBASE_FUNCTIONS_URL} from '@env';
+import {CONTENT_REPORT_URL, FIREBASE_FUNCTIONS_URL} from '@env';
 
 export const HF_DOMAIN = 'https://huggingface.co';
 export const HF_API_BASE = `${HF_DOMAIN}/api/models`;
@@ -9,9 +9,8 @@ export const APPLE_EULA_URL =
 export const APPLE_MEDIA_TERMS_URL =
   'https://www.apple.com/legal/internet-services/itunes/us/terms.html';
 
-// Fallback for Firebase Functions URL if not configured
-const FIREBASE_BASE =
-  FIREBASE_FUNCTIONS_URL || 'https://placeholder-firebase-functions.com';
+// Empty when no backend is configured; `initializeAppCheck` refuses first.
+const FIREBASE_BASE = FIREBASE_FUNCTIONS_URL || '';
 
 export const urls = {
   // API URLs
@@ -26,6 +25,9 @@ export const urls = {
 
   // Benchmark Endpoint
   benchmarkSubmit: () => `${FIREBASE_BASE}/api/v1/submit`,
+
+  // User-submitted content reports
+  contentReport: () => CONTENT_REPORT_URL,
 
   // Feedback Endpoint
   feedbackSubmit: () => `${FIREBASE_BASE}/feedback`,

@@ -153,5 +153,29 @@ export default schemaMigrations({
         }),
       ],
     },
+    // Migration to version 9: project folders and per-chat familiar form
+    {
+      toVersion: 9,
+      steps: [
+        createTable({
+          name: 'projects',
+          columns: [
+            {name: 'name', type: 'string'},
+            {name: 'owner_pal_id', type: 'string', isOptional: true},
+            {name: 'notes', type: 'string'},
+            {name: 'recall', type: 'boolean'},
+            {name: 'created_at', type: 'number'},
+            {name: 'updated_at', type: 'number'},
+          ],
+        }),
+        addColumns({
+          table: 'chat_sessions',
+          columns: [
+            {name: 'project_id', type: 'string', isOptional: true},
+            {name: 'form', type: 'string', isOptional: true},
+          ],
+        }),
+      ],
+    },
   ],
 });

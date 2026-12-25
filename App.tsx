@@ -52,6 +52,7 @@ import {
 import {
   ChatScreen,
   ModelsScreen,
+  ProjectsScreen,
   SettingsScreen,
   BenchmarkScreen,
   AboutScreen,
@@ -162,6 +163,14 @@ const App = observer(() => {
                             component={gestureHandlerRootHOC(ChatScreen)}
                             options={{
                               headerShown: false,
+                            }}
+                          />
+                          <Drawer.Screen
+                            name={ROUTES.PROJECTS}
+                            component={gestureHandlerRootHOC(ProjectsScreen)}
+                            options={{
+                              headerStyle: styles.headerWithoutDivider,
+                              title: currentL10n.screenTitles.projects,
                             }}
                           />
                           <Drawer.Screen

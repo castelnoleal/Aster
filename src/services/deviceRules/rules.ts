@@ -19,10 +19,14 @@ export async function fetchRules(
   appVersion: string,
   platform: 'ios' | 'android' = Platform.OS as 'ios' | 'android',
 ): Promise<DeviceRules | null> {
+  const url = getRulesUrl(platform);
+  if (!url) {
+    return null;
+  }
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(getRulesUrl(platform), {
+    const response = await fetch(url, {
       signal: controller.signal,
     });
     if (!response.ok) {

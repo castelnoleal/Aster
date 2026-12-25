@@ -1,30 +1,39 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import {View} from 'react-native';
 import {observer} from 'mobx-react';
 import {Text} from 'react-native-paper';
 
-import {styles} from './styles';
+import AsterMark from '../../assets/aster-mark.svg';
+import brand from '../../config/brand.json';
 import {chatSessionStore, modelStore} from '../../store';
-import {L10nContext} from '../../utils';
+
+import {styles} from './styles';
 
 export const ChatHeaderTitle: React.FC = observer(() => {
-  const l10n = useContext(L10nContext);
-  const activeSessionId = chatSessionStore.activeSessionId;
   const activeSession = chatSessionStore.sessions.find(
-    session => session.id === activeSessionId,
+    session => session.id === chatSessionStore.activeSessionId,
   );
-  const activeModel = modelStore.activeModel;
+  const details = [activeSession?.title, modelStore.activeModel?.name].filter(
+    Boolean,
+  );
 
   return (
-    <View style={styles.container}>
-      <Text numberOfLines={1} variant="titleSmall">
-        {activeSession?.title || l10n.components.chatHeaderTitle.defaultTitle}
-      </Text>
-      {activeModel?.name && (
-        <Text numberOfLines={1} variant="bodySmall">
-          {activeModel?.name}
+    <View style={styles.row}>
+      <AsterMark width={23} height={23} />
+      <View style={styles.container}>
+        <Text
+          numberOfLines={1}
+          variant="titleMedium"
+          accessibilityRole="header"
+          testID="chat-header-brand">
+          {brand.shortName}
         </Text>
-      )}
+        {details.length > 0 && (
+          <Text numberOfLines={1} variant="bodySmall">
+            {details.join(' · ')}
+          </Text>
+        )}
+      </View>
     </View>
   );
 });

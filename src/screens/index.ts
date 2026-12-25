@@ -4,6 +4,7 @@ export * from './ChatScreen';
 export * from './ModelsScreen';
 export * from './PalsScreen';
 export * from './PlusScreen';
+export * from './ProjectsScreen';
 export * from './SettingsScreen';
 
 // Dev tools screen. Only available in debug mode.

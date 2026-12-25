@@ -1,20 +1,23 @@
-import React, {useContext, useEffect, useState} from 'react';
+import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {TouchableOpacity, View, Alert, SectionList} from 'react-native';
 import {observer} from 'mobx-react';
-import {Divider, Drawer, Text} from 'react-native-paper';
+import {Button, Divider, Drawer, Text, ThemeProvider} from 'react-native-paper';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {DrawerContentComponentProps} from '@react-navigation/drawer';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
-import {useTheme} from '../../hooks';
+import AsterMark from '../../assets/aster-mark.svg';
+import brand from '../../config/brand.json';
+import {buildTheme} from '../../utils/theme';
 import {createStyles} from './styles';
 import {PlusDrawerItem} from './PlusDrawerItem/PlusDrawerItem';
-import {chatSessionStore, SessionMetaData} from '../../store';
+import {chatSessionStore, uiStore, type SessionMetaData} from '../../store';
 import {Menu, RenameModal, Checkbox} from '..';
 import {
   BenchmarkIcon,
   ChatIcon,
   EditIcon,
+  GridIcon,
   ModelIcon,
   PalIcon,
   SettingsIcon,
@@ -309,7 +312,12 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     const [sessionToRename, setSessionToRename] =
       useState<SessionMetaData | null>(null);
 
-    const theme = useTheme();
+    // The drawer is Aster's black rail in both light and dark themes.
+    const theme = useMemo(
+      () => buildTheme({mode: 'dark', language: uiStore.language}),
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [uiStore.language],
+    );
     const styles = createStyles(theme);
     const l10n = useContext(L10nContext);
     const insets = useSafeAreaInsets();
@@ -547,7 +555,21 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     const ListHeaderComponent = React.useMemo(
       () => (
         <View>
-          <Text variant="headlineMedium" style={{marginHorizontal: 20, marginVertical: 12}}>{l10n.onboarding.splash.brand}</Text>
+          <View style={styles.brandRow}>
+            <AsterMark width={32} height={32} />
+            <Text variant="headlineMedium">{brand.shortName}</Text>
+          </View>
+          <Button
+            mode="contained"
+            icon="plus"
+            testID="drawer-new-chat"
+            style={styles.newChat}
+            onPress={() => {
+              chatSessionStore.startProjectChat(undefined);
+              navigateTo(ROUTES.CHAT);
+            }}>
+            {l10n.components.sidebarContent.newChat}
+          </Button>
           <Drawer.Section showDivider={false}>
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.chat}
@@ -555,6 +577,19 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               onPress={() => navigateTo(ROUTES.CHAT)}
               style={styles.menuDrawerItem}
               testID="drawer-item-chat"
+            />
+            <Drawer.Item
+              label={l10n.components.sidebarContent.menuItems.projects}
+              icon={() => (
+                <GridIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.PROJECTS)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-projects"
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.pals}
@@ -631,61 +666,63 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     );
 
     return (
-      <GestureHandlerRootView style={styles.sidebarContainer}>
-        <View
-          style={[
-            styles.contentWrapper,
-            {paddingTop: insets.top, paddingBottom: insets.bottom},
-          ]}>
-          {chatSessionStore.isSelectionMode ? (
-            <>
-              <SelectionModeHeader
-                selectedCount={chatSessionStore.selectedCount}
-                onCancel={handleExitSelectionMode}
-                onExport={handleBulkExport}
-                onDelete={handleBulkDelete}
-                l10n={l10n}
-                theme={theme}
-                styles={styles}
-              />
-              <SelectAllRow
-                allSelected={chatSessionStore.allSelected}
-                onToggle={() =>
-                  chatSessionStore.allSelected
-                    ? chatSessionStore.deselectAllSessions()
-                    : chatSessionStore.selectAllSessions()
-                }
-                l10n={l10n}
-                styles={styles}
-              />
-              <Divider style={styles.selectAllDivider} />
+      <ThemeProvider theme={theme}>
+        <GestureHandlerRootView style={styles.sidebarContainer}>
+          <View
+            style={[
+              styles.contentWrapper,
+              {paddingTop: insets.top, paddingBottom: insets.bottom},
+            ]}>
+            {chatSessionStore.isSelectionMode ? (
+              <>
+                <SelectionModeHeader
+                  selectedCount={chatSessionStore.selectedCount}
+                  onCancel={handleExitSelectionMode}
+                  onExport={handleBulkExport}
+                  onDelete={handleBulkDelete}
+                  l10n={l10n}
+                  theme={theme}
+                  styles={styles}
+                />
+                <SelectAllRow
+                  allSelected={chatSessionStore.allSelected}
+                  onToggle={() =>
+                    chatSessionStore.allSelected
+                      ? chatSessionStore.deselectAllSessions()
+                      : chatSessionStore.selectAllSessions()
+                  }
+                  l10n={l10n}
+                  styles={styles}
+                />
+                <Divider style={styles.selectAllDivider} />
+                <SectionList
+                  sections={sections}
+                  keyExtractor={keyExtractor}
+                  renderItem={renderItem}
+                  renderSectionHeader={renderSectionHeader}
+                  stickySectionHeadersEnabled={false}
+                  contentContainerStyle={styles.scrollViewContent}
+                />
+              </>
+            ) : (
               <SectionList
                 sections={sections}
                 keyExtractor={keyExtractor}
                 renderItem={renderItem}
                 renderSectionHeader={renderSectionHeader}
+                ListHeaderComponent={ListHeaderComponent}
                 stickySectionHeadersEnabled={false}
                 contentContainerStyle={styles.scrollViewContent}
               />
-            </>
-          ) : (
-            <SectionList
-              sections={sections}
-              keyExtractor={keyExtractor}
-              renderItem={renderItem}
-              renderSectionHeader={renderSectionHeader}
-              ListHeaderComponent={ListHeaderComponent}
-              stickySectionHeadersEnabled={false}
-              contentContainerStyle={styles.scrollViewContent}
-            />
-          )}
-        </View>
-        <RenameModal
-          visible={sessionToRename !== null}
-          onClose={() => setSessionToRename(null)}
-          session={sessionToRename}
-        />
-      </GestureHandlerRootView>
+            )}
+          </View>
+          <RenameModal
+            visible={sessionToRename !== null}
+            onClose={() => setSessionToRename(null)}
+            session={sessionToRename}
+          />
+        </GestureHandlerRootView>
+      </ThemeProvider>
     );
   },
 );

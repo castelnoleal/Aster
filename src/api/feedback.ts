@@ -61,84 +61,48 @@ export type ModelLoadErrorReportData = {
 };
 
 /**
- * Submits content report data to the server with App Check verification
+ * Sends a user-written content report to the publisher. Only what the user
+ * typed, the category and (opt-in) the model identifier leave the device.
  */
 export async function submitContentReport(
   reportData: Omit<ContentReportData, 'appFeedbackId'>,
 ): Promise<{message: string}> {
+  if (!(await checkConnectivity())) {
+    throw new NetworkError(
+      'No internet connection. Please connect to the internet and try again.',
+    );
+  }
+  const model = reportData.includeModelInfo ? reportData.modelId : undefined;
+  const message = [
+    `[Aster content report] ${reportData.category}`,
+    reportData.description,
+    ...(model ? [`Model: ${model}`] : []),
+    ...(model && reportData.modelOid ? [`File: ${reportData.modelOid}`] : []),
+  ].join('\n');
   try {
-    // Check network connectivity first
-    const isConnected = await checkConnectivity();
-    if (!isConnected) {
-      throw new NetworkError(
-        'No internet connection. Please connect to the internet and try again.',
-      );
-    }
-
-    const storeName =
-      Platform.OS === 'android' ? 'Google Play Store' : 'Apple App Store';
-    let errMessage = `App verification failed. Content reporting is only available for official builds from ${storeName}.`;
-
-    // Get App Check token
-    let appCheckToken: string | null = null;
-    try {
-      await initializeAppCheck();
-      appCheckToken = await getAppCheckToken();
-    } catch (error) {
-      console.error('App Check error:', error);
-      throw new AppCheckError(errMessage);
-    }
-
-    if (!appCheckToken) {
-      throw new AppCheckError(errMessage);
-    }
-
-    try {
-      const response = await axios.post(
-        urls.feedbackSubmit(),
-        {
-          ...reportData,
-          appFeedbackId: feedbackStore.feedbackId,
-          appVersion: DeviceInfo.getVersion(),
-          appBuild: DeviceInfo.getBuildNumber(),
+    await axios.post(
+      urls.contentReport(),
+      {
+        kind: 'other',
+        message: message.slice(0, 2000),
+        context: {
+          edition: 'aster',
+          appVersion: `${DeviceInfo.getVersion()} (${DeviceInfo.getBuildNumber()})`,
         },
-        {
-          headers: {
-            'X-Firebase-AppCheck': appCheckToken,
-            'Content-Type': 'application/json',
-          },
-          timeout: 10000,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      if (axios.isAxiosError(error)) {
-        if (!error.response) {
-          throw new NetworkError(
-            'Network error. Please check your internet connection and try again.',
-          );
-        }
-
-        const status = error.response.status;
-        if (status === 401 || status === 403) {
-          throw new AppCheckError(
-            'App verification failed. This could be due to an unofficial app installation.',
-          );
-        } else if (status >= 500) {
-          throw new ServerError(
-            'Our servers are experiencing issues. Please try again later.',
-          );
-        } else {
-          throw new ServerError(
-            `Server error: ${error.response.data?.message || 'Unknown error'}`,
-          );
-        }
-      }
-      throw error;
-    }
+      },
+      {headers: {'Content-Type': 'application/json'}, timeout: 10000},
+    );
+    return {message: 'Report received'};
   } catch (error) {
-    console.error('Content report submission error:', error);
-    throw error;
+    if (axios.isAxiosError(error) && error.response) {
+      throw new ServerError(
+        error.response.data?.error ||
+          `Report service returned ${error.response.status}. Please try again later.`,
+      );
+    }
+    throw new NetworkError(
+      'Network error. Please check your internet connection and try again.',
+    );
   }
 }
 

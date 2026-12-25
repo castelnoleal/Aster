@@ -21,7 +21,7 @@
  *                      Figma button instances; matched 1:1 to avoid
  *                      hand-drawing.
  */
-import SplashMark from '../../../scripts/app-icon/foreground-light.svg';
+import SplashMark from '../aster-mark.svg';
 import ShieldGlyph from './shield.svg';
 import ArrowRightGlyph from './arrow-right.svg';
 import HeadphonesGlyph from './headphones.svg';

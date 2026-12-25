@@ -21,6 +21,10 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       textAlign: 'center',
       ...theme.fonts.bodyMedium,
     },
+    begin: {
+      color: theme.colors.onSurface,
+      textAlign: 'center',
+    },
     button: {
       minWidth: 200,
     },

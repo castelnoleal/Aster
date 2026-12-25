@@ -89,6 +89,7 @@ import {
   ChatPalModelPickerSheet,
   ChatHeader,
   ChatEmptyPlaceholder,
+  FamiliarForms,
   VideoPalEmptyPlaceholder,
   ContentReportSheet,
   GreetingBubble,
@@ -129,6 +130,8 @@ export interface ChatProps extends Omit<ChatTopLevelProps, 'onSendPress'> {
   onSendPress: (
     message: MessageType.PartialText,
   ) => Promise<UndoneSend | undefined> | void;
+  /** Resolve false to keep the typed text and not send. */
+  beforeSend?: (message: MessageType.PartialText) => Promise<boolean>;
   /** If {@link ChatProps.dateFormat} and/or {@link ChatProps.timeFormat} is not enough to
    * customize date headers in your case, use this to return an arbitrary
    * string based on a `dateTime` of a particular message. Can be helpful to
@@ -259,6 +262,7 @@ export const ChatView = observer(
     onPalSettingsSelect,
     onPreviewDataFetched,
     onSendPress,
+    beforeSend,
     onStopPress,
     renderBubble,
     renderCustomMessage,
@@ -577,6 +581,13 @@ export const ChatView = observer(
         if (chatSessionStore.isStopping) {
           return;
         }
+        if (
+          beforeSend &&
+          !chatSessionStore.isEditMode &&
+          !(await beforeSend(message))
+        ) {
+          return;
+        }
         const draftKey = chatSessionStore.activeSessionId ?? NEW_CHAT_DRAFT_KEY;
         if (chatSessionStore.isEditMode) {
           await chatSessionStore.commitEdit();
@@ -591,7 +602,7 @@ export const ChatView = observer(
           restoreUndone(undone);
         }
       },
-      [onSendPress, restoreUndone],
+      [beforeSend, onSendPress, restoreUndone],
     );
 
     const handleCancelEdit = React.useCallback(() => {
@@ -1218,6 +1229,20 @@ export const ChatView = observer(
                 onNewChat={() => chatSessionStore.resetActiveSession()}
                 onIncreaseContext={() => setIncreaseSheetOpen(true)}
               />
+              {activePal && messages.length > 0 && (
+                <FamiliarForms
+                  pal={activePal}
+                  compact
+                  disabled={isStopVisible}
+                  mood={
+                    isStopVisible
+                      ? 'thinking'
+                      : inputText
+                        ? 'listening'
+                        : 'idle'
+                  }
+                />
+              )}
               {onVoiceModePress && voiceModeStore.isOpen ? (
                 <VoiceBar />
               ) : (

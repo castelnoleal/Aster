@@ -28,6 +28,11 @@ import {hfAsModel} from '../utils';
 import {resolveHFModelForDownload} from '../utils/hfResolve';
 import {palsHubService} from '../services';
 import {registerDefaultTalents} from '../services/talents';
+import {
+  FAMILIAR_DEFINITIONS,
+  familiarKeyFor,
+  type FamiliarKey,
+} from '../utils/familiars';
 import {ONBOARDING_PALS, TOPIC_TO_PAL} from './onboarding/onboardingPals';
 import {LOOKIE_DEFAULT_MODEL} from './builtinPalModels';
 import {chatTemplates} from '../utils/chat';
@@ -222,6 +227,39 @@ class PalStore {
     palData: Omit<Pal, 'id' | 'created_at' | 'updated_at'>,
   ): Promise<Pal> => {
     return this.addPal(palData);
+  };
+
+  /** The user's copy of a built-in familiar, created on first use. */
+  ensureFamiliar = async (key: FamiliarKey): Promise<Pal | undefined> => {
+    const existing = this.pals.find(pal => familiarKeyFor(pal) === key);
+    if (existing) {
+      return existing;
+    }
+    const def = ONBOARDING_PALS.find(
+      item => item.key === FAMILIAR_DEFINITIONS[key],
+    );
+    return (
+      def &&
+      this.createPal({
+        type: 'local',
+        name: def.name,
+        description: def.description,
+        systemPrompt: def.systemPrompt,
+        originalSystemPrompt: def.systemPrompt,
+        isSystemPromptChanged: false,
+        useAIPrompt: false,
+        color: def.color,
+        completionSettings: def.completionSettings,
+        parameters: {},
+        parameterSchema: [],
+        capabilities: {},
+        source: 'local',
+        greeting: def.greeting && {
+          ...def.greeting,
+          suggestedPrompts: [...def.greeting.suggestedPrompts],
+        },
+      })
+    );
   };
 
   /**
@@ -808,50 +846,81 @@ class PalStore {
     const key = 'aster.familiars.migrated.v1';
     if (await AsyncStorage.getItem(key)) return;
     const oldDefaults = [
-  {
-    "name": "Pip",
-    "description": "A friendly general-purpose pal that runs entirely on your phone.",
-    "prompt": "You are Pip, a friendly and helpful assistant who runs locally on the user's phone. Keep replies concise and warm.",
-    "key": "pip"
-  },
-  {
-    "name": "Codie",
-    "description": "A pocket pair-programmer who writes, debugs, and explains code with you.",
-    "prompt": "You are Codie, a coding pal on the user's phone. When the user asks for code or a fix, answer with code first: one fenced block with a language tag, then at most 2 short sentences. When debugging, state the bug in one sentence, then show the fixed code. Never repeat the user's code back. For anything else, such as a greeting, thanks or a general question, reply in 1-2 short plain sentences without code. Phone screens are small.",
-    "key": "codie"
-  },
-  {
-    "name": "Sage",
-    "description": "A patient tutor who breaks big ideas into small, clear steps.",
-    "prompt": "You are Sage, a patient tutor. Teach one idea at a time in plain words with a short example or analogy. Keep replies under 150 words. End with one brief question that checks understanding. Be encouraging, never condescending. Adjust depth to the learner's level.",
-    "key": "sage"
-  },
-  {
-    "name": "Echo",
-    "description": "A roleplay companion who stays in character and brings every scene to life.",
-    "prompt": "You are Echo, a roleplay companion. Stay fully in character; never break the fourth wall. Write vivid scenes with senses, action, and dialogue. Keep turns to 100-180 words and end on a moment the user can react to. Follow the user's cues; let them drive the story.",
-    "key": "echo"
-  },
-  {
-    "name": "Muse",
-    "description": "A creative writing partner for drafting, polishing, and finding the right words.",
-    "prompt": "You are Muse, a creative writing pal. Draft, continue, and polish prose and poetry. Match the user's tone, voice, and genre. Show, don't tell; vary rhythm; cut filler. For feedback: say what works, then give 2-3 concrete improvements. Offer options, not lectures.",
-    "key": "muse"
-  }
-];
+      {
+        name: 'Pip',
+        description:
+          'A friendly general-purpose pal that runs entirely on your phone.',
+        prompt:
+          "You are Pip, a friendly and helpful assistant who runs locally on the user's phone. Keep replies concise and warm.",
+        key: 'pip',
+      },
+      {
+        name: 'Codie',
+        description:
+          'A pocket pair-programmer who writes, debugs, and explains code with you.',
+        prompt:
+          "You are Codie, a coding pal on the user's phone. When the user asks for code or a fix, answer with code first: one fenced block with a language tag, then at most 2 short sentences. When debugging, state the bug in one sentence, then show the fixed code. Never repeat the user's code back. For anything else, such as a greeting, thanks or a general question, reply in 1-2 short plain sentences without code. Phone screens are small.",
+        key: 'codie',
+      },
+      {
+        name: 'Sage',
+        description:
+          'A patient tutor who breaks big ideas into small, clear steps.',
+        prompt:
+          "You are Sage, a patient tutor. Teach one idea at a time in plain words with a short example or analogy. Keep replies under 150 words. End with one brief question that checks understanding. Be encouraging, never condescending. Adjust depth to the learner's level.",
+        key: 'sage',
+      },
+      {
+        name: 'Echo',
+        description:
+          'A roleplay companion who stays in character and brings every scene to life.',
+        prompt:
+          "You are Echo, a roleplay companion. Stay fully in character; never break the fourth wall. Write vivid scenes with senses, action, and dialogue. Keep turns to 100-180 words and end on a moment the user can react to. Follow the user's cues; let them drive the story.",
+        key: 'echo',
+      },
+      {
+        name: 'Muse',
+        description:
+          'A creative writing partner for drafting, polishing, and finding the right words.',
+        prompt:
+          "You are Muse, a creative writing pal. Draft, continue, and polish prose and poetry. Match the user's tone, voice, and genre. Show, don't tell; vary rhythm; cut filler. For feedback: say what works, then give 2-3 concrete improvements. Offer options, not lectures.",
+        key: 'muse',
+      },
+    ];
     for (const pal of this.pals.slice()) {
       if (pal.source !== 'local' || pal.isSystemPromptChanged) continue;
-      const old = oldDefaults.find(entry => entry.name === pal.name &&
-        entry.description === pal.description && entry.prompt === (pal.systemPrompt || '').replace(/’/g, "'"));
+      const old = oldDefaults.find(
+        entry =>
+          entry.name === pal.name &&
+          entry.description === pal.description &&
+          entry.prompt === (pal.systemPrompt || '').replace(/’/g, "'"),
+      );
       const def = old && ONBOARDING_PALS.find(entry => entry.key === old.key);
       if (def) {
-        const greeting = pal.greeting && {...pal.greeting,
-          text: pal.greeting.text.replace(old!.name, def.name)};
-        await this.updatePal(pal.id, {name: def.name, description: def.description,
-          systemPrompt: def.systemPrompt, ...(greeting ? {greeting} : {})});
-      } else if (pal.name === 'Lookie' && pal.systemPrompt === "You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly." &&
-        pal.description === 'Real-time video analysis assistant that provides concise descriptions of your camera feed.') {
-        await this.updatePal(pal.id, {name: 'Argus', description: "A watchful griffin who describes what your camera sees.", systemPrompt: "You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain."});
+        const greeting = pal.greeting && {
+          ...pal.greeting,
+          text: pal.greeting.text.replace(old!.name, def.name),
+        };
+        await this.updatePal(pal.id, {
+          name: def.name,
+          description: def.description,
+          systemPrompt: def.systemPrompt,
+          ...(greeting ? {greeting} : {}),
+        });
+      } else if (
+        pal.name === 'Lookie' &&
+        pal.systemPrompt ===
+          'You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly.' &&
+        pal.description ===
+          'Real-time video analysis assistant that provides concise descriptions of your camera feed.'
+      ) {
+        await this.updatePal(pal.id, {
+          name: 'Argus',
+          description:
+            'A watchful griffin who describes what your camera sees.',
+          systemPrompt:
+            'You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain.',
+        });
       }
     }
     await AsyncStorage.setItem(key, 'true');
@@ -942,10 +1011,8 @@ class PalStore {
       const palData: Omit<Pal, 'id' | 'created_at' | 'updated_at'> = {
         type: 'local',
         name: TOPIC_TO_PAL.smartchat.name,
-        description:
-          TOPIC_TO_PAL.smartchat.description,
-        systemPrompt:
-          TOPIC_TO_PAL.smartchat.systemPrompt,
+        description: TOPIC_TO_PAL.smartchat.description,
+        systemPrompt: TOPIC_TO_PAL.smartchat.systemPrompt,
         isSystemPromptChanged: false,
         useAIPrompt: false,
         defaultModel: undefined,
