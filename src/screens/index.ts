@@ -6,6 +6,3 @@ export * from './PalsScreen';
 export * from './PlusScreen';
 export * from './ProjectsScreen';
 export * from './SettingsScreen';
-
-// Dev tools screen. Only available in debug mode.
-export * from './DevToolsScreen';

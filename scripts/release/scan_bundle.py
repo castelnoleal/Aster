@@ -28,7 +28,16 @@ SECRETS = {
 FORBIDDEN_TEXT = {
     'upstream backend placeholder': b'placeholder-firebase-functions.com',
     'upstream device-rules feed': b'cdn.jsdelivr.net/gh/a-ghorbani',
-    'end-to-end automation bridge': b'e2e/benchmark',
+    'debug-only developer screen': b'DevToolsScreen',
+    # The markers PocketPal's own CI uses to prove the automation bridge is gone.
+    **{
+        f'automation code ({marker})': marker.encode()
+        for marker in (
+            'AUTOMATION_BRIDGE', 'memory-snapshot-label', 'memory-snapshot-result', 'BENCH_RUN_MATRIX',
+            'bench-runner-screen-status', 'ASR_AUTOMATION_STATE', 'VOICE_AUTOMATION_STATE',
+            'IAP_API_BASE_OVERRIDE', 'IAP_FAKE_STORE', 'PLUS_SHIP_OVERRIDE', 'PLUS_GATE_PROBE',
+        )
+    },
     'preview workflow marker': b'TEST-ONLY',
 }
 

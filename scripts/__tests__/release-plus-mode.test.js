@@ -46,7 +46,7 @@ describe('Android release signing', () => {
   });
 
   it('signs only after the device checks, with the approved certificate', () => {
-    expect(jobs.sign).toContain('needs: [build, test]');
+    expect(jobs.sign).toContain('needs: [build, inspect, test]');
     expect(jobs.sign).toMatch(/"\$actual" != "\$expected"[\s\S]*?exit 1/);
   });
 

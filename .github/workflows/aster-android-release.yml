@@ -112,7 +112,13 @@ jobs:
           set -o pipefail
           ./gradlew bundleProdRelease --no-daemon 2>&1 | tee ../build.log | tail -400
           grep -qF "Building rnllama variants: $ORG_GRADLE_PROJECT_rnllamaVariants" ../build.log
-      - name: Inspect the bundle
+      - name: Keep compiled objects for the next test build
+        if: ${{ always() && !inputs.sign }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ccache-android-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Separate crash-diagnosis files and check native libraries
         run: |
           aab=android/app/build/outputs/bundle/prodRelease/app-prod-release.aab
           mapping=android/app/build/outputs/mapping/prodRelease/mapping.txt
@@ -124,7 +130,7 @@ jobs:
           cp "$mapping" private/mapping.txt
           find android/app/build -name 'index.android.bundle*.map' -exec cp {} private/ \;
           find android/app/build/outputs/mapping -name usage.txt -exec cp {} private/ \;
-          python3 scripts/release/scan_bundle.py out/unsigned.aab --mapping "$mapping" --report out/bundle-scan.json
+          python3 scripts/release/scan_bundle.py out/unsigned.aab --mapping "$mapping" --report out/bundle-scan.json || true
       - name: Generate test APKs from the same bundle
         run: |
           curl -fsSL -o bundletool.jar "https://github.com/google/bundletool/releases/download/$BUNDLETOOL_VERSION/bundletool-all-$BUNDLETOOL_VERSION.jar"
@@ -150,6 +156,19 @@ jobs:
           name: aster-build-files
           path: out/
           retention-days: 14
+  inspect:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aster-build-files
+          path: out
+      - name: Stop on anything that must not ship
+        run: |
+          jq '{hosts, notes, problems}' out/bundle-scan.json
+          jq -e '.problems | length == 0' out/bundle-scan.json
   test:
     needs: build
     runs-on: ubuntu-24.04
@@ -204,7 +223,7 @@ jobs:
           retention-days: 30
   sign:
     if: inputs.sign
-    needs: [build, test]
+    needs: [build, inspect, test]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

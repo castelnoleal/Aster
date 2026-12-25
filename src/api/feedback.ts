@@ -2,7 +2,7 @@ import axios from 'axios';
 import DeviceInfo from 'react-native-device-info';
 
 import {urls} from '../config';
-import {checkConnectivity, NetworkError, ServerError} from '../utils';
+import {NetworkError, ServerError} from '../utils';
 
 type FeedbackData = {
   useCase: string;
@@ -58,11 +58,6 @@ async function sendReport(
   kind: 'bug' | 'idea' | 'other',
   lines: Array<string | undefined>,
 ): Promise<{message: string}> {
-  if (!(await checkConnectivity())) {
-    throw new NetworkError(
-      'No internet connection. Please connect to the internet and try again.',
-    );
-  }
   try {
     await axios.post(
       urls.report(),
@@ -85,7 +80,7 @@ async function sendReport(
       );
     }
     throw new NetworkError(
-      'Network error. Please check your internet connection and try again.',
+      'The report could not be sent. Check your internet connection and try again.',
     );
   }
 }

@@ -56,15 +56,17 @@ import {
   SettingsScreen,
   BenchmarkScreen,
   AboutScreen,
-
-  // Dev tools screen. Only available in debug mode.
-  DevToolsScreen,
 } from './src/screens';
 import PalsScreen from './src/screens/PalsScreen';
 import {OnboardingStack} from './src/screens/OnboardingScreens';
 
 // Check if app is in debug mode
 const isDebugMode = __DEV__;
+
+// Required only in debug builds, so its code never reaches a release bundle.
+const DevToolsScreen: React.ComponentType | null = __DEV__
+  ? require('./src/screens/DevToolsScreen').DevToolsScreen
+  : null;
 
 if (__E2E__) {
   fakeStore.restore();
@@ -217,7 +219,7 @@ const App = observer(() => {
                           />
 
                           {/* Only show Dev Tools screen in debug mode */}
-                          {isDebugMode && (
+                          {isDebugMode && DevToolsScreen && (
                             <Drawer.Screen
                               name={ROUTES.DEV_TOOLS}
                               component={gestureHandlerRootHOC(DevToolsScreen)}

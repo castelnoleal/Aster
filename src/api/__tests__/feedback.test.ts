@@ -7,17 +7,11 @@ import {
   submitModelLoadErrorReport,
 } from '../feedback';
 import {urls} from '../../config';
-import * as utils from '../../utils';
 
 jest.mock('axios');
 jest.mock('react-native-device-info');
-jest.mock('../../utils', () => ({
-  ...jest.requireActual('../../utils'),
-  checkConnectivity: jest.fn(),
-}));
 
 const mockedAxios = axios as jest.Mocked<typeof axios>;
-const checkConnectivity = utils.checkConnectivity as jest.Mock;
 const lastBody = () =>
   mockedAxios.post.mock.calls[0][1] as {kind: string; message: string};
 
@@ -32,7 +26,6 @@ const report = {
 
 beforeEach(() => {
   jest.clearAllMocks();
-  checkConnectivity.mockResolvedValue(true);
   (DeviceInfo.getVersion as jest.Mock).mockReturnValue('1.0.0');
   (DeviceInfo.getBuildNumber as jest.Mock).mockReturnValue('100');
   mockedAxios.post.mockResolvedValue({data: {ok: true}});
@@ -99,14 +92,6 @@ describe('feedback and model errors', () => {
 });
 
 describe('when a report cannot be sent', () => {
-  it('says so offline without sending', async () => {
-    checkConnectivity.mockResolvedValue(false);
-    await expect(submitContentReport(report)).rejects.toThrow(
-      'No internet connection',
-    );
-    expect(mockedAxios.post).not.toHaveBeenCalled();
-  });
-
   it('shows the reason the service gives', async () => {
     mockedAxios.post.mockRejectedValue({
       isAxiosError: true,
@@ -117,8 +102,12 @@ describe('when a report cannot be sent', () => {
     );
   });
 
-  it('reports a dropped connection as a network error', async () => {
+  it('says to check the connection when offline, contacting no other host', async () => {
     mockedAxios.post.mockRejectedValue({isAxiosError: true});
-    await expect(submitContentReport(report)).rejects.toThrow('Network error');
+    await expect(submitContentReport(report)).rejects.toThrow(
+      'Check your internet connection',
+    );
+    expect(mockedAxios.post).toHaveBeenCalledTimes(1);
+    expect(mockedAxios.head).not.toHaveBeenCalled();
   });
 });
