@@ -1,8 +1,10 @@
 import React, {useState, useContext} from 'react';
-import {View, Linking} from 'react-native';
+import {Linking, Share, View} from 'react-native';
+import {FIREBASE_FUNCTIONS_URL} from '@env';
 
 import {Card, Text, Button, Tooltip} from 'react-native-paper';
 
+import brand from '../../../config/brand.json';
 import {useTheme} from '../../../hooks';
 import {L10nContext} from '../../../utils';
 import {t} from '../../../locales';
@@ -71,6 +73,16 @@ export const BenchResultCard = ({result, onDelete, onShare}: Props) => {
     }
     return `${seconds}s`;
   };
+
+  // Aster has no leaderboard service. The system share sheet needs none.
+  const shareResult = () =>
+    Share.share({
+      message: [
+        `${result.modelName} · ${brand.name}`,
+        `PP ${result.ppAvg.toFixed(2)} t/s · TG ${result.tgAvg.toFixed(2)} t/s`,
+        `PP ${result.config.pp} · TG ${result.config.tg} · PL ${result.config.pl} · NR ${result.config.nr}`,
+      ].join('\n'),
+    }).catch(() => {});
 
   const openLeaderboard = () => {
     Linking.openURL(
@@ -315,6 +327,16 @@ export const BenchResultCard = ({result, onDelete, onShare}: Props) => {
                 </Text>
               </Text>
             </View>
+          ) : !FIREBASE_FUNCTIONS_URL ? (
+            <Button
+              testID="share-benchmark-button"
+              mode="outlined"
+              onPress={shareResult}
+              icon="share"
+              compact
+              style={styles.submitButton}>
+              {l10n.benchmark.benchmarkResultCard.actions.shareButton}
+            </Button>
           ) : !result.oid ? (
             <Tooltip
               title={

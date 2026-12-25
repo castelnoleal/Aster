@@ -21,6 +21,7 @@ import {
   OpenAICompletionEngine,
 } from '../api/completionEngines';
 
+import {FEATURE_LEVEL} from '../config/featureLevel';
 import {uiStore, hfStore} from '.';
 import {serverStore} from './ServerStore';
 import {routerStore} from './RouterStore';
@@ -1157,7 +1158,7 @@ class ModelStore {
     try {
       const signals = await readDeviceSignals();
       const bundledRaw = Platform.OS === 'ios' ? iosRulesRaw : androidRulesRaw;
-      const rules = parseDeviceRules(bundledRaw, DeviceInfo.getVersion());
+      const rules = parseDeviceRules(bundledRaw, FEATURE_LEVEL);
       const tier = classify(
         signals,
         rules.classifier,
@@ -1180,7 +1181,7 @@ class ModelStore {
   // already-applied bundled presets in place.
   private upgradeToFetchedRules = async (): Promise<void> => {
     try {
-      const fetched = await fetchRules(DeviceInfo.getVersion());
+      const fetched = await fetchRules(FEATURE_LEVEL);
       if (!fetched) {
         return;
       }

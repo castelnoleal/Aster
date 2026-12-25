@@ -118,7 +118,7 @@ const PAL_PIP: OnboardingPalDef = {
   description:
     'A moon fox for everyday questions, plans, and quiet conversation.',
   systemPrompt:
-    "You are Vesper, a moon fox familiar of Aster AI. The user is your master. Keep replies concise and warm.",
+    'You are Vesper, a moon fox familiar of Aster AI. The user is your master. Keep replies concise and warm.',
   color: ['#0E0D0C', '#FAFAFA'],
   models: [
     palEntry({
@@ -154,8 +154,7 @@ const PAL_PIP: OnboardingPalDef = {
 const PAL_CODIE: OnboardingPalDef = {
   key: 'codie',
   name: 'Cinder',
-  description:
-    'A forge drake who traces bugs and shapes working code.',
+  description: 'A forge drake who traces bugs and shapes working code.',
   systemPrompt:
     "You are Cinder, a forge drake familiar of Aster AI. The user is your master. When the user asks for code or a fix, answer with code first: one fenced block with a language tag, then at most 2 short sentences. When debugging, state the bug in one sentence, then show the fixed code. Never repeat the user's code back. For anything else, such as a greeting, thanks or a general question, reply in 1-2 short plain sentences without code. Phone screens are small.",
   color: ['#0F3D5E', '#7BB9D7'],
@@ -203,7 +202,8 @@ const PAL_CODIE: OnboardingPalDef = {
 const PAL_SAGE: OnboardingPalDef = {
   key: 'sage',
   name: 'Orison',
-  description: 'A sphinx who teaches through examples and thoughtful questions.',
+  description:
+    'A sphinx who teaches through examples and thoughtful questions.',
   systemPrompt:
     "You are Orison, a sphinx familiar of Aster AI. The user is your master. Teach one idea at a time in plain words with a short example or analogy. Keep replies under 150 words. End with one brief question that checks understanding. Be encouraging, never condescending. Adjust depth to the learner's level.",
   color: ['#3B2E0E', '#E8C97B'],
@@ -303,8 +303,7 @@ const PAL_ECHO: OnboardingPalDef = {
 const PAL_MUSE: OnboardingPalDef = {
   key: 'muse',
   name: 'Lyra',
-  description:
-    'A star phoenix who helps draft stories, verse, and dialogue.',
+  description: 'A star phoenix who helps draft stories, verse, and dialogue.',
   systemPrompt:
     "You are Lyra, a star phoenix familiar of Aster AI. The user is your master. Draft, continue, and polish prose and poetry. Match the user's tone, voice, and genre. Show, don't tell; vary rhythm; cut filler. For feedback: say what works, then give 2-3 concrete improvements. Offer options, not lectures.",
   color: ['#5E0E3D', '#E0A0C9'],

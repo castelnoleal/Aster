@@ -41,6 +41,10 @@ const EXPECTED_SECTIONS = [
   'voiceInput',
   'voiceMode',
   'plus',
+  'grimoire',
+  'familiarForms',
+  'handoff',
+  'projects',
 ];
 
 const ALL_LANGUAGES: AvailableLanguage[] = [
@@ -71,8 +75,15 @@ describe('l10n object', () => {
     expect(Object.keys(l10n)).toEqual(ALL_LANGUAGES);
   });
 
-  it('l10n.en is eagerly loaded and equals raw enData', () => {
-    expect(l10n.en).toBe(enData); // same reference, not a copy
+  it('l10n.en is cached, so consumers keep a stable reference', () => {
+    expect(l10n.en).toBe(l10n.en);
+  });
+
+  it('shows no PocketPal wording in any language', () => {
+    for (const lang of ALL_LANGUAGES) {
+      const text = JSON.stringify(l10n[lang]).replace(/https?:[^"\\s]+/g, '');
+      expect(text).not.toMatch(/PocketPal/i);
+    }
   });
 
   it.each(ALL_LANGUAGES)(

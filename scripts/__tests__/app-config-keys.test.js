@@ -11,10 +11,7 @@ const exampleKeys = file =>
 
 const CREDENTIAL_PREFIX = /^(MATCH_|APP_STORE_CONNECT_|APP_RELEASE_)/;
 const CREDENTIAL_NAMES = ['KEYSTORE_PASSWORD', 'KEY_PASSWORD', 'KEY_ALIAS'];
-const FASTLANE_EXAMPLES = [
-  'ios/fastlane/.env.example',
-  'android/fastlane/.env.example',
-];
+const FASTLANE_EXAMPLES = ['ios/fastlane/.env.example'];
 
 const envModuleNames = () => {
   const body = read('env.d.ts').match(

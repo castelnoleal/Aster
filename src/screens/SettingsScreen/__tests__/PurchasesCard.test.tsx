@@ -75,7 +75,7 @@ describe('PurchasesCard', () => {
     expect(getByText('Purchased · Support code: SUP-a')).toBeTruthy();
     expect(
       getByText(
-        'This Pal is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
+        'This Familiar is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
       ),
     ).toBeTruthy();
     expect(getByTestId('purchase-row-c')).toBeTruthy();
@@ -187,12 +187,12 @@ describe('PurchasesCard', () => {
       [
         'ios',
         false,
-        'This Pal is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
+        'This Familiar is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
       ],
       [
         'ios',
         true,
-        'This Pal is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
+        'This Familiar is no longer available. You can ask Apple for a refund.\nSupport code: SUP-b',
       ],
       [
         'android',
@@ -202,7 +202,7 @@ describe('PurchasesCard', () => {
       [
         'android',
         true,
-        'This Pal was withdrawn. Contact support for a refund.\nSupport code: SUP-b',
+        'This Familiar was withdrawn. Contact support for a refund.\nSupport code: SUP-b',
       ],
     ])(
       'uses the %s wording (withdrawn after delivery: %p)',
@@ -257,8 +257,8 @@ describe('PurchasesCard in a non-store build', () => {
 });
 
 describe('PurchasesCard Restore shows the Plus outcome', () => {
-  const UNLOCKED = 'Plus is unlocked on this device.';
-  const NONE = 'No Plus purchase found.';
+  const UNLOCKED = 'Aster Pro is unlocked on this device.';
+  const NONE = 'No Aster Pro purchase found.';
   const FAILED = "Couldn't reach the store. Try again.";
   const PENDING = 'Waiting for the store to confirm your payment.';
   const ALL = [UNLOCKED, NONE, FAILED, PENDING];

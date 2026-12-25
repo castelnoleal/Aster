@@ -59,13 +59,19 @@ export const AboutScreen: React.FC = () => {
       id: 'privacy',
       label: l10n.about.privacyPolicy,
       role: 'link',
-      onPress: () => Linking.openURL('https://github.com/castelnoleal/Aster/blob/main/docs/privacy-preview.md'),
+      onPress: () =>
+        Linking.openURL(
+          'https://github.com/castelnoleal/Aster/blob/main/docs/privacy-policy.md',
+        ),
     },
     {
       id: 'terms',
       label: l10n.about.termsOfService,
       role: 'link',
-      onPress: () => Linking.openURL('https://github.com/castelnoleal/Aster/blob/main/docs/preview-terms.md'),
+      onPress: () =>
+        Linking.openURL(
+          'https://github.com/castelnoleal/Aster/blob/main/docs/terms.md',
+        ),
     },
     {
       id: 'notices',
@@ -186,7 +192,9 @@ export const AboutScreen: React.FC = () => {
               style={styles.actionButton}
               contentStyle={styles.feedbackButtonContent}
               icon={ChevronRightButtonIcon}
-              onPress={() => Linking.openURL('https://github.com/castelnoleal/Aster/issues')}>
+              onPress={() =>
+                Linking.openURL('https://github.com/castelnoleal/Aster/issues')
+              }>
               {l10n.feedback.shareThoughtsButton}
             </Button>
           </View>

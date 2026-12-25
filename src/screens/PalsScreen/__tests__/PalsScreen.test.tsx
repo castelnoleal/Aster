@@ -761,10 +761,10 @@ describe('PalsScreen', () => {
       addStorePurchase();
       const {getByText, queryByText, toJSON} = renderSections();
 
-      expect(getByText('My Pals (local)')).toBeTruthy();
+      expect(getByText('My Familiars (local)')).toBeTruthy();
       expect(queryByText('My Library (palshub.ai)')).toBeNull();
       const tree = flatten(toJSON());
-      expect(tree.indexOf('My Pals (local)')).toBeLessThan(
+      expect(tree.indexOf('My Familiars (local)')).toBeLessThan(
         tree.indexOf('palshub-pal-card-store-pal'),
       );
     });

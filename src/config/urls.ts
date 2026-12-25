@@ -26,9 +26,6 @@ export const urls = {
   // Benchmark Endpoint
   benchmarkSubmit: () => `${FIREBASE_BASE}/api/v1/submit`,
 
-  // User-submitted content reports
-  contentReport: () => CONTENT_REPORT_URL,
-
-  // Feedback Endpoint
-  feedbackSubmit: () => `${FIREBASE_BASE}/feedback`,
+  // Content reports, feedback and model errors the user chooses to send
+  report: () => CONTENT_REPORT_URL,
 };

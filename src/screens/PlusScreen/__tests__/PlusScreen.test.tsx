@@ -140,7 +140,7 @@ describe('PlusScreen', () => {
       expect(getByText('Push local AI further.')).toBeTruthy();
       expect(
         getByText(
-          'Plus keeps PocketPal free and open source. The extra features are our thanks.',
+          'Aster Pro keeps Aster AI free and open source. The extra features are our thanks.',
         ),
       ).toBeTruthy();
       expect(getByTestId('plus-feature-handsFreeVoice')).toHaveTextContent(
@@ -151,7 +151,7 @@ describe('PlusScreen', () => {
       );
       expect(getByText('Speed depends on your phone and model.')).toBeTruthy();
       expect(getByTestId('plus-free-line')).toHaveTextContent(
-        'Plus is optional. Chatting stays free.',
+        'Aster Pro is optional. Chatting stays free.',
       );
       expect(
         getByText(
@@ -203,9 +203,11 @@ describe('PlusScreen', () => {
       expect(purchaseStore.buyPlus).not.toHaveBeenCalled();
 
       fireEvent.press(getByTestId('plus-tile-plus.3'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $24.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $24.99',
+      );
       expect(getByTestId('plus-cta').props.accessibilityLabel).toBe(
-        'Get Plus · $24.99',
+        'Get Aster Pro · $24.99',
       );
       expect(getByTestId('plus-cta').props.accessibilityState).toEqual({
         busy: false,
@@ -215,7 +217,8 @@ describe('PlusScreen', () => {
         StyleSheet.flatten(getByTestId('plus-cta').props.style).backgroundColor,
       ).not.toBe(themeFixtures.lightTheme.colors.surfaceVariant);
       expect(
-        StyleSheet.flatten(getByText('Get Plus · $24.99').props.style).color,
+        StyleSheet.flatten(getByText('Get Aster Pro · $24.99').props.style)
+          .color,
       ).toBe(themeFixtures.lightTheme.colors.background);
     });
 
@@ -230,13 +233,17 @@ describe('PlusScreen', () => {
           id => getByTestId(`plus-tile-${id}`).props.accessibilityState.checked,
         ),
       ).toEqual([false, true, false, false]);
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $9.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $9.99',
+      );
     });
 
     it('forgets the pick when the screen opens again', () => {
       const {getByTestId, queryByTestId, rerender, onClose} = renderScreen();
       fireEvent.press(getByTestId('plus-tile-plus.2'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $9.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $9.99',
+      );
 
       rerender(<></>);
       expect(queryByTestId('plus-cta')).toBeNull();
@@ -266,7 +273,9 @@ describe('PlusScreen', () => {
       const {getByTestId} = renderScreen();
 
       fireEvent.press(getByTestId('plus-tile-plus.3'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $24.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $24.99',
+      );
       fireEvent.press(getByTestId('plus-cta'));
 
       await waitFor(() =>
@@ -316,7 +325,7 @@ describe('PlusScreen', () => {
     await act(async () => {});
 
     expect(queryByTestId('plus-error-line')).toBeNull();
-    expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $9.99');
+    expect(getByTestId('plus-cta')).toHaveTextContent('Get Aster Pro · $9.99');
   });
 
   it('shows an inline error and lets the user try again', async () => {
@@ -355,8 +364,8 @@ describe('PlusScreen', () => {
     const {getByTestId, getByText, queryByTestId, onClose, UNSAFE_root} =
       renderScreen();
 
-    expect(getByText('Thank you for keeping PocketPal going.')).toBeTruthy();
-    expect(getByText('Plus is unlocked on this device.')).toBeTruthy();
+    expect(getByText('Thank you for keeping Aster AI going.')).toBeTruthy();
+    expect(getByText('Aster Pro is unlocked on this device.')).toBeTruthy();
     const hearts = UNSAFE_root.findAll(
       node => (node.type as string) === 'HeartIcon',
     );
@@ -420,7 +429,9 @@ describe('PlusScreen', () => {
         "Off on this phone. Turn it on in Settings if you're brave.",
       );
       fireEvent.press(getByTestId('plus-tile-plus.1'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $4.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $4.99',
+      );
     });
 
     it('below its device gate, shows hands-free voice as Ready once turned on in Settings', () => {
@@ -452,7 +463,9 @@ describe('PlusScreen', () => {
         'Turned off in Settings.',
       );
       fireEvent.press(getByTestId('plus-tile-plus.1'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $4.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $4.99',
+      );
       runInAction(() => {
         voiceModeStore.userVoiceModeOverride = null;
       });
@@ -486,7 +499,7 @@ describe('PlusScreen', () => {
       );
     });
 
-    it('offers Get Plus when one shipped feature runs here', () => {
+    it('offers Get Aster Pro when one shipped feature runs here', () => {
       mockFeatures = fakePlusFeatures([
         {id: 'open', shipped: true},
         {id: 'later', shipped: false},
@@ -494,10 +507,12 @@ describe('PlusScreen', () => {
       const {getByTestId} = renderScreen();
 
       fireEvent.press(getByTestId('plus-tile-plus.1'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $4.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $4.99',
+      );
     });
 
-    it('offers Get Plus anyway when no shipped feature runs here', () => {
+    it('offers Get Aster Pro anyway when no shipped feature runs here', () => {
       mockFeatures = fakePlusFeatures([
         {id: 'big', shipped: true, minRamGb: 16},
         {id: 'bigger', shipped: true, minRamGb: 24},
@@ -507,7 +522,7 @@ describe('PlusScreen', () => {
       expect(getByTestId('plus-cta')).toHaveTextContent('Choose an amount');
       fireEvent.press(getByTestId('plus-tile-plus.1'));
       expect(getByTestId('plus-cta')).toHaveTextContent(
-        'Get Plus anyway · $4.99',
+        'Get Aster Pro anyway · $4.99',
       );
       expect(
         getByText(
@@ -621,7 +636,9 @@ describe('PlusScreen', () => {
       expect(queryByTestId('plus-loading')).toBeNull();
       expect(getByTestId('plus-tile-plus.3')).toBeTruthy();
       fireEvent.press(getByTestId('plus-tile-plus.1'));
-      expect(getByTestId('plus-cta')).toHaveTextContent('Get Plus · $4.99');
+      expect(getByTestId('plus-cta')).toHaveTextContent(
+        'Get Aster Pro · $4.99',
+      );
     });
   });
 
@@ -631,7 +648,7 @@ describe('PlusScreen', () => {
       const {getByTestId, getByText, queryByText} = renderScreen();
 
       expect(getByTestId('plus-licence')).toHaveTextContent(
-        'One-time purchase of a licence to use Plus. Terms · Apple Media Services Terms',
+        'One-time purchase of a licence to use Aster Pro. Terms · Apple Media Services Terms',
       );
       expect(queryByText('One-time purchase')).toBeNull();
 
@@ -649,7 +666,7 @@ describe('PlusScreen', () => {
       fireEvent.press(getByTestId('plus-open-source'));
 
       expect(openURL).toHaveBeenCalledWith(REPO_URL);
-      expect(REPO_URL).toBe('https://github.com/a-ghorbani/pocketpal-ai');
+      expect(REPO_URL).toBe('https://github.com/castelnoleal/Aster');
     });
 
     it('says when no Plus purchase was found', async () => {
@@ -659,7 +676,7 @@ describe('PlusScreen', () => {
 
       await waitFor(() =>
         expect(getByTestId('plus-restore-note')).toHaveTextContent(
-          'No Plus purchase found.',
+          'No Aster Pro purchase found.',
         ),
       );
     });
@@ -769,7 +786,7 @@ describe('PlusScreen', () => {
         fireEvent.press(getByTestId('plus-restore'));
       });
       expect(getByTestId('plus-restore-note')).toHaveTextContent(
-        'No Plus purchase found.',
+        'No Aster Pro purchase found.',
       );
     });
   });
@@ -794,7 +811,7 @@ describe('PlusScreen', () => {
         'no purchase found',
         () => {},
         'plus-restore',
-        'No Plus purchase found.',
+        'No Aster Pro purchase found.',
       ],
       [
         'store unreachable',
@@ -925,7 +942,7 @@ describe('PlusScreen', () => {
         mockWindow.height = height;
         const tree = renderScreen().toJSON() as ReactTestRendererJSON;
         const next = nodeAfter(tree, 'Speed depends on your phone and model.');
-        const free = 'Plus is optional. Chatting stays free.';
+        const free = 'Aster Pro is optional. Chatting stays free.';
 
         expect(textOf(next!)).toBe(free);
         expect(textOf(nodeAfter(tree, free)!)).toBe(

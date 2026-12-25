@@ -1500,7 +1500,8 @@
         "cannotShare": "Cannot share",
         "cannotShareTooltip": "Local model results cannot be shared",
         "submitButton": "Submit to Leaderboard",
-        "viewLeaderboard": "View leaderboard ↗"
+        "viewLeaderboard": "View leaderboard ↗",
+        "shareButton": "Share result"
       },
       "errors": {
         "networkRetry": "Check connection & retry",

@@ -169,7 +169,7 @@ describe('PalStore', () => {
       await new Promise(resolve => setTimeout(resolve, 100));
 
       const lookieCall = (palRepository.createPal as jest.Mock).mock.calls.find(
-        call => call[0]?.name === 'Lookie',
+        call => call[0]?.name === 'Argus',
       );
 
       expect(lookieCall).toBeDefined();
@@ -182,7 +182,7 @@ describe('PalStore', () => {
       const existingLookie: Pal = {
         ...mockPal,
         id: 'existing-lookie',
-        name: 'Lookie',
+        name: 'Argus',
         capabilities: {video: true},
       } as Pal;
       (palRepository.getAllPals as jest.Mock).mockResolvedValue([
@@ -195,7 +195,7 @@ describe('PalStore', () => {
 
       const lookieCreate = (
         palRepository.createPal as jest.Mock
-      ).mock.calls.find(call => call[0]?.name === 'Lookie');
+      ).mock.calls.find(call => call[0]?.name === 'Argus');
       expect(lookieCreate).toBeUndefined();
       expect(resolveHFModelForDownload).not.toHaveBeenCalled();
     });
@@ -222,7 +222,7 @@ describe('PalStore', () => {
     it('seeds Pip when absent', async () => {
       await callInitializePipPal();
       const pip = palStore.pals.find(
-        p => p.name === 'Pip' && p.source === 'local',
+        p => p.name === 'Vesper' && p.source === 'local',
       );
       expect(pip).toBeDefined();
       expect(pip?.type).toBe('local');
@@ -235,7 +235,7 @@ describe('PalStore', () => {
       (palRepository.createPal as jest.Mock).mockClear();
       await callInitializePipPal();
       const pipCount = palStore.pals.filter(
-        p => p.name === 'Pip' && p.source === 'local',
+        p => p.name === 'Vesper' && p.source === 'local',
       ).length;
       expect(pipCount).toBe(1);
       expect(palRepository.createPal).not.toHaveBeenCalled();
@@ -249,7 +249,7 @@ describe('PalStore', () => {
       const existingPip: Pal = {
         ...mockPal,
         id: 'pip-existing',
-        name: 'Pip',
+        name: 'Vesper',
         source: 'local',
         type: 'local',
         defaultModel: boundModel,
@@ -261,7 +261,7 @@ describe('PalStore', () => {
       await callInitializePipPal();
 
       const pip = palStore.pals.find(
-        p => p.name === 'Pip' && p.source === 'local',
+        p => p.name === 'Vesper' && p.source === 'local',
       );
       expect(pip).toBeDefined();
       expect(pip?.id).toBe('pip-existing');
@@ -276,7 +276,7 @@ describe('PalStore', () => {
       const lookie: Pal = {
         ...mockPal,
         id: 'lookie-1',
-        name: 'Lookie',
+        name: 'Argus',
         source: 'local',
         type: 'local',
         capabilities: {video: true},
@@ -289,13 +289,13 @@ describe('PalStore', () => {
       await callInitializePipPal();
 
       const names = palStore.pals.map(p => p.name).sort();
-      expect(names).toEqual(['Lookie', 'Pip']);
+      expect(names).toEqual(['Argus', 'Vesper']);
     });
   });
 
   describe.each([
-    ['Lookie', 'initializeLookiePal'],
-    ['Pip', 'initializePipPal'],
+    ['Argus', 'initializeLookiePal'],
+    ['Vesper', 'initializePipPal'],
   ])('%s seed persistence', (name, initializer) => {
     const seed = () => (palStore as any)[initializer]();
 

@@ -16,7 +16,8 @@ describe('Pal Templates', () => {
         type: 'local',
         name: '',
         description: '',
-        systemPrompt: '',
+        systemPrompt:
+          'You are a familiar of Aster AI. Help your master with clear, practical answers.',
         originalSystemPrompt: '',
         isSystemPromptChanged: false,
         useAIPrompt: false,
@@ -59,10 +60,10 @@ describe('Pal Templates', () => {
       expect(pal.type).toBe('local');
       expect(pal.name).toBe('');
       expect(pal.systemPrompt).toBe(
-        'You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly.',
+        'You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain.',
       );
       expect(pal.originalSystemPrompt).toBe(
-        'You are Lookie, an AI assistant giving real-time, concise descriptions of a video feed. Use few words. If unsure, say so clearly.',
+        'You are Argus, a griffin familiar serving your master. Describe the live camera feed concisely. Say when details are uncertain.',
       );
       expect(pal.parameterSchema).toEqual(VIDEO_SCHEMA);
       expect(pal.parameters).toEqual({

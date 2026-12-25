@@ -1,4 +1,4 @@
-import {version as shippedVersion} from '../../../../package.json';
+import {FEATURE_LEVEL as shippedVersion} from '../../../config/featureLevel';
 import androidBundledRules from '../../../store/bundledDeviceRules/rules.android.json';
 import iosBundledRules from '../../../store/bundledDeviceRules/rules.ios.json';
 import {parseDeviceRules} from '../parse';

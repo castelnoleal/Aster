@@ -125,7 +125,7 @@ describe('useOnboardingHandlers', () => {
       palStore.pals = [
         {
           id: 'pip-id',
-          name: 'Pip',
+          name: 'Vesper',
           source: 'local',
           type: 'local',
           description: 'desc',
@@ -168,7 +168,7 @@ describe('useOnboardingHandlers', () => {
 
       expect(palStore.createPal).toHaveBeenCalledTimes(1);
       const palData = (palStore.createPal as jest.Mock).mock.calls[0][0];
-      expect(palData.name).toBe('Codie');
+      expect(palData.name).toBe('Cinder');
       expect(palData.systemPrompt).toBe(CODIE_SYSTEM_PROMPT);
       expect(palData.completionSettings).toEqual({
         enable_thinking: false,
@@ -188,10 +188,10 @@ describe('useOnboardingHandlers', () => {
     });
 
     it.each([
-      ['smartchat', 'Pip'],
-      ['education', 'Sage'],
-      ['roleplay', 'Echo'],
-      ['creative_writing', 'Muse'],
+      ['smartchat', 'Vesper'],
+      ['education', 'Orison'],
+      ['roleplay', 'Mirren'],
+      ['creative_writing', 'Lyra'],
     ] as const)(
       'topic=%s with no %s yet: creates the pal without completionSettings',
       async (topic, name) => {
@@ -216,7 +216,7 @@ describe('useOnboardingHandlers', () => {
       palStore.pals = [
         {
           id: 'codie-id',
-          name: 'Codie',
+          name: 'Cinder',
           source: 'local',
           type: 'local',
           description: 'desc',
@@ -250,11 +250,11 @@ describe('useOnboardingHandlers', () => {
 
       expect(palStore.createPal).toHaveBeenCalledTimes(1);
       const palData = (palStore.createPal as jest.Mock).mock.calls[0][0];
-      expect(palData.name).toBe('Pip');
+      expect(palData.name).toBe('Vesper');
     });
 
     it('with selectedModelId=null, completes onboarding without touching the pal store or download queue', async () => {
-      palStore.pals = [{id: 'pip-id', name: 'Pip', source: 'local'} as any];
+      palStore.pals = [{id: 'pip-id', name: 'Vesper', source: 'local'} as any];
       uiStore.onboardingState.selectedModelId = null;
       uiStore.onboardingState.selectedTopic = 'smartchat';
 
@@ -300,7 +300,7 @@ describe('useOnboardingHandlers', () => {
       palStore.pals = [
         {
           id: 'sage-id',
-          name: 'Sage',
+          name: 'Orison',
           source: 'local',
           type: 'local',
           description: 'desc',

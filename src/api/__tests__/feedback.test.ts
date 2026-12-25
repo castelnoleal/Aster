@@ -1,288 +1,113 @@
 import axios from 'axios';
-import {Platform} from 'react-native';
 import DeviceInfo from 'react-native-device-info';
-import {submitFeedback, submitContentReport} from '../feedback';
-import * as utils from '../../utils';
-import {urls} from '../../config';
 
-// Mock dependencies
+import {
+  submitContentReport,
+  submitFeedback,
+  submitModelLoadErrorReport,
+} from '../feedback';
+import {urls} from '../../config';
+import * as utils from '../../utils';
+
 jest.mock('axios');
 jest.mock('react-native-device-info');
-jest.mock('../../utils', () => {
-  const originalModule = jest.requireActual('../../utils');
-  return {
-    ...originalModule,
-    checkConnectivity: jest.fn(),
-    getAppCheckToken: jest.fn(),
-    initializeAppCheck: jest.fn(),
-    NetworkError: class NetworkError extends Error {
-      constructor(message) {
-        super(message);
-        this.name = 'NetworkError';
-      }
-    },
-    AppCheckError: class AppCheckError extends Error {
-      constructor(message) {
-        super(message);
-        this.name = 'AppCheckError';
-      }
-    },
-    ServerError: class ServerError extends Error {
-      constructor(message) {
-        super(message);
-        this.name = 'ServerError';
-      }
-    },
-  };
-});
-jest.mock('../../store', () => ({
-  feedbackStore: {
-    feedbackId: 'mock-feedback-id',
-  },
+jest.mock('../../utils', () => ({
+  ...jest.requireActual('../../utils'),
+  checkConnectivity: jest.fn(),
 }));
 
 const mockedAxios = axios as jest.Mocked<typeof axios>;
-const mockedUtils = utils as jest.Mocked<typeof utils>;
-const mockedDeviceInfo = DeviceInfo as jest.Mocked<typeof DeviceInfo>;
+const checkConnectivity = utils.checkConnectivity as jest.Mock;
+const lastBody = () =>
+  mockedAxios.post.mock.calls[0][1] as {kind: string; message: string};
 
-describe('submitFeedback', () => {
-  const mockFeedbackData = {
-    useCase: 'Test use case',
-    featureRequests: 'Test feature request',
-    generalFeedback: 'Test feedback',
-    usageFrequency: 'daily',
-  };
+const report = {
+  category: 'hate',
+  description: 'Test report description',
+  includeModelInfo: true,
+  modelId: 'test-model-id',
+  modelOid: 'test-model-oid',
+  isContentReport: true as const,
+};
 
-  const mockAppCheckToken = 'mock-app-check-token';
-  const mockResponse = {
-    data: {
-      message: 'Feedback submitted successfully',
-    },
-  };
-
-  beforeEach(() => {
-    jest.clearAllMocks();
-
-    // Default mocks for success case
-    Platform.OS = 'ios';
-    mockedUtils.checkConnectivity.mockResolvedValue(true);
-    mockedUtils.getAppCheckToken.mockResolvedValue(mockAppCheckToken);
-    mockedDeviceInfo.getVersion.mockReturnValue('1.0.0');
-    mockedDeviceInfo.getBuildNumber.mockReturnValue('100');
-    mockedAxios.post.mockResolvedValue(mockResponse);
-    mockedAxios.isAxiosError.mockReturnValue(true);
-  });
-
-  it('should successfully submit feedback', async () => {
-    const result = await submitFeedback(mockFeedbackData);
-
-    // Verify connectivity check
-    expect(mockedUtils.checkConnectivity).toHaveBeenCalled();
-
-    // Verify AppCheck initialization and token retrieval
-    expect(mockedUtils.initializeAppCheck).toHaveBeenCalled();
-    expect(mockedUtils.getAppCheckToken).toHaveBeenCalled();
-
-    // Verify API call
-    expect(mockedAxios.post).toHaveBeenCalledWith(
-      urls.feedbackSubmit(),
-      {
-        ...mockFeedbackData,
-        appFeedbackId: 'mock-feedback-id',
-        appVersion: '1.0.0',
-        appBuild: '100',
-      },
-      {
-        headers: {
-          'X-Firebase-AppCheck': mockAppCheckToken,
-          'Content-Type': 'application/json',
-        },
-        timeout: 10000,
-      },
-    );
-
-    // Verify response
-    expect(result).toEqual({
-      message: 'Feedback submitted successfully',
-    });
-  });
-
-  it('should throw NetworkError when there is no internet connection', async () => {
-    mockedUtils.checkConnectivity.mockResolvedValue(false);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.NetworkError,
-    );
-
-    expect(mockedAxios.post).not.toHaveBeenCalled();
-  });
-
-  it('should throw AppCheckError when AppCheck token is not available', async () => {
-    mockedUtils.getAppCheckToken.mockResolvedValue('');
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-
-    expect(mockedAxios.post).not.toHaveBeenCalled();
-  });
-
-  it('should throw NetworkError on axios network error', async () => {
-    const error = {
-      isAxiosError: true,
-      response: undefined,
-    };
-    mockedAxios.post.mockRejectedValue(error);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.NetworkError,
-    );
-  });
-
-  it('should throw AppCheckError on 401/403 responses', async () => {
-    const unauthorizedError = {
-      isAxiosError: true,
-      response: {
-        status: 401,
-        data: {},
-      },
-    };
-    mockedAxios.post.mockRejectedValue(unauthorizedError);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-
-    // Test 403 error
-    const forbiddenError = {
-      isAxiosError: true,
-      response: {
-        status: 403,
-        data: {},
-      },
-    };
-    mockedAxios.post.mockRejectedValue(forbiddenError);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-  });
-
-  it('should throw ServerError on 500+ responses', async () => {
-    const serverError = {
-      isAxiosError: true,
-      response: {
-        status: 500,
-        data: {
-          message: 'Internal Server Error',
-        },
-      },
-    };
-    mockedAxios.post.mockRejectedValue(serverError);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.ServerError,
-    );
-  });
-
-  it('should throw ServerError with error message from server if available', async () => {
-    const serverError = {
-      isAxiosError: true,
-      response: {
-        status: 400,
-        data: {
-          message: 'Invalid feedback data',
-        },
-      },
-    };
-    mockedAxios.post.mockRejectedValue(serverError);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.ServerError,
-    );
-  });
-
-  it('should handle AppCheck initialization errors', async () => {
-    mockedUtils.initializeAppCheck.mockImplementation(() => {
-      throw new Error('AppCheck init error');
-    });
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-  });
-
-  it('should propagate unknown errors', async () => {
-    const unknownError = new Error('Unknown error');
-    mockedAxios.post.mockRejectedValue(unknownError);
-    mockedAxios.isAxiosError.mockReturnValue(false);
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrow(
-      'App verification failed. Feedback submission is only available for official builds from Apple App Store.',
-    );
-  });
-
-  it('should handle different platform messages', async () => {
-    Platform.OS = 'android';
-    mockedUtils.getAppCheckToken.mockResolvedValue('');
-
-    await expect(submitFeedback(mockFeedbackData)).rejects.toThrowError(
-      utils.AppCheckError,
-    );
-  });
+beforeEach(() => {
+  jest.clearAllMocks();
+  checkConnectivity.mockResolvedValue(true);
+  (DeviceInfo.getVersion as jest.Mock).mockReturnValue('1.0.0');
+  (DeviceInfo.getBuildNumber as jest.Mock).mockReturnValue('100');
+  mockedAxios.post.mockResolvedValue({data: {ok: true}});
+  mockedAxios.isAxiosError.mockImplementation(
+    (error: any) => error?.isAxiosError === true,
+  );
 });
 
-describe('submitContentReport', () => {
-  const report = {
-    category: 'hate',
-    description: 'Test report description',
-    includeModelInfo: true,
-    modelId: 'test-model-id',
-    modelOid: 'test-model-oid',
-    isContentReport: true as const,
-  };
-
-  beforeEach(() => {
-    jest.clearAllMocks();
-    mockedUtils.checkConnectivity.mockResolvedValue(true);
-    mockedDeviceInfo.getVersion.mockReturnValue('1.0.0');
-    mockedDeviceInfo.getBuildNumber.mockReturnValue('100');
-    mockedAxios.post.mockResolvedValue({data: {ok: true}});
-    mockedAxios.isAxiosError.mockImplementation(
-      (e: any) => e?.isAxiosError === true,
-    );
-  });
-
-  it('sends the report without App Check or an install identifier', async () => {
+describe('content reports', () => {
+  it('sends only the report, with no install identifier', async () => {
     await expect(submitContentReport(report)).resolves.toEqual({
       message: 'Report received',
     });
-    const [url, body] = mockedAxios.post.mock.calls[0];
-    expect(url).toBe(urls.contentReport());
-    expect(body).toEqual({
+    expect(mockedAxios.post.mock.calls[0][0]).toBe(urls.report());
+    expect(lastBody()).toEqual({
       kind: 'other',
       message:
         '[Aster content report] hate\nTest report description\nModel: test-model-id\nFile: test-model-oid',
       context: {edition: 'aster', appVersion: '1.0.0 (100)'},
     });
-    expect(mockedUtils.initializeAppCheck).not.toHaveBeenCalled();
   });
 
   it('leaves the model out unless the user includes it', async () => {
     await submitContentReport({...report, includeModelInfo: false});
-    const body = mockedAxios.post.mock.calls[0][1] as {message: string};
-    expect(body.message).not.toContain('test-model');
+    expect(lastBody().message).not.toContain('test-model');
+  });
+});
+
+describe('feedback and model errors', () => {
+  it('sends the answers that were filled in', async () => {
+    await submitFeedback({
+      useCase: 'Study',
+      featureRequests: '',
+      generalFeedback: 'Nice',
+      usageFrequency: 'daily',
+    });
+    expect(lastBody().message).toBe(
+      '[Aster feedback]\nUse: Study\nFeedback: Nice\nHow often: daily',
+    );
   });
 
-  it('reports being offline without sending anything', async () => {
-    mockedUtils.checkConnectivity.mockResolvedValue(false);
+  it('omits model and device details the user switched off', async () => {
+    await submitModelLoadErrorReport({
+      reportType: 'model-load-error',
+      version: 1,
+      errorMessage: 'Out of memory',
+    });
+    expect(lastBody()).toMatchObject({
+      kind: 'bug',
+      message: '[Aster model load error]\nOut of memory',
+    });
+  });
+
+  it('keeps the error when attached settings are long', async () => {
+    await submitModelLoadErrorReport({
+      reportType: 'model-load-error',
+      version: 1,
+      errorMessage: 'Out of memory',
+      contextParams: {blob: 'x'.repeat(5000)},
+    });
+    expect(lastBody().message).toHaveLength(2000);
+    expect(lastBody().message).toContain('Out of memory');
+  });
+});
+
+describe('when a report cannot be sent', () => {
+  it('says so offline without sending', async () => {
+    checkConnectivity.mockResolvedValue(false);
     await expect(submitContentReport(report)).rejects.toThrow(
       'No internet connection',
     );
     expect(mockedAxios.post).not.toHaveBeenCalled();
   });
 
-  it('surfaces a refusal from the report service', async () => {
+  it('shows the reason the service gives', async () => {
     mockedAxios.post.mockRejectedValue({
       isAxiosError: true,
       response: {status: 429, data: {error: 'Too many reports'}},
@@ -290,5 +115,10 @@ describe('submitContentReport', () => {
     await expect(submitContentReport(report)).rejects.toThrow(
       'Too many reports',
     );
+  });
+
+  it('reports a dropped connection as a network error', async () => {
+    mockedAxios.post.mockRejectedValue({isAxiosError: true});
+    await expect(submitContentReport(report)).rejects.toThrow('Network error');
   });
 });

@@ -7,13 +7,24 @@
     <group
         android:translateX="28"
         android:translateY="28">
-        <path
-            android:name="aster-mark"
-            android:fillColor="#21191B"
-            android:pathData="M56 19L94 93H76L56 51L36 93H18Z" />
-        <path
-            android:name="aster-core"
-            android:fillColor="#823943"
-            android:pathData="M56 65L66 79L56 93L46 79Z" />
+        <group
+            android:name="pal">
+            <group
+                android:translateX="3.36"
+                android:translateY="3.36">
+                <group
+                    android:scaleX="0.94"
+                    android:scaleY="0.94">
+                    <path
+                        android:name="aster-mark"
+                        android:fillColor="#21191B"
+                        android:pathData="M56 19L94 93H76L56 51L36 93H18Z" />
+                    <path
+                        android:name="aster-core"
+                        android:fillColor="#823943"
+                        android:pathData="M56 65L66 79L56 93L46 79Z" />
+                </group>
+            </group>
+        </group>
     </group>
 </vector>

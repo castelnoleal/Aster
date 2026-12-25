@@ -432,7 +432,7 @@ describe('LocalApiServerCard', () => {
   });
 
   describe('behind Plus', () => {
-    const teaserTitle = 'Local API server is a Plus feature';
+    const teaserTitle = 'Local API server is an Aster Pro feature';
 
     beforeEach(() => {
       setPlusUnlocked(false);
@@ -443,7 +443,7 @@ describe('LocalApiServerCard', () => {
       expect(getByTestId('local-api-server-lock')).toBeTruthy();
       expect(
         getByTestId('local-api-server-switch').props.accessibilityHint,
-      ).toBe('Plus feature. Opens details.');
+      ).toBe('Aster Pro feature. Opens details.');
 
       act(() => setPlusUnlocked(true));
       expect(queryByTestId('local-api-server-lock')).toBeNull();

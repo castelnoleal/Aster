@@ -198,7 +198,7 @@ describe('buildTextOutputs', () => {
     ).toBe(adaptive);
     expect(
       outputs['android/app/src/main/res/values/ic_launcher_background.xml'],
-    ).toContain('<color name="ic_launcher_background">#FFFFFF</color>');
+    ).toContain('<color name="ic_launcher_background">#EFA9AD</color>');
   });
 
   it('writes Contents.json in Xcode single-size form', () => {
@@ -630,12 +630,9 @@ describe('committed sources', () => {
     },
   );
 
-  it('names the pal path that leaves the safe circle', () => {
-    const moved = readSource('foregroundLight').replace(
-      'M85.7529 46.8772',
-      'M115.7529 46.8772',
-    );
-    expect(outsideIds(moved)).toEqual(['band']);
+  it('names the mark path that leaves the safe circle', () => {
+    const moved = readSource('foregroundLight').replace('L94 93', 'L124 93');
+    expect(outsideIds(moved)).toEqual(['aster-mark']);
   });
 
   it('applies group transforms before measuring', () => {
@@ -662,11 +659,15 @@ describe('committed outputs', () => {
     );
   });
 
-  it('cuts the face out of the monochrome layer and clips it at the pocket', () => {
-    const monochrome =
-      textOutputs[`${ANDROID_RES}/drawable/ic_launcher_monochrome.xml`];
-    expect(monochrome).toContain('android:fillType="evenOdd"');
-    expect(monochrome).toContain('<clip-path');
+  it('draws the same two shapes in the colour and monochrome layers', () => {
+    const paths = layer =>
+      [
+        ...textOutputs[
+          `${ANDROID_RES}/drawable/ic_launcher_${layer}.xml`
+        ].matchAll(/pathData="([^"]+)"/g),
+      ].map(match => match[1]);
+    expect(paths('monochrome')).toHaveLength(2);
+    expect(paths('monochrome')).toEqual(paths('foreground'));
   });
 
   it('ships exactly three opaque 1024 iOS icons', () => {
@@ -885,53 +886,29 @@ describe('committed source structure', () => {
       path.join(__dirname, '..', '..', SOURCE_DIR, SOURCE_FILES[key]),
       'utf-8',
     );
-  const FOREGROUND_PAL = [
-    'body',
-    'band',
-    'mouth',
-    'eye-left',
-    'eye-right',
-    'highlight-1',
-    'highlight-2',
-  ];
 
-  it.each([
-    ['foregroundLight', FOREGROUND_PAL, ['rim', 'pocket', 'road']],
-    ['foregroundDark', FOREGROUND_PAL, ['rim', 'pocket', 'road']],
-    ['monochrome', ['silhouette'], ['pocket-edge']],
-  ])(
-    'puts the whole pal of %s in the pal group and only bleed shapes outside',
-    (key, pal, rest) => {
+  it.each(['foregroundLight', 'foregroundDark', 'monochrome'])(
+    'draws the whole %s mark inside the measured group',
+    key => {
       expect(drawnPathIds(parseSvg(readSource(key)).children)).toEqual({
-        pal,
-        rest,
+        pal: ['aster-mark', 'aster-core'],
+        rest: [],
       });
     },
   );
 
-  it('clips the monochrome pal on a wrapper group, never inside it', () => {
-    const {children} = parseSvg(readSource('monochrome'));
-    const wrapper = children.find(node => node.clipId);
-    expect(wrapper.clipId).toBe('pal-clip');
-    expect(wrapper.children.map(node => node.id)).toEqual(['pal']);
-    expect(wrapper.children[0].clipD).toBeUndefined();
+  it('changes only the paint between the three sources', () => {
+    const shape = key => readSource(key).replace(/fill="#[0-9A-F]{6}"/g, '');
+    expect(shape('foregroundDark')).toBe(shape('foregroundLight'));
+    expect(shape('monochrome')).toBe(shape('foregroundLight'));
   });
 
   it('draws the monochrome layer in opaque white only', () => {
     const text = readSource('monochrome');
     expect(text).not.toContain('fill-opacity');
-    const paints = [...text.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map(
-      ([, value]) => value,
-    );
-    expect(new Set(paints)).toEqual(new Set(['#FFFFFF', 'none']));
-    expect(text).toContain('fill-rule="evenodd"');
-  });
-
-  it('gives the dark foreground the light geometry with only the pal recoloured', () => {
-    const light = readSource('foregroundLight');
-    const dark = readSource('foregroundDark');
-    expect(light).toContain('id="body" d="');
-    expect(dark.replace('fill="#A86C34"', 'fill="#F5DBBC"')).toBe(light);
+    expect(
+      new Set([...text.matchAll(/fill="([^"]+)"/g)].map(match => match[1])),
+    ).toEqual(new Set(['#FFFFFF']));
   });
 });
 
@@ -1155,22 +1132,22 @@ describe('committed PNG content', () => {
   const png = relative =>
     decodePng(fs.readFileSync(path.join(repoRoot, relative)));
   const BACKDROP = [1, 1];
-  const PAL_BODY = [49, 33];
-  const RIGHT_EYE = [66, 46.5];
-  const POCKET = [88, 92];
+  const PAL_BODY = [56, 40];
+  const CORE = [56, 77];
+  const POCKET = [30, 86];
 
   it.each([
-    ['AppIcon.png', '#FFFFFF', '#F5DBBC', '#000000'],
-    ['AppIcon-dark.png', '#181715', '#A86C34', '#000000'],
-    ['AppIcon-tinted.png', '#000000', '#FFFFFF', '#000000'],
+    ['AppIcon.png', '#EFA9AD', '#21191B', '#823943'],
+    ['AppIcon-dark.png', '#181516', '#EFA9AD', '#FFF1F1'],
+    ['AppIcon-tinted.png', '#000000', '#FFFFFF', '#FFFFFF'],
   ])(
-    '%s paints backdrop %s, pal %s and eye %s with no transparency chunk',
-    (name, backdrop, pal, eye) => {
+    '%s paints backdrop %s, mark %s and core %s with no transparency chunk',
+    (name, backdrop, pal, core) => {
       const icon = png(`${APPICONSET}/${name}`);
       expect(icon.chunks).toEqual(['IHDR', 'IDAT', 'IEND']);
       expect(icon.at(...BACKDROP)).toEqual({color: backdrop, alpha: 255});
       expect(icon.at(...PAL_BODY)).toEqual({color: pal, alpha: 255});
-      expect(icon.at(...RIGHT_EYE)).toEqual({color: eye, alpha: 255});
+      expect(icon.at(...CORE)).toEqual({color: core, alpha: 255});
     },
   );
 
@@ -1189,7 +1166,7 @@ describe('committed PNG content', () => {
           expect(icon.at(...point)).toEqual(ios.at(...point));
         }
       }
-      expect(square.at(14, 14)).toEqual({color: '#FFFFFF', alpha: 255});
+      expect(square.at(14, 14)).toEqual({color: '#EFA9AD', alpha: 255});
       expect(round.at(14, 14).alpha).toBe(0);
     },
   );

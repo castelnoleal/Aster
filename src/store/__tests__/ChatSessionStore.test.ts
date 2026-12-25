@@ -644,6 +644,7 @@ describe('chatSessionStore', () => {
         defaultCompletionSettings,
         undefined,
         'pal',
+        expect.objectContaining({projectId: undefined}),
       );
       expect(chatSessionRepository.getSessionById).toHaveBeenCalledWith(
         mockNewSession.id,
@@ -708,6 +709,7 @@ describe('chatSessionStore', () => {
         originalSession.completionSettings,
         undefined,
         'pal',
+        expect.objectContaining({projectId: undefined}),
       );
       expect(chatSessionStore.sessions.length).toBe(2);
       expect(chatSessionStore.sessions[1].completionSettings.temperature).toBe(
@@ -846,6 +848,7 @@ describe('chatSessionStore', () => {
         originalSession.completionSettings,
         undefined,
         'pal',
+        expect.objectContaining({projectId: undefined}),
       );
       expect(chatSessionStore.sessions.length).toBe(2);
       expect(chatSessionStore.sessions[1].title).toBe(
@@ -1086,6 +1089,7 @@ describe('chatSessionStore', () => {
         customSettings,
         undefined,
         'pal',
+        expect.objectContaining({projectId: undefined}),
       );
       expect(chatSessionStore.sessions[0].completionSettings).toEqual(
         customSettings,
@@ -1667,6 +1671,7 @@ describe('chatSessionStore', () => {
         defaultCompletionSettings,
         'palX',
         'custom',
+        expect.objectContaining({projectId: undefined}),
       );
       // Override is one-shot — cleared in the same code block as newChatPalId.
       expect(chatSessionStore.newChatThinkingOverride).toBeUndefined();
@@ -1700,6 +1705,7 @@ describe('chatSessionStore', () => {
         defaultCompletionSettings,
         'palX',
         'pal',
+        expect.objectContaining({projectId: undefined}),
       );
     });
 
