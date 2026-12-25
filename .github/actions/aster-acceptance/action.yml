@@ -15,10 +15,15 @@ runs:
       shell: bash
       run: |
         # 0.2.0 (code 3), commit 14994db: the last native build that passed its launch check.
-        gh run download 51827795748 -R castelnoleal/Aster -n Aster-R8-Android-TEST-ONLY -D old
-        find old -name '*.apk' -exec mv {} old.apk \;
+        # GitHub deletes that file on 8 January 2027. After that the upgrade check
+        # is reported as skipped until a newer accepted test APK is named here.
+        if gh run download 51827795748 -R castelnoleal/Aster -n Aster-R8-Android-TEST-ONLY -D old; then
+          find old -name '*.apk' -exec mv {} old.apk \;
+        else
+          echo "::warning::No previous build is available, so the in-place upgrade was NOT checked."
+        fi
         curl -fsSL -o SmolLM2-135M-Instruct-Q4_K_M.gguf https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
-        ls -l old.apk ./*.gguf
+        ls -l ./*.apk ./*.gguf || true
     - name: Enable KVM
       shell: bash
       run: |

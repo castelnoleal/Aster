@@ -137,6 +137,10 @@ def edit_settings(change):
     push_db(remote, local)
 
 
+class Skipped(Exception):
+    pass
+
+
 def phase(name):
     def wrap(function):
         def run(*args):
@@ -144,6 +148,8 @@ def phase(name):
             adb('logcat', '-c', check=False)
             try:
                 RESULTS[name] = {'result': 'PASS', 'detail': function(*args)}
+            except Skipped as reason:
+                RESULTS[name] = {'result': 'SKIPPED', 'detail': f'{reason}'}
             except Exception as error:  # evidence first: record and continue
                 RESULTS[name] = {'result': 'FAIL', 'detail': f'{error}'}
                 traceback.print_exc()
@@ -171,6 +177,12 @@ def seed_ui(value):
 
 @phase('Upgrade keeps chats and settings')
 def upgrade(args):
+    if not pathlib.Path(args.old).exists():
+        install_new(args)
+        launch(25)
+        shell(f'am force-stop {PKG}')
+        edit_settings({'UIStore': seed_ui})
+        raise Skipped('no previous build was available')
     adb('install', '-r', args.old)
     before = shell(f'dumpsys package {PKG} | grep -m1 versionCode').strip()
     launch(25)
@@ -378,7 +390,7 @@ def main():
         step(args)
     for leftover in OUT.glob('*.sqlite*'):
         leftover.unlink()
-    failed = [k for k, v in RESULTS.items() if isinstance(v, dict) and v['result'] != 'PASS']
+    failed = [k for k, v in RESULTS.items() if isinstance(v, dict) and v['result'] == 'FAIL']
     print(json.dumps(RESULTS, indent=2))
     return 1 if failed else 0
 
