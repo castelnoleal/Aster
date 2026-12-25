@@ -4,7 +4,12 @@ name: Aster release check
 on:
   push:
     branches: ['release/android-play']
-    paths-ignore: ['release/**', 'docs/**', '**.md']
+    paths-ignore:
+      - 'release/**'
+      - 'docs/**'
+      - '**.md'
+      - 'scripts/release/acceptance.py'
+      - '.github/workflows/aster-acceptance-rerun.yml'
 concurrency:
   group: aster-release-check
   cancel-in-progress: true
@@ -25,21 +30,12 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Save reports and screenshots
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p /tmp/evidence /tmp/build
-          gh run download "$GITHUB_RUN_ID" -n aster-android16-evidence -D /tmp/evidence || true
-          gh run download "$GITHUB_RUN_ID" -n aster-build-files -D /tmp/build || true
-          for file in build-info.json bundle-scan.json native-payload.txt merged-manifest.xml download-size.csv; do
-            [[ -f "/tmp/build/$file" ]] && cp "/tmp/build/$file" /tmp/evidence/
-          done
-          (cd /tmp/build && sha256sum unsigned.aab ./*-TEST-ONLY.apk) > /tmp/evidence/sha256.txt || true
-          git switch --orphan evidence/android-play
-          cp -r /tmp/evidence/. .
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Evidence for ${GITHUB_SHA} (run ${GITHUB_RUN_ID})"
-          git push --force origin evidence/android-play
+          gh run download "$GITHUB_RUN_ID" -n aster-android16-evidence -D evidence || true
+          gh run download "$GITHUB_RUN_ID" -n aster-build-files -D out || true
+          bash scripts/release/save_evidence.sh

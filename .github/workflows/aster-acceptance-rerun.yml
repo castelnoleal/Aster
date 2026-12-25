@@ -1,0 +1,37 @@
+name: Aster acceptance re-run
+# Repeats only the device checks, on the newest finished build, when the test
+# script changes. The app under test is not rebuilt.
+on:
+  push:
+    branches: ['release/android-play']
+    paths: ['scripts/release/acceptance.py', '.github/workflows/aster-acceptance-rerun.yml', '.github/actions/aster-acceptance/**']
+concurrency:
+  group: aster-acceptance
+  cancel-in-progress: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch the newest build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r run < <(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aster-build-files&per_page=20" \
+            --jq '[.artifacts[] | select(.expired | not) | select(.size_in_bytes > 100000000)][0].workflow_run.id')
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n aster-build-files -D out
+          cat out/build-info.json
+      - uses: ./.github/actions/aster-acceptance
+        with:
+          github-token: ${{ github.token }}
+      - name: Save evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/release/save_evidence.sh

@@ -183,32 +183,9 @@ jobs:
         with:
           name: aster-build-files
           path: out
-      - name: Fetch the previous build and a small test model
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # 0.2.0 (code 3), commit 14994db: the last native build that passed its launch check.
-          gh run download 51827795748 -R castelnoleal/Aster -n Aster-R8-Android-TEST-ONLY -D old
-          find old -name '*.apk' -exec mv {} old.apk \;
-          curl -fsSL -o SmolLM2-135M-Instruct-Q4_K_M.gguf https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
-          ls -l old.apk ./*.gguf
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Acceptance on Android 16
-        uses: reactivecircus/android-emulator-runner@v2
+      - uses: ./.github/actions/aster-acceptance
         with:
-          api-level: 36
-          arch: x86_64
-          target: google_apis
-          profile: pixel_7
-          cores: 4
-          ram-size: 6144M
-          disk-size: 8G
-          disable-animations: true
-          script: python3 scripts/release/acceptance.py --apks out/test.apks --bundletool out/bundletool.jar --old old.apk --model SmolLM2-135M-Instruct-Q4_K_M.gguf --out evidence
+          github-token: ${{ github.token }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
