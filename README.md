@@ -4,11 +4,11 @@
 
 An independently maintained, local-first mobile AI project by Castel Noleal, derived from [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai).
 
-**Migration status:** Full selected source tree and commit ancestry imported successfully. Native builds, service isolation, and release readiness are not yet verified.
+**Release status:** Android 0.3.0 is on `release/android-play` for testing. It is not a public release until the Play testing track and physical-device checks in [release/README.md](release/README.md) pass.
 
 ## Current foundation
 
-- Offline GGUF inference, configurable assistants and chat history.
+- Offline GGUF inference, animated familiars with three thinking-depth forms, chat history and local project folders.
 - On-device speech recognition and synthesis on supported hardware.
 - Model downloads and local or remote inference endpoints.
 - Hardware acceleration, benchmarking and built-in tools.
@@ -31,6 +31,6 @@ MIT. Original PocketPal AI copyright (c) 2024 Asghar Ghorbani. See [LICENSE](LIC
 
 Edit `src/config/brand.json` for the display name, premium tier, publisher and UI colors. Edit the light, dark and monochrome vector masters in `scripts/app-icon/` for the Aster mark. Run `yarn icons:generate` before a native build and commit generated native resources. English product copy lives in `src/locales/en.json`; translated copy uses the shared brand mapping.
 
-To build from instApped, open its factory's Owner tools and select **Build Aster Android**. Run the workflow with a GitHub account that can build instApped projects. The verified preview appears in the completed run after its Android 16 cold-launch check. The instApped workflow pins the native Aster source revision so maintainers can reproduce a build and select a reviewed revision for the next release.
+To build from instApped, open its Owner tools and select **Build Aster release**, then enter an exact Aster commit. The build inspects one bundle, tests it on Android 16, and signs it only with the approved upload key. There is no debug-key fallback. See [release/README.md](release/README.md).
 
 Existing chat databases, credential keys, package identifiers, model identifiers and external provider contracts are compatibility-sensitive. Preserve them across brand edits. Historic documentation/screenshots and third-party attribution are retained in source.

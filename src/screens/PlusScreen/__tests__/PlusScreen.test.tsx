@@ -526,7 +526,7 @@ describe('PlusScreen', () => {
       );
       expect(
         getByText(
-          "Plus features don't run on this phone yet. You can still support PocketPal.",
+          "Aster Pro features don't run on this phone yet. You can still support Aster AI.",
         ),
       ).toBeTruthy();
     });

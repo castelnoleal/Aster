@@ -87,7 +87,7 @@ describe('AboutScreen', () => {
     expect(Linking.openURL).toHaveBeenCalledWith(
       'https://github.com/castelnoleal/Aster/blob/main/docs/privacy-policy.md',
     );
-    expect(Linking.openURL).toHaveBeenCalledWith('https://pocketpal.dev/terms');
+    expect(Linking.openURL).toHaveBeenCalledWith('https://github.com/castelnoleal/Aster/blob/main/docs/terms.md');
     expect(notices.props.testID).toBe('about-open-source-notices');
   });
 

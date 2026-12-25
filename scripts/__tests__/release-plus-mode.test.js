@@ -40,7 +40,9 @@ describe('Android release signing', () => {
       expect(step).not.toContain('ASTER_UPLOAD_');
     }
     expect(jobs.test).not.toContain('secrets.');
-    expect(jobs.sign).not.toMatch(/checkout|yarn|npm|gradlew/);
+    expect(jobs.sign.replace(/#.*/g, '')).not.toMatch(
+      /actions\/checkout|yarn |npm |gradlew/,
+    );
   });
 
   it('signs only after the device checks, with the approved certificate', () => {

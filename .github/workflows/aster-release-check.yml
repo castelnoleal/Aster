@@ -1,0 +1,45 @@
+name: Aster release check
+# Builds and tests every release-branch commit without the upload key, then
+# keeps the reports and screenshots on the evidence/android-play branch.
+on:
+  push:
+    branches: ['release/android-play']
+    paths-ignore: ['release/**', 'docs/**', '**.md']
+concurrency:
+  group: aster-release-check
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    uses: ./.github/workflows/aster-android-release.yml
+    with:
+      source_revision: ${{ github.sha }}
+  evidence:
+    needs: release
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save reports and screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/evidence /tmp/build
+          gh run download "$GITHUB_RUN_ID" -n aster-android16-evidence -D /tmp/evidence || true
+          gh run download "$GITHUB_RUN_ID" -n aster-build-files -D /tmp/build || true
+          for file in build-info.json bundle-scan.json native-payload.txt merged-manifest.xml download-size.csv; do
+            [[ -f "/tmp/build/$file" ]] && cp "/tmp/build/$file" /tmp/evidence/
+          done
+          (cd /tmp/build && sha256sum unsigned.aab ./*-TEST-ONLY.apk) > /tmp/evidence/sha256.txt || true
+          git switch --orphan evidence/android-play
+          cp -r /tmp/evidence/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Evidence for ${GITHUB_SHA} (run ${GITHUB_RUN_ID})"
+          git push --force origin evidence/android-play

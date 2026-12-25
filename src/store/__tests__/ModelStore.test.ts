@@ -37,6 +37,7 @@ import {
   mockHFModel1,
 } from '../../../jest/fixtures/models';
 import * as RNFS from '@dr.pogodin/react-native-fs';
+import {FEATURE_LEVEL} from '../../config/featureLevel';
 import DeviceInfo from 'react-native-device-info';
 
 import {modelStore, uiStore, serverStore} from '..';
@@ -1428,35 +1429,36 @@ describe('ModelStore', () => {
       expect(modelStore.rulesVersion).toBeTruthy();
     });
 
-    describe('with the running app version from DeviceInfo', () => {
+    // Aster's own version restarted at 0.x. Gating on it hid every model that
+    // needs a PocketPal 1.x engine, although Aster ships that engine.
+    describe("with Aster's own low version number", () => {
       const getVersion = DeviceInfo.getVersion as jest.Mock;
       let defaultGetVersion: (() => string) | undefined;
       beforeEach(() => {
         defaultGetVersion = getVersion.getMockImplementation();
-        getVersion.mockReturnValue('4.5.6');
+        getVersion.mockReturnValue('0.3.0');
       });
       afterEach(() => {
         getVersion.mockImplementation(defaultGetVersion);
       });
 
-      it('parses the bundled floor with it', async () => {
+      it('gates bundled and hosted rules on the feature level', async () => {
         const parseSpy = jest.spyOn(parseModule, 'parseDeviceRules');
         try {
           await (modelStore as any).resolvePresets();
-          expect(parseSpy).toHaveBeenCalledTimes(1);
-          expect(parseSpy).toHaveBeenCalledWith(expect.anything(), '4.5.6');
+          expect(parseSpy).toHaveBeenCalledWith(
+            expect.anything(),
+            FEATURE_LEVEL,
+          );
         } finally {
           parseSpy.mockRestore();
         }
-      });
-
-      it('fetches the online rules with it', async () => {
         await (modelStore as any).upgradeToFetchedRules();
-        expect(fetchRules).toHaveBeenCalledWith('4.5.6');
+        expect(fetchRules).toHaveBeenCalledWith(FEATURE_LEVEL);
       });
 
-      it('drops only the gated floor presets when the app version is unknown', async () => {
-        const gatedIds = new Set(
+      it('still offers models that need a newer engine', async () => {
+        const gated = new Set(
           Object.values(
             androidBundledRules.tiers as Record<
               string,
@@ -1465,30 +1467,17 @@ describe('ModelStore', () => {
                   hf_repo: string;
                   hf_filename: string;
                   min_app_version?: string;
-                  mmproj?: {hf_repo: string; hf_filename: string};
                 }>;
               }
             >,
           ).flatMap(tier =>
             tier.candidates
               .filter(c => c.min_app_version !== undefined)
-              .flatMap(c => [
-                `${c.hf_repo}/${c.hf_filename}`,
-                ...(c.mmproj
-                  ? [`${c.mmproj.hf_repo}/${c.mmproj.hf_filename}`]
-                  : []),
-              ]),
+              .map(c => `${c.hf_repo}/${c.hf_filename}`),
           ),
         );
-        const known: Model[] = await (modelStore as any).resolvePresets();
-        getVersion.mockReturnValue('unknown');
-        const unknown: Model[] = await (modelStore as any).resolvePresets();
-        const knownIds = known.map(m => m.id);
-        expect(knownIds.some(id => gatedIds.has(id))).toBe(true);
-        expect(unknown.length).toBeGreaterThan(0);
-        expect(unknown.map(m => m.id)).toEqual(
-          knownIds.filter(id => !gatedIds.has(id)),
-        );
+        const offered: Model[] = await (modelStore as any).resolvePresets();
+        expect(offered.some(model => gated.has(model.id))).toBe(true);
       });
     });
 

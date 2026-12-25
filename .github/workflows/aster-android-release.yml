@@ -1,7 +1,7 @@
 name: Aster Android release build
 # Builds one unsigned release bundle, inspects it, tests APKs generated from that
-# same bundle, and only then signs it. Called by instApped's "Build Aster release",
-# or run here on a release branch (which never signs).
+# same bundle, and only then signs it. Called by instApped's "Build Aster release"
+# and, without signing, by aster-release-check.yml.
 on:
   workflow_call:
     inputs:
@@ -21,9 +21,6 @@ on:
       ASTER_UPLOAD_KEY_PASSWORD: {required: false}
       ASTER_UPLOAD_CERT_SHA256: {required: false}
       ASTER_PRIVATE_FILES_PASSPHRASE: {required: false}
-  push:
-    branches: ['release/android-play']
-    paths-ignore: ['release/**', 'docs/**', '**.md']
 permissions:
   contents: read
   actions: read
