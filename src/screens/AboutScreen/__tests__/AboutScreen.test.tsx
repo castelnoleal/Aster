@@ -65,6 +65,7 @@ describe('AboutScreen', () => {
     fireEvent.press(getByTestId('about-open-source-notices'));
 
     expect(getByTestId('about-open-source-notices-sheet')).toBeTruthy();
+    expect(getByText(/Copyright \(c\) 2024 Asghar Ghorbani/)).toBeTruthy();
     expect(getByText(l10n.en.about.phononNoticesCredit)).toBeTruthy();
     expect(getByText(/^## Licenses used/)).toBeTruthy();
     expect(Linking.openURL).not.toHaveBeenCalled();
@@ -87,7 +88,9 @@ describe('AboutScreen', () => {
     expect(Linking.openURL).toHaveBeenCalledWith(
       'https://github.com/castelnoleal/Aster/blob/main/docs/privacy-policy.md',
     );
-    expect(Linking.openURL).toHaveBeenCalledWith('https://github.com/castelnoleal/Aster/blob/main/docs/terms.md');
+    expect(Linking.openURL).toHaveBeenCalledWith(
+      'https://github.com/castelnoleal/Aster/blob/main/docs/terms.md',
+    );
     expect(notices.props.testID).toBe('about-open-source-notices');
   });
 

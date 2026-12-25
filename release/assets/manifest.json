@@ -1,0 +1,398 @@
+[
+ {
+  "file": "play/icon-512.png",
+  "width": 512,
+  "height": 512,
+  "format": "PNG",
+  "mode": "RGBA",
+  "bytes": 12864,
+  "use": "Play Store icon. Upload square; Play rounds it."
+ },
+ {
+  "file": "play/feature-graphic-1024x500.png",
+  "width": 1024,
+  "height": 500,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 466998,
+  "use": "Play feature graphic"
+ },
+ {
+  "file": "launcher/foreground-light-432.png",
+  "width": 432,
+  "height": 432,
+  "format": "PNG",
+  "mode": "RGBA",
+  "bytes": 7653,
+  "use": "Adaptive foreground, 108dp at xxxhdpi"
+ },
+ {
+  "file": "launcher/foreground-dark-432.png",
+  "width": 432,
+  "height": 432,
+  "format": "PNG",
+  "mode": "RGBA",
+  "bytes": 7540,
+  "use": "Dark foreground, 108dp at xxxhdpi"
+ },
+ {
+  "file": "launcher/monochrome-432.png",
+  "width": 432,
+  "height": 432,
+  "format": "PNG",
+  "mode": "RGBA",
+  "bytes": 6386,
+  "use": "Themed-icon layer, 108dp at xxxhdpi"
+ },
+ {
+  "file": "launcher/background-432.png",
+  "width": 432,
+  "height": 432,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 1401,
+  "use": "Adaptive background, 108dp at xxxhdpi"
+ },
+ {
+  "file": "splash/splash-light-1440x3200.png",
+  "width": 1440,
+  "height": 3200,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 47567,
+  "use": "Splash art, light"
+ },
+ {
+  "file": "splash/splash-dark-1440x3200.png",
+  "width": 1440,
+  "height": 3200,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 49974,
+  "use": "Splash art, dark"
+ },
+ {
+  "file": "familiars/vesper-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 140805,
+  "use": "Vesper, light form portrait"
+ },
+ {
+  "file": "familiars/vesper-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 115278,
+  "use": "Vesper, light form animation loop"
+ },
+ {
+  "file": "familiars/vesper-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 157960,
+  "use": "Vesper, moderate form portrait"
+ },
+ {
+  "file": "familiars/vesper-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 106860,
+  "use": "Vesper, moderate form animation loop"
+ },
+ {
+  "file": "familiars/vesper-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 176063,
+  "use": "Vesper, full form portrait"
+ },
+ {
+  "file": "familiars/vesper-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 148452,
+  "use": "Vesper, full form animation loop"
+ },
+ {
+  "file": "familiars/cinder-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 187364,
+  "use": "Cinder, light form portrait"
+ },
+ {
+  "file": "familiars/cinder-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 148792,
+  "use": "Cinder, light form animation loop"
+ },
+ {
+  "file": "familiars/cinder-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 163575,
+  "use": "Cinder, moderate form portrait"
+ },
+ {
+  "file": "familiars/cinder-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 114156,
+  "use": "Cinder, moderate form animation loop"
+ },
+ {
+  "file": "familiars/cinder-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 146610,
+  "use": "Cinder, full form portrait"
+ },
+ {
+  "file": "familiars/cinder-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 117552,
+  "use": "Cinder, full form animation loop"
+ },
+ {
+  "file": "familiars/orison-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 226382,
+  "use": "Orison, light form portrait"
+ },
+ {
+  "file": "familiars/orison-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 210782,
+  "use": "Orison, light form animation loop"
+ },
+ {
+  "file": "familiars/orison-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 185288,
+  "use": "Orison, moderate form portrait"
+ },
+ {
+  "file": "familiars/orison-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 171210,
+  "use": "Orison, moderate form animation loop"
+ },
+ {
+  "file": "familiars/orison-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 200877,
+  "use": "Orison, full form portrait"
+ },
+ {
+  "file": "familiars/orison-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 179412,
+  "use": "Orison, full form animation loop"
+ },
+ {
+  "file": "familiars/mirren-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 196435,
+  "use": "Mirren, light form portrait"
+ },
+ {
+  "file": "familiars/mirren-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 145636,
+  "use": "Mirren, light form animation loop"
+ },
+ {
+  "file": "familiars/mirren-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 205759,
+  "use": "Mirren, moderate form portrait"
+ },
+ {
+  "file": "familiars/mirren-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 150846,
+  "use": "Mirren, moderate form animation loop"
+ },
+ {
+  "file": "familiars/mirren-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 192149,
+  "use": "Mirren, full form portrait"
+ },
+ {
+  "file": "familiars/mirren-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 162746,
+  "use": "Mirren, full form animation loop"
+ },
+ {
+  "file": "familiars/lyra-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 148899,
+  "use": "Lyra, light form portrait"
+ },
+ {
+  "file": "familiars/lyra-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 131472,
+  "use": "Lyra, light form animation loop"
+ },
+ {
+  "file": "familiars/lyra-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 204135,
+  "use": "Lyra, moderate form portrait"
+ },
+ {
+  "file": "familiars/lyra-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 191282,
+  "use": "Lyra, moderate form animation loop"
+ },
+ {
+  "file": "familiars/lyra-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 227272,
+  "use": "Lyra, full form portrait"
+ },
+ {
+  "file": "familiars/lyra-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 201666,
+  "use": "Lyra, full form animation loop"
+ },
+ {
+  "file": "familiars/argus-light.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 171257,
+  "use": "Argus, light form portrait"
+ },
+ {
+  "file": "familiars/argus-light-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 168182,
+  "use": "Argus, light form animation loop"
+ },
+ {
+  "file": "familiars/argus-moderate.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 231545,
+  "use": "Argus, moderate form portrait"
+ },
+ {
+  "file": "familiars/argus-moderate-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 190204,
+  "use": "Argus, moderate form animation loop"
+ },
+ {
+  "file": "familiars/argus-full.png",
+  "width": 350,
+  "height": 350,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 189077,
+  "use": "Argus, full form portrait"
+ },
+ {
+  "file": "familiars/argus-full-loop.webp",
+  "width": 300,
+  "height": 300,
+  "format": "WEBP",
+  "mode": "RGBA",
+  "bytes": 172594,
+  "use": "Argus, full form animation loop"
+ }
+]

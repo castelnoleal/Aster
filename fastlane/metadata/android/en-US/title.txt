@@ -1,1 +1,1 @@
-PocketPal AI
+Aster: On-Device AI Chat

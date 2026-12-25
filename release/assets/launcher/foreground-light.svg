@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -28 168 168">
+  <g id="pal">
+    <g transform="translate(3.36 3.36)">
+      <g transform="scale(0.94)">
+        <path id="aster-mark" d="M56 19L94 93H76L56 51L36 93H18Z" fill="#21191B"/>
+        <path id="aster-core" d="M56 65L66 79L56 93L46 79Z" fill="#823943"/>
+      </g>
+    </g>
+  </g>
+</svg>

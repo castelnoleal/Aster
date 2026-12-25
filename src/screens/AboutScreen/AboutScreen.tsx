@@ -17,6 +17,7 @@ import {BuildInfo} from 'llama.rn';
 
 import {submitFeedback} from '../../api/feedback';
 import phononNotices from '../../assets/licenses/phononThirdPartyNotices.json';
+import upstreamNotices from '../../assets/licenses/upstreamNotices.json';
 import {REPO_URL} from '../../config/urls';
 
 import {CopyIcon, GithubIcon, ChevronRightIcon} from '../../assets/icons';
@@ -346,6 +347,11 @@ export const AboutScreen: React.FC = () => {
         <Sheet.ScrollView
           contentContainerStyle={styles.noticesContent}
           testID="about-open-source-notices-sheet">
+          {upstreamNotices.map(notice => (
+            <Text key={notice} selectable style={styles.noticesText}>
+              {notice}
+            </Text>
+          ))}
           <Text style={styles.noticesCredit}>
             {l10n.about.phononNoticesCredit}
           </Text>

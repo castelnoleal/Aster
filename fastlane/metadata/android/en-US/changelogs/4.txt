@@ -1,0 +1,6 @@
+• New pale-red and black look
+• Animated familiars with Light, Moderate and Full forms
+• Project folders with pinned notes and chat search
+• Aster asks before handing a chat to another familiar
+• Report content, feedback and model error reports work again
+• Newer recommended models are back in the model list

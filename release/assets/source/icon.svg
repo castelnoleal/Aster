@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="512" height="512">
+  <rect id="background" width="112" height="112" fill="#EFA9AD"/>
+  <path id="aster-mark" d="M56 19L94 93H76L56 51L36 93H18Z" fill="#21191B"/>
+  <path id="aster-core" d="M56 65L66 79L56 93L46 79Z" fill="#823943"/>
+</svg>

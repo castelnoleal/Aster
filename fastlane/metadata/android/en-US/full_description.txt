@@ -1,41 +1,38 @@
-Your AI. No one else's.
+Aster is an AI chat app for models that run on your own phone. Download a model once, and you can keep chatting without an internet connection.
 
-PocketPal runs large language models directly on your phone. No servers. No internet. No data leaves your device. Ever.
+MEET THE FAMILIARS
+Six animated companions, each with a specialty:
+• Vesper, everyday guidance
+• Cinder, code and debugging
+• Orison, learning and research
+• Mirren, roleplay and scenes
+• Lyra, creative writing
+• Argus, describing what your camera sees
+Each has a Light, Moderate and Full form that sets how deeply it answers. You can edit them or create your own.
 
-This is AI you own — not AI you rent.
+ORGANIZE YOUR CHATS
+• Put chats in project folders and choose a lead familiar
+• Pin project notes that go with each request
+• Search chat titles and messages
+• When a question suits another familiar, Aster asks before handing the chat over
 
-WHAT YOUR PHONE NEEDS
+CHOOSE YOUR MODEL
+• Browse and download GGUF models from Hugging Face, or import a file
+• Adjust temperature, context length and other settings
+• Measure speed on your phone with the built-in benchmark
+• Connect your own compatible server if you want to
 
-Modern phones are powerful enough to run real AI. PocketPal uses that power.
+ALSO INCLUDED
+• Dictation and read-aloud, with voices you can download
+• Picture questions with models that support vision
+• Chat export, and light and dark themes
 
-You'll need 6GB+ RAM for smaller models, 8GB+ for the good stuff. Flagship and recent mid-range phones from the last 2-3 years run models well. Older or budget devices won't cut it — this is real inference, not a cloud wrapper.
+PRIVACY
+You don't need an account. With a downloaded model, your chats are processed and stored on your phone. Downloading models, web search, remote servers and reports you choose to send use the internet.
 
-Not sure? Download a small model and benchmark it. The app will show you exactly what your device can handle.
+WHAT YOU NEED
+A 64-bit phone with free storage. Models range from a few hundred megabytes to several gigabytes. Speed and quality depend on your phone and the model you pick.
 
-WHAT YOU GET
+AI replies can be wrong. Check important information. To flag a reply, open its menu and choose Report content.
 
-- Hundreds of open-source models from HuggingFace, downloaded directly to your device
-- Complete offline operation — airplane mode, no signal, underground, anywhere
-- Zero data transmission. Zero telemetry. Verify it yourself: we're open source
-- Full control over model parameters — temperature, context length, system prompts
-- Built-in benchmarking to test model performance on your hardware
-- Metal acceleration on iOS, NNAPI on Android
-- Pals — AI personas from Palshub.ai that give models personality and purpose
-
-WHAT THIS IS NOT
-
-This is not ChatGPT. Cloud AI has trillion-parameter models running on server farms. Your phone runs smaller models locally. The trade-off is real — and it's one we're proud of.
-
-You get something no cloud service can offer: conversations that exist only on your device, AI that works without internet, and complete freedom to run any model you choose. No content policies imposed by us. No behavioral guardrails we decided for you. Your rules.
-
-WHO THIS IS FOR
-
-People who stopped trusting the cloud with their conversations. People who want AI that works on a plane, in a tunnel, off the grid. People who care about what runs on their own hardware.
-
-If you're looking for the "best" AI at any cost and don't care about privacy — use ChatGPT. It's great at what it does.
-
-If you want AI that's yours, PocketPal is how you get it.
-
-OPEN SOURCE
-
-Every line of code is public on GitHub. Our privacy claims aren't marketing — they're verifiable. If you don't trust us, read the source. That's the point.
+Aster is open source and derived from PocketPal AI under the MIT license.
