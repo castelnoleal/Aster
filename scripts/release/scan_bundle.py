@@ -99,7 +99,7 @@ def main():
         if lib:
             aligned = load_alignments(blob)
             libraries.setdefault(lib[1], {})[lib[2]] = min(aligned) if aligned else 0
-            for match in re.finditer(rb'(?:^|[\x00L])((?:[a-z][\w]*/){2,}[A-Z][\w$]*)[;\x00]', blob):
+            for match in re.finditer(rb'(?<![\w/$])(?:L)?((?:[a-z]\w*/){2,}[A-Z][\w$]*)(?=[;\x00])', blob):
                 native_names.setdefault(match.group(1).decode().replace('/', '.'), lib[2])
     if set(libraries) != {'arm64-v8a', 'x86_64'}:
         problems.append(f'unexpected ABIs: {sorted(libraries)}')
