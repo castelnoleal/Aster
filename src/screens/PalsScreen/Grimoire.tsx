@@ -68,7 +68,7 @@ export const Grimoire = observer(() => {
           if (familiar) setDraft(preparePalForEditing(familiar));
         }}/>}
       ListEmptyComponent={<Text>{copy.empty}</Text>}
-      ListFooterComponent={ENABLE_PALSHUB_INTEGRATION === 'true' ? <Button onPress={() => setCatalog(true)}>{copy.catalog}</Button> : null}
+      ListFooterComponent={ENABLE_PALSHUB_INTEGRATION === 'true' ? <Button onPress={() => setCatalog(true)}>{copy.catalog}</Button> : undefined}
     />
     {draft && <PalSheet pal={draft} isVisible onClose={() => setDraft(null)}/>}
   </View>;
