@@ -1,5 +1,6 @@
 import React from 'react';
 import {act, fireEvent} from '@testing-library/react-native';
+import {Keyboard} from 'react-native';
 
 import {render} from '../../../../jest/test-utils';
 import {
@@ -42,6 +43,16 @@ describe('familiar handoff', () => {
     expect(settled).toBe(false);
     expect(chatSessionStore.setActivePal).not.toHaveBeenCalled();
     expect(screen.getByText('Bring in Cinder?')).toBeTruthy();
+  });
+
+  it('closes the keyboard, which would cover the answers', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss');
+    start(vesper);
+    await act(async () => {
+      send(CODE);
+    });
+    expect(dismiss).toHaveBeenCalledTimes(1);
+    dismiss.mockRestore();
   });
 
   it('hands over the chat and the project lead on accept', async () => {

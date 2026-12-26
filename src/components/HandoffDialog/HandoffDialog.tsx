@@ -1,5 +1,5 @@
 import React, {useCallback, useContext, useRef, useState} from 'react';
-import {StyleSheet, View} from 'react-native';
+import {Keyboard, StyleSheet, View} from 'react-native';
 import {observer} from 'mobx-react';
 import {Text} from 'react-native-paper';
 
@@ -50,6 +50,8 @@ export const useHandoff = (activePal?: Pal) => {
       if (!to) {
         return true;
       }
+      // The keyboard is still open from typing and would cover the answers.
+      Keyboard.dismiss();
       const project = projectStore.active;
       const choice = await new Promise<Answer>(resolve => {
         settle.current = resolve;

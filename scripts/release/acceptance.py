@@ -391,6 +391,27 @@ def voice(_args):
             'not_covered': 'recording and hearing speech need a physical device'}
 
 
+@phase('Handoff question')
+def handoff(_args):
+    if find(test_id='chat-input') is None:
+        launch(20)
+    tap(wait(test_id='chat-input'))
+    shell("input text 'Debug%sthis%spython%scode'")
+    time.sleep(2)
+    tap(wait(test_id='send-button'))
+    accept = wait(test_id='handoff-accept', seconds=30)
+    time.sleep(2)
+    shot('handoff-question')
+    keyboard = 'mInputShown=true' in shell('dumpsys input_method', check=False)
+    assert not keyboard, 'the keyboard covers the answers'
+    tap(accept)
+    name = wait(test_id='active-pal-name', seconds=30)
+    label = f"{name.get('text')} {name.get('content-desc')} {screen_text()}"
+    assert find(test_id='handoff-dialog') is None and 'Cinder' in label, 'Cinder did not take over: ' + label[:400]
+    assert_no_crash()
+    return {'keyboard_open': keyboard, 'now_leading': 'Cinder'}
+
+
 @phase('Screens open without errors')
 def screens(_args):
     shell('cmd connectivity airplane-mode disable')
@@ -496,7 +517,7 @@ def main():
     adb('wait-for-device')
     shell('settings put system font_scale 1.0', check=False)
     RESULTS['device'] = shell('getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.model').split()
-    for step in (upgrade, offline, voice, screens, store, clean):
+    for step in (upgrade, offline, voice, handoff, screens, store, clean):
         step(args)
     for leftover in OUT.glob('*.sqlite*'):
         leftover.unlink()

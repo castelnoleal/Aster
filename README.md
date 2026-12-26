@@ -4,7 +4,7 @@
 
 An independently maintained, local-first mobile AI project by Castel Noleal, derived from [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai).
 
-**Release status:** Android 0.3.0 is on `release/android-play` for testing. It is not a public release until the Play testing track and physical-device checks in [release/README.md](release/README.md) pass.
+**Release status:** Android 0.3.1 is on `release/android-play` for testing. It is not a public release until the Play testing track and physical-device checks in [release/README.md](release/README.md) pass.
 
 ## Current foundation
 

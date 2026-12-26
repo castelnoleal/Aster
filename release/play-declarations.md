@@ -1,4 +1,4 @@
-# Play Console declarations for 0.3.0
+# Play Console declarations for 0.3.1
 
 Drafts based on the code and the tested build. You are the one declaring them, so read each before submitting. If you later turn on accounts, a hosted backend, ads or analytics, these answers change.
 
