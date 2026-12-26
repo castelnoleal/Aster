@@ -17,7 +17,7 @@ import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {observer} from 'mobx-react';
 import {IconButton, Text} from 'react-native-paper';
 
-import {familiarKeyFor} from '../../utils/familiars';
+import {palTint} from '../../utils/familiars';
 import {hasVideoCapability} from '../../utils/pal-capabilities';
 
 import {
@@ -418,7 +418,8 @@ export const ChatInput = observer(
       outputRange: ['0deg', '180deg'],
     });
 
-    const onSurfaceColor = currentActivePal?.color?.[0] || theme.colors.text;
+    const tint = palTint(currentActivePal);
+    const onSurfaceColor = tint?.[0] || theme.colors.text;
     const onSurfaceColorVariant = onSurfaceColor + '55'; // for disabled state or placeholder text
     // // Plus button state
     const isPlusButtonEnabled = !isStreaming && isVisionEnabled;
@@ -593,11 +594,7 @@ export const ChatInput = observer(
                     style={[
                       styles.palBtn,
                       {
-                        backgroundColor:
-                          familiarKeyFor(currentActivePal) ||
-                          !currentActivePal?.color
-                            ? theme.colors.accent.rose
-                            : currentActivePal.color[0],
+                        backgroundColor: tint?.[0] ?? theme.colors.accent.rose,
                       },
                     ]}
                     onPress={onPalBtnPress}
@@ -609,10 +606,9 @@ export const ChatInput = observer(
                       }}>
                       <ChevronUpIcon
                         stroke={
-                          familiarKeyFor(currentActivePal) ||
-                          !currentActivePal?.color
-                            ? theme.colors.accent.onRose
-                            : inputBackgroundColor
+                          tint
+                            ? inputBackgroundColor
+                            : theme.colors.accent.onRose
                         }
                       />
                     </Animated.View>
@@ -629,16 +625,7 @@ export const ChatInput = observer(
                           color: onSurfaceColor,
                         },
                       ]}>
-                      Pal:{' '}
-                      <Text
-                        style={[
-                          styles.palNameValueCompact,
-                          {
-                            color: onSurfaceColor,
-                          },
-                        ]}>
-                        {currentActivePal?.name}
-                      </Text>
+                      {currentActivePal.name}
                     </Text>
                   )}
                 </View>

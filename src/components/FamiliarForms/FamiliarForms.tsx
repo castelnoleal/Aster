@@ -99,6 +99,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: 16,
+    paddingTop: 10,
     paddingBottom: 6,
   },
   controls: {alignItems: 'center', gap: 6},

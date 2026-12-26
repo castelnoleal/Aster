@@ -160,12 +160,7 @@ export const createStyles = ({
     // New compact pal name styles for control bar
     palNameCompact: {
       flexShrink: 1,
-      fontSize: 10,
-      ...fontStyles.regular,
-      color: theme.colors.inverseOnSurface,
-    },
-    palNameValueCompact: {
-      fontSize: 10,
+      fontSize: 12,
       ...fontStyles.semibold,
       color: theme.colors.inverseOnSurface,
     },

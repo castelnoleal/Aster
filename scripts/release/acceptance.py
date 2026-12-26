@@ -190,6 +190,18 @@ def install_new(args):
         raise RuntimeError(done.stdout[-1500:] + done.stderr[-1500:])
 
 
+DEMO = 'am broadcast -a com.android.systemui.demo -e command '
+
+
+def clean_status_bar(*network):
+    """Android's demo mode: a fixed clock and no notification icons."""
+    shell('settings put global sysui_demo_allowed 1')
+    for command in ('enter', 'clock -e hhmm 0900', 'battery -e level 100 -e plugged false',
+                    'notifications -e visible false', *network):
+        shell(DEMO + command, check=False)
+    time.sleep(1)
+
+
 def seed_ui(value):
     value['hasCompletedOnboarding'] = True
     value['colorScheme'] = 'dark'
@@ -334,6 +346,9 @@ def offline(args):
     content = re.findall(r'"content":"((?:[^"\\]|\\.)*)"', reply[1])
     assert ''.join(content).strip() or reply[0], 'reply was empty'
     shot('offline-reply')
+    clean_status_bar('network -e airplane show', 'network -e wifi hide', 'network -e mobile hide')
+    shot('store-dark-offline-reply')
+    shell(DEMO + 'exit', check=False)
     return {'model': model.name, 'reply': (''.join(content) or reply[0])[:400], 'seconds': round(time.time() - started)}
 
 
@@ -419,11 +434,7 @@ def store(_args):
     db.close()
     push_db(remote, local)
 
-    demo = 'am broadcast -a com.android.systemui.demo -e command '
-    shell('settings put global sysui_demo_allowed 1')
-    for command in ('enter', 'clock -e hhmm 0900', 'battery -e level 100 -e plugged false',
-                    'network -e wifi show -e level 4 -e fully true', 'notifications -e visible false'):
-        shell(demo + command, check=False)
+    clean_status_bar('network -e airplane hide', 'network -e wifi show -e level 4 -e fully true')
     for scheme in ('light', 'dark'):
         shell(f'am force-stop {PKG}')
         edit_settings({'UIStore': lambda v: v.update(colorScheme=scheme, lastFamiliarId=familiars.get('vesper'))})
@@ -442,7 +453,7 @@ def store(_args):
                 time.sleep(2)
                 shot(f'store-{scheme}-project')
     assert_no_crash()
-    shell(demo + 'exit', check=False)
+    shell(DEMO + 'exit', check=False)
     return {'projects': len(projects), 'chats': len(chats)}
 
 

@@ -42,8 +42,14 @@ export const familiarKeyFor = (
   pal?: Pick<Pal, 'name' | 'source'> | null,
 ): FamiliarKey | undefined =>
   pal && pal.source !== 'palshub'
-    ? FAMILIAR_KEYS.find(key => key === pal.name.trim().toLowerCase())
+    ? FAMILIAR_KEYS.find(key => key === pal.name?.trim().toLowerCase())
     : undefined;
+
+/** Tint a user gave their own pal. Built-in familiars follow the app theme. */
+export const palTint = (
+  pal?: Pick<Pal, 'name' | 'source' | 'color'> | null,
+): Pal['color'] | undefined =>
+  pal && !familiarKeyFor(pal) ? pal.color : undefined;
 
 // Argus is a live-camera familiar here, so text chats are never handed to him.
 const SPECIALISTS: ReadonlyArray<readonly [FamiliarKey, RegExp]> = [
