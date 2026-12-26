@@ -1,0 +1,32 @@
+{
+  "setup": "ok",
+  "familiars": "Open drawer | Familiars | Your grimoire | These familiars answer to you. Choose one to edit its abilities. | Summon a familiar | Vesper. A scarlet fox for everyday questions, plans, and quiet conversation. | Vesper | Cinder. A forge drake who traces bugs and shapes working code. | Cinder | Orison. A sphinx who teaches through examples and thoughtful questions. | Orison | Mirren. A shapeshifter who plays characters and builds scenes around your choices. | Mirren | Lyra. A star phoenix who helps draft stories, verse, and dialogue. | Lyra | Assistant | Assistant | Roleplay | Roleplay | Vision | V",
+  "load": "ok",
+  "sunday": {
+    "seconds": 72,
+    "reply": "{\"contextId\":\"70556\",\"conversationId\":\"7zgja4gm9\",\"multimodal\":false,\"steps\":[{\"partial\":false,\"content\":\"1. Relax and read a book in peace.\\n2. Cook a simple meal and enjoy it alone.\\n3. Spend time with nature, perhaps observing birds in a park.\"}],\"timings\":{\"prompt_n\":63,\"prompt_ms\":52854.447,\"prompt_per_token_ms\":838.9594761904762,\"prompt_per_second\":1.1919526847003055,\"predicted_n\":34,\"predicted_ms\":10645.806,\"predicted_per_token_ms\":313.1119411764706,\"predicted_per_second\":3.193745969069885,\"cache_n\":98,\"time_to_first_token_ms\":53171},\"copyable\":true,\"completionResult\":{\"content\":\"1. Relax and read a book in peace.\\n2. Cook a simple meal and enjoy it alone.\\n3. Spend time with nature, perhaps observing birds in a park.\",\"used\":97,\"contextFull\":false,\"tokensPredicted\":34,\"isRemote\":false}}"
+  },
+  "handoff": "FAILED no completed reply",
+  "arrange": {
+    "argus": "BCA2HYBEByZo7zxm",
+    "vesper": "bL2CraP72ov1U5l6",
+    "cinder": "It2oLd2RX0Drn59j",
+    "orison": "9yK6ZPVN2qOZDgm3",
+    "mirren": "ZFLrHMyR5cXnaDgV",
+    "lyra": "URrPzqNuOAcXkJpd"
+  },
+  "load dark": "ok",
+  "forms dark": "ok",
+  "sunday dark": "ok",
+  "cinder dark": "FAILED never appeared: {'text': '^\\\\s*Fix a Python loop'}",
+  "lists dark": "ok",
+  "pals dark": "ok",
+  "voices dark": "ok",
+  "load light": "ok",
+  "forms light": "ok",
+  "sunday light": "ok",
+  "cinder light": "FAILED never appeared: {'text': '^\\\\s*Fix a Python loop'}",
+  "lists light": "ok",
+  "pals light": "ok",
+  "voices light": "ok"
+}
