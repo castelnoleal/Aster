@@ -1,0 +1,53 @@
+name: Capture store screens
+# Takes listing screenshots from the finished 0.3.0 build. Builds nothing.
+on:
+  push:
+    branches: [store-capture]
+concurrency:
+  group: store-capture
+  cancel-in-progress: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch the tested build and a model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51882798838 -R "$GITHUB_REPOSITORY" -n aster-build-files -D out
+          curl -fsSL -o qwen2.5-1.5b-instruct-q4_k_m.gguf https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+          ls -l ./*.gguf
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_7
+          cores: 4
+          ram-size: 6144M
+          disk-size: 8G
+          disable-animations: true
+          script: python3 scripts/release/capture_store.py --apks out/test.apks --bundletool out/bundletool.jar --model qwen2.5-1.5b-instruct-q4_k_m.gguf --out evidence
+      - name: Save captures
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp out/build-info.json evidence/
+          cd evidence
+          git init -q -b evidence/store-capture
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Store captures from run ${GITHUB_RUN_ID}"
+          git -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" evidence/store-capture
