@@ -155,12 +155,14 @@ def sunday():
 def handoff():
     new_chat()
     write('Debug this python code: for i in range(3) print(i)')
+    shell('input keyevent KEYCODE_BACK')
+    time.sleep(2)
     tap(wait(test_id='send-button'))
     wait(test_id='handoff-dialog', seconds=30)
     time.sleep(3)
     a.shot('cap-dark-handoff')
     tap(wait(test_id='handoff-accept'))
-    result = reply(2)
+    result = reply(1)
     a.shot('cap-dark-cinder-raw')
     return result
 
@@ -182,7 +184,7 @@ def arrange():
         insert_row(db, 'projects', {'id': ident, 'name': name, 'notes': notes, 'recall': 1, 'owner_pal_id': ids.get(owner),
                                     'created_at': now, 'updated_at': now})
     real = [r[0] for r in db.execute('SELECT id FROM chat_sessions ORDER BY created_at')]
-    for ident, title in zip(real, ('Quiet Sunday ideas', 'Fix a Python loop')):
+    for ident, title in zip(real, ('Fix a Python loop',)):
         db.execute('UPDATE chat_sessions SET title=? WHERE id=?', (title, ident))
     extra = (('What to plant in spring', 0, 1, 'vesper'), ('Watering schedule', 0, 0, 'vesper'), ('Compost questions', 0, 0, 'vesper'),
              ('Header layout', 1, 0, 'cinder'), ('Cell division notes', 2, 0, 'orison'), ('Opening scene draft', None, 0, 'lyra'))
@@ -258,13 +260,15 @@ a.OUT = pathlib.Path(args.out)
 a.OUT.mkdir(parents=True, exist_ok=True)
 a.become_root()
 step('setup', setup, args)
-step('familiars', familiars)
 step('load', load)
-step('sunday', sunday)
 step('handoff', handoff)
 step('arrange', arrange)
-theme('dark')
-theme('light')
+for scheme in ('dark', 'light'):
+    shell(f'am force-stop {PKG}')
+    edit_settings({'UIStore': lambda v: v.update(colorScheme=scheme)})
+    launch(25)
+    step(f'load {scheme}', load)
+    step(f'cinder {scheme}', open_chat, 'Fix a Python loop', f'cap-{scheme}-cinder')
 a.assert_no_crash()
 for leftover in a.OUT.glob('*.sqlite*'):
     leftover.unlink()
