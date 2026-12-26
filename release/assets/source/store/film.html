@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-Medium.ttf)}@font-face{font-family:Inter;src:url(fonts/Inter-Medium.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#46010A;position:relative;font-family:Inter}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}
+.wine{background:#46010A;color:#FBE4E5}.pink{background:#F4BCC0;color:#231719}.ink{background:#1B1516;color:#FBE4E5}
+.sc *{will-change:transform,opacity}
+h1,h2{position:absolute;font:500 124px/1.02 Fraunces;letter-spacing:-.03em}
+.sub{position:absolute;font-size:42px;line-height:1.35;opacity:.9}
+.card{position:absolute;overflow:hidden;border-radius:52px;box-shadow:0 0 0 8px #F4BCC0,0 30px 80px #0007}.pink .card{box-shadow:0 0 0 8px #0E0A0B,0 30px 70px #0005}
+.card img,.card .cover{position:absolute;left:0;width:100%}
+.art{position:absolute}
+.col{position:absolute;top:0;width:320px;height:1080px;overflow:hidden}
+.col .pic{position:absolute;left:0;top:0;width:320px;height:820px;overflow:hidden;background:#46010A}
+.col img{position:absolute;height:820px;top:0}
+.col b{position:absolute;left:28px;top:846px;font:500 64px/1 Fraunces;letter-spacing:-.02em}
+.col span{position:absolute;left:30px;top:930px;font-size:31px;line-height:1.3;width:280px}
+</style><body><script>
+const D=[];const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)};
+const card=(id,f,y0,y1,w,x,y)=>{const k=w/1080;return `<div class="card" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${(y1-y0)*k}px"><img src="cap/${f}.png" style="top:${-y0*k}px"></div>`};
+const S=4.8;
+function scene(cls,html,fn){const e=el(`<div class="sc ${cls}">${html}</div>`);document.body.append(e);D.push([e,fn])}
+const q=(e,s)=>e.querySelector(s);
+const rise=(n,t,d,dy=70)=>{const k=out((t-d)/.7);n.style.opacity=cl((t-d)/.3);n.style.transform=`translateY(${(1-k)*dy}px)`};
+// 1 title
+scene('wine',`<img class="art" id="a" src="art/vesper-moderate.png" style="height:1080px;right:-20px;top:0"><h1 id="h" style="left:130px;top:330px;font-size:250px">Aster</h1><p class="sub" id="p" style="left:142px;top:610px;font-size:54px;width:760px">AI chat that runs on your phone</p>`,(e,t)=>{
+ const k=out((t+.15)/1.4);q(e,'#a').style.transform=`translateX(${(1-k)*260}px) scale(${1+.012*t})`;q(e,'#a').style.opacity=cl((t+.2)/.5);q(e,'#a').style.transformOrigin='50% 100%';
+ rise(q(e,'#h'),t,.5,110);rise(q(e,'#p'),t,1.0)});
+// 2 chat
+scene('ink',`<h2 id="h" style="left:120px;top:300px;width:720px">Ask anything, even offline</h2><p class="sub" id="p" style="left:126px;top:720px;width:640px">Download a model once. Then it answers on your phone.</p>${card('c','cap-dark-sunday',1270,2330,960,870,70)}`,(e,t)=>{
+ rise(q(e,'#h'),t,.35);rise(q(e,'#p'),t,.8);const c=q(e,'#c');const k=out((t-.15)/.9);c.style.transform=`translateY(${(1-k)*900}px)`;
+ let v=c.querySelectorAll('.cover');if(!v.length){const m=960/1080;[[1486,1545],[1545,1602],[1602,1660],[1660,1722],[1730,1805]].forEach(([a,b])=>{const n=document.createElement('div');n.className='cover';n.style.cssText=`top:${(a-1270)*m}px;height:${(b-a)*m+1}px;background:#181516`;c.append(n)});v=c.querySelectorAll('.cover')}
+ v.forEach((n,i)=>{const r=cl((t-1.7-i*.38)/.36);n.style.clipPath=`inset(0 0 0 ${r*100}%)`})});
+// 3 familiars
+const F=[['vesper-light','Vesper','Everyday guidance',-250],['cinder-light','Cinder','Code and debugging',-290],['orison-light','Orison','Learning and research',-240],['mirren-light','Mirren','Roleplay and scenes',-265],['lyra-light','Lyra','Creative writing',-345],['argus-light','Argus','Describes what your camera sees',-400]];
+scene('pink',F.map(([a,n,d,x],i)=>`<div class="col" style="left:${i*320}px"><div class="pic"><img src="art/${a}.png" style="left:${x}px"></div><b>${n}</b><span>${d}</span></div>`).join(''),(e,t)=>{
+ e.querySelectorAll('.col').forEach((c,i)=>{const s=t-.1-i*.3,k=out(s/.8);q(c,'.pic').style.transform=`translateY(${-(1-k)*840}px)`;q(c,'img').style.transform=`scale(${1.05+.008*t})`;rise(q(c,'b'),s,.35,40);rise(q(c,'span'),s,.5,40);q(c,'span').style.opacity*=.9})});
+// 4 depth
+scene('wine',`${['light','moderate','full'].map((f,i)=>`<img class="art f" src="art/vesper-${f}.png" style="height:1080px;right:0;top:0">`).join('')}<h2 id="h" style="left:120px;top:130px;width:800px">Set how deeply they think</h2><div class="card" id="c" style="left:120px;top:640px;width:760px;height:220px">${['light','moderate','full'].map(f=>`<img class="u" src="cap/cap-dark-form-${f}.png" style="width:1080px;left:-160px;top:-982px">`).join('')}</div>`,(e,t)=>{
+ rise(q(e,'#h'),t,.35);const c=q(e,'#c'),k=out((t-.4)/.9);c.style.transform=`translateY(${(1-k)*600}px)`;
+ const w=[1,io((t-1.75)/.35),io((t-3.05)/.35)];e.querySelectorAll('.f').forEach((n,i)=>{n.style.opacity=w[i];const s=[0,1.75,3.05][i];n.style.transform=`scale(${1+.03*(1-out((t-s)/.8))+.008*t})`;n.style.transformOrigin='60% 100%'});e.querySelectorAll('.u').forEach((n,i)=>n.style.opacity=w[i]>.5||i==0?1:0)});
+// 5 handoff
+scene('ink',`<img class="art" id="a" src="art/cinder-light.png" style="height:1080px;left:-60px;top:0;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)"><h2 id="h" style="left:1010px;top:90px;width:830px;font-size:92px">Vesper asks before bringing in a specialist</h2>${card('c','cap-dark-handoff',808,1662,800,1000,420)}`,(e,t)=>{
+ e.style.background='#46010A';rise(q(e,'#h'),t,.3);const c=q(e,'#c'),k=out((t-.35)/.9);const tapT=2.4,pr=t>tapT&&t<tapT+.22?.985:1;c.style.transform=`translateY(${(1-k)*800}px) scale(${pr})`;
+ const a=q(e,'#a'),r=out((t-tapT-.15)/1);a.style.opacity=cl((t-tapT-.1)/.35);a.style.transform=`translateX(${-(1-r)*300}px) scale(${1+.01*t})`;a.style.transformOrigin='40% 100%'});
+// 6 projects
+scene('pink',`<h2 id="h" style="left:120px;top:330px;width:720px">Keep related chats in one project</h2><p class="sub" id="p" style="left:126px;top:750px;width:620px">Pin notes that go with every request.</p>${card('c1','cap-light-projects',110,2000,520,880,90)}${card('c2','cap-light-project',250,1880,600,1220,130)}`,(e,t)=>{
+ rise(q(e,'#h'),t,.35);rise(q(e,'#p'),t,.8);const k=out((t-.15)/.9),j=out((t-1.5)/.9);q(e,'#c1').style.transform=`translate(${(1-j)*170}px,${(1-k)*1050}px)`;q(e,'#c2').style.transform=`translateY(${(1-j)*1050}px)`});
+// 7 models voices
+scene('ink',`<h2 id="h" style="left:100px;top:270px;width:640px;font-size:108px">Choose the model</h2><h2 id="h2" style="left:100px;top:560px;width:640px;font-size:108px">Choose the voice</h2>${card('c1','cap-dark-models',310,2130,540,760,85)}${card('c2','cap-dark-voices',600,1990,540,1330,190)}`,(e,t)=>{
+ rise(q(e,'#h'),t,.3);const k=out((t-.15)/.9),j=out((t-1.9)/.9);q(e,'#c1').style.transform=`translateY(${(1-k)*1050}px)`;rise(q(e,'#h2'),t,2.0);q(e,'#c2').style.transform=`translateY(${(1-j)*1000}px)`});
+// 8 end
+scene('pink',`<svg id="m" viewBox="12 12 88 88" style="position:absolute;left:800px;top:170px;width:320px;height:320px"><path d="M56 19L94 93H76L56 51L36 93H18Z" fill="#21191B"/><path d="M56 65L66 79L56 93L46 79Z" fill="#823943"/></svg><h1 id="h" style="left:0;width:1920px;text-align:center;top:520px;font-size:210px">Aster</h1><p class="sub" id="p" style="left:0;width:1920px;text-align:center;top:770px;font-size:54px">Your familiars, on your phone</p>`,(e,t)=>{
+ const k=out((t-.2)/.9);q(e,'#m').style.transform=`translateY(${(1-k)*120}px)`;q(e,'#m').style.opacity=cl((t-.2)/.3);rise(q(e,'#h'),t,.45,90);rise(q(e,'#p'),t,.85)});
+const N=D.length,W=.55;window.DUR=N*S;
+window.seek=T=>{D.forEach(([e,fn],i)=>{const t=T-i*S;const on=t>=0&&t<S+W;e.style.visibility=on?'visible':'hidden';e.style.zIndex=i;if(!on)return;
+ const k=i?io(t/W):1;e.style.clipPath=k<1?`inset(${(1-k)*100}% 0 0 0)`:'none';fn(e,Math.max(0,t))});
+ };
+</script>
