@@ -17,7 +17,7 @@ One-time setup, in **instApped → Settings → Secrets and variables → Action
 
 Then:
 
-1. Open instApped's Owner tools → **Build Aster release** → **Run workflow**.
+1. Open the instApped repository → Actions → **Build Aster release** → **Run workflow**. It appears there once the `aster-play-release` branch is merged into instApped's `main`. (instApped's own app and its App project builder are not involved: Aster needs a patched AI engine compiled from source, a longer build and its own upload key.)
 2. Paste the full 40-character Aster commit.
 3. Leave **Sign** off for a test APK. Turn it on for the Play bundle.
 4. Download from the finished run:
@@ -44,7 +44,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 2. Check that older chats, familiars and settings are still there.
 3. Models → download a small recommended model → send a message.
 4. Turn on airplane mode, force-stop Aster, reopen it, and send another message.
-5. Dictate with the microphone, then have a reply read aloud.
+5. Dictate with the microphone, then have a reply read aloud. With a voice sheet open, press Back: only the sheet should close.
 6. Choose Light, Moderate and Full. Tap the portrait.
 7. Create a project, add a note, move a chat into it, and search for a word from a message.
 8. Ask Vesper to "debug this python code". Try both answers in the handoff question.
@@ -52,7 +52,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 
 ## Play Console steps
 
-1. Merge the instApped pull request, add the secrets above, and run a signed build.
+1. Merge instApped's `aster-play-release` branch, add the secrets above, and run a signed build.
 2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 4, API 36 and no 16 KB warning.
 3. **Policy and programs → App content:** complete the forms using [play-declarations.md](play-declarations.md).
 4. **Grow users → Store presence → Main store listing:** use `fastlane/metadata/android/en-US` and `release/assets/play`.

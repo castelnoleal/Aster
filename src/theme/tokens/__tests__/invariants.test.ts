@@ -128,6 +128,10 @@ describe('design-token grep invariants', () => {
       'components/VoiceTeaser',
       'screens/PlusScreen',
       'components/SidebarContent/PlusDrawerItem',
+      // Aster's approved design sets these headings in the brand serif.
+      'components/SidebarContent/styles.ts',
+      'components/ChatEmptyPlaceholder/styles.ts',
+      'screens/ProjectsScreen/ProjectsScreen.tsx',
     ];
     const files = listFiles(SRC).filter(f => {
       const rel = path.relative(SRC, f).replace(/\\/g, '/');
