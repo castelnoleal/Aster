@@ -34,6 +34,7 @@ import {
   SidebarContent,
   ModelsHeaderRight,
   PalHeaderRight,
+  BrandedHeaderTitle,
   HeaderLeft,
   AppWithMigration,
   TTSSetupSheet,
@@ -155,7 +156,9 @@ const App = observer(() => {
                               backgroundColor: theme.colors.background,
                             },
                             headerTintColor: theme.colors.onBackground,
-                            headerTitleStyle: styles.headerTitle,
+                            headerTitle: ({children}) => (
+                              <BrandedHeaderTitle title={children} />
+                            ),
                           }}
                           drawerContent={props => (
                             <SidebarContent {...props} />
@@ -291,14 +294,11 @@ const createStyles = (theme: Theme) =>
       elevation: 0,
       shadowOpacity: 0,
       borderBottomWidth: 1,
-      borderBottomColor: theme.colors.primaryContainer,
+      borderBottomColor: theme.colors.outline,
       backgroundColor: theme.colors.background,
     },
     headerWithDivider: {
       backgroundColor: theme.colors.background,
-    },
-    headerTitle: {
-      ...theme.fonts.headlineSmall,
     },
   });
 
@@ -307,12 +307,11 @@ const createStyles = (theme: Theme) =>
 // only meaningful property is backgroundColor, resolved from the system
 // color scheme. Deliberately carries NO branding, NO Text, NO
 // SafeAreaProvider, NO insets, and NO spinner: a flat colored View has
-// nothing to match against either native launch surface (iOS has a branded
-// storyboard, Android has no native launch screen), so it cannot diverge
-// from native on any axis and reads simply as "app launching".
+// nothing to line up with the native launch screen. The two colours match
+// Android's splash_background so the hand-over does not flash.
 const splashStyles = StyleSheet.create({
-  light: {flex: 1, backgroundColor: '#ffffff'},
-  dark: {flex: 1, backgroundColor: '#000000'},
+  light: {flex: 1, backgroundColor: '#FFF8F7'},
+  dark: {flex: 1, backgroundColor: '#181516'},
 });
 
 const HydrationHold = () => (

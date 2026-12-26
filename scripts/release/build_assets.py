@@ -70,7 +70,7 @@ async def main():
         for file, label in (('foreground-light', 'Adaptive foreground'), ('foreground-dark', 'Dark foreground'), ('monochrome', 'Themed-icon layer')):
             await draw((ROOT / f'scripts/app-icon/{file}.svg').read_text(), 432, 432, PACK / f'launcher/{file}-432.png', note=f'{label}, 108dp at xxxhdpi')
             (PACK / f'launcher/{file}.svg').write_text((ROOT / f'scripts/app-icon/{file}.svg').read_text())
-        Image.new('RGB', (432, 432), '#EFA9AD').save(PACK / 'launcher/background-432.png')
+        Image.new('RGB', (432, 432), '#181516').save(PACK / 'launcher/background-432.png')
         record(PACK / 'launcher/background-432.png', 'Adaptive background, 108dp at xxxhdpi')
         await draw(SOURCE / 'splash.html', 1440, 3200, PACK / 'splash/splash-light-1440x3200.png', alpha=False, note='Splash art, light')
         await draw(SOURCE / 'splash.html', 1440, 3200, PACK / 'splash/splash-dark-1440x3200.png', alpha=False, dark=True, note='Splash art, dark')

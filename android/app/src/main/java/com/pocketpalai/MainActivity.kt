@@ -26,6 +26,9 @@ class MainActivity : ReactActivity() {
       DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
   override fun onCreate(savedInstanceState: Bundle?) {
+      // Leave the launch screen's theme before any view is created.
+      setTheme(R.style.AppTheme)
+
       // Prevent react-native-screens from restoring fragments after process death
       // This fixes the "Screen fragments should never be restored" crash
       // See: https://github.com/software-mansion/react-native-screens/issues/17

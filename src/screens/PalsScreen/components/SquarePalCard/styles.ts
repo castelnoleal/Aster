@@ -13,7 +13,7 @@ export const createStyles = (theme: Theme) =>
     card: {
       flex: 1,
       height: '100%',
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.surface,
       borderRadius: 16,
       borderWidth: 1,
       borderColor: theme.colors.outline,
@@ -37,7 +37,7 @@ export const createStyles = (theme: Theme) =>
     },
     thumbnail: {
       width: '100%',
-      height: 80, // Increased from 60px for better image display
+      height: 128,
       backgroundColor: theme.colors.primaryContainer,
       borderRadius: 12,
       alignItems: 'center',
@@ -67,6 +67,11 @@ export const createStyles = (theme: Theme) =>
       color: theme.colors.onPrimaryContainer,
     },
 
+    emblem: {
+      position: 'absolute',
+      top: 6,
+      left: 6,
+    },
     chatButton: {
       position: 'absolute',
       bottom: 6,
@@ -162,12 +167,11 @@ export const createStyles = (theme: Theme) =>
       justifyContent: 'flex-start',
     },
     palName: {
-      fontSize: 14,
-      fontWeight: '600',
+      fontFamily: theme.typography.headlineH1.fontFamily,
+      fontSize: 18,
       color: theme.colors.onSurface,
       flex: 1,
-      lineHeight: 18,
-      letterSpacing: 0.1, // Subtle letter spacing for better readability
+      lineHeight: 24,
     },
     priceContainer: {
       alignItems: 'center',

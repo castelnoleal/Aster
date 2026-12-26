@@ -138,7 +138,7 @@ export const PurchasesCard: React.FC<PurchasesCardProps> = observer(
 
     return (
       <Card elevation={0} style={styles.card} testID="purchases-card">
-        <Card.Title title={copy.title} />
+        <Card.Title title={copy.title} titleStyle={styles.cardTitle} />
         <Card.Content>
           <View style={styles.settingItemContainer}>
             {records.map(record => (

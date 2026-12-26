@@ -54,18 +54,17 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       backgroundColor: 'transparent',
     },
     inputContainer: {
-      borderTopLeftRadius: theme.borders.inputBorderRadius,
-      borderTopRightRadius: theme.borders.inputBorderRadius,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
       position: 'absolute',
       zIndex: 10,
       left: 0,
       right: 0,
       bottom: 0,
-      ...(!theme.dark
-        ? {
-            boxShadow: `0px -2px 8px ${theme.colors.shadow}1A`,
-          }
-        : {}),
+      borderTopWidth: 1,
+      borderLeftWidth: 1,
+      borderRightWidth: 1,
+      borderColor: theme.colors.outlineVariant,
     },
     chatContainer: {
       flex: 1,

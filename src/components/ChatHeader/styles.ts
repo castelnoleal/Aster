@@ -15,7 +15,7 @@ export const createStyles = ({
     container: {
       height: headerHeight,
       borderBottomWidth: 1,
-      borderBottomColor: theme.colors.primaryContainer,
+      borderBottomColor: theme.colors.outline,
       paddingTop: insets.top,
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -37,10 +37,9 @@ export const createStyles = ({
     headerWithoutDivider: {
       elevation: 0,
       shadowOpacity: 0,
-      borderBottomWidth: 0,
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
     },
     headerWithDivider: {
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
     },
   });

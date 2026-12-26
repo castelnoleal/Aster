@@ -1,12 +1,30 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import {Animated, AppState, Easing, Pressable, StyleSheet} from 'react-native';
+import {
+  Animated,
+  AppState,
+  Easing,
+  Pressable,
+  StyleSheet,
+  type GestureResponderEvent,
+  type ImageSourcePropType,
+} from 'react-native';
+import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {useReducedMotion} from 'react-native-reanimated';
 
 import {familiarFrames, type PortraitFrame} from '../../assets/familiars';
 import {useTheme} from '../../hooks';
 import type {FamiliarForm, FamiliarKey} from '../../utils/familiars';
-
-export type FamiliarMood = 'idle' | 'listening' | 'thinking' | 'concerned';
+import {
+  COMBO_MS,
+  RESTING_FRAME,
+  nextIdleBeats,
+  reactionForTap,
+  type Beat,
+  type FamiliarMood,
+  type FamiliarReaction,
+  type Pose,
+} from './behaviour';
+import {FamiliarSparks} from './FamiliarSparks';
 
 interface FamiliarPortraitProps {
   familiar: FamiliarKey;
@@ -14,14 +32,14 @@ interface FamiliarPortraitProps {
   name: string;
   size: number;
   mood?: FamiliarMood;
+  /** `fill` covers the parent instead of drawing a round portrait. */
+  shape?: 'circle' | 'fill';
+  /** Larger artwork of the same frames, for full-width scenes. */
+  frames?: Record<PortraitFrame, ImageSourcePropType>;
+  hint?: string;
+  onReact?: (reaction: FamiliarReaction) => void;
 }
 
-const RESTING_FRAME: Record<FamiliarMood, PortraitFrame> = {
-  idle: 'idle',
-  listening: 'idle',
-  thinking: 'right',
-  concerned: 'concerned',
-};
 const FRAMES: PortraitFrame[] = [
   'idle',
   'half',
@@ -31,12 +49,25 @@ const FRAMES: PortraitFrame[] = [
   'smile',
   'concerned',
 ];
-const between = (low: number, high: number) =>
-  low + Math.random() * (high - low);
+const POSES: Record<Pose, {tilt: number; stretch: number}> = {
+  rest: {tilt: 0, stretch: 0},
+  tiltLeft: {tilt: -1, stretch: 0},
+  tiltRight: {tilt: 1, stretch: 0},
+  stretch: {tilt: 0, stretch: 1},
+  leanIn: {tilt: 0.4, stretch: 0.7},
+};
 
 /**
- * A familiar that breathes, blinks, glances around and smiles when tapped.
- * Holds still when the system asks for reduced motion or the app is hidden.
+ * A familiar that lives on its own and answers to touch.
+ *
+ * - Alone: breathes, blinks, glances, tilts its head, stretches, smiles, dozes.
+ * - Tap: greets. Keep tapping: leaps, then twirls.
+ * - Hold: closes its eyes and nuzzles until released.
+ * - Finger moving across it: looks at and leans towards the finger.
+ * - Mood: leans in while listening, muses while thinking, hops when a reply is
+ *   ready, shakes when something went wrong.
+ *
+ * With reduced motion on it stays still and only changes expression.
  */
 export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
   familiar,
@@ -44,21 +75,89 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
   name,
   size,
   mood = 'idle',
+  shape = 'circle',
+  frames: artwork,
+  hint,
+  onReact,
 }) => {
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
-  const [frame, setFrame] = useState<PortraitFrame>(RESTING_FRAME[mood]);
+  const rest = RESTING_FRAME[mood];
+  const [frame, setFrame] = useState<PortraitFrame>(rest);
   const [visible, setVisible] = useState(
     AppState.currentState !== 'background',
   );
-  const sway = useRef(new Animated.Value(0)).current;
-  const nod = useRef(new Animated.Value(0)).current;
-  const morph = useRef(new Animated.Value(0)).current;
+  const [burst, setBurst] = useState<{id: number; gentle: boolean} | null>(
+    null,
+  );
+  const [petting, setPetting] = useState(false);
   const [departing, setDeparting] = useState<FamiliarForm | null>(null);
+
+  const sway = useRef(new Animated.Value(0)).current;
+  const hop = useRef(new Animated.Value(0)).current;
+  const tilt = useRef(new Animated.Value(0)).current;
+  const stretch = useRef(new Animated.Value(0)).current;
+  const lean = useRef(new Animated.Value(0)).current;
+  const spin = useRef(new Animated.Value(0)).current;
+  const morph = useRef(new Animated.Value(0)).current;
+
   const shownForm = useRef(form);
+  const shownMood = useRef(mood);
+  const lastTouch = useRef(Date.now());
   const smileUntil = useRef(0);
+  const taps = useRef(0);
+  const lastTap = useRef(0);
+  const width = useRef(size);
+  const bursts = useRef(0);
   const still = !!reduceMotion || !visible;
-  const rest = RESTING_FRAME[mood];
+
+  const scatter = useCallback(
+    (gentle = false) => {
+      if (!still) {
+        bursts.current += 1;
+        setBurst({id: bursts.current, gentle});
+      }
+    },
+    [still],
+  );
+
+  const strike = useCallback(
+    (pose: Pose) => {
+      const target = still ? POSES.rest : POSES[pose];
+      Animated.parallel([
+        Animated.spring(tilt, {
+          toValue: target.tilt,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+        Animated.spring(stretch, {
+          toValue: target.stretch,
+          friction: 6,
+          useNativeDriver: true,
+        }),
+      ]).start();
+    },
+    [still, stretch, tilt],
+  );
+
+  const leap = useCallback(
+    (height: number) => {
+      if (still) {
+        return;
+      }
+      hop.setValue(0);
+      Animated.sequence([
+        Animated.timing(hop, {
+          toValue: height,
+          duration: 150,
+          easing: Easing.out(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.spring(hop, {toValue: 0, friction: 4, useNativeDriver: true}),
+      ]).start();
+    },
+    [hop, still],
+  );
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', state =>
@@ -67,57 +166,82 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     return () => subscription?.remove();
   }, []);
 
+  // The unattended performance: one short act after another.
   useEffect(() => {
-    setFrame(rest);
-    if (still) {
+    setFrame(petting ? 'closed' : rest);
+    if (still || petting) {
       return;
     }
     let timer: ReturnType<typeof setTimeout>;
-    const play = (steps: Array<[PortraitFrame, number]>, done: () => void) => {
-      const [step, ...later] = steps;
-      if (!step) {
-        done();
+    const play = (beats: Beat[]) => {
+      const [beat, ...later] = beats;
+      if (!beat) {
+        pause();
         return;
       }
-      setFrame(step[0]);
-      timer = setTimeout(() => play(later, done), step[1]);
+      setFrame(beat.frame);
+      strike(beat.pose ?? 'rest');
+      timer = setTimeout(() => play(later), beat.ms);
     };
-    const next = () => {
-      const base = Date.now() < smileUntil.current ? 'smile' : rest;
-      setFrame(base);
+    const pause = () => {
+      setFrame(Date.now() < smileUntil.current ? 'smile' : rest);
+      strike(mood === 'listening' ? 'leanIn' : 'rest');
       timer = setTimeout(
         () => {
-          const roll = Math.random();
-          const steps: Array<[PortraitFrame, number]> =
-            roll < 0.62
-              ? [
-                  ['half', 60],
-                  ['closed', 90],
-                  ['half', 70],
-                ]
-              : roll < 0.88
-                ? [[roll < 0.75 ? 'left' : 'right', between(700, 1700)]]
-                : [['smile', 1700]];
-          play(steps, next);
+          if (mood === 'thinking') {
+            scatter(true);
+          }
+          play(
+            nextIdleBeats(
+              mood,
+              Date.now() - lastTouch.current,
+              Math.random(),
+              Math.random(),
+            ),
+          );
         },
-        between(1500, 3600),
+        mood === 'thinking'
+          ? 900 + Math.random() * 700
+          : 1300 + Math.random() * 1900,
       );
     };
-    next();
+    pause();
     return () => clearTimeout(timer);
-  }, [still, rest, familiar, form]);
+  }, [still, petting, rest, mood, familiar, form, scatter, strike]);
+
+  // A finished reply earns a hop; trouble gets a worried shake.
+  useEffect(() => {
+    const previous = shownMood.current;
+    shownMood.current = mood;
+    if (previous === mood || still) {
+      return;
+    }
+    if (previous === 'thinking' && mood === 'idle') {
+      smileUntil.current = Date.now() + 1800;
+      setFrame('smile');
+      leap(0.7);
+      scatter();
+    } else if (mood === 'concerned') {
+      Animated.sequence(
+        [1, -1, 0.6, 0].map(toValue =>
+          Animated.timing(lean, {toValue, duration: 80, useNativeDriver: true}),
+        ),
+      ).start();
+    }
+  }, [leap, lean, mood, scatter, still]);
 
   useEffect(() => {
     if (still) {
       sway.setValue(0);
       return;
     }
+    const duration = petting ? 620 : mood === 'thinking' ? 1500 : 2300;
     const breathe = Animated.loop(
       Animated.sequence(
         [1, -1].map(toValue =>
           Animated.timing(sway, {
             toValue,
-            duration: 2300,
+            duration,
             easing: Easing.inOut(Easing.sin),
             useNativeDriver: true,
           }),
@@ -126,7 +250,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     );
     breathe.start();
     return () => breathe.stop();
-  }, [still, sway]);
+  }, [mood, petting, still, sway]);
 
   useEffect(() => {
     const previous = shownForm.current;
@@ -135,6 +259,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
       return;
     }
     setDeparting(previous);
+    scatter();
     morph.setValue(0);
     const change = Animated.timing(morph, {
       toValue: 1,
@@ -143,104 +268,217 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     });
     change.start(() => setDeparting(null));
     return () => change.stop();
-  }, [form, morph, still]);
+  }, [form, morph, scatter, still]);
 
-  const greet = useCallback(() => {
-    smileUntil.current = Date.now() + 1600;
-    setFrame('smile');
-    if (!still) {
-      nod.setValue(1);
-      Animated.spring(nod, {
-        toValue: 0,
-        friction: 3,
-        useNativeDriver: true,
-      }).start();
-    }
-  }, [nod, still]);
-
-  const frames = familiarFrames[familiar][form];
-  const amplitude = size / 90;
-  const translateY = Animated.add(
-    sway.interpolate({
-      inputRange: [-1, 1],
-      outputRange: [-amplitude, amplitude],
-    }),
-    nod.interpolate({inputRange: [0, 1], outputRange: [0, amplitude * 3]}),
+  const respond = useCallback(
+    (reaction: FamiliarReaction) => {
+      ReactNativeHapticFeedback.trigger(
+        reaction === 'pet' ? 'soft' : 'impactLight',
+      );
+      onReact?.(reaction);
+    },
+    [onReact],
   );
-  const rotate = sway.interpolate({
+
+  const tapped = useCallback(() => {
+    const now = Date.now();
+    taps.current = now - lastTap.current < COMBO_MS ? taps.current + 1 : 1;
+    lastTap.current = now;
+    lastTouch.current = now;
+    smileUntil.current = now + 1600;
+    setFrame('smile');
+    const reaction = reactionForTap(taps.current);
+    leap(reaction === 'greet' ? 0.45 : 1);
+    if (reaction === 'twirl' && !still) {
+      spin.setValue(0);
+      Animated.timing(spin, {
+        toValue: 1,
+        duration: 620,
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: true,
+      }).start(() => spin.setValue(0));
+    }
+    scatter();
+    respond(reaction);
+  }, [leap, respond, scatter, spin, still]);
+
+  const held = useCallback(() => {
+    lastTouch.current = Date.now();
+    setPetting(true);
+    strike('leanIn');
+    scatter();
+    respond('pet');
+  }, [respond, scatter, strike]);
+
+  const released = useCallback(() => {
+    lastTouch.current = Date.now();
+    Animated.spring(lean, {
+      toValue: 0,
+      friction: 5,
+      useNativeDriver: true,
+    }).start();
+    if (petting) {
+      smileUntil.current = Date.now() + 1600;
+      setPetting(false);
+    }
+  }, [lean, petting]);
+
+  const followed = useCallback(
+    (event: GestureResponderEvent) => {
+      if (petting) {
+        return;
+      }
+      const across = event.nativeEvent.locationX / (width.current || 1);
+      const side = Math.max(-1, Math.min(1, across * 2 - 1));
+      lastTouch.current = Date.now();
+      setFrame(side < -0.25 ? 'left' : side > 0.25 ? 'right' : 'idle');
+      if (!still) {
+        lean.setValue(side);
+      }
+    },
+    [lean, petting, still],
+  );
+
+  const frames = artwork ?? familiarFrames[familiar][form];
+  const unit = size / 90;
+  const circle = shape === 'circle';
+  const breath = sway.interpolate({
     inputRange: [-1, 1],
-    outputRange: ['-0.7deg', '0.7deg'],
+    outputRange: [-unit, unit],
   });
+  // A round portrait jumps out of its place; a full scene only bobs inside.
+  const jump = hop.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, -unit * (circle ? 12 : 3)],
+  });
+  const degrees = Animated.add(
+    Animated.add(
+      sway.interpolate({
+        inputRange: [-1, 1],
+        outputRange: petting ? [-2.6, 2.6] : [-0.7, 0.7],
+      }),
+      tilt.interpolate({inputRange: [-1, 1], outputRange: [-5, 5]}),
+    ),
+    Animated.add(
+      lean.interpolate({inputRange: [-1, 1], outputRange: [-4, 4]}),
+      spin.interpolate({inputRange: [0, 1], outputRange: [0, 360]}),
+    ),
+  );
 
   return (
-    <Pressable
-      testID={`familiar-portrait-${familiar}-${form}`}
-      accessibilityRole="imagebutton"
-      accessibilityLabel={name}
-      onPress={greet}
-      style={[
-        styles.frame,
-        {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          borderWidth: size > 80 ? 3 : 2,
-          borderColor: theme.colors.accent.rose,
-        },
-      ]}>
-      <Animated.View
+    <Animated.View
+      style={
+        circle
+          ? {width: size, height: size, transform: [{translateY: jump}]}
+          : styles.fill
+      }
+      onLayout={event => {
+        width.current = event.nativeEvent.layout.width;
+      }}>
+      <Pressable
+        testID={`familiar-portrait-${familiar}-${form}`}
+        accessibilityRole="imagebutton"
+        accessibilityLabel={name}
+        accessibilityHint={hint}
+        delayLongPress={320}
+        onPress={tapped}
+        onLongPress={held}
+        onPressOut={released}
+        onTouchMove={followed}
         style={[
-          StyleSheet.absoluteFill,
-          {transform: [{translateY}, {rotate}, {scale: 1.05}]},
+          styles.frame,
+          {backgroundColor: theme.colors.accent.wine},
+          circle
+            ? {
+                borderRadius: size / 2,
+                borderWidth: size > 80 ? 3 : 2,
+                borderColor: theme.colors.accent.rose,
+              }
+            : null,
         ]}>
-        {FRAMES.map(key => (
-          <Animated.Image
-            key={key}
-            source={frames[key]}
-            fadeDuration={0}
-            style={[
-              StyleSheet.absoluteFill,
-              styles.image,
-              {opacity: key === frame ? 1 : 0},
-            ]}
-          />
-        ))}
-        {departing && (
-          <Animated.Image
-            source={familiarFrames[familiar][departing].idle}
-            fadeDuration={0}
-            style={[
-              StyleSheet.absoluteFill,
-              styles.image,
-              {
-                opacity: morph.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [1, 0],
-                }),
-                transform: [
-                  {
-                    scale: morph.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 1.09],
-                    }),
-                  },
-                ],
-              },
-            ]}
-          />
-        )}
-      </Animated.View>
-    </Pressable>
+        <Animated.View
+          // Touch positions are read against the portrait, not the artwork.
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              transform: [
+                {translateY: circle ? breath : Animated.add(breath, jump)},
+                {
+                  translateX: lean.interpolate({
+                    inputRange: [-1, 1],
+                    outputRange: [-unit * 4, unit * 4],
+                  }),
+                },
+                {
+                  rotate: degrees.interpolate({
+                    inputRange: [-360, 360],
+                    outputRange: ['-360deg', '360deg'],
+                  }),
+                },
+                {
+                  scale: stretch.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: circle ? [1.08, 1.14] : [1.03, 1.08],
+                  }),
+                },
+              ],
+            },
+          ]}>
+          {FRAMES.map(key => (
+            <Animated.Image
+              key={key}
+              source={frames[key]}
+              fadeDuration={0}
+              style={[
+                StyleSheet.absoluteFill,
+                styles.image,
+                {opacity: key === frame ? 1 : 0},
+              ]}
+            />
+          ))}
+          {departing && (
+            <Animated.Image
+              source={familiarFrames[familiar][departing].idle}
+              fadeDuration={0}
+              style={[
+                StyleSheet.absoluteFill,
+                styles.image,
+                {
+                  opacity: morph.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [1, 0],
+                  }),
+                  transform: [
+                    {
+                      scale: morph.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 1.09],
+                      }),
+                    },
+                  ],
+                },
+              ]}
+            />
+          )}
+        </Animated.View>
+      </Pressable>
+      {burst && (
+        <FamiliarSparks
+          key={burst.id}
+          familiar={familiar}
+          form={form}
+          size={size}
+          gentle={burst.gentle}
+          onEnd={() => setBurst(null)}
+        />
+      )}
+    </Animated.View>
   );
 };
 
 const styles = StyleSheet.create({
-  frame: {
-    overflow: 'hidden',
-    backgroundColor: '#36151D',
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-  },
+  fill: {flex: 1, alignSelf: 'stretch'},
+  frame: {flex: 1, overflow: 'hidden'},
+  image: {width: '100%', height: '100%'},
 });

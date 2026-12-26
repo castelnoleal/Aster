@@ -1703,37 +1703,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "認識您的 pal。",
-      "titleAccent": "pal。",
-      "body": "住在您手機裡的聰明小夥伴。\n讓我們開始設定吧——只需花一點時間即可。",
-      "cta": "帶我導覽",
-      "eyebrow": "歡迎來到 PocketPal"
-    },
-    "screen2": {
-      "title": "隨時，\n隨地。",
-      "body": "您的 pal 住在您的手機裡。\n即使沒有網路或訊號，它們也能在飛機上、離線環境或偏遠村莊中運作。",
-      "highlight": "無需網路，無需訊號",
-      "cta": "下一步",
-      "eyebrow": "概念",
-      "titleAccent": "隨時，"
-    },
-    "screen3": {
-      "title": "更小，\n但屬於您。",
-      "titleAccent": "更小，",
-      "body": "手機上的 Pal 快速且具備隱私性——但比雲端 AI 更輕量。將它們想像成隨身伴侶，而非無所不知的神諭。",
-      "highlight": "快速且保有隱私",
-      "cta": "了解",
-      "eyebrow": "事先告知"
-    },
-    "screen4": {
-      "title": "任何內容都不會離開您的手機。",
-      "titleAccent": "離開",
-      "body": "無需帳號。無需雲端。無需追蹤。您的對話內容仍屬於您。",
-      "highlight": "無需帳號。無需雲端。無需追蹤。",
-      "cta": "開始使用",
-      "eyebrow": "承諾隱私"
-    },
     "screen5": {
       "title": "您的 Pal 是為了什麼用途？",
       "body": "選擇您想要討論的主題 - 我們將為您配對一個適合您手機的 Pal。",

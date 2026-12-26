@@ -6,25 +6,30 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     root: {
       flex: 1,
-      // Figma `Color/Background/Muted` (#fafafa) is the canvas. Our
-      // closest token is `surface` (#F9FAFB). The previous binding to
-      // `surfaceVariant` (#e4e4e6) was too dark and caused the muted
-      // stepper dots (#e5e3e1) to blend into the background.
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
     },
-    body: {
-      flex: 1,
-      paddingHorizontal: theme.spacing.sm,
-      paddingVertical: theme.spacing.m,
-      position: 'relative',
-    },
-    bodyCentered: {
+    hero: {
+      height: '52%',
+      overflow: 'hidden',
       alignItems: 'center',
+      backgroundColor: theme.colors.accent.wine,
+      borderBottomLeftRadius: 28,
+      borderBottomRightRadius: 28,
+    },
+    copy: {
+      flex: 1,
+    },
+    copyContent: {
+      flexGrow: 1,
       justifyContent: 'center',
-      gap: theme.spacing.xl,
+      paddingHorizontal: theme.spacing.l,
+      paddingVertical: theme.spacing.m,
     },
     bodyTop: {
+      flexGrow: 1,
       alignItems: 'center',
+      paddingHorizontal: theme.spacing.sm,
+      paddingBottom: theme.spacing.m,
       paddingTop: theme.spacing.xxl,
       gap: theme.spacing.ml,
     },

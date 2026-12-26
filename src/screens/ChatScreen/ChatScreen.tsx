@@ -35,6 +35,7 @@ import {
 import {hasVideoCapability} from '../../utils/pal-capabilities';
 
 import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 import {
   clampEffort,
   resolveReasoningCapability,
@@ -351,7 +352,9 @@ export const ChatScreen: React.FC = observer(() => {
               ? modelStore.isContextLoading
                 ? l10n.chat.loadingModel
                 : l10n.chat.modelNotLoaded
-              : l10n.chat.typeYourMessage,
+              : activePal
+                ? t(l10n.chat.messageFamiliar, {name: activePal.name})
+                : l10n.chat.typeYourMessage,
           }}
         />
       </View>

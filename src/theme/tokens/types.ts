@@ -134,6 +134,8 @@ export interface TokenColors {
     peach: string;
     rose: string;
     onRose: string;
+    wine: string;
+    onWine: string;
     greenStrong: string;
   };
 }

@@ -25,6 +25,8 @@ export type StepperProps = CommonDSProps & {
   total: number;
   /** 1-based active step. Clamped to [1, total]. */
   current: number;
+  activeColor?: string;
+  inactiveColor?: string;
 };
 
 const clamp = (n: number, lo: number, hi: number) =>
@@ -96,6 +98,8 @@ export const Stepper: React.FC<StepperProps> = ({
   style,
   total,
   current,
+  activeColor,
+  inactiveColor,
 }) => {
   if (__DEV__) {
     if (total < 1) {
@@ -129,8 +133,8 @@ export const Stepper: React.FC<StepperProps> = ({
         testID={`ui-stepper-dot-${i}`}
         index={i}
         currentSV={currentSV}
-        inactiveColor={theme.colors.mutedLight}
-        activeColor={theme.colors.primary}
+        inactiveColor={inactiveColor ?? theme.colors.mutedLight}
+        activeColor={activeColor ?? theme.colors.primary}
         borderRadius={styles.dotBase.borderRadius as number}
       />,
     );

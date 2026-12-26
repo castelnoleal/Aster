@@ -7,6 +7,7 @@ import {Stepper} from '../../../../components/ui';
 import {useTheme} from '../../../../hooks';
 import {uiStore} from '../../../../store';
 import {L10nContext} from '../../../../utils';
+import {withOpacity} from '../../../../utils/colorUtils';
 import {OnboardingSkipButton} from '../OnboardingSkipButton';
 import {createStyles} from './styles';
 
@@ -47,7 +48,13 @@ export const OnboardingTopChrome: React.FC<{step: OnboardingChromeStep}> =
     const showStepper = step >= 1 && step <= 4;
     let topRight: React.ReactNode = null;
     if (step >= 1 && step <= 5) {
-      topRight = <OnboardingSkipButton label={t.skip} onPress={onSkip} />;
+      topRight = (
+        <OnboardingSkipButton
+          label={t.skip}
+          onPress={onSkip}
+          color={showStepper ? theme.colors.accent.onWine : undefined}
+        />
+      );
     } else if (step === 6) {
       topRight = <OnboardingSkipButton label={t.skipForNow} onPress={onSkip} />;
     }
@@ -60,6 +67,8 @@ export const OnboardingTopChrome: React.FC<{step: OnboardingChromeStep}> =
               <Stepper
                 total={4}
                 current={step as number}
+                activeColor={theme.colors.accent.rose}
+                inactiveColor={withOpacity(theme.colors.accent.onWine, 0.3)}
                 style={styles.stepperOverride}
               />
             </View>

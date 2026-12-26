@@ -1,4 +1,4 @@
-import React, {useContext} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {observer} from 'mobx-react';
 import {Text} from 'react-native-paper';
@@ -8,7 +8,13 @@ import {chatSessionStore, uiStore} from '../../store';
 import type {Pal} from '../../types/pal';
 import {L10nContext} from '../../utils';
 import {FAMILIAR_FORMS, familiarKeyFor} from '../../utils/familiars';
-import {FamiliarPortrait, type FamiliarMood} from '../FamiliarPortrait';
+import {
+  FamiliarPortrait,
+  type FamiliarMood,
+  type FamiliarReaction,
+} from '../FamiliarPortrait';
+
+const LINE_MS = 2600;
 
 interface FamiliarFormsProps {
   pal: Pal;
@@ -24,11 +30,20 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
     const theme = useTheme();
     const l10n = useContext(L10nContext);
     const familiar = familiarKeyFor(pal);
+    const [reaction, setReaction] = useState<FamiliarReaction | null>(null);
+    const quiet = useRef<ReturnType<typeof setTimeout>>(undefined);
+    useEffect(() => () => clearTimeout(quiet.current), []);
     if (!familiar) {
       return null;
     }
     const form = chatSessionStore.formFor(pal.id);
     const labels = l10n.familiarForms;
+    const line = reaction && l10n.familiarLines[familiar][reaction];
+    const speak = (next: FamiliarReaction) => {
+      setReaction(next);
+      clearTimeout(quiet.current);
+      quiet.current = setTimeout(() => setReaction(null), LINE_MS);
+    };
 
     return (
       <View style={compact ? styles.compact : styles.full}>
@@ -37,13 +52,22 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
           form={form}
           name={pal.name}
           mood={mood}
+          hint={labels.touch}
+          onReact={speak}
           size={compact ? 48 : 122}
         />
         <View style={compact ? styles.compactControls : styles.controls}>
           <Text
+            testID="familiar-line"
             variant="labelSmall"
-            style={{color: theme.colors.onSurfaceVariant}}>
-            {`${pal.name} · ${labels.depth}`}
+            numberOfLines={1}
+            accessibilityLiveRegion="polite"
+            style={{
+              color: line
+                ? theme.colors.secondary
+                : theme.colors.onSurfaceVariant,
+            }}>
+            {line ?? `${pal.name} · ${labels.depth}`}
           </Text>
           <View
             accessibilityRole="radiogroup"

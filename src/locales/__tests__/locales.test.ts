@@ -41,8 +41,9 @@ const EXPECTED_SECTIONS = [
   'voiceInput',
   'voiceMode',
   'plus',
-  'grimoire',
+  'familiars',
   'familiarForms',
+  'familiarLines',
   'handoff',
   'projects',
 ];

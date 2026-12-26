@@ -1671,37 +1671,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Kenali pal anda.",
-      "titleAccent": "pal anda.",
-      "body": "Kawan kecil yang bijak, hidup di dalam telefon anda.\nJom siapkan persediaan - hanya ambil seminit.",
-      "cta": "Tunjuk sekeliling",
-      "eyebrow": "Selamat datang ke PocketPal"
-    },
-    "screen2": {
-      "title": "Bila-bila,\nDi mana-mana.",
-      "body": "Pal anda hidup di dalam telefon anda.\nTanpa internet, tanpa isyarat - mereka berfungsi dalam kapal terbang, jauh dari grid, di kampung terpencil.",
-      "highlight": "Tanpa internet, tanpa isyarat",
-      "cta": "Seterusnya",
-      "eyebrow": "Ideanya",
-      "titleAccent": "Bila-bila,"
-    },
-    "screen3": {
-      "title": "Lebih kecil,\ntapi milik anda.",
-      "titleAccent": "Lebih kecil,",
-      "body": "Pal pada telefon anda pantas dan peribadi - tetapi lebih ringan daripada AI Awan. Anggap ia teman saku, bukan pakar serba tahu.",
-      "highlight": "pantas dan peribadi",
-      "cta": "Faham",
-      "eyebrow": "Sekadar makluman"
-    },
-    "screen4": {
-      "title": "Tiada apa keluar dari telefon anda.",
-      "titleAccent": "keluar",
-      "body": "Tiada akaun. Tiada awan. Tiada penjejakan. Perbualan anda kekal milik anda.",
-      "highlight": "Tiada akaun. Tiada awan. Tiada penjejakan.",
-      "cta": "Mula",
-      "eyebrow": "Privasi terjamin"
-    },
     "screen5": {
       "title": "Untuk apa pal anda?",
       "body": "Pilih apa yang anda ingin bualkan - kami akan padankan pal yang sesuai dengan telefon anda.",

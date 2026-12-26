@@ -198,7 +198,7 @@ describe('buildTextOutputs', () => {
     ).toBe(adaptive);
     expect(
       outputs['android/app/src/main/res/values/ic_launcher_background.xml'],
-    ).toContain('<color name="ic_launcher_background">#EFA9AD</color>');
+    ).toContain('<color name="ic_launcher_background">#181516</color>');
   });
 
   it('writes Contents.json in Xcode single-size form', () => {
@@ -631,8 +631,8 @@ describe('committed sources', () => {
   );
 
   it('names the mark path that leaves the safe circle', () => {
-    const moved = readSource('foregroundLight').replace('L94 93', 'L124 93');
-    expect(outsideIds(moved)).toEqual(['aster-mark']);
+    const moved = readSource('foregroundLight').replace('L28 5', 'L38 5');
+    expect(outsideIds(moved)).toEqual(['vesper']);
   });
 
   it('applies group transforms before measuring', () => {
@@ -659,14 +659,14 @@ describe('committed outputs', () => {
     );
   });
 
-  it('draws the same two shapes in the colour and monochrome layers', () => {
+  it('draws the same fox in the colour and monochrome layers', () => {
     const paths = layer =>
       [
         ...textOutputs[
           `${ANDROID_RES}/drawable/ic_launcher_${layer}.xml`
         ].matchAll(/pathData="([^"]+)"/g),
       ].map(match => match[1]);
-    expect(paths('monochrome')).toHaveLength(2);
+    expect(paths('monochrome')).toHaveLength(1);
     expect(paths('monochrome')).toEqual(paths('foreground'));
   });
 
@@ -891,7 +891,7 @@ describe('committed source structure', () => {
     'draws the whole %s mark inside the measured group',
     key => {
       expect(drawnPathIds(parseSvg(readSource(key)).children)).toEqual({
-        pal: ['aster-mark', 'aster-core'],
+        pal: ['vesper'],
         rest: [],
       });
     },
@@ -1133,21 +1133,23 @@ describe('committed PNG content', () => {
     decodePng(fs.readFileSync(path.join(repoRoot, relative)));
   const BACKDROP = [1, 1];
   const PAL_BODY = [56, 40];
-  const CORE = [56, 77];
+  const MUZZLE = [56, 77];
+  const EYE = [43, 59];
   const POCKET = [30, 86];
 
   it.each([
-    ['AppIcon.png', '#EFA9AD', '#21191B', '#823943'],
-    ['AppIcon-dark.png', '#181516', '#EFA9AD', '#FFF1F1'],
-    ['AppIcon-tinted.png', '#000000', '#FFFFFF', '#FFFFFF'],
+    ['AppIcon.png', '#181516', '#EFA9AD'],
+    ['AppIcon-dark.png', '#181516', '#EFA9AD'],
+    ['AppIcon-tinted.png', '#000000', '#FFFFFF'],
   ])(
-    '%s paints backdrop %s, mark %s and core %s with no transparency chunk',
-    (name, backdrop, pal, core) => {
+    '%s paints backdrop %s and fox %s with no transparency chunk',
+    (name, backdrop, pal) => {
       const icon = png(`${APPICONSET}/${name}`);
       expect(icon.chunks).toEqual(['IHDR', 'IDAT', 'IEND']);
       expect(icon.at(...BACKDROP)).toEqual({color: backdrop, alpha: 255});
       expect(icon.at(...PAL_BODY)).toEqual({color: pal, alpha: 255});
-      expect(icon.at(...CORE)).toEqual({color: core, alpha: 255});
+      expect(icon.at(...MUZZLE)).toEqual({color: pal, alpha: 255});
+      expect(icon.at(...EYE)).toEqual({color: backdrop, alpha: 255});
     },
   );
 
@@ -1166,7 +1168,7 @@ describe('committed PNG content', () => {
           expect(icon.at(...point)).toEqual(ios.at(...point));
         }
       }
-      expect(square.at(14, 14)).toEqual({color: '#EFA9AD', alpha: 255});
+      expect(square.at(14, 14)).toEqual({color: '#181516', alpha: 255});
       expect(round.at(14, 14).alpha).toBe(0);
     },
   );

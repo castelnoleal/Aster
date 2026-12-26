@@ -1625,37 +1625,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Lernen Sie Ihre Pals kennen.",
-      "titleAccent": "Pals.",
-      "body": "Kluge kleine Freunde, die in Ihrem Handy leben.\nLassen Sie uns alles einrichten – das dauert nur eine Minute.",
-      "cta": "Zeig mir alles",
-      "eyebrow": "Willkommen bei PocketPal"
-    },
-    "screen2": {
-      "title": "Jederzeit,\nüberall.",
-      "body": "Ihre Pals leben in Ihrem Handy.\nKein Internet, kein Empfang – sie funktionieren im Flugzeug, abseits des Stromnetzes und in entlegenen Dörfern.",
-      "highlight": "Kein Internet, kein Empfang",
-      "cta": "Weiter",
-      "eyebrow": "Die Idee",
-      "titleAccent": "Jederzeit,"
-    },
-    "screen3": {
-      "title": "Kleiner,\naber Ihrer.",
-      "titleAccent": "Kleiner,",
-      "body": "Pals auf Ihrem Handy sind schnell und privat – aber schlanker als Cloud-KI. Denken Sie an einen Begleiter für die Hosentasche, nicht an ein allwissendes Orakel.",
-      "highlight": "schnell und privat",
-      "cta": "Verstanden",
-      "eyebrow": "Ein Hinweis vorab"
-    },
-    "screen4": {
-      "title": "Nichts verlässt Ihr Handy.",
-      "titleAccent": "verlässt",
-      "body": "Keine Konten. Keine Cloud. Kein Tracking. Ihre Unterhaltungen bleiben Ihre.",
-      "highlight": "Keine Konten. Keine Cloud. Kein Tracking.",
-      "cta": "Los geht's",
-      "eyebrow": "Datenschutz-Versprechen"
-    },
     "screen5": {
       "title": "Wofür ist Ihr Pal gedacht?",
       "body": "Wählen Sie, worüber Sie sprechen möchten – wir finden einen Pal, der zu Ihrem Handy passt.",

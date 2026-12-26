@@ -1,7 +1,0 @@
-<resources>
-    <!-- Android 12+ draws the launch screen from the launcher icon and this colour. -->
-    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
-        <item name="android:windowSplashScreenBackground">#181516</item>
-    </style>
-</resources>

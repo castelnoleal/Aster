@@ -1671,37 +1671,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Conoce a tus amigos (Pals).",
-      "titleAccent": "amigos.",
-      "body": "Pequeños amigos (pals) inteligentes que viven dentro de tu teléfono.\nVamos a configurarlo todo; solo te tomará un minuto.",
-      "cta": "Muéstrame cómo funciona",
-      "eyebrow": "Te damos la bienvenida a PocketPal"
-    },
-    "screen2": {
-      "title": "En cualquier momento,\nEn cualquier lugar.",
-      "body": "Tus amigos (pals) viven dentro de tu teléfono.\nSin internet, sin señal - funcionan en aviones, fuera de la red y en aldeas remotas.",
-      "highlight": "Sin internet sin señal",
-      "cta": "Siguiente",
-      "eyebrow": "La idea",
-      "titleAccent": "En cualquier momento,"
-    },
-    "screen3": {
-      "title": "Pequeños,\npero tuyos.",
-      "titleAccent": "Pequeños,",
-      "body": "Los amigos (pals) en tu teléfono son rápidos y privados, pero más ligeros que la IA en la nube. Piensa en ellos como un compañero de bolsillo, no como un oráculo que todo lo sabe.",
-      "highlight": "rápido y privado",
-      "cta": "Entendido",
-      "eyebrow": "Un aviso"
-    },
-    "screen4": {
-      "title": "Nada sale de tu teléfono.",
-      "titleAccent": "sale",
-      "body": "Sin nube. Sin rastreo. Tus conversaciones se quedan contigo.",
-      "highlight": "Sin cuentas. Sin nube. Sin rastreo.",
-      "cta": "Comenzar",
-      "eyebrow": "Privacidad garantizada"
-    },
     "screen5": {
       "title": "¿Para qué quieres a tu amigo (pal)?",
       "body": "Elige qué te gustaría conversar; buscaremos un amigo (pal) que se adapte a tu teléfono.",

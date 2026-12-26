@@ -1,6 +1,6 @@
 import React from 'react';
-import {View} from 'react-native';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import {ScrollView, View} from 'react-native';
+import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {useTheme} from '../../../../hooks';
 import {createStyles} from './styles';
@@ -11,10 +11,10 @@ export type OnboardingScaffoldProps = {
   /** Top-left slot — screen-5 in-header Back chevron (only consumer). */
   topLeft?: React.ReactNode;
   /**
-   * Hero visual block rendered between the header band and the
-   * `content` block. Centered in the body's vertical free space.
+   * Artwork for screens 1–4. It fills a wine panel across the top of the
+   * screen, below the step indicator, with the content underneath.
    */
-  illustration?: React.ReactNode;
+  hero?: React.ReactNode;
   /**
    * `content` slot — eyebrow + title + body + any additional
    * children (chip grid, model radios, etc). Centered as a single
@@ -23,38 +23,53 @@ export type OnboardingScaffoldProps = {
   content: React.ReactNode;
   /** Bottom bar (Back + primary). Null on screen 5. */
   bottomBar?: React.ReactNode;
-  /**
-   * Lay the body in the figma-default "centered" vertical-justify
-   * mode (screens 1–4) or in the screen-5/6 "top-anchored" mode
-   * (Figma uses `pt-xxl` and lets content flow from the top).
-   */
-  layout?: 'centered' | 'top';
 };
+
+// Room for the step indicator and Skip above the artwork.
+const HERO_CHROME = 52;
 
 export const OnboardingScaffold: React.FC<OnboardingScaffoldProps> = ({
   step,
   topLeft,
-  illustration,
+  hero,
   content,
   bottomBar,
-  layout = 'centered',
 }) => {
   const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const styles = createStyles(theme);
+  if (hero) {
+    return (
+      <View testID={`onboarding-screen-${step}`} style={styles.root}>
+        <View style={[styles.hero, {paddingTop: insets.top + HERO_CHROME}]}>
+          {hero}
+        </View>
+        <ScrollView
+          style={styles.copy}
+          contentContainerStyle={styles.copyContent}
+          bounces={false}>
+          {content}
+        </ScrollView>
+        {bottomBar ? (
+          <View style={{paddingBottom: insets.bottom + theme.spacing.s}}>
+            {bottomBar}
+          </View>
+        ) : null}
+      </View>
+    );
+  }
   return (
     <SafeAreaView
       testID={`onboarding-screen-${step}`}
       style={styles.root}
       edges={['top', 'bottom']}>
-      <View
-        style={[
-          styles.body,
-          layout === 'centered' ? styles.bodyCentered : styles.bodyTop,
-        ]}>
-        {topLeft ? <View style={styles.topLeftSlot}>{topLeft}</View> : null}
-        {illustration}
+      {topLeft ? <View style={styles.topLeftSlot}>{topLeft}</View> : null}
+      <ScrollView
+        style={styles.copy}
+        contentContainerStyle={styles.bodyTop}
+        bounces={false}>
         {content}
-      </View>
+      </ScrollView>
       {bottomBar ? <View style={styles.bottom}>{bottomBar}</View> : null}
     </SafeAreaView>
   );

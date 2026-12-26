@@ -91,7 +91,6 @@ export const Onboarding6Screen: React.FC = observer(() => {
   return (
     <OnboardingScaffold
       step={6}
-      layout="top"
       content={
         <>
           <View style={styles.header}>

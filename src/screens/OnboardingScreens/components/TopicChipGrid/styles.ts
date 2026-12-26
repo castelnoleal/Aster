@@ -7,31 +7,35 @@ export const createStyles = (theme: Theme) =>
     grid: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      width: 362,
+      width: '100%',
+      maxWidth: 362,
       gap: theme.spacing.s,
     },
     cell: {
-      // Figma chips: 177×160 exactly. 362-width grid with 8px gap →
-      // (362-8)/2 = 177 per cell.
-      width: 177,
-      height: 160,
+      // Two per row at any phone width: the basis leaves room for the gap.
+      flexBasis: '45%',
+      flexGrow: 1,
+      minHeight: 160,
     },
     chip: {
       flex: 1,
-      borderRadius: theme.radius.s,
-      backgroundColor: theme.colors.background,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.outline,
+      backgroundColor: theme.colors.surface,
       paddingHorizontal: theme.spacing.sm,
-      paddingVertical: theme.spacing.ml,
+      paddingVertical: theme.spacing.sm,
       alignItems: 'center',
       justifyContent: 'center',
       gap: theme.spacing.sm,
     },
     chipElse: {
       backgroundColor: 'transparent',
-      borderWidth: theme.stroke.sm,
-      borderColor: theme.colors.outline,
+      borderStyle: 'dashed',
+      borderColor: theme.colors.outlineVariant,
     },
     chipSelected: {
+      borderColor: theme.colors.accent.rose,
       backgroundColor: theme.colors.secondaryContainer,
     },
     label: {

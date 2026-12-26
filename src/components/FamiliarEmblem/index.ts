@@ -1,0 +1,1 @@
+export {FamiliarEmblem} from './FamiliarEmblem';

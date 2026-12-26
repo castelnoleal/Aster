@@ -7,11 +7,14 @@ import {createStyles} from './styles';
 export type OnboardingSkipButtonProps = {
   label: string;
   onPress: () => void;
+  /** Label colour when it sits over artwork. */
+  color?: string;
 };
 
 export const OnboardingSkipButton: React.FC<OnboardingSkipButtonProps> = ({
   label,
   onPress,
+  color,
 }) => {
   const theme = useTheme();
   const styles = createStyles(theme);
@@ -22,7 +25,7 @@ export const OnboardingSkipButton: React.FC<OnboardingSkipButtonProps> = ({
       accessibilityLabel={label}
       onPress={onPress}
       style={styles.root}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, color ? {color} : null]}>{label}</Text>
     </Pressable>
   );
 };

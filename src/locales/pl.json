@@ -1611,37 +1611,6 @@
     "skipForNow": "Na razie pomiń",
     "splash": {
       "brand": "PocketPal"
-    },
-    "screen1": {
-      "title": "Poznaj swoich kumpli.",
-      "titleAccent": "kumple.",
-      "body": "Sprytni mali przyjaciele, którzy mieszkają w Twoim telefonie.\nZacznijmy konfigurację – to zajmie tylko chwilę.",
-      "cta": "Oprowadź mnie",
-      "eyebrow": "Witaj w PocketPal"
-    },
-    "screen3": {
-      "cta": "Rozumiem",
-      "eyebrow": "Uwaga",
-      "title": "Mniejszy,\nale za to Twój.",
-      "titleAccent": "Mniejszy,",
-      "body": "Kumple na Twoim telefonie działają szybko i zapewniają prywatność – ale są mniej rozbudowani niż sztuczna inteligencja w chmurze. Pomyśl o nich raczej jak o kieszonkowych towarzyszach, a nie wszechwiedzących wyroczniach.",
-      "highlight": "szybko i dyskretnie"
-    },
-    "screen4": {
-      "title": "Żadne dane nie opuszczają Twojego telefonu.",
-      "titleAccent": "opuszcza",
-      "body": "Żadnych kont. Żadnej chmury. Żadnego śledzenia. Twoje rozmowy pozostają wyłącznie Twoje.",
-      "highlight": "Żadnych kont. Żadnej chmury. Żadnego śledzenia.",
-      "eyebrow": "Gwarancja prywatności",
-      "cta": "Zaczynajmy"
-    },
-    "screen2": {
-      "title": "Kiedy chcesz,\nGdzie chcesz.",
-      "body": "Twoi Kumple żyją w Twoim telefonie.\nBez internetu, bez zasięgu – działają w samolotach, poza siecią, w odległych wioskach.",
-      "highlight": "Bez internetu, bez sieci",
-      "cta": "Następny",
-      "eyebrow": "Pomysł",
-      "titleAccent": "Kiedy tylko zechcesz,"
     }
   },
   "memory": {

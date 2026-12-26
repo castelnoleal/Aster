@@ -1778,37 +1778,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Gặp các Pal của bạn.",
-      "titleAccent": "Pal",
-      "body": "Những người bạn nhỏ thông minh sống ngay trong điện thoại của bạn.\nCùng thiết lập nhé - chỉ mất một phút.",
-      "cta": "Dẫn tôi đi xem",
-      "eyebrow": "Chào mừng đến với PocketPal"
-    },
-    "screen2": {
-      "title": "Bất cứ lúc nào,\nBất cứ nơi đâu.",
-      "body": "Pal sống ngay trong điện thoại của bạn.\nKhông cần internet, không cần sóng - vẫn hoạt động trên máy bay, nơi không có điện lưới, ở vùng xa.",
-      "highlight": "Không cần internet, không cần sóng",
-      "cta": "Tiếp theo",
-      "eyebrow": "Ý tưởng",
-      "titleAccent": "Bất cứ lúc nào,"
-    },
-    "screen3": {
-      "title": "Nhỏ gọn hơn,\nnhưng là của bạn.",
-      "titleAccent": "Nhỏ gọn hơn,",
-      "body": "Pal trên điện thoại nhanh và riêng tư - nhưng nhẹ hơn AI đám mây. Hãy nghĩ như bạn đồng hành bỏ túi, không phải nhà tiên tri toàn năng.",
-      "highlight": "nhanh và riêng tư",
-      "cta": "Đã hiểu",
-      "eyebrow": "Lưu ý nhỏ"
-    },
-    "screen4": {
-      "title": "Không gì rời khỏi điện thoại của bạn.",
-      "titleAccent": "rời khỏi",
-      "body": "Không tài khoản. Không đám mây. Không theo dõi. Cuộc trò chuyện của bạn vẫn là của bạn.",
-      "highlight": "Không tài khoản. Không đám mây. Không theo dõi.",
-      "cta": "Bắt đầu",
-      "eyebrow": "Cam kết riêng tư"
-    },
     "screen5": {
       "title": "Pal của bạn dùng để làm gì?",
       "body": "Chọn chủ đề bạn muốn trao đổi - chúng tôi sẽ ghép một Pal phù hợp với điện thoại của bạn.",

@@ -13,7 +13,7 @@ export const createStyles = (theme: Theme) =>
       ...theme.typography.bodyS,
       color: theme.colors.onSurfaceVariant,
       textAlign: 'center',
-      width: 335,
+      maxWidth: 335,
     },
     subtitle: {
       ...theme.typography.bodyS,
@@ -23,7 +23,8 @@ export const createStyles = (theme: Theme) =>
       marginBottom: theme.spacing.s,
     },
     options: {
-      width: 335,
+      width: '100%',
+      maxWidth: 335,
       alignSelf: 'center',
     },
   });

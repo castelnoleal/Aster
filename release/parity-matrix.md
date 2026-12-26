@@ -18,7 +18,7 @@ Baseline: PocketPal commit `d09af07` (15 December 2026, v1.25.1), imported as As
 | Context, threads, cache, speculative decoding | Unchanged | U pass | |
 | Chat history, pin, rename, delete, bulk actions | Chat list, black drawer | U pass · E: kept across upgrade | |
 | Export and import chats | Unchanged | U pass | Project membership is not in the export yet |
-| Pals and Pal editor | Familiars and Grimoire | U pass · E screen opens | Same data; old default Pals are renamed once |
+| Pals and Pal editor | Familiars page | U pass · E screen opens | Same data; old default Pals are renamed once |
 | Lookie live camera | Argus | U pass · B: camera classes kept | **R8 crash prevented.** P |
 | Vision models and pictures | Unchanged | U pass | P |
 | Dictation (Whisper) | Unchanged | U pass · E setup sheet opens | Speech needs a real microphone. P |

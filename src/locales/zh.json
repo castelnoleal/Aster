@@ -1671,37 +1671,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "认识您的 Pal。",
-      "titleAccent": "Pal。",
-      "body": "住在您手机里的聪明小伙伴。\n来花一分钟把它们设置好吧。",
-      "cta": "带我去看看",
-      "eyebrow": "欢迎使用PocketPal"
-    },
-    "screen2": {
-      "title": "随时，\n随地。",
-      "body": "您的 Pal 就住在您的手机里。\n不用联网、没有信号也能用——在飞机上、断网时、偏远村庄里都能正常工作。",
-      "highlight": "不用联网、没有信号",
-      "cta": "下一步",
-      "eyebrow": "理念",
-      "titleAccent": "随时，"
-    },
-    "screen3": {
-      "title": "更小巧，\n但完全属于您。",
-      "titleAccent": "更小巧，",
-      "body": "手机上的Pal快速又私密——但比云端AI更轻量。把它当成口袋里的小伙伴，而不是无所不知的神谕。",
-      "highlight": "快速又私密",
-      "cta": "知道了",
-      "eyebrow": "温馨提示"
-    },
-    "screen4": {
-      "title": "任何内容都不会离开您的手机。",
-      "titleAccent": "离开",
-      "body": "无需账户。没有云端。不做追踪。您的对话始终属于您自己。",
-      "highlight": "无需账户。没有云端。不做追踪。",
-      "cta": "开始使用",
-      "eyebrow": "隐私承诺"
-    },
     "screen5": {
       "title": "您想让 Pal 帮您做什么？",
       "body": "选一个您想聊的话题 — 我们会为您匹配适合您手机的 Pal。",

@@ -832,10 +832,7 @@ describe('ChatScreen graded effort pill cycle', () => {
     );
 
     await act(async () => {
-      fireEvent.changeText(
-        getByPlaceholderText(l10n.en.chat.typeYourMessage),
-        'Hello',
-      );
+      fireEvent.changeText(getByPlaceholderText(/^Message /), 'Hello');
     });
     await act(async () => {
       fireEvent.press(getByTestId('send-button'));

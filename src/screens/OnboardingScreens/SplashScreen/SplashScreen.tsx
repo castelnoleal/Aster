@@ -1,19 +1,18 @@
 import React, {useContext} from 'react';
-import {View} from 'react-native';
+import {Image, View} from 'react-native';
+import {Text} from 'react-native-paper';
 import {useNavigation} from '@react-navigation/native';
 
-import {SplashMark} from '../../../assets/onboarding/illustrations';
 import {useTheme} from '../../../hooks';
 import {L10nContext} from '../../../utils';
 import {ROUTES} from '../../../utils/navigationConstants';
 import {createStyles} from './styles';
 
-const SPLASH_MIN_DWELL_MS = 600;
+const SPLASH_MIN_DWELL_MS = 900;
 
 /**
- * Brand splash — post-hydration, pre-Onboarding-1. Renders the
- * 112×112 mark from Figma `884:28352` then transitions after
- * `SPLASH_MIN_DWELL_MS`.
+ * First-run splash. Vesper sits exactly where Android's launch screen drew
+ * her, so only the name appears to arrive.
  */
 export const SplashScreen: React.FC = () => {
   const navigation = useNavigation<any>();
@@ -30,12 +29,13 @@ export const SplashScreen: React.FC = () => {
 
   return (
     <View testID="onboarding-splash" style={styles.root}>
-      <SplashMark
-        width={112}
-        height={112}
+      <Image
+        source={require('../../../assets/onboarding/splash-vesper.webp')}
+        style={styles.portrait}
         accessibilityLabel={l10n.onboarding.splash.brand}
         accessibilityRole="image"
       />
+      <Text style={styles.name}>{l10n.onboarding.splash.brand}</Text>
     </View>
   );
 };

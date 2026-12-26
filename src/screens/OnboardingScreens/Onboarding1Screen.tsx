@@ -1,12 +1,12 @@
 import React from 'react';
 import {observer} from 'mobx-react';
 
-import {Screen1Hero} from '../../assets/onboarding/illustrations';
 import {OnboardingScaffold} from './components/OnboardingScaffold';
 import {OnboardingBottomBar} from './components/OnboardingBottomBar';
 import {OnboardingContent} from './components/OnboardingContent';
 import {ItalicAccentTitle} from './components/ItalicAccentTitle';
 import {HighlightText} from './components/HighlightText';
+import {VesperHero} from './illustrations/VesperHero';
 import {useOnboardingHandlers} from './useOnboardingHandlers';
 
 export const Onboarding1Screen: React.FC = observer(() => {
@@ -15,7 +15,7 @@ export const Onboarding1Screen: React.FC = observer(() => {
   return (
     <OnboardingScaffold
       step={1}
-      illustration={<Screen1Hero width={112} height={112} />}
+      hero={<VesperHero form="light" />}
       content={
         <OnboardingContent
           eyebrow={t.screen1.eyebrow}

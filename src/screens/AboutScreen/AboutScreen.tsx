@@ -30,7 +30,7 @@ import {uiStore} from '../../store';
 import {reflowNotice} from './reflowNotice';
 
 const GithubButtonIcon = ({color}: {color: string}) => (
-  <GithubIcon stroke={color} />
+  <GithubIcon color={color} />
 );
 
 const ChevronRightButtonIcon = ({color}: {color: string}) => (

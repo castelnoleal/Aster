@@ -26,6 +26,7 @@ export * from './FamiliarPortrait';
 export * from './FileMessage';
 export * from './HeaderRight';
 export * from './HandoffDialog';
+export * from './BrandedHeaderTitle';
 export * from './HeaderLeft';
 export * from './HFTokenSheet';
 export * from './SearchProviderKeySheet';

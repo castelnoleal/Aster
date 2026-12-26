@@ -299,22 +299,11 @@
         "creative_writing": "Гісторыі, ідэі, чарнавікі"
       }
     },
-    "screen2": {
-      "cta": "Далей",
-      "eyebrow": "Ідэя"
-    },
     "back": "Назад",
     "skip": "Прапусціць",
     "skipForNow": "Пакуль прапусціць",
     "splash": {
       "brand": "PocketPal"
-    },
-    "screen3": {
-      "cta": "Зразумела",
-      "eyebrow": "Перасцярога"
-    },
-    "screen4": {
-      "cta": "Пачнём"
     }
   },
   "errors": {

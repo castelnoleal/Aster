@@ -3,7 +3,8 @@ import {Pressable, Text, View} from 'react-native';
 
 import {useTheme} from '../../../../hooks';
 import {TOPIC_KEYS, type TopicKey} from '../../../../store/onboarding/types';
-import {topicChipGlyphs} from '../../../../assets/onboarding/illustrations';
+import {resolvePalForTopic} from '../../../../store/onboarding/onboardingPals';
+import {FamiliarCrest} from '../../illustrations/FamiliarCrest';
 import {createStyles} from './styles';
 
 export type TopicChipGridProps = {
@@ -26,7 +27,6 @@ export const TopicChipGrid: React.FC<TopicChipGridProps> = ({
       {TOPIC_KEYS.map(key => {
         const isElse = key === 'else';
         const isSelected = selected === key;
-        const Glyph = isElse ? undefined : topicChipGlyphs[key];
         const description = descriptions?.[key];
         const announced = description
           ? `${labels[key]}, ${description}`
@@ -38,9 +38,9 @@ export const TopicChipGrid: React.FC<TopicChipGridProps> = ({
         ];
         const chipBody = (
           <>
-            {Glyph ? (
-              <Glyph width={40} height={40} fill={theme.colors.onBackground} />
-            ) : null}
+            {isElse ? null : (
+              <FamiliarCrest kind={resolvePalForTopic(key).key} size={64} />
+            )}
             <View style={styles.textBlock}>
               <Text style={styles.label}>{labels[key]}</Text>
               {description ? (

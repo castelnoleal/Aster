@@ -18,12 +18,13 @@ import {
   preparePalForEditing,
 } from '../../utils/pal-templates';
 import {chunkIntoRows, computePalGridLayout} from './palGridLayout';
+import {FamiliarEmblem} from '../../components/FamiliarEmblem';
 import {PalGridRow} from './components';
 import {PalsScreen as Catalog} from './PalsScreen';
 
-export const Grimoire = observer(() => {
+export const FamiliarsScreen = observer(() => {
   const {colors, typography} = useTheme();
-  const copy = useContext(L10nContext).grimoire;
+  const copy = useContext(L10nContext).familiars;
   const [catalog, setCatalog] = useState(false);
   const [query, setQuery] = useState('');
   const [draft, setDraft] = useState<Partial<Pal> | null>(null);
@@ -79,7 +80,7 @@ export const Grimoire = observer(() => {
                 styles.panel,
                 {
                   backgroundColor: colors.surface,
-                  borderColor: colors.secondary,
+                  borderColor: colors.outline,
                 },
               ]}>
               <Text
@@ -101,6 +102,8 @@ export const Grimoire = observer(() => {
                   <Button
                     compact
                     key={def.key}
+                    icon={() => <FamiliarEmblem kind={def.key} size={20} />}
+                    textColor={colors.onSurface}
                     onPress={() => summon(def)}
                     accessibilityLabel={def.name + '. ' + def.description}>
                     {def.name}
@@ -132,6 +135,11 @@ export const Grimoire = observer(() => {
               value={query}
               placeholder={copy.search}
               onChangeText={setQuery}
+              style={{
+                backgroundColor: colors.surface,
+                borderColor: colors.outline,
+                borderWidth: 1,
+              }}
             />
           </View>
         }
@@ -165,6 +173,6 @@ const styles = StyleSheet.create({
   page: {flex: 1},
   content: {padding: 16, gap: 16},
   header: {gap: 16},
-  panel: {borderLeftWidth: 4, borderRadius: 16, padding: 18, gap: 10},
+  panel: {borderWidth: 1, borderRadius: 16, padding: 18, gap: 10},
   actions: {flexDirection: 'row', flexWrap: 'wrap', gap: 6},
 });

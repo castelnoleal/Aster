@@ -1,6 +1,4 @@
 import React from 'react';
-import {View} from 'react-native';
-import {FamiliarCrest} from '../illustrations/FamiliarCrest';
 import {observer} from 'mobx-react';
 
 import {OnboardingScaffold} from '../components/OnboardingScaffold';
@@ -8,6 +6,7 @@ import {OnboardingBottomBar} from '../components/OnboardingBottomBar';
 import {OnboardingContent} from '../components/OnboardingContent';
 import {ItalicAccentTitle} from '../components/ItalicAccentTitle';
 import {HighlightText} from '../components/HighlightText';
+import {VesperHero} from '../illustrations/VesperHero';
 import {useOnboardingHandlers} from '../useOnboardingHandlers';
 
 export const Onboarding3Screen: React.FC = observer(() => {
@@ -16,13 +15,7 @@ export const Onboarding3Screen: React.FC = observer(() => {
   return (
     <OnboardingScaffold
       step={3}
-      illustration={
-        <View style={{flexDirection: 'row', alignItems: 'center', gap: 8}}>
-          <FamiliarCrest kind="codie" size={64} />
-          <FamiliarCrest kind="pip" size={96} />
-          <FamiliarCrest kind="muse" size={64} />
-        </View>
-      }
+      hero={<VesperHero form="moderate" />}
       content={
         <OnboardingContent
           eyebrow={t.screen3.eyebrow}

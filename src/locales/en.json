@@ -1345,6 +1345,7 @@
     "speculativeInitFailed": "This device could not start speculative decoding for this model — most likely there is not enough memory for the draft context. Turn off Speculative decoding under Settings → Advanced Settings and try again.",
     "loadingModel": "Loading model ...",
     "typeYourMessage": "Type your message here",
+    "messageFamiliar": "Message {{name}}",
     "load": "Load",
     "goToModels": "Go to Models",
     "readyToChat": "Ready to chat? Load the last used model.",
@@ -1784,39 +1785,39 @@
       "brand": "Aster"
     },
     "screen1": {
-      "title": "Meet your familiars.",
-      "titleAccent": "familiars.",
-      "body": "A scarlet fox for everyday questions. A forge drake for code. Choose the first familiar to join your grimoire.",
-      "cta": "Open the grimoire",
-      "eyebrow": "Welcome to Aster AI"
+      "title": "Your diary\nis alive.",
+      "titleAccent": "alive.",
+      "body": "Your imagination, emotions and thoughts take shape here as familiars. They serve one master: you.",
+      "cta": "Open your diary",
+      "eyebrow": "Welcome to Aster"
     },
     "screen2": {
-      "title": "Anytime,\nAnywhere.",
-      "body": "Your familiars live inside your phone.\nNo internet, no signal - they work on planes, off-grid, in remote villages.",
-      "highlight": "No internet, no signal",
+      "title": "Six familiars.\nOne master.",
+      "body": "Vesper the fox leads them. Bring a thought, a feeling or a half-formed idea, and the right one will tend to it.",
+      "highlight": "Vesper the fox leads them.",
       "cta": "Next",
-      "eyebrow": "The idea",
-      "titleAccent": "Anytime,"
+      "eyebrow": "Your familiars",
+      "titleAccent": "One master."
     },
     "screen3": {
-      "title": "Smaller,\nbut yours.",
-      "titleAccent": "Smaller,",
-      "body": "Familiars on your phone are quick and private - but lighter than Cloud AI. Think pocket companion, not all-knowing oracle.",
-      "highlight": "quick and private",
+      "title": "They live\non your phone.",
+      "titleAccent": "on your phone.",
+      "body": "Download a model once and they can answer without internet. Small models are quick and private, but they can be wrong.",
+      "highlight": "without internet",
       "cta": "Got it",
       "eyebrow": "A heads-up"
     },
     "screen4": {
-      "title": "Your local grimoire.",
-      "titleAccent": "local",
-      "body": "Local chats stay on this device. You can summon a familiar and import a model without an account. Online tools connect only when used.",
-      "highlight": "Local chats stay on this device.",
-      "cta": "Get Started",
+      "title": "Your pages\nstay here.",
+      "titleAccent": "stay here.",
+      "body": "Local chats stay on this device, and you can start without an account. Online tools connect only when used.",
+      "highlight": "Local chats stay on this device",
+      "cta": "Meet your familiar",
       "eyebrow": "Privacy"
     },
     "screen5": {
-      "title": "What will you ask of your familiar?",
-      "body": "Pick what you’d like to discuss - we’ll match a familiar that fits your phone.",
+      "title": "What is on your mind?",
+      "body": "Pick what you need, and the right familiar will serve you.",
       "topic": {
         "smartchat": "Smart Chat",
         "coding": "Coding",
@@ -1847,7 +1848,7 @@
         "balanced": "Balanced",
         "best": "Best"
       },
-      "subtitleTemplate": "{{name}} thinks using a small AI model on your phone - pick one that fits.",
+      "subtitleTemplate": "{{name}} thinks with a small AI model on your phone. Pick one that fits.",
       "pal": {
         "pip": {
           "body": "A scarlet fox for everyday questions, plans, and quiet conversation."
@@ -1922,9 +1923,9 @@
       "subtitleMore": "{{first}}, {{second}} & more"
     }
   },
-  "grimoire": {
-    "title": "Your grimoire",
-    "subtitle": "These familiars answer to you. Choose one to edit its abilities.",
+  "familiars": {
+    "title": "At your service",
+    "subtitle": "These familiars answer to you alone. Choose one to shape its abilities.",
     "search": "Find a familiar",
     "empty": "No familiars match your search.",
     "summon": "Summon a familiar",
@@ -1932,14 +1933,53 @@
     "roleplay": "Roleplay",
     "assistant": "Assistant",
     "catalog": "Online catalog",
-    "back": "Return to grimoire"
+    "back": "Return to your familiars"
   },
   "familiarForms": {
     "depth": "Thinking depth",
     "light": "Light",
     "moderate": "Moderate",
     "full": "Full",
-    "begin": "Where shall we begin?"
+    "begin": "Where shall we begin?",
+    "touch": "Tap to greet, tap again to play, hold to pet"
+  },
+  "familiarLines": {
+    "vesper": {
+      "greet": "You called, master?",
+      "leap": "At your side.",
+      "twirl": "Showing off, just for you.",
+      "pet": "A little longer, please."
+    },
+    "cinder": {
+      "greet": "The forge is lit, master.",
+      "leap": "Hammer’s ready.",
+      "twirl": "Mind the sparks!",
+      "pet": "Careful. I run warm."
+    },
+    "orison": {
+      "greet": "Ask, and we shall reason.",
+      "leap": "A riddle, perhaps?",
+      "twirl": "Most undignified.",
+      "pet": "…Do go on."
+    },
+    "mirren": {
+      "greet": "Who shall I be today?",
+      "leap": "A new face!",
+      "twirl": "Now you see me.",
+      "pet": "This one is just me."
+    },
+    "lyra": {
+      "greet": "A line is forming, master.",
+      "leap": "Up we go!",
+      "twirl": "That deserves a verse.",
+      "pet": "I may write about this."
+    },
+    "argus": {
+      "greet": "I see you, master.",
+      "leap": "Eyes up!",
+      "twirl": "I saw all of that.",
+      "pet": "The feathers approve."
+    }
   },
   "handoff": {
     "title": "Bring in {{name}}?",

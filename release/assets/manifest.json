@@ -5,7 +5,7 @@
   "height": 512,
   "format": "PNG",
   "mode": "RGBA",
-  "bytes": 12864,
+  "bytes": 8626,
   "use": "Play Store icon. Upload square; Play rounds it."
  },
  {
@@ -14,7 +14,7 @@
   "height": 500,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 466998,
+  "bytes": 570821,
   "use": "Play feature graphic"
  },
  {
@@ -23,7 +23,7 @@
   "height": 432,
   "format": "PNG",
   "mode": "RGBA",
-  "bytes": 7653,
+  "bytes": 6268,
   "use": "Adaptive foreground, 108dp at xxxhdpi"
  },
  {
@@ -32,7 +32,7 @@
   "height": 432,
   "format": "PNG",
   "mode": "RGBA",
-  "bytes": 7540,
+  "bytes": 6268,
   "use": "Dark foreground, 108dp at xxxhdpi"
  },
  {
@@ -41,7 +41,7 @@
   "height": 432,
   "format": "PNG",
   "mode": "RGBA",
-  "bytes": 6386,
+  "bytes": 4750,
   "use": "Themed-icon layer, 108dp at xxxhdpi"
  },
  {
@@ -50,7 +50,7 @@
   "height": 432,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 1401,
+  "bytes": 1399,
   "use": "Adaptive background, 108dp at xxxhdpi"
  },
  {
@@ -59,7 +59,7 @@
   "height": 3200,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 47567,
+  "bytes": 440999,
   "use": "Splash art, light"
  },
  {
@@ -68,7 +68,7 @@
   "height": 3200,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 49974,
+  "bytes": 446971,
   "use": "Splash art, dark"
  },
  {
@@ -394,71 +394,5 @@
   "mode": "RGBA",
   "bytes": 172594,
   "use": "Argus, full form animation loop"
- },
- {
-  "file": "play/phone-screenshots/01-offline-chat.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 125580,
-  "use": "Play phone screenshot",
-  "alt": "Aster answering a message, with Vesper and the thinking depth choice below",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
- },
- {
-  "file": "play/phone-screenshots/02-vesper.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 223229,
-  "use": "Play phone screenshot",
-  "alt": "A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
- },
- {
-  "file": "play/phone-screenshots/03-project.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 134066,
-  "use": "Play phone screenshot",
-  "alt": "A Garden plan project with a pinned note and two chats",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
- },
- {
-  "file": "play/phone-screenshots/04-familiars.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 352385,
-  "use": "Play phone screenshot",
-  "alt": "The familiars page with portraits of Argus the griffin and Vesper the fox",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
- },
- {
-  "file": "play/phone-screenshots/05-all-chats.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 145220,
-  "use": "Play phone screenshot",
-  "alt": "All chats grouped by project, in the dark theme",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
- },
- {
-  "file": "play/phone-screenshots/06-menu.png",
-  "width": 1080,
-  "height": 2400,
-  "format": "PNG",
-  "mode": "RGB",
-  "bytes": 119041,
-  "use": "Play phone screenshot",
-  "alt": "The Aster menu with Projects, Familiars, Models and recent chats",
-  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
  }
 ]

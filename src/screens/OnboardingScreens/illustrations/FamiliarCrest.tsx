@@ -1,37 +1,35 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {Image} from 'react-native';
+
+import {familiarFrames} from '../../../assets/familiars';
 import {useTheme} from '../../../hooks';
 import type {OnboardingPalKey} from '../../../store/onboarding/onboardingPals';
+import {FAMILIAR_DEFINITIONS, FAMILIAR_KEYS} from '../../../utils/familiars';
 
-const creatures = {pip: '🦊', codie: '🐉', sage: '🦁', echo: '🎭', muse: '🐦‍🔥'};
+/** Round portrait of a built-in familiar. */
 export function FamiliarCrest({
   kind,
-  size = 76,
+  size = 96,
 }: {
   kind: OnboardingPalKey;
   size?: number;
 }) {
   const {colors} = useTheme();
+  const key =
+    FAMILIAR_KEYS.find(name => FAMILIAR_DEFINITIONS[name] === kind) ?? 'vesper';
   return (
-    <View
+    <Image
       accessible={false}
       importantForAccessibility="no-hide-descendants"
-      style={[
-        styles.seal,
-        {
-          width: size,
-          height: size,
-          borderRadius: size / 2,
-          backgroundColor: colors.primaryContainer,
-          borderColor: colors.secondary,
-        },
-      ]}>
-      <Text allowFontScaling={false} style={{fontSize: size * 0.49}}>
-        {creatures[kind]}
-      </Text>
-    </View>
+      source={familiarFrames[key].light.idle}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        borderWidth: size > 80 ? 3 : 2,
+        borderColor: colors.accent.rose,
+        backgroundColor: colors.accent.wine,
+      }}
+    />
   );
 }
-const styles = StyleSheet.create({
-  seal: {alignItems: 'center', justifyContent: 'center', borderWidth: 2},
-});

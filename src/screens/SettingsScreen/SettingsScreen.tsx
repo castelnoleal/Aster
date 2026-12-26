@@ -361,6 +361,7 @@ export const SettingsScreen: React.FC = observer(() => {
           <Card elevation={0} style={styles.card}>
             <Card.Title
               title={brand.name}
+              titleStyle={styles.cardTitle}
               subtitle="Model performance profiles"
             />
             <Card.Content>
@@ -413,7 +414,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* Model Initialization Settings */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.modelInitializationSettings} />
+            <Card.Title
+              title={l10n.settings.modelInitializationSettings}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               {/* Device Selection */}
 
@@ -971,7 +975,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* Memory Settings */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.memorySettings} />
+            <Card.Title
+              title={l10n.settings.memorySettings}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 {/* Use Memory Lock */}
@@ -1052,7 +1059,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* Model Loading Settings */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.modelLoadingSettings} />
+            <Card.Title
+              title={l10n.settings.modelLoadingSettings}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 {/* Auto Offload/Load */}
@@ -1117,7 +1127,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* UI Settings */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.appSettings} />
+            <Card.Title
+              title={l10n.settings.appSettings}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 {/* Language Selection */}
@@ -1172,7 +1185,7 @@ export const SettingsScreen: React.FC = observer(() => {
                         width={20}
                         height={20}
                         style={styles.settingIcon}
-                        stroke={theme.colors.onSurface}
+                        color={theme.colors.onSurface}
                       />
                       <Text variant="titleMedium" style={styles.textLabel}>
                         {l10n.settings.ttsAvailability}
@@ -1206,7 +1219,7 @@ export const SettingsScreen: React.FC = observer(() => {
                         width={20}
                         height={20}
                         style={styles.settingIcon}
-                        stroke={theme.colors.onSurface}
+                        color={theme.colors.onSurface}
                       />
                       <Text variant="titleMedium" style={styles.textLabel}>
                         {l10n.voiceInput.settingTitle}
@@ -1444,7 +1457,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* Internet Search */}
           <Card elevation={0} style={styles.card} testID="internet-search-card">
-            <Card.Title title={l10n.settings.internetSearch.title} />
+            <Card.Title
+              title={l10n.settings.internetSearch.title}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 <Text variant="labelSmall" style={styles.textDescription}>
@@ -1615,7 +1631,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* API Settings */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.apiSettingsTitle} />
+            <Card.Title
+              title={l10n.settings.apiSettingsTitle}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 {/* Hugging Face Token */}
@@ -1665,7 +1684,10 @@ export const SettingsScreen: React.FC = observer(() => {
           {/* Cache & Storage Settings - iOS only (for Shortcuts) */}
           {Platform.OS === 'ios' && (
             <Card elevation={0} style={styles.card}>
-              <Card.Title title={l10n.settings.cacheStorageTitle} />
+              <Card.Title
+                title={l10n.settings.cacheStorageTitle}
+                titleStyle={styles.cardTitle}
+              />
               <Card.Content>
                 <View style={styles.settingItemContainer}>
                   {/* Clear Shortcuts Caches */}
@@ -1765,7 +1787,10 @@ export const SettingsScreen: React.FC = observer(() => {
 
           {/* Export Options */}
           <Card elevation={0} style={styles.card}>
-            <Card.Title title={l10n.settings.exportOptions} />
+            <Card.Title
+              title={l10n.settings.exportOptions}
+              titleStyle={styles.cardTitle}
+            />
             <Card.Content>
               <View style={styles.settingItemContainer}>
                 {/* Legacy Export */}

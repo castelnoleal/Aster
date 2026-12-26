@@ -58,7 +58,6 @@ describe('ChatHeader', () => {
     expect(headerView.props.style[1]).toMatchObject({
       elevation: 0,
       shadowOpacity: 0,
-      borderBottomWidth: 0,
       backgroundColor: expect.any(String),
     });
   });

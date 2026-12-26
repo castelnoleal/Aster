@@ -1733,37 +1733,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Pal'lerinizle tanışın.",
-      "titleAccent": "Pal'lerinizle",
-      "body": "Telefonunuzun içinde yaşayan küçük, akıllı arkadaşlar.\nHadi kurulumu yapalım - bir dakikanızı alacak.",
-      "cta": "Beni gezdir",
-      "eyebrow": "PocketPal'a hoş geldiniz"
-    },
-    "screen2": {
-      "title": "Her zaman,\nher yerde.",
-      "body": "Pal'leriniz telefonunuzun içinde yaşar.\nİnternet yok, çekim yok - uçakta, şebeke dışında, en ücra köyde bile çalışırlar.",
-      "highlight": "İnternet yok, çekim yok",
-      "cta": "Sonraki",
-      "eyebrow": "Fikir",
-      "titleAccent": "Her zaman,"
-    },
-    "screen3": {
-      "title": "Daha küçük,\nama sizin.",
-      "titleAccent": "Daha küçük,",
-      "body": "Telefonunuzdaki Pal'ler hızlı ve gizlidir - ama Bulut yapay zekâsından daha hafiftir. Her şeyi bilen bir kâhin değil, cebinizdeki bir yol arkadaşı olarak düşünün.",
-      "highlight": "hızlı ve gizlidir",
-      "cta": "Anladım",
-      "eyebrow": "Küçük bir hatırlatma"
-    },
-    "screen4": {
-      "title": "Hiçbir şey telefonunuzdan çıkmaz.",
-      "titleAccent": "çıkmaz",
-      "body": "Hesap yok. Bulut yok. Takip yok. Konuşmalarınız size ait kalır.",
-      "highlight": "Hesap yok. Bulut yok. Takip yok.",
-      "cta": "Başlayalım",
-      "eyebrow": "Gizlilik sözümüz"
-    },
     "screen5": {
       "title": "Pal'iniz ne işe yarasın?",
       "body": "Nelerden konuşmak istediğinizi seçin - telefonunuza uygun bir Pal bulalım.",

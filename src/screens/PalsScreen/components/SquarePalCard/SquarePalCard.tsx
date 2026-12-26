@@ -20,7 +20,8 @@ import {
   ShareIcon,
 } from '../../../../assets/icons';
 
-import {familiarFrames} from '../../../../assets/familiars';
+import {FamiliarEmblem} from '../../../../components/FamiliarEmblem';
+import {BlinkingFamiliar} from '../../../../components/FamiliarPortrait';
 import {useTheme} from '../../../../hooks';
 import {familiarKeyFor} from '../../../../utils/familiars';
 
@@ -188,12 +189,7 @@ const PalThumbnail: React.FC<{
   return (
     <View style={thumbnailStyle}>
       {familiar && !thumbnailUrl ? (
-        <Image
-          source={familiarFrames[familiar].light.idle}
-          style={styles.thumbnailImage}
-          resizeMode="cover"
-          accessibilityLabel={palName}
-        />
+        <BlinkingFamiliar familiar={familiar} label={palName} />
       ) : thumbnailUrl ? (
         <Image
           source={{uri: thumbnailUrl}}
@@ -204,6 +200,12 @@ const PalThumbnail: React.FC<{
         <Text style={[styles.thumbnailText, {color: textColor}]}>
           {firstLetter}
         </Text>
+      )}
+
+      {familiar && !thumbnailUrl && (
+        <View style={styles.emblem}>
+          <FamiliarEmblem familiar={familiar} size={26} />
+        </View>
       )}
 
       {/* Chat Navigation Button (only for downloaded/local pals) */}
@@ -349,10 +351,11 @@ export const SquarePalCard: React.FC<SquarePalCardProps> = observer(
     // Create card style with optional color theming
     const cardStyle = [
       styles.card,
-      palColors && {
-        borderColor: palColors[1],
-        borderWidth: 0.5,
-      },
+      palColors &&
+        !(isLocalPal(pal) && familiarKeyFor(pal)) && {
+          borderColor: palColors[1],
+          borderWidth: 0.5,
+        },
     ];
 
     return (

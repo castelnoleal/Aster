@@ -60,7 +60,7 @@ export const lightColors: TokenColors = {
   onSurface: LIGHT_ON_SURFACE,
   surfaceVariant: '#F3E3E4',
   onSurfaceVariant: '#715E61',
-  outline: withOpacity(LIGHT_PRIMARY, 0.05),
+  outline: '#E6D3D5',
   outlineVariant: '#D8BCBE',
   mutedLight: '#F3E3E4',
   // Figma `Color/Secondary/Default` — the secondary surface used by
@@ -150,7 +150,7 @@ export const lightColors: TokenColors = {
   btnDownloadText: '#047857',
 
   // Icons
-  iconModelTypeText: '#3b82f6',
+  iconModelTypeText: LIGHT_SECONDARY,
   iconModelTypeVision: '#9810fa',
   iconModelTypeAudio: '#f97316',
 
@@ -160,6 +160,9 @@ export const lightColors: TokenColors = {
     // Aster's pale red, and the ink that sits on it.
     rose: '#EFA9AD',
     onRose: '#25181A',
+    // The familiars' portrait backdrop, and text over it.
+    wine: '#46010A',
+    onWine: '#FBE4E5',
     // Progress-bar fill (canonical Figma `Color/Green/Strong`).
     greenStrong: '#7c8e8a',
   },
@@ -292,7 +295,7 @@ export const darkColors: TokenColors = {
   btnDownloadText: '#34d399',
 
   // Icons
-  iconModelTypeText: '#93c5fd',
+  iconModelTypeText: DARK_SECONDARY,
   iconModelTypeVision: '#c4b5fd',
   iconModelTypeAudio: '#fdba74',
 
@@ -301,6 +304,9 @@ export const darkColors: TokenColors = {
     peach: '#6E3E47',
     rose: '#EFA9AD',
     onRose: '#25181A',
+    // The familiars' portrait backdrop, and text over it.
+    wine: '#46010A',
+    onWine: '#FBE4E5',
     // Progress-bar fill — dark binding mirrors the light token (same hue).
     greenStrong: '#7c8e8a',
   },

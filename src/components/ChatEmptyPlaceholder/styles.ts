@@ -14,7 +14,9 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       color: theme.colors.onSurface,
       textAlign: 'center',
       marginBottom: 8,
-      ...theme.fonts.titleMedium,
+      fontFamily: theme.typography.headlineH1.fontFamily,
+      fontSize: 24,
+      lineHeight: 30,
     },
     description: {
       color: theme.colors.onSurfaceVariant,

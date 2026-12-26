@@ -747,7 +747,8 @@ export const ChatInput = observer(
                       style={{opacity: sendButtonOpacity}}
                       pointerEvents="box-none">
                       <SendButton
-                        color={onSurfaceColor}
+                        color={tint?.[0]}
+                        iconColor={tint ? inputBackgroundColor : undefined}
                         onPress={handleSend}
                         touchableOpacityProps={{
                           disabled: isStopping,

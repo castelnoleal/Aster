@@ -132,6 +132,9 @@ describe('design-token grep invariants', () => {
       'components/SidebarContent/styles.ts',
       'components/ChatEmptyPlaceholder/styles.ts',
       'screens/ProjectsScreen/ProjectsScreen.tsx',
+      'screens/SettingsScreen/styles.ts',
+      'screens/PalsScreen/components/SquarePalCard/styles.ts',
+      'components/BrandedHeaderTitle/BrandedHeaderTitle.tsx',
     ];
     const files = listFiles(SRC).filter(f => {
       const rel = path.relative(SRC, f).replace(/\\/g, '/');

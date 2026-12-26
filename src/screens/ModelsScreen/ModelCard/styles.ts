@@ -5,10 +5,10 @@ import {Theme} from '../../../utils/types';
 export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     card: {
-      borderRadius: 24, // Updated to match rounded-3xl (24px)
+      borderRadius: 16,
       margin: 6,
       //overflow: 'hidden',
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.surface,
       borderColor: theme.colors.outline,
       borderWidth: 1,
     },

@@ -15,7 +15,9 @@ export const createStyles = (theme: Theme, insets: EdgeInsets) =>
     },
     card: {
       backgroundColor: theme.colors.surface,
-      borderRadius: theme.borders.default,
+      borderWidth: 1,
+      borderColor: theme.colors.outline,
+      borderRadius: 16,
       overflow: 'hidden',
       shadowColor: theme.colors.shadow,
       shadowOffset: {

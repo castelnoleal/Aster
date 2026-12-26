@@ -1,1 +1,4 @@
-export {Grimoire as PalsScreen, Grimoire as default} from './Grimoire';
+export {
+  FamiliarsScreen as PalsScreen,
+  FamiliarsScreen as default,
+} from './FamiliarsScreen';

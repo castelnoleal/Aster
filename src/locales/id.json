@@ -1671,37 +1671,6 @@
     "splash": {
       "brand": "PocketPal"
     },
-    "screen1": {
-      "title": "Temui para pal Anda.",
-      "titleAccent": "pal.",
-      "body": "Teman-teman kecil pintar yang tinggal di dalam ponsel Anda.\nMari kita siapkan - akan memakan waktu sebentar.",
-      "cta": "Ajak Berkeliling",
-      "eyebrow": "Selamat Datang di PocketPal"
-    },
-    "screen2": {
-      "title": "Kapan Saja,\nDi Mana Saja.",
-      "body": "Pal Anda tinggal di dalam ponsel Anda.\nTanpa internet, tanpa sinyal - mereka bekerja di pesawat, di luar jaringan, di desa terpencil.",
-      "highlight": "Tanpa internet, tanpa sinyal",
-      "cta": "Lanjut",
-      "eyebrow": "Konsepnya",
-      "titleAccent": "Kapan Saja,"
-    },
-    "screen3": {
-      "title": "Lebih Kecil,\ntapi Milik Anda.",
-      "titleAccent": "Lebih Kecil,",
-      "body": "Pal di ponsel Anda cepat dan pribadi - namun lebih ringan dari AI Cloud. Anggap saja teman saku, bukan oracle yang tahu segalanya.",
-      "highlight": "cepat dan pribadi",
-      "cta": "Mengerti",
-      "eyebrow": "Peringatan"
-    },
-    "screen4": {
-      "title": "Tidak ada yang meninggalkan ponsel Anda.",
-      "titleAccent": "meninggalkan",
-      "body": "Tanpa akun. Tanpa cloud. Tanpa pelacakan. Percakapan Anda tetap milik Anda.",
-      "highlight": "Tanpa akun. Tanpa cloud. Tanpa pelacakan.",
-      "cta": "Mulai",
-      "eyebrow": "Privasi Terjamin"
-    },
     "screen5": {
       "title": "Untuk apa pal Anda?",
       "body": "Pilih apa yang ingin Anda diskusikan - kami akan mencocokkan pal yang cocok dengan ponsel Anda.",

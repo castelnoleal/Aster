@@ -6,7 +6,7 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     safeArea: {
       flex: 1,
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
     },
     container: {
       padding: 16,
@@ -17,10 +17,16 @@ export const createStyles = (theme: Theme) =>
     },
     card: {
       marginVertical: 8,
-      borderRadius: 18,
-      borderLeftWidth: 3,
-      borderLeftColor: theme.colors.primaryContainer,
-      backgroundColor: theme.colors.background,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.outline,
+      backgroundColor: theme.colors.surface,
+    },
+    cardTitle: {
+      fontFamily: theme.typography.headlineH1.fontFamily,
+      fontSize: 22,
+      lineHeight: 30,
+      color: theme.colors.onSurface,
     },
     settingItemContainer: {
       marginVertical: 16,
