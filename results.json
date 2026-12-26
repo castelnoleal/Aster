@@ -1,0 +1,84 @@
+{
+  "device": [
+    "16",
+    "36",
+    "sdk_gphone64_x86_64"
+  ],
+  "Upgrade keeps chats and settings": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "before": "versionCode=6 minSdk=24 targetSdk=36",
+      "after": "versionCode=6 minSdk=24 targetSdk=36",
+      "database_schema": [
+        9,
+        9
+      ]
+    }
+  },
+  "Offline chat in airplane mode": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "model": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "reply": "Hello, I'm Vesper, a scarlet fox familiar of Aster AI.Hello, I'm Vesper, a scarlet fox familiar of Aster AI.",
+      "seconds": 34
+    }
+  },
+  "Voice controls": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "opened": {
+        "dictation": "Bottom sheet backdrop | Open drawer | Aster | Say hello in one short sentence \u00b7 SmolLM2 135M Instruct | Hello, I'm Vesper, a scarlet fox familiar of Aster AI. | Hello, I'm Vesper, a scarlet fox familiar of Aster AI. | Play message | Copy | 158ms/token, 6.31 tokens/sec, 23174ms TTFT | More actions | ",
+        "read aloud": "Bottom sheet backdrop | Open drawer | Aster | Say hello in one short sentence \u00b7 SmolLM2 135M Instruct | Hello, I'm Vesper, a scarlet fox familiar of Aster AI. | Hello, I'm Vesper, a scarlet fox familiar of Aster AI. | Play message | Copy | 158ms/token, 6.31 tokens/sec, 23174ms TTFT | More actions | "
+      },
+      "dictation_offered_on_this_device": true,
+      "not_covered": "recording and hearing speech need a physical device"
+    }
+  },
+  "Handoff question": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "keyboard_open": false,
+      "now_leading": "Cinder"
+    }
+  },
+  "Screens open without errors": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": [
+      "drawer-item-projects",
+      "drawer-item-pals",
+      "drawer-item-models",
+      "drawer-item-benchmark",
+      "drawer-item-settings"
+    ]
+  },
+  "Store screenshots": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "projects": 2,
+      "chats": 4
+    }
+  },
+  "Clean install and cold launch": {
+    "result": "PASS",
+    "versionCode": "6",
+    "detail": {
+      "launch": [
+        [
+          "Status",
+          "ok"
+        ],
+        [
+          "TotalTime",
+          "1290"
+        ]
+      ],
+      "screen": "Welcome to Aster AI | Meet your familiars. | A scarlet fox for everyday questions. A forge drake for code. Choose the first familiar to join your grimoire. | Open the grimoire | Open the grimoire | Step 1 of 4 | Skip | Skip"
+    }
+  }
+}
