@@ -832,7 +832,7 @@ describe('DownloadManager', () => {
     expect(RNFS.downloadFile).toHaveBeenCalledWith(
       expect.objectContaining({
         headers: expect.objectContaining({
-          'User-Agent': 'Aster/1.0.0 (com.castelnoleal.asterai)',
+          'User-Agent': 'Aster/1.0.0 (com.aster.ai)',
         }),
       }),
     );

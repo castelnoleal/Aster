@@ -6,7 +6,7 @@
  *   fetchModelFilesDetails (fetch), fetchGGUFSpecs (fetch).
  *
  * DeviceInfo.getVersion() is mocked to '1.0.0' via the device-info fixture, so
- * the expected UA is `Aster/1.0.0 (com.castelnoleal.asterai)`.
+ * the expected UA is `Aster/1.0.0 (com.aster.ai)`.
  */
 
 import axios from 'axios';
@@ -22,14 +22,14 @@ import {hfUserAgent} from '../../utils/hfUserAgent';
 jest.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
-const EXPECTED_UA = 'Aster/1.0.0 (com.castelnoleal.asterai)';
+const EXPECTED_UA = 'Aster/1.0.0 (com.aster.ai)';
 
 describe('hf.ts attribution User-Agent', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('hfUserAgent builds Aster/<version> (com.castelnoleal.asterai)', () => {
+  it('hfUserAgent builds Aster/<version> (com.aster.ai)', () => {
     expect(hfUserAgent()).toBe(EXPECTED_UA);
   });
 

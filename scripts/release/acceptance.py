@@ -3,7 +3,7 @@
 
 Usage: acceptance.py --apks NEW.apks --bundletool JAR --old OLD.apk --model M.gguf --out DIR
 
-Phases: upgrade over the previous build with chats and settings kept, offline
+Phases: in-place update with chats and settings kept, offline
 inference in airplane mode, permission and voice controls, clean install.
 The previous build and the new one are both signed with the public test key.
 """
@@ -17,7 +17,7 @@ import time
 import traceback
 import xml.etree.ElementTree as ET
 
-PKG = 'com.castelnoleal.asterai'
+PKG = 'com.aster.ai'
 DATA = f'/data/data/{PKG}'
 SESSION, MESSAGE = 'asterkeepsess001', 'asterkeepmsg0001'
 TITLE = 'Upgrade keeps this chat'
@@ -229,6 +229,13 @@ def upgrade(args):
         edit_settings({'UIStore': seed_ui})
         raise Skipped('no previous build was available')
     adb('install', '-r', args.old)
+    if not shell(f'pm path {PKG}', check=False).strip():
+        # Older builds had another package name, so Android cannot update them.
+        # Check an in-place update of this build instead.
+        old = re.findall(r'package:(\S*asterai\S*)', shell('pm list packages'))
+        for name in old:
+            adb('uninstall', name)
+        install_new(args)
     before = shell(f'dumpsys package {PKG} | grep -m1 versionCode').strip()
     launch(25)
     shell(f'am force-stop {PKG}')

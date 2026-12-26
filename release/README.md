@@ -1,6 +1,6 @@
 # Aster Android release guide
 
-Package `com.castelnoleal.asterai` (unchanged). Version 0.3.1, code 5, on `release/android-play`.
+Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.3.1, code 6, on `release/android-play`.
 
 ## Build through instApped
 
@@ -53,7 +53,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 ## Play Console steps
 
 1. Merge instApped's `aster-play-release` branch, add the secrets above, and run a signed build.
-2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 5, API 36 and no 16 KB warning.
+2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 6, API 36 and no 16 KB warning.
 3. **Policy and programs → App content:** complete the forms using [play-declarations.md](play-declarations.md).
 4. **Grow users → Store presence → Main store listing:** use `fastlane/metadata/android/en-US` and `release/assets/play`.
 5. After the phone checks pass, promote to closed testing if your account needs it, then request production access.

@@ -105,7 +105,7 @@ jobs:
           echo "name=Aster-$version-$code-${commit:0:8}" >> "$GITHUB_OUTPUT"
           mkdir -p out private
           jq -n --arg v "$version" --argjson c "$code" --arg s "$commit" --arg r "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            '{app:"com.castelnoleal.asterai",versionName:$v,versionCode:$c,sourceCommit:$s,buildRun:$r}' | tee out/build-info.json
+            '{app:"com.aster.ai",versionName:$v,versionCode:$c,sourceCommit:$s,buildRun:$r}' | tee out/build-info.json
       - name: Build unsigned release bundle
         working-directory: android
         run: |

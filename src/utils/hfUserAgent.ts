@@ -5,4 +5,4 @@ import DeviceInfo from 'react-native-device-info';
  * Identifies Aster itself, not the project it derives from.
  */
 export const hfUserAgent = (): string =>
-  `Aster/${DeviceInfo.getVersion()} (com.castelnoleal.asterai)`;
+  `Aster/${DeviceInfo.getVersion()} (com.aster.ai)`;

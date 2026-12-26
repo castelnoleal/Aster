@@ -51,7 +51,7 @@ describe('YouProvider', () => {
     await provider.search('q', {maxResults: 3});
     const [, init] = (global.fetch as jest.Mock).mock.calls[0];
     expect(init.headers['User-Agent']).toMatch(
-      /^Aster\/\S+ \(com\.castelnoleal\.asterai\) youdotcom-integration\/castelnoleal-aster$/,
+      /^Aster\/\S+ \(com\.aster\.ai\) youdotcom-integration\/castelnoleal-aster$/,
     );
   });
 
