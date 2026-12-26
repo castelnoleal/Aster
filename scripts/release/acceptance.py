@@ -34,6 +34,19 @@ def adb(*args, check=True, timeout=300):
     return done.stdout
 
 
+def become_root(attempts=5):
+    """The emulator can drop its first adb connection just after booting."""
+    for attempt in range(attempts):
+        adb('wait-for-device')
+        adb('root', check=False)
+        time.sleep(3)
+        adb('wait-for-device')
+        if adb('shell', 'id', '-u', check=False).strip() == '0':
+            return
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError('the emulator never granted root')
+
+
 def shell(command, check=True):
     return adb('shell', command, check=check)
 
@@ -478,7 +491,7 @@ def main():
     OUT = pathlib.Path(args.out)
     OUT.mkdir(parents=True, exist_ok=True)
     EXPECTED = str(json.loads(pathlib.Path(args.apks).with_name('build-info.json').read_text())['versionCode'])
-    adb('root')
+    become_root()
     time.sleep(3)
     adb('wait-for-device')
     shell('settings put system font_scale 1.0', check=False)
