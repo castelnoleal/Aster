@@ -394,5 +394,71 @@
   "mode": "RGBA",
   "bytes": 172594,
   "use": "Argus, full form animation loop"
+ },
+ {
+  "file": "play/phone-screenshots/01-offline-chat.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 125580,
+  "use": "Play phone screenshot",
+  "alt": "Aster answering a message, with Vesper and the thinking depth choice below",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
+ },
+ {
+  "file": "play/phone-screenshots/02-vesper.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 223229,
+  "use": "Play phone screenshot",
+  "alt": "A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
+ },
+ {
+  "file": "play/phone-screenshots/03-project.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 134066,
+  "use": "Play phone screenshot",
+  "alt": "A Garden plan project with a pinned note and two chats",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
+ },
+ {
+  "file": "play/phone-screenshots/04-familiars.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 352385,
+  "use": "Play phone screenshot",
+  "alt": "The familiars page with portraits of Argus the griffin and Vesper the fox",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
+ },
+ {
+  "file": "play/phone-screenshots/05-all-chats.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 145220,
+  "use": "Play phone screenshot",
+  "alt": "All chats grouped by project, in the dark theme",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
+ },
+ {
+  "file": "play/phone-screenshots/06-menu.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 119041,
+  "use": "Play phone screenshot",
+  "alt": "The Aster menu with Projects, Familiars, Models and recent chats",
+  "capturedFrom": "25ce7a003cfac11f31de2a77b58f2f000e875131"
  }
 ]
