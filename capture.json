@@ -1,0 +1,17 @@
+{
+  "setup": "ok",
+  "load": "ok",
+  "handoff": {
+    "seconds": 51,
+    "reply": "{\"contextId\":\"88584\",\"conversationId\":\"47ww6z5t7\",\"multimodal\":false,\"steps\":[{\"partial\":false,\"content\":\"bug: Infinite loop\\n\\ncode: \\n```python\\nfor I in range(3):\\n    print(I)\\n```\"}],\"timings\":{\"prompt_n\":150,\"prompt_ms\":38889.585,\"prompt_per_token_ms\":259.2639,\"prompt_per_second\":3.8570738155215594,\"predicted_n\":22,\"predicted_ms\":4432.8009999999995,\"predicted_per_token_ms\":201.4909545454545,\"predicted_per_second\":4.963001948429447,\"cache_n\":173,\"time_to_first_token_ms\":38928},\"copyable\":true,\"completionResult\":{\"content\":\"bug: Infinite loop\\n\\ncode: \\n```python\\nfor I in range(3):\\n    print(I)\\n```\",\"used\":172,\"contextFull\":false,\"tokensPredicted\":22,\"isRemote\":false}}"
+  },
+  "arrange": {
+    "argus": "5XnhPvZN6CVzAQzE",
+    "vesper": "bVuKThY2E2rCt3cl",
+    "cinder": "87wBeM5WKyDBAhFK"
+  },
+  "load dark": "ok",
+  "cinder dark": "ok",
+  "load light": "ok",
+  "cinder light": "ok"
+}
