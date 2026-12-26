@@ -69,6 +69,13 @@ export const ChatScreen: React.FC = observer(() => {
   } | null>(null);
   const l10n = React.useContext(L10nContext);
 
+  const palsReady = palStore.migrationComplete;
+  React.useEffect(() => {
+    if (palsReady) {
+      chatSessionStore.beginWithFamiliar();
+    }
+  }, [palsReady]);
+
   const activePalId = chatSessionStore.activePalId;
   const activePal = activePalId
     ? palStore.pals.find(p => p.id === activePalId)

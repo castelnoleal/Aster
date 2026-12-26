@@ -1786,7 +1786,7 @@
     "screen1": {
       "title": "Meet your familiars.",
       "titleAccent": "familiars.",
-      "body": "A moon fox for everyday questions. A forge drake for code. Choose the first familiar to join your grimoire.",
+      "body": "A scarlet fox for everyday questions. A forge drake for code. Choose the first familiar to join your grimoire.",
       "cta": "Open the grimoire",
       "eyebrow": "Welcome to Aster AI"
     },
@@ -1850,7 +1850,7 @@
       "subtitleTemplate": "{{name}} thinks using a small AI model on your phone - pick one that fits.",
       "pal": {
         "pip": {
-          "body": "A moon fox for everyday questions, plans, and quiet conversation."
+          "body": "A scarlet fox for everyday questions, plans, and quiet conversation."
         },
         "codie": {
           "body": "A forge drake who traces bugs and shapes working code."

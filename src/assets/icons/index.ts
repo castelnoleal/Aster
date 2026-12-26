@@ -35,6 +35,7 @@ export {default as EditIcon} from './edit.svg';
 export {default as ExpandIcon} from './expand.svg';
 export {default as EyeIcon} from './eye.svg';
 export {default as EyeOffIcon} from './eye-off.svg';
+export {default as FolderIcon} from './folder.svg';
 export {default as FilterLinesIcon} from './filter-lines.svg';
 export {default as GithubIcon} from './github-outline.svg';
 export {default as GlobeIcon} from './globe.svg';

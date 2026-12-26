@@ -1,8 +1,8 @@
 import {StyleSheet} from 'react-native';
 
-import {MD3Theme} from 'react-native-paper';
+import type {Theme} from '../../utils/types';
 
-export const createStyles = (theme: MD3Theme) =>
+export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     sidebarContainer: {
       flex: 1,
@@ -14,6 +14,9 @@ export const createStyles = (theme: MD3Theme) =>
       gap: 10,
       marginHorizontal: 20,
       marginVertical: 14,
+    },
+    brandName: {
+      fontFamily: theme.typography.headlineH1.fontFamily,
     },
     newChat: {
       marginHorizontal: 14,

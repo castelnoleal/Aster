@@ -21,6 +21,7 @@ PKG = 'com.castelnoleal.asterai'
 DATA = f'/data/data/{PKG}'
 SESSION, MESSAGE = 'asterkeepsess001', 'asterkeepmsg0001'
 TITLE = 'Upgrade keeps this chat'
+MODEL_NAME = 'SmolLM2 135M Instruct'
 RESULTS = {}
 OUT = pathlib.Path('.')
 EXPECTED = ''
@@ -123,6 +124,14 @@ def push_db(remote, local):
           f'chown {owner} {remote}; restorecon {remote}')
 
 
+def insert_row(db, table, values):
+    columns = [c[1] for c in db.execute(f'PRAGMA table_info({table})')]
+    row = {c: values.get(c) for c in columns}
+    row.update({'_status': 'created', '_changed': ''})
+    db.execute(f"INSERT INTO {table} ({','.join(map(chr(34).__add__, (c + chr(34) for c in row)))}) "
+               f"VALUES ({','.join('?' * len(row))})", list(row.values()))
+
+
 def edit_settings(change):
     remote, local = pull_db('settings')
     db = sqlite3.connect(local)
@@ -204,11 +213,7 @@ def upgrade(args):
     now = int(time.time() * 1000)
 
     def insert(table, values):
-        columns = [c[1] for c in db.execute(f'PRAGMA table_info({table})')]
-        row = {c: values.get(c) for c in columns}
-        row.update({'_status': 'created', '_changed': ''})
-        db.execute(f"INSERT INTO {table} ({','.join(map(chr(34).__add__, (c + chr(34) for c in row)))}) "
-                   f"VALUES ({','.join('?' * len(row))})", list(row.values()))
+        insert_row(db, table, values)
 
     insert('chat_sessions', {'id': SESSION, 'title': TITLE, 'date': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime()),
                              'pinned': 1, 'settings_source': 'pal', 'created_at': now, 'updated_at': now})
@@ -264,7 +269,7 @@ def offline(args):
     adb('push', str(model), '/data/local/tmp/model.gguf', timeout=900)
     shell(f'mkdir -p {folder} && cp /data/local/tmp/model.gguf {folder}/{model.name} && '
           f'chown -R {owner} {DATA}/files/models && restorecon -R {DATA}/files/models')
-    entry = {'id': 'acceptance-model', 'author': '', 'name': 'Acceptance model', 'size': model.stat().st_size, 'params': 0,
+    entry = {'id': 'acceptance-model', 'author': '', 'name': MODEL_NAME, 'size': model.stat().st_size, 'params': 0,
              'isDownloaded': True, 'downloadUrl': '', 'hfUrl': '', 'progress': 0, 'filename': model.name,
              'fullPath': f'{folder}/{model.name}', 'isLocal': True, 'origin': 'local',
              'defaultChatTemplate': {'addBosToken': False, 'addEosToken': False, 'bosToken': '', 'eosToken': '',
@@ -292,7 +297,7 @@ def offline(args):
     tab = find(test_id='chat-pal-model-picker-tab-models') or find(text='^Models')
     if tab is not None:
         tap(tab)
-    tap(wait(text='Acceptance model'))
+    tap(wait(text=MODEL_NAME))
     end = time.time() + 240
     while time.time() < end:
         for label in ('Continue', 'Load anyway', 'Load Anyway', 'Proceed'):
@@ -300,7 +305,7 @@ def offline(args):
             if button is not None:
                 tap(button)
         field = find(test_id='chat-input')
-        if field is not None and not re.search('load|initiali', field.get('text', '') + field.get('hint', ''), re.I) and 'Acceptance model' in screen_text():
+        if field is not None and not re.search('load|initiali', field.get('text', '') + field.get('hint', ''), re.I) and MODEL_NAME in screen_text():
             break
         time.sleep(4)
     time.sleep(8)
@@ -342,13 +347,16 @@ def voice(_args):
         tap(mic)
         time.sleep(3)
         opened['dictation'] = screen_text()[:300]
+        shot('voice-dictation')
         adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
-        time.sleep(2)
+        time.sleep(3)
+        assert find(test_id='chat-input') is not None, 'back left the app instead of closing the voice sheet'
     speech = [n for n in tree() if n.get('content-desc') == 'TTS settings']
     assert speech, 'no read-aloud control'
     tap(speech[-1])
     time.sleep(4)
     opened['read aloud'] = screen_text()[:300]
+    shot('voice-read-aloud')
     assert_no_crash()
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
     return {'opened': opened, 'dictation_offered_on_this_device': mic is not None,
@@ -378,6 +386,66 @@ def screens(_args):
     return opened
 
 
+@phase('Store screenshots')
+def store(_args):
+    """Captures this build with sample project names. No reply text is staged."""
+    shell(f'am force-stop {PKG}')
+    remote, local = pull_db('chats')
+    db = sqlite3.connect(local)
+    db.execute('DELETE FROM messages')
+    db.execute('DELETE FROM chat_sessions')
+    now = int(time.time() * 1000)
+    familiars = {name.lower(): ident for ident, name in db.execute('SELECT id, name FROM local_pals')}
+    projects = (('asterproj0000001', 'Garden plan', 'Raised beds, 2 by 1 metres. Morning sun only.'),
+                ('asterproj0000002', 'Portfolio site', 'Plain HTML and CSS. Keep it under 100 KB.'))
+    for ident, name, notes in projects:
+        insert_row(db, 'projects', {'id': ident, 'name': name, 'notes': notes, 'recall': 1,
+                                    'owner_pal_id': familiars.get('vesper'), 'created_at': now, 'updated_at': now})
+    chats = (('What to plant in spring', projects[0][0], 1), ('Watering schedule', projects[0][0], 0),
+             ('Header layout', projects[1][0], 0), ('Weekend packing list', None, 0))
+    for index, (title, project, pinned) in enumerate(chats):
+        ident = f'asterstore{index:06d}'
+        stamp = now - index * 60000
+        insert_row(db, 'chat_sessions', {
+            'id': ident, 'title': title, 'project_id': project, 'pinned': pinned, 'settings_source': 'pal',
+            'active_pal_id': familiars.get('vesper'), 'created_at': stamp, 'updated_at': stamp,
+            'date': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(stamp / 1000))})
+        insert_row(db, 'messages', {'id': f'astermsg{index:08d}', 'session_id': ident, 'author': 'y9d7f8pgn',
+                                    'text': title, 'type': 'text', 'created_at': stamp, 'position': 1,
+                                    'metadata': '{"copyable":true}'})
+    db.commit()
+    db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+    db.execute('PRAGMA journal_mode=DELETE')
+    db.close()
+    push_db(remote, local)
+
+    demo = 'am broadcast -a com.android.systemui.demo -e command '
+    shell('settings put global sysui_demo_allowed 1')
+    for command in ('enter', 'clock -e hhmm 0900', 'battery -e level 100 -e plugged false',
+                    'network -e wifi show -e level 4', 'notifications -e visible false'):
+        shell(demo + command, check=False)
+    for scheme in ('light', 'dark'):
+        shell(f'am force-stop {PKG}')
+        edit_settings({'UIStore': lambda v: v.update(colorScheme=scheme, lastFamiliarId=familiars.get('vesper'))})
+        launch(25)
+        shot(f'store-{scheme}-chat')
+        for item in ('projects', 'pals', 'models'):
+            tap(wait(test_id='menu-button', seconds=20))
+            time.sleep(1)
+            if item == 'projects':
+                shot(f'store-{scheme}-drawer')
+            tap(wait(test_id=f'drawer-item-{item}', seconds=20))
+            time.sleep(4)
+            shot(f'store-{scheme}-{item}')
+            if item == 'projects':
+                tap(wait(text='^\\s*Garden plan', seconds=20))
+                time.sleep(2)
+                shot(f'store-{scheme}-project')
+    assert_no_crash()
+    shell(demo + 'exit', check=False)
+    return {'projects': len(projects), 'chats': len(chats)}
+
+
 @phase('Clean install and cold launch')
 def clean(args):
     adb('uninstall', PKG, check=False)
@@ -404,7 +472,7 @@ def main():
     adb('wait-for-device')
     shell('settings put system font_scale 1.0', check=False)
     RESULTS['device'] = shell('getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.model').split()
-    for step in (upgrade, offline, voice, screens, clean):
+    for step in (upgrade, offline, voice, screens, store, clean):
         step(args)
     for leftover in OUT.glob('*.sqlite*'):
         leftover.unlink()

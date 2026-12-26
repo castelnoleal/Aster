@@ -113,6 +113,9 @@ export class UIStore {
   familiarForms: Record<string, FamiliarForm> = {};
   // Offer a better-suited familiar before sending. Always asks first.
   handoffHints = true;
+  // Familiar that leads new chats: null when the user chose none, undefined
+  // before any choice.
+  lastFamiliarId: string | null | undefined = undefined;
 
   constructor() {
     makeAutoObservable(this);
@@ -130,6 +133,7 @@ export class UIStore {
         'onboardingTopicsSnapshot',
         'familiarForms',
         'handoffHints',
+        'lastFamiliarId',
       ],
       storage: AsyncStorage,
     });
@@ -176,6 +180,12 @@ export class UIStore {
   setFamiliarForm(palId: string, form: FamiliarForm) {
     runInAction(() => {
       this.familiarForms = {...this.familiarForms, [palId]: form};
+    });
+  }
+
+  setLastFamiliar(palId: string | null) {
+    runInAction(() => {
+      this.lastFamiliarId = palId;
     });
   }
 

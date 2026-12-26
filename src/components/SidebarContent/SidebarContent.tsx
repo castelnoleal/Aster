@@ -1,9 +1,18 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
-import {TouchableOpacity, View, Alert, SectionList} from 'react-native';
+import {
+  Alert,
+  SectionList,
+  StatusBar,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {observer} from 'mobx-react';
 import {Button, Divider, Drawer, Text, ThemeProvider} from 'react-native-paper';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
-import {DrawerContentComponentProps} from '@react-navigation/drawer';
+import {
+  getDrawerStatusFromState,
+  type DrawerContentComponentProps,
+} from '@react-navigation/drawer';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import AsterMark from '../../assets/aster-mark.svg';
@@ -17,7 +26,7 @@ import {
   BenchmarkIcon,
   ChatIcon,
   EditIcon,
-  GridIcon,
+  FolderIcon,
   ModelIcon,
   PalIcon,
   SettingsIcon,
@@ -557,7 +566,9 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
         <View>
           <View style={styles.brandRow}>
             <AsterMark width={32} height={32} />
-            <Text variant="headlineMedium">{brand.shortName}</Text>
+            <Text variant="headlineMedium" style={styles.brandName}>
+              {brand.shortName}
+            </Text>
           </View>
           <Button
             mode="contained"
@@ -581,7 +592,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.projects}
               icon={() => (
-                <GridIcon
+                <FolderIcon
                   width={24}
                   height={24}
                   stroke={theme.colors.primary}
@@ -667,6 +678,10 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
 
     return (
       <ThemeProvider theme={theme}>
+        {/* Light status icons while the black drawer covers them. */}
+        {props.state && getDrawerStatusFromState(props.state) === 'open' && (
+          <StatusBar barStyle="light-content" />
+        )}
         <GestureHandlerRootView style={styles.sidebarContainer}>
           <View
             style={[

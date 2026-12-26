@@ -116,9 +116,9 @@ const PAL_PIP: OnboardingPalDef = {
   key: 'pip',
   name: 'Vesper',
   description:
-    'A moon fox for everyday questions, plans, and quiet conversation.',
+    'A scarlet fox for everyday questions, plans, and quiet conversation.',
   systemPrompt:
-    'You are Vesper, a moon fox familiar of Aster AI. The user is your master. Keep replies concise and warm.',
+    'You are Vesper, a scarlet fox familiar of Aster AI. The user is your master. Keep replies concise and warm.',
   color: ['#0E0D0C', '#FAFAFA'],
   models: [
     palEntry({

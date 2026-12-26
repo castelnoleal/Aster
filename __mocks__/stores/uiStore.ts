@@ -25,6 +25,8 @@ export const mockUiStore = {
   handoffHints: true,
   setFamiliarForm: jest.fn(),
   setHandoffHints: jest.fn(),
+  lastFamiliarId: undefined as string | null | undefined,
+  setLastFamiliar: jest.fn(),
   benchmarkShareDialog: {
     shouldShow: true,
   },

@@ -22,6 +22,7 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       ...theme.fonts.bodyMedium,
     },
     begin: {
+      fontFamily: theme.typography.headlineH1.fontFamily,
       color: theme.colors.onSurface,
       textAlign: 'center',
     },

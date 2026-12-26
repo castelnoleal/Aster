@@ -17,6 +17,7 @@ import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {observer} from 'mobx-react';
 import {IconButton, Text} from 'react-native-paper';
 
+import {familiarKeyFor} from '../../utils/familiars';
 import {hasVideoCapability} from '../../utils/pal-capabilities';
 
 import {
@@ -35,7 +36,6 @@ import {
   chatSessionStore,
   modelStore,
   palStore,
-  uiStore,
   voiceModeStore,
 } from '../../store';
 
@@ -594,12 +594,10 @@ export const ChatInput = observer(
                       styles.palBtn,
                       {
                         backgroundColor:
-                          uiStore.colorScheme === 'dark'
-                            ? theme.colors.inverseOnSurface
-                            : theme.colors.inverseSurface,
-                      },
-                      currentActivePal?.color && {
-                        backgroundColor: currentActivePal?.color?.[0],
+                          familiarKeyFor(currentActivePal) ||
+                          !currentActivePal?.color
+                            ? theme.colors.accent.rose
+                            : currentActivePal.color[0],
                       },
                     ]}
                     onPress={onPalBtnPress}
@@ -609,7 +607,14 @@ export const ChatInput = observer(
                       style={{
                         transform: [{rotate: rotateInterpolate}],
                       }}>
-                      <ChevronUpIcon stroke={inputBackgroundColor} />
+                      <ChevronUpIcon
+                        stroke={
+                          familiarKeyFor(currentActivePal) ||
+                          !currentActivePal?.color
+                            ? theme.colors.accent.onRose
+                            : inputBackgroundColor
+                        }
+                      />
                     </Animated.View>
                   </TouchableOpacity>
 

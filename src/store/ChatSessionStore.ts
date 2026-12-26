@@ -18,6 +18,7 @@ import {defaultCompletionParams} from '../utils/completionSettingsVersions';
 import {derivedText} from '../utils/chat';
 import {
   DEFAULT_FORM,
+  familiarKeyFor,
   isFamiliarForm,
   type FamiliarForm,
 } from '../utils/familiars';
@@ -1476,7 +1477,23 @@ class ChatSessionStore {
     this.saveDraft(key, [text, this.getDraft(key)].filter(Boolean).join('\n'));
   }
 
+  /** Greets the user with their last familiar, or Vesper the first time. */
+  beginWithFamiliar() {
+    if (this.activeSessionId || this.newChatPalId) {
+      return;
+    }
+    const last = uiStore.lastFamiliarId;
+    if (last === null) {
+      return;
+    }
+    const familiar =
+      palStore.pals.find(pal => pal.id === last) ??
+      palStore.pals.find(pal => familiarKeyFor(pal) === 'vesper');
+    this.newChatPalId = familiar?.id;
+  }
+
   async setActivePal(palId: string | undefined): Promise<void> {
+    uiStore.setLastFamiliar(palId ?? null);
     if (this.activeSessionId) {
       const session = this.sessions.find(s => s.id === this.activeSessionId);
       if (session) {

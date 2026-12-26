@@ -43,6 +43,7 @@ export const mockChatSessionStore = {
   setSessionForm: jest.fn().mockResolvedValue(undefined),
   setSessionProject: jest.fn().mockResolvedValue(undefined),
   startProjectChat: jest.fn(),
+  beginWithFamiliar: jest.fn(),
   // Draft autosave
   sessionDrafts: new Map<string, string>(),
   saveDraft: jest.fn(),

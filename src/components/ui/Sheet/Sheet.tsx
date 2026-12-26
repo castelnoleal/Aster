@@ -7,6 +7,7 @@ import {
 import {View} from 'react-native';
 import type {BottomSheetModalMethods} from '@gorhom/bottom-sheet/lib/typescript/types';
 
+import {CloseOnBack} from '../../Sheet/CloseOnBack';
 import {useTheme} from '../../../hooks';
 import {Header} from '../Header';
 
@@ -75,6 +76,7 @@ const SheetBase: React.FC<SheetProps> = ({
       backgroundStyle={{backgroundColor: theme.colors.surface}}
       handleIndicatorStyle={{backgroundColor: theme.colors.outlineVariant}}>
       <BottomSheetView testID={testID} style={[styles.container, style]}>
+        <CloseOnBack onBack={() => ref.current?.dismiss()} />
         {(title || subtitle || leading || trailing) && (
           <Header
             title={title}

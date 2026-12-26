@@ -147,7 +147,10 @@ export const ProjectsScreen: React.FC = observer(() => {
         ListHeaderComponent={
           <View style={styles.header}>
             <View>
-              <Text variant="headlineMedium" accessibilityRole="header">
+              <Text
+                variant="headlineMedium"
+                accessibilityRole="header"
+                style={{fontFamily: theme.typography.headlineH1.fontFamily}}>
                 {heading}
               </Text>
               {folder.kind === 'all' || lead ? (

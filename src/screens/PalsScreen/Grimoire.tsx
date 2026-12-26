@@ -22,7 +22,7 @@ import {PalGridRow} from './components';
 import {PalsScreen as Catalog} from './PalsScreen';
 
 export const Grimoire = observer(() => {
-  const {colors} = useTheme();
+  const {colors, typography} = useTheme();
   const copy = useContext(L10nContext).grimoire;
   const [catalog, setCatalog] = useState(false);
   const [query, setQuery] = useState('');
@@ -82,7 +82,12 @@ export const Grimoire = observer(() => {
                   borderColor: colors.secondary,
                 },
               ]}>
-              <Text variant="headlineLarge" style={{color: colors.onSurface}}>
+              <Text
+                variant="headlineLarge"
+                style={{
+                  color: colors.onSurface,
+                  fontFamily: typography.headlineH1.fontFamily,
+                }}>
                 {copy.title}
               </Text>
               <Text

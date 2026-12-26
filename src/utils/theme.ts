@@ -114,6 +114,25 @@ export const buildTheme = ({
       // Keep any Paper-internal keys (e.g. elevation tints) the tokens
       // module doesn't explicitly enumerate.
       ...baseTheme.colors,
+      // Paper tints raised surfaces lavender by default.
+      elevation:
+        mode === 'dark'
+          ? {
+              level0: 'transparent',
+              level1: '#262022',
+              level2: '#2B2225',
+              level3: '#30262A',
+              level4: '#33282C',
+              level5: '#39292D',
+            }
+          : {
+              level0: 'transparent',
+              level1: '#FDF3F3',
+              level2: '#FBEDEE',
+              level3: '#F8E8E9',
+              level4: '#F6E4E5',
+              level5: '#F3DFE1',
+            },
       // Token-resolved color surface — same values as today's
       // createBaseColors + createSemanticColors output.
       ...tokens.colors,

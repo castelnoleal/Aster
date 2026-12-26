@@ -18,6 +18,7 @@ jest.mock('../../../hooks', () => ({
       inverseOnSurface: '#FFFFFF',
       inverseSurface: '#000000',
       onSurfaceVariant: '#666666',
+      accent: {rose: '#EFA9AD', onRose: '#231C1E'},
     },
     fonts: {
       inputTextStyle: {

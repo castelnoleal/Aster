@@ -20,6 +20,7 @@ import {SheetBackground} from './SheetBackground';
 import {SheetHandle} from './SheetHandle';
 import {SheetScrollView} from './SheetScrollView';
 import {SheetAwareNativeInput} from '../TextInput/SheetAwareNativeInput';
+import {CloseOnBack} from './CloseOnBack';
 import {DismissKeyboardOnRotation} from './DismissKeyboardOnRotation';
 import {fullHeightSnapPoint, resolveSnapPoints} from './snapPoints';
 
@@ -116,6 +117,9 @@ export const Sheet = forwardRef(
         accessible={false}
         {...props}>
         <DismissKeyboardOnRotation />
+        {(showCloseButton || props.enablePanDownToClose !== false) && (
+          <CloseOnBack onBack={onDismiss} />
+        )}
         <View style={styles.header}>
           {title && <Text variant="titleMedium">{title}</Text>}
           {showCloseButton && (
