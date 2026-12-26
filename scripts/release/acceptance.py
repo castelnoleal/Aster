@@ -23,6 +23,7 @@ SESSION, MESSAGE = 'asterkeepsess001', 'asterkeepmsg0001'
 TITLE = 'Upgrade keeps this chat'
 RESULTS = {}
 OUT = pathlib.Path('.')
+EXPECTED = ''
 
 
 def adb(*args, check=True, timeout=300):
@@ -141,13 +142,23 @@ class Skipped(Exception):
     pass
 
 
+def installed():
+    line = adb('shell', 'dumpsys', 'package', PKG, check=False)
+    return (re.findall(r'versionCode=(\d+)', line) or ['none'])[0]
+
+
 def phase(name):
     def wrap(function):
         def run(*args):
             print(f'== {name}', flush=True)
             adb('logcat', '-c', check=False)
             try:
-                RESULTS[name] = {'result': 'PASS', 'detail': function(*args)}
+                detail = function(*args)
+                # A failed install can leave the previous build in place. Its
+                # results must never be recorded as this release's.
+                if installed() != EXPECTED:
+                    raise RuntimeError(f'tested version code {installed()}, not {EXPECTED}')
+                RESULTS[name] = {'result': 'PASS', 'versionCode': EXPECTED, 'detail': detail}
             except Skipped as reason:
                 RESULTS[name] = {'result': 'SKIPPED', 'detail': f'{reason}'}
             except Exception as error:  # evidence first: record and continue
@@ -265,7 +276,9 @@ def offline(args):
     def add(value):
         value['models'] = [m for m in value.get('models', []) if m['id'] != entry['id']] + [entry]
 
-    edit_settings({'ModelStore': add})
+    # Dictation starts switched off on low-tier devices such as this emulator;
+    # this is the same switch a user turns on in Settings.
+    edit_settings({'ModelStore': add, 'ASRStore': lambda v: v.update(userASROverride=True)})
     shell('cmd connectivity airplane-mode enable')
     time.sleep(5)
     reachable = subprocess.run(['adb', 'shell', 'ping -c1 -W3 8.8.8.8'], capture_output=True).returncode == 0
@@ -321,21 +334,25 @@ def offline(args):
 
 @phase('Voice controls')
 def voice(_args):
-    shell(f'pm revoke {PKG} android.permission.RECORD_AUDIO', check=False)
     if find(test_id='chat-input') is None:
         launch(20)
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
-    time.sleep(2)
-    node = find(test_id='mic-button') or find(test_id='mic-button-setup')
-    if node is None:
-        launch(10)
-        node = wait(test_id='mic-button-setup', seconds=20)
-    tap(node)
+    mic = find(test_id='mic-button') or find(test_id='mic-button-setup')
+    opened = {}
+    if mic is not None:
+        tap(mic)
+        time.sleep(3)
+        opened['dictation'] = screen_text()[:300]
+        adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
+        time.sleep(2)
+    speech = [n for n in tree() if n.get('content-desc') == 'TTS settings']
+    assert speech, 'no read-aloud control'
+    tap(speech[-1])
     time.sleep(4)
+    opened['read aloud'] = screen_text()[:300]
     assert_no_crash()
-    text = screen_text()
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK', check=False)
-    return {'opened': text[:500], 'not_covered': 'speech recognition and playback need a physical device'}
+    return {'opened': opened, 'dictation_offered_on_this_device': mic is not None,
+            'not_covered': 'recording and hearing speech need a physical device'}
 
 
 @phase('Screens open without errors')
@@ -374,13 +391,14 @@ def clean(args):
 
 
 def main():
-    global OUT
+    global OUT, EXPECTED
     parser = argparse.ArgumentParser()
     for name in ('apks', 'bundletool', 'old', 'model', 'out'):
         parser.add_argument(f'--{name}', required=True)
     args = parser.parse_args()
     OUT = pathlib.Path(args.out)
     OUT.mkdir(parents=True, exist_ok=True)
+    EXPECTED = str(json.loads(pathlib.Path(args.apks).with_name('build-info.json').read_text())['versionCode'])
     adb('root')
     time.sleep(3)
     adb('wait-for-device')
