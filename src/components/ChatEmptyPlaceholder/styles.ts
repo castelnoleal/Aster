@@ -15,8 +15,9 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       textAlign: 'center',
       marginBottom: 8,
       fontFamily: theme.typography.headlineH1.fontFamily,
-      fontSize: 24,
-      lineHeight: 30,
+      fontSize: 28,
+      lineHeight: 36,
+      letterSpacing: -0.6,
     },
     description: {
       color: theme.colors.onSurfaceVariant,
@@ -24,6 +25,9 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       ...theme.fonts.bodyMedium,
     },
     begin: {
+      fontSize: 33,
+      lineHeight: 42,
+      letterSpacing: -0.8,
       fontFamily: theme.typography.headlineH1.fontFamily,
       color: theme.colors.onSurface,
       textAlign: 'center',

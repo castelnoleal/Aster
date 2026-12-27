@@ -8,7 +8,8 @@ import React, {
 import {View} from 'react-native';
 
 import {observer} from 'mobx-react';
-import {Text, Button, ActivityIndicator} from 'react-native-paper';
+import {Text, ActivityIndicator} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {Sheet} from '../Sheet';
 import {useTheme} from '../../hooks';

@@ -2,7 +2,8 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {AppState, StyleSheet, View} from 'react-native';
 
 import {observer} from 'mobx-react';
-import {Button, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {Sheet} from '../Sheet';
 import {WhisperModelRow} from '../WhisperModelRow';

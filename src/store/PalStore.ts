@@ -339,7 +339,7 @@ class PalStore {
     if (palsHubPal.price_cents > 0) {
       const ownership = await palsHubService.checkPalOwnership(palsHubPal.id);
       if (!ownership.owned) {
-        throw new Error('You must own this Pal to download it');
+        throw new Error('You must own this familiar to download it');
       }
     }
     const {pal} = await this.insertPalsHubPalOnce(palsHubPal.id, () =>
@@ -352,7 +352,9 @@ class PalStore {
     palsHubPal: PalsHubPal,
   ): Promise<OwnedPalInstall> => {
     if (!palsHubPal.system_prompt) {
-      throw new Error('An owned Pal cannot be installed without its prompt');
+      throw new Error(
+        'An owned familiar cannot be installed without its prompt',
+      );
     }
     const {pal, created} = await this.insertPalsHubPalOnce(palsHubPal.id, () =>
       this.createPalFromPalsHub(palsHubPal),

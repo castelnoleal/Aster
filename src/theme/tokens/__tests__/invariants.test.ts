@@ -135,7 +135,14 @@ describe('design-token grep invariants', () => {
       'screens/ProjectsScreen/ProjectsScreen.tsx',
       'screens/SettingsScreen/styles.ts',
       'screens/PalsScreen/components/SquarePalCard/styles.ts',
-      'components/BrandedHeaderTitle/BrandedHeaderTitle.tsx',
+      'components/PageTitle',
+      'components/Sheet/Sheet.tsx',
+      'components/Dialog/styles.ts',
+      'components/LegalSheet',
+      'components/ChatPalModelPickerSheet/styles.ts',
+      'components/TTSSetupSheet/styles.ts',
+      'screens/AboutScreen/styles.ts',
+      'screens/ModelsScreen/ModelAccordion/styles.ts',
     ];
     const files = listFiles(SRC).filter(f => {
       const rel = path.relative(SRC, f).replace(/\\/g, '/');

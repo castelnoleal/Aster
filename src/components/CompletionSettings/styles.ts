@@ -82,8 +82,9 @@ export const createStyles = (theme: Theme) =>
       marginTop: 4,
     },
     description: {
-      fontSize: 12,
-      color: theme.colors.textSecondary,
+      fontSize: 13,
+      lineHeight: 19,
+      color: theme.colors.onSurfaceVariant,
       marginTop: 2,
       marginBottom: 8,
     },

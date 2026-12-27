@@ -1,7 +1,8 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {Alert, Linking, StyleSheet} from 'react-native';
 import {observer} from 'mobx-react';
-import {Button, HelperText, Text} from 'react-native-paper';
+import {HelperText, Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';

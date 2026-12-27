@@ -3,7 +3,8 @@ import {AccessibilityInfo, Platform, View} from 'react-native';
 
 import {useIsFocused} from '@react-navigation/native';
 import {observer} from 'mobx-react-lite';
-import {Button, Card, Text} from 'react-native-paper';
+import {Card, Text} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {Divider} from '../../components';
 import {UndeliverableText} from '../../components/PalsHub';

@@ -7,7 +7,14 @@ import {
   View,
 } from 'react-native';
 import {observer} from 'mobx-react';
-import {Button, Divider, Drawer, Text, ThemeProvider} from 'react-native-paper';
+import {
+  Divider,
+  Drawer,
+  IconButton,
+  Text,
+  ThemeProvider,
+} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {
   getDrawerStatusFromState,
@@ -25,6 +32,7 @@ import {Menu, RenameModal, Checkbox} from '..';
 import {
   BenchmarkIcon,
   ChatIcon,
+  CloseIcon,
   EditIcon,
   FolderIcon,
   GlobeIcon,
@@ -562,6 +570,8 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
       ],
     );
 
+    const current = props.state?.routeNames[props.state.index];
+
     // List header with main menu items
     const ListHeaderComponent = React.useMemo(
       () => (
@@ -571,11 +581,26 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             <Text variant="headlineMedium" style={styles.brandName}>
               {brand.shortName}
             </Text>
+            <IconButton
+              testID="drawer-close"
+              accessibilityLabel={l10n.common.close}
+              icon={() => (
+                <CloseIcon
+                  width={20}
+                  height={20}
+                  stroke={theme.colors.onSurface}
+                />
+              )}
+              onPress={() => props.navigation.closeDrawer()}
+            />
           </View>
           <Button
             mode="contained"
             icon="plus"
             testID="drawer-new-chat"
+            buttonColor={theme.colors.accent.rose}
+            textColor={theme.colors.accent.onRose}
+            contentStyle={styles.newChatContent}
             style={styles.newChat}
             onPress={() => {
               chatSessionStore.startProjectChat(undefined);
@@ -586,17 +611,25 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
           <Drawer.Section showDivider={false}>
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.chat}
-              icon={() => <ChatIcon stroke={theme.colors.primary} />}
+              active={current === ROUTES.CHAT}
+              icon={() => (
+                <ChatIcon
+                  width={20}
+                  height={20}
+                  stroke={theme.colors.primary}
+                />
+              )}
               onPress={() => navigateTo(ROUTES.CHAT)}
               style={styles.menuDrawerItem}
               testID="drawer-item-chat"
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.projects}
+              active={current === ROUTES.PROJECTS}
               icon={() => (
                 <FolderIcon
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                   stroke={theme.colors.primary}
                 />
               )}
@@ -606,31 +639,49 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.pals}
-              icon={() => <PalIcon stroke={theme.colors.primary} />}
+              active={current === ROUTES.PALS}
+              icon={() => (
+                <PalIcon width={20} height={20} stroke={theme.colors.primary} />
+              )}
               onPress={() => navigateTo(ROUTES.PALS)}
               style={styles.menuDrawerItem}
               testID="drawer-item-pals"
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.models}
-              icon={() => <ModelIcon stroke={theme.colors.primary} />}
+              active={current === ROUTES.MODELS}
+              icon={() => (
+                <ModelIcon
+                  width={20}
+                  height={20}
+                  stroke={theme.colors.primary}
+                />
+              )}
               onPress={() => navigateTo(ROUTES.MODELS)}
               style={styles.menuDrawerItem}
               testID="drawer-item-models"
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.benchmark}
-              icon={() => <BenchmarkIcon stroke={theme.colors.primary} />}
+              active={current === ROUTES.BENCHMARK}
+              icon={() => (
+                <BenchmarkIcon
+                  width={20}
+                  height={20}
+                  stroke={theme.colors.primary}
+                />
+              )}
               onPress={() => navigateTo(ROUTES.BENCHMARK)}
               style={styles.menuDrawerItem}
               testID="drawer-item-benchmark"
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.settings}
+              active={current === ROUTES.SETTINGS}
               icon={() => (
                 <SettingsIcon
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                   stroke={theme.colors.primary}
                 />
               )}
@@ -640,10 +691,11 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.connections}
+              active={current === ROUTES.CONNECTIONS}
               icon={() => (
                 <GlobeIcon
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                   stroke={theme.colors.primary}
                 />
               )}
@@ -655,8 +707,8 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               label={l10n.components.sidebarContent.menuItems.story}
               icon={() => (
                 <HeartIcon
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                   stroke={theme.colors.primary}
                 />
               )}
@@ -675,15 +727,17 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
             />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.appInfo}
+              active={current === ROUTES.APP_INFO}
               icon={() => (
                 <AppInfoIcon
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                   stroke={theme.colors.primary}
                 />
               )}
               onPress={() => navigateTo(ROUTES.APP_INFO)}
               style={styles.menuDrawerItem}
+              testID="drawer-item-app-info"
             />
             {/* Only show Dev Tools in debug mode */}
             {isDebugMode && (
@@ -691,8 +745,8 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
                 label="Dev Tools"
                 icon={() => (
                   <SettingsIcon
-                    width={24}
-                    height={24}
+                    width={20}
+                    height={20}
                     stroke={theme.colors.primary}
                   />
                 )}
@@ -704,7 +758,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
           <Divider style={styles.divider} />
         </View>
       ),
-      [l10n, theme, styles, navigateTo, props.navigation],
+      [l10n, theme, styles, navigateTo, props.navigation, current],
     );
 
     return (
@@ -761,6 +815,9 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
                 contentContainerStyle={styles.scrollViewContent}
               />
             )}
+            <Text style={styles.footer}>
+              {l10n.components.sidebarContent.savedHere}
+            </Text>
           </View>
           <RenameModal
             visible={sessionToRename !== null}

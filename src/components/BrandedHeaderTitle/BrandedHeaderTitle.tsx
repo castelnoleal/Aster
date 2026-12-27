@@ -4,6 +4,7 @@ import {Text} from 'react-native-paper';
 
 import AsterMark from '../../assets/aster-mark.svg';
 import {useTheme} from '../../hooks';
+import {fontStyles} from '../../utils/theme';
 
 /** Page title beside the Aster mark, matching the chat header. */
 export const BrandedHeaderTitle: React.FC<{title: string}> = ({title}) => {
@@ -15,11 +16,9 @@ export const BrandedHeaderTitle: React.FC<{title: string}> = ({title}) => {
         numberOfLines={1}
         accessibilityRole="header"
         style={[
+          fontStyles.semibold,
           styles.title,
-          {
-            color: theme.colors.onBackground,
-            fontFamily: theme.typography.headlineH1.fontFamily,
-          },
+          {color: theme.colors.onBackground},
         ]}>
         {title}
       </Text>
@@ -29,5 +28,5 @@ export const BrandedHeaderTitle: React.FC<{title: string}> = ({title}) => {
 
 const styles = StyleSheet.create({
   row: {flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1},
-  title: {fontSize: 23, lineHeight: 30, flexShrink: 1},
+  title: {fontSize: 17, lineHeight: 24, letterSpacing: 0, flexShrink: 1},
 });

@@ -4,14 +4,19 @@ import {Theme} from '../../../utils';
 export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     accordion: {
-      height: 55,
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
+      paddingVertical: 6,
+      paddingHorizontal: 4,
     },
     accordionTitle: {
-      fontSize: 14,
+      fontFamily: theme.typography.headlineH1.fontFamily,
+      color: theme.colors.onBackground,
+      fontSize: 22,
+      lineHeight: 29,
+      letterSpacing: -0.4,
     },
     accordionDescription: {
-      fontSize: 12,
-      paddingBottom: 10,
+      fontSize: 14,
+      color: theme.colors.onSurfaceVariant,
     },
   });

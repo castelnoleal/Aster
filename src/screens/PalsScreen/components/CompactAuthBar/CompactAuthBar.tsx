@@ -1,6 +1,7 @@
 import React, {useContext} from 'react';
 import {View} from 'react-native';
-import {Text, Button, IconButton} from 'react-native-paper';
+import {Text, IconButton} from 'react-native-paper';
+import {Button} from '../../../../components/AsterButton';
 import {observer} from 'mobx-react-lite';
 
 import {LockIcon, XIcon} from '../../../../assets/icons';

@@ -89,7 +89,7 @@ describe('CompletionSettings', () => {
     expect(getByTestId('temperature-slider').props.step).toBe(0.01);
   });
 
-  it('spaces every underscore in a sampler label', () => {
+  it('names each control in plain words', () => {
     const {getByText, queryByText} = render(
       <CompletionSettings
         settings={mockCompletionParams}
@@ -97,8 +97,8 @@ describe('CompletionSettings', () => {
       />,
     );
 
-    expect(getByText('PENALTY LAST N')).toBeTruthy();
-    expect(queryByText('PENALTY LAST_N')).toBeNull();
+    expect(getByText('Repetition memory')).toBeTruthy();
+    expect(queryByText(/PENALTY|_/)).toBeNull();
   });
 
   describe('server defaults', () => {
@@ -238,7 +238,7 @@ describe('CompletionSettings', () => {
       const reset = getByTestId('min_p-server-default-reset');
       expect(reset.props.accessibilityRole).toBe('button');
       expect(reset.props.accessibilityLabel).toBe(
-        'Reset MIN P to the server default, 0.05',
+        'Reset Unlikely word filter (min P) to the server default, 0.05',
       );
       expect(reset.props.hitSlop).toEqual({
         top: 8,

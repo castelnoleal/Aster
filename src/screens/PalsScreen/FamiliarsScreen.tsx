@@ -1,6 +1,8 @@
 import React, {useContext, useState} from 'react';
 import {FlatList, StyleSheet, View, useWindowDimensions} from 'react-native';
-import {Button, Searchbar, Text} from 'react-native-paper';
+import {Searchbar, Text} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
+import {PageTitle} from '../../components/PageTitle';
 import {observer} from 'mobx-react-lite';
 import {ENABLE_PALSHUB_INTEGRATION} from '@env';
 import {
@@ -17,24 +19,29 @@ import {
   createNewVideoPal,
   preparePalForEditing,
 } from '../../utils/pal-templates';
-import {chunkIntoRows, computePalGridLayout} from './palGridLayout';
 import {FamiliarEmblem} from '../../components/FamiliarEmblem';
-import {PalGridRow} from './components';
+import {FamiliarTile} from './components';
 import {PalsScreen as Catalog} from './PalsScreen';
 
 export const FamiliarsScreen = observer(() => {
-  const {colors, typography} = useTheme();
+  const {colors} = useTheme();
   const copy = useContext(L10nContext).familiars;
   const [catalog, setCatalog] = useState(false);
   const [query, setQuery] = useState('');
   const [draft, setDraft] = useState<Partial<Pal> | null>(null);
   const {width} = useWindowDimensions();
-  const {columns, cardWidth} = computePalGridLayout(width);
+  // One large portrait on a phone, more side by side on a wide screen.
+  const columns = Math.max(1, Math.floor((width - 16) / 316));
+  const cardWidth = (width - 32 - 16 * (columns - 1)) / columns;
   const needle = query.trim().toLocaleLowerCase();
   const collection = palStore.pals.filter(item =>
     (item.name + ' ' + (item.description || ''))
       .toLocaleLowerCase()
       .includes(needle),
+  );
+  // Aster's own familiars that were let go, ready to be called back.
+  const missing = ONBOARDING_PALS.filter(
+    def => !palStore.pals.some(pal => pal.name === def.name),
   );
   const summon = (def: OnboardingPalDef) => {
     const existing = palStore.pals.find(
@@ -71,66 +78,54 @@ export const FamiliarsScreen = observer(() => {
       <FlatList
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
-        data={chunkIntoRows(collection, columns)}
-        keyExtractor={row => row.key}
+        data={collection}
+        key={columns}
+        numColumns={columns}
+        columnWrapperStyle={columns > 1 ? styles.row : undefined}
+        keyExtractor={item => item.id}
         ListHeaderComponent={
           <View style={styles.header}>
-            <View
-              style={[
-                styles.panel,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: colors.outline,
-                },
-              ]}>
-              <Text
-                variant="headlineLarge"
-                style={{
-                  color: colors.onSurface,
-                  fontFamily: typography.headlineH1.fontFamily,
-                }}>
-                {copy.title}
-              </Text>
-              <Text
-                variant="bodyMedium"
-                style={{color: colors.onSurfaceVariant}}>
-                {copy.subtitle}
-              </Text>
-              <Text variant="titleSmall">{copy.summon}</Text>
-              <View style={styles.actions}>
-                {ONBOARDING_PALS.map(def => (
-                  <Button
-                    compact
-                    key={def.key}
-                    icon={() => <FamiliarEmblem kind={def.key} size={20} />}
-                    textColor={colors.onSurface}
-                    onPress={() => summon(def)}
-                    accessibilityLabel={def.name + '. ' + def.description}>
-                    {def.name}
-                  </Button>
-                ))}
-              </View>
-              <View style={styles.actions}>
-                <Button
-                  compact
-                  mode="contained"
-                  onPress={() => setDraft(createNewAssistantPal())}>
-                  {copy.assistant}
-                </Button>
-                <Button
-                  compact
-                  mode="outlined"
-                  onPress={() => setDraft(createNewRoleplayPal())}>
-                  {copy.roleplay}
-                </Button>
-                <Button
-                  compact
-                  mode="outlined"
-                  onPress={() => setDraft(createNewVideoPal())}>
-                  {copy.vision}
-                </Button>
-              </View>
+            <PageTitle title={copy.title} subtitle={copy.subtitle} />
+            <View style={styles.actions}>
+              <Button
+                compact
+                mode="contained"
+                onPress={() => setDraft(createNewAssistantPal())}>
+                {copy.assistant}
+              </Button>
+              <Button
+                compact
+                mode="outlined"
+                onPress={() => setDraft(createNewRoleplayPal())}>
+                {copy.roleplay}
+              </Button>
+              <Button
+                compact
+                mode="outlined"
+                onPress={() => setDraft(createNewVideoPal())}>
+                {copy.vision}
+              </Button>
             </View>
+            {missing.length > 0 && (
+              <View style={styles.summon}>
+                <Text variant="labelLarge" style={{color: colors.onSurface}}>
+                  {copy.summon}
+                </Text>
+                <View style={styles.actions}>
+                  {missing.map(def => (
+                    <Button
+                      compact
+                      mode="outlined"
+                      key={def.key}
+                      icon={() => <FamiliarEmblem kind={def.key} size={20} />}
+                      onPress={() => summon(def)}
+                      accessibilityLabel={def.name + '. ' + def.description}>
+                      {def.name}
+                    </Button>
+                  ))}
+                </View>
+              </View>
+            )}
             <Searchbar
               value={query}
               placeholder={copy.search}
@@ -144,16 +139,12 @@ export const FamiliarsScreen = observer(() => {
           </View>
         }
         renderItem={({item}) => (
-          <PalGridRow
-            row={item}
-            cardWidth={cardWidth}
-            onPalPress={entry => {
-              const familiar = collection.find(
-                record => record.id === entry.id,
-              );
-              if (familiar) setDraft(preparePalForEditing(familiar));
-            }}
-          />
+          <View style={{width: cardWidth}}>
+            <FamiliarTile
+              pal={item}
+              onEdit={() => setDraft(preparePalForEditing(item))}
+            />
+          </View>
         )}
         ListEmptyComponent={<Text>{copy.empty}</Text>}
         ListFooterComponent={
@@ -173,6 +164,7 @@ const styles = StyleSheet.create({
   page: {flex: 1},
   content: {padding: 16, gap: 16},
   header: {gap: 16},
-  panel: {borderWidth: 1, borderRadius: 16, padding: 18, gap: 10},
-  actions: {flexDirection: 'row', flexWrap: 'wrap', gap: 6},
+  summon: {gap: 8},
+  row: {gap: 16},
+  actions: {flexDirection: 'row', flexWrap: 'wrap', gap: 8},
 });

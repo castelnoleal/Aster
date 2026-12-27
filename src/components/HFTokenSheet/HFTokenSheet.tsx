@@ -1,11 +1,7 @@
 import React, {useState, useContext, useEffect} from 'react';
 import {View, Linking} from 'react-native';
-import {
-  Text,
-  Button,
-  Snackbar,
-  TextInput as PaperTextInput,
-} from 'react-native-paper';
+import {Text, Snackbar, TextInput as PaperTextInput} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {observer} from 'mobx-react';
 
 import {Sheet, TextInput} from '..';

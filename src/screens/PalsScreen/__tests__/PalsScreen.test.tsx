@@ -401,7 +401,9 @@ describe('PalsScreen', () => {
       });
 
       await waitFor(() => {
-        expect(getByText(/No Pals found|Create your first Pal/i)).toBeTruthy();
+        expect(
+          getByText(/No familiars found|Create your first one/i),
+        ).toBeTruthy();
       });
     });
 
@@ -422,7 +424,7 @@ describe('PalsScreen', () => {
       fireEvent.press(localFilter);
 
       await waitFor(() => {
-        expect(getByText(/Create your first Pal/i)).toBeTruthy();
+        expect(getByText(/Create your first one/i)).toBeTruthy();
       });
     });
   });

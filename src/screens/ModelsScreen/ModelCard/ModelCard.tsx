@@ -16,7 +16,6 @@ import {
   Card,
   Icon,
   ProgressBar,
-  Button,
   IconButton,
   Text,
   TouchableRipple,
@@ -24,6 +23,7 @@ import {
   Switch,
   HelperText,
 } from 'react-native-paper';
+import {Button} from '../../../components/AsterButton';
 
 import {ProjectionModelSelector, MemoryRequirement} from '../../../components';
 

@@ -115,10 +115,10 @@
     "useHfTokenDescription": "Aktivieren, um Token für API-Abfragen zu verwenden. Deaktivieren, wenn Token Authentifizierungsprobleme verursacht.",
     "cacheStorageTitle": "Cache & Speicher",
     "clearPalCaches": "Verknüpfungscache löschen",
-    "clearPalCachesDescription": "Daten im Cache löschen um Verknüpfungen zu beschleunigen. Beeinflusst weder Deine Pals noch den Chat Verlauf.",
+    "clearPalCachesDescription": "Daten im Cache löschen um Verknüpfungen zu beschleunigen. Beeinflusst weder Deine Familiars noch den Chat Verlauf.",
     "clearCachesButton": "Caches löschen",
     "clearCachesConfirmTitle": "Verknüpfungscaches löschen?",
-    "clearCachesConfirmMessage": "Dies löscht alle zwischengespeicherten Daten ({{fileCount}} Dateien, {{size}}). Verknüpfungen laden nach dem Löschen evtl. zunächst langsamer. Beeinflusst weder Deine Pals noch den Chatverlauf.",
+    "clearCachesConfirmMessage": "Dies löscht alle zwischengespeicherten Daten ({{fileCount}} Dateien, {{size}}). Verknüpfungen laden nach dem Löschen evtl. zunächst langsamer. Beeinflusst weder Deine Familiars noch den Chatverlauf.",
     "clearCachesSuccess": "{{count}} Dateien im Cache erfolgreich gelöscht.",
     "clearCachesError": "Cache löschen fehlgeschlagen. Bitte erneut versuchen.",
     "noCachesToClear": "Keine Caches zum Löschen vorhanden.",
@@ -178,7 +178,7 @@
     "languageSearchPlaceholder": "Sprachen suchen",
     "internetSearch": {
       "title": "Internetsuche",
-      "description": "Lassen Sie Pals mit ihren eigenen Werkzeugen im Web suchen. Verwenden Sie Ihren eigenen API-Schlüssel – PocketPal speichert Ihre Schlüssel nie und leitet Ihre Anfragen nicht weiter.",
+      "description": "Lassen Sie Familiars mit ihren eigenen Werkzeugen im Web suchen. Verwenden Sie Ihren eigenen API-Schlüssel – Aster speichert Ihre Schlüssel nie und leitet Ihre Anfragen nicht weiter.",
       "providerLabel": "Suchanbieter",
       "providerGated": "Demnächst verfügbar",
       "keyLabel": "API-Schlüssel",
@@ -195,7 +195,7 @@
       "resultCountLabel": "Ergebnisse pro Suche",
       "resultCountDescription": "Weniger Ergebnisse lassen mehr Platz im Kontext des Modells.",
       "consentTitle": "Suchanfragen verlassen Ihr Gerät",
-      "consentDescription": "Wenn ein Pal im Web sucht, wird Ihre Anfrage über das Internet an den ausgewählten Anbieter gesendet. Wenn ein Pal eine Seite liest, können die URL und der Seiteninhalt stattdessen an einen Standard-Reader-Dienst (r.jina.ai) gesendet werden, falls der ausgewählte Anbieter keinen eigenen Reader hat. Schlüssel und Anfragen werden nie an PocketPal gesendet.",
+      "consentDescription": "Wenn ein Familiar im Web sucht, wird Ihre Anfrage über das Internet an den ausgewählten Anbieter gesendet. Wenn ein Familiar eine Seite liest, können die URL und der Seiteninhalt stattdessen an einen Standard-Reader-Dienst (r.jina.ai) gesendet werden, falls der ausgewählte Anbieter keinen eigenen Reader hat. Schlüssel und Anfragen werden nie an Aster gesendet.",
       "consentAccept": "Ich verstehe",
       "consentRequired": "Akzeptieren Sie den obigen Hinweis, um einen Schlüssel festzulegen und die Suche zu aktivieren.",
       "consentGivenTitle": "Websuche ist aktiviert",
@@ -240,7 +240,7 @@
       "title": "Konto",
       "deleteAccount": "Konto löschen",
       "confirmTitle": "Konto löschen?",
-      "confirmMessage": "Dadurch werden Ihr PalsHub-Konto und seine Bibliothek dauerhaft gelöscht. Über den App Store oder Google Play gekaufte Pals lassen sich auf diesem Gerät weiterhin mit Ihrem Store-Konto wiederherstellen. Kaufbelege werden aus rechtlichen Gründen anonymisiert aufbewahrt.",
+      "confirmMessage": "Dadurch werden Ihr Aster-Konto und seine Bibliothek dauerhaft gelöscht. Über den App Store oder Google Play gekaufte Familiars lassen sich auf diesem Gerät weiterhin mit Ihrem Store-Konto wiederherstellen. Kaufbelege werden aus rechtlichen Gründen anonymisiert aufbewahrt.",
       "confirmWithoutApple": "Die Bestätigung über Apple war nicht möglich. Konto trotzdem löschen?",
       "deleted": "Ihr Konto wurde gelöscht.",
       "signInAgain": "Bitte melden Sie sich erneut an",
@@ -547,27 +547,18 @@
   },
   "about": {
     "screenTitle": "App-Info",
-    "description": "Eine App, die Sprachmodelle direkt auf Ihr Smartphone bringt. Sitzt auf den Schultern von llama.cpp und llama.rn.",
-    "supportProject": "Unterstütz das Projekt",
-    "supportProjectDescription": "Wenn Sie PocketPal AI gerne nutzen, überdenken Sie bitte eine Unterstützung des Projektes mittels:",
-    "githubButton": "Sternvergabe auf Github",
-    "orBy": "oder durch",
     "versionCopiedTitle": "Version kopiert",
     "versionCopiedDescription": "Versionsinformationen wurden in die Zwischenablage kopiert",
-    "tour": "Tour",
-    "tourDescription": "Die Willkommensbildschirme erneut ansehen, um zu sehen, was PocketPal AI bietet.",
-    "showIntroButton": "Einführung erneut anzeigen",
     "privacyPolicy": "Datenschutzerklärung",
     "termsOfService": "Nutzungsbedingungen",
-    "openSourceNotices": "Open-Source Notizen",
     "phononNoticesCredit": "Phonon-Sprachmodell und Stimmen von Gradium, lizenziert unter Apache-2.0. Basierend auf Pocket TTS und dem Mimi-Codec von Kyutai."
   },
   "feedback": {
     "title": "Feedback senden",
-    "description": "Ihre Stimme ist wichtig! Sagen Sie uns, wie PocketPal AI Ihnen hilft und was wir tun können, um es noch nützlicher zu machen.",
+    "description": "Ihre Stimme ist wichtig! Sagen Sie uns, wie Aster AI Ihnen hilft und was wir tun können, um es noch nützlicher zu machen.",
     "shareThoughtsButton": "Ihre Gedanken teilen",
     "useCase": {
-      "label": "Wofür verwenden Sie PocketPal AI?",
+      "label": "Wofür verwenden Sie Aster AI?",
       "placeholder": "z.b. zur Zusammenfassung, für Rollenspiele, etc."
     },
     "featureRequests": {
@@ -579,7 +570,7 @@
       "placeholder": "Teilen Sie ihre weiteren Gedanken mit."
     },
     "usageFrequency": {
-      "label": "Wie oft verwenden Sie PocketPal AI? (Optional)",
+      "label": "Wie oft verwenden Sie Aster AI? (Optional)",
       "options": {
         "daily": "Täglich",
         "weekly": "Wöchentlich",
@@ -639,14 +630,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Keine Modelle verfügbar",
-      "noModelsDescription": "Um ein Gespräch zu beginnen, laden Sie ein Modell mit PocketPal herunter",
+      "noModelsDescription": "Um ein Gespräch zu beginnen, laden Sie ein Modell mit Aster herunter",
       "noModelsButton": "Modell herunterladen",
       "activateModelTitle": "Modell aktivieren, um zu starten",
       "activateModelDescription": "Wählen Sie das Modell aus und laden Sie es herunter. Tippen Sie nach dem Download neben dem Modell auf 'Laden' und beginnen Sie mit dem Chat.",
       "activateModelButton": "Modell auswählen",
       "loading": "Laden...",
       "gettingReadyTitle": "{{name}} wird vorbereitet",
-      "gettingReadyDescription": "Wir benachrichtigen Sie, sobald Ihr Pal chatten kann. Tippen Sie oben auf das Banner, um den Fortschritt zu sehen."
+      "gettingReadyDescription": "Wir benachrichtigen Sie, sobald Ihr Familiar chatten kann. Tippen Sie oben auf das Banner, um den Fortschritt zu sehen."
     },
     "chatInput": {
       "inputPlaceholder": "Nachricht",
@@ -692,7 +683,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Bericht Fehler beim laden eines Modells",
-      "privacyNote": "Helfen Sie uns, PocketPal zu verbessern, indem Sie Details über diesen Fehler teilen. Überprüfen Sie unten, was geteilt wird - Sie können alle Elemente entfernen, die Sie lieber nicht teilen wollen.",
+      "privacyNote": "Helfen Sie uns, Aster zu verbessern, indem Sie Details über diesen Fehler teilen. Überprüfen Sie unten, was geteilt wird - Sie können alle Elemente entfernen, die Sie lieber nicht teilen wollen.",
       "errorMessage": "Fehlermeldung",
       "modelInfo": "Modellinformation",
       "modelName": "Name",
@@ -710,7 +701,7 @@
       "submit": "Bericht senden",
       "success": {
         "title": "Bericht gesendet",
-        "message": "Danke, dass Sie uns helfen, PocketPal zu verbessern. Ihr Bericht hilft uns, dieses Problem zu beheben."
+        "message": "Danke, dass Sie uns helfen, Aster zu verbessern. Ihr Bericht hilft uns, dieses Problem zu beheben."
       },
       "error": {
         "title": "Bericht senden gescheitert",
@@ -732,7 +723,7 @@
         "title": "Erfolgreich",
         "message": "Diese Einstellungen werden auf alle zukünftigen Sitzungen angewendet"
       },
-      "palSettings": "Pal-Einstellungen",
+      "palSettings": "Familiar-Einstellungen",
       "settingsSource": "Einstellungen Quelle"
     },
     "palGenerationSettingsSheet": {
@@ -742,10 +733,10 @@
       "pleaseCorrect": "Bitte korrigieren Sie Folgendes:",
       "ok": "OK",
       "error": "Fehler",
-      "failedToSave": "Speichern der Pal-Einstellungen gescheitert",
+      "failedToSave": "Speichern der Familiar-Einstellungen gescheitert",
       "resetToGlobal": "Auf globale Standardwerte zurücksetzen",
       "resetToSystem": "Standardwerte wiederherstellen",
-      "clearPalSettings": "Lösche Pal-Einstellungen",
+      "clearPalSettings": "Lösche Familiar-Einstellungen",
       "customSettingsFor": "Benutzerdefinierte Einstellungen für {{palName}}",
       "inheritedSettingsFor": "Geerbte Einstellungen für {{palName}}"
     },
@@ -757,15 +748,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Modelle",
-      "palsTab": "Pals",
-      "noPal": "Kein Pal",
-      "disablePal": "Aktiven Pal deaktivieren",
+      "palsTab": "Familiars",
+      "noPal": "Kein Familiar",
+      "disablePal": "Aktiven Familiar deaktivieren",
       "noDescription": "Keine Beschreibung",
       "assistantType": "Assistent",
       "roleplayType": "Rollenspiele",
       "videoType": "Video",
       "confirmationTitle": "Bestätigung",
-      "modelSwitchMessage": "Dieser Pal nutzt ein anderes Standardmodell ({{modelName}}). Möchten Sie zum Standardmodell des Pals wechseln?",
+      "modelSwitchMessage": "Dieser Familiar nutzt ein anderes Standardmodell ({{modelName}}). Möchten Sie zum Standardmodell des Familiars wechseln?",
       "keepButton": "Behalten",
       "switchButton": "Wechseln"
     },
@@ -867,12 +858,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Pal bearbeiten",
-        "newPal": "Neuer Pal",
-        "newVideoPal": "Neuer Video Pal"
+        "edit": "Familiar bearbeiten",
+        "newPal": "Neuer Familiar",
+        "newVideoPal": "Neuer Video Familiar"
       },
       "description": "Beschreibung",
-      "descriptionPlaceholder": "Geben Sie eine kurze Beschreibung Ihres Pals ein",
+      "descriptionPlaceholder": "Geben Sie eine kurze Beschreibung Ihres Familiars ein",
       "parameters": "Parameter",
       "generationSettings": "Generierungseinstellungen",
       "configureGenerationSettings": "Erzeugungseinstellungen konfigurieren",
@@ -899,7 +890,7 @@
       "greeting": {
         "sectionLabel": "Begrüßung",
         "textLabel": "Begrüßungsnachricht",
-        "textPlaceholder": "Was soll dieser Pal in einem leeren Chat sagen?",
+        "textPlaceholder": "Was soll dieser Familiar in einem leeren Chat sagen?",
         "suggestedPromptsLabel": "Vorgeschlagene Prompts",
         "addPromptButton": "Prompt hinzufügen",
         "promptPlaceholder": "Ein kurzer Prompt für den Chip",
@@ -908,10 +899,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Assistent Pal erstellen",
-        "edit": "Assistent Pal bearbeiten"
+        "create": "Assistent Familiar erstellen",
+        "edit": "Assistent Familiar bearbeiten"
       },
-      "palName": "Pal Name",
+      "palName": "Familiar Name",
       "palNamePlaceholder": "Name",
       "defaultModel": "Standardmodell",
       "defaultModelPlaceholder": "Modell auswählen",
@@ -924,7 +915,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "Sie haben noch keine Modelle heruntergeladen. Bitte laden Sie zuerst ein Modell herunter.",
       "downloadAModel": "Modell herunterladen",
-      "defaultModelNotDownloaded": "Dieser Pal empfiehlt ein bestimmtes Modell, das heruntergeladen werden muss. Sie können auch ein anderes Modell auswählen.",
+      "defaultModelNotDownloaded": "Dieser Familiar empfiehlt ein bestimmtes Modell, das heruntergeladen werden muss. Sie können auch ein anderes Modell auswählen.",
       "modelNotDownloadedShort": "Modell nicht heruntergeladen",
       "recommendedModel": "Empfohlenes Modell",
       "cancelDownload": "Download abbrechen",
@@ -932,10 +923,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Rollenspiel Pal erstellen",
-        "edit": "Rollenspiel Pal bearbeiten"
+        "create": "Rollenspiel Familiar erstellen",
+        "edit": "Rollenspiel Familiar bearbeiten"
       },
-      "palName": "Pal Name",
+      "palName": "Familiar Name",
       "palNamePlaceholder": "Name",
       "defaultModel": "Standardmodell",
       "defaultModelPlaceholder": "Modell auswählen",
@@ -962,11 +953,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Erstellen Sie Lookie Pal",
-        "edit": "Bearbeite Lookie Pal"
+        "create": "Erstellen Sie Video Familiar",
+        "edit": "Bearbeite Video Familiar"
       },
-      "palName": "Pal Name",
-      "palNamePlaceholder": "Geben Sie einen Namen für Ihren Lookie Pal",
+      "palName": "Familiar Name",
+      "palNamePlaceholder": "Geben Sie einen Namen für Ihren Video Familiar",
       "visionModel": "Vision Modell",
       "visionModelPlaceholder": "Wählen Sie ein Vision-Modell",
       "requiredModelsSection": "Erforderliche Modelle",
@@ -987,7 +978,7 @@
       },
       "generatingPrompt": {
         "label": "Zweck & Kontext",
-        "placeholder": "Beschreib die Rolle, Zweck, oder Szenario für diesen Pal..."
+        "placeholder": "Beschreib die Rolle, Zweck, oder Szenario für diesen Familiar..."
       },
       "buttons": {
         "loadingModel": "Lade Model...",
@@ -1010,7 +1001,7 @@
       "menuItems": {
         "chat": "Chat",
         "models": "Modelle",
-        "pals": "Pals",
+        "pals": "Familiars",
         "benchmark": "Benchmark",
         "settings": "Einstellungen",
         "appInfo": "App-Info",
@@ -1051,12 +1042,7 @@
         "total": "Insgesamt ",
         "usage": "Verwendung: "
       },
-      "byteSizes": [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bytes", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1068,10 +1054,10 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Exportiere alle Pals",
-      "importPals": "Importiere Pals",
-      "importSuccess": "Erfolgreich {{count}} Pal(s) importiert.",
-      "importError": "Import der Pals gescheitert. Bitte überprüfen Sie das Dateiformat."
+      "exportAllPals": "Exportiere alle Familiars",
+      "importPals": "Importiere Familiars",
+      "importSuccess": "Erfolgreich {{count}} Familiar(s) importiert.",
+      "importError": "Import der Familiars gescheitert. Bitte überprüfen Sie das Dateiformat."
     },
     "pendingIndicator": {
       "preparingTool": "Werkzeug wird vorbereitet",
@@ -1094,9 +1080,9 @@
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "Meine Pals (lokal)",
-      "myLibrary": "Meine Bibliothek (palshub.ai)",
-      "discoverPals": "Entdecken Sie Pals (palshub.ai)"
+      "myPalsLocal": "Meine Familiars (lokal)",
+      "myLibrary": "Meine Bibliothek",
+      "discoverPals": "Entdecken Sie Familiars"
     },
     "systemPrompt": "System Prompt",
     "videoAnalysis": "Videoanalyse",
@@ -1111,26 +1097,25 @@
     "assistant": "Assistent",
     "roleplay": "Rollenspiel",
     "video": "Video",
-    "deletePal": "Pal löschen",
-    "deletePalMessage": "Möchten Sie diesen Pal wirklich löschen?",
+    "deletePal": "Familiar löschen",
+    "deletePalMessage": "Möchten Sie diesen Familiar wirklich löschen?",
     "missingModel": "Modell fehlt",
-    "missingModelMessage": "Das Standardmodell „{{modelName}}“ für diesen Pal ist nicht verfügbar. Bitte laden Sie es im Bearbeitungsfenster herunter oder wählen Sie ein anderes Modell.",
+    "missingModelMessage": "Das Standardmodell „{{modelName}}“ für diesen Familiar ist nicht verfügbar. Bitte laden Sie es im Bearbeitungsfenster herunter oder wählen Sie ein anderes Modell.",
     "search": "Suchen",
     "profile": "Profil",
     "signIn": "Anmelden",
-    "addPal": "Pal hinzufügen",
-    "signInToAccessLibrary": "Melden Sie sich an, um auf Ihre Bibliothek von palshub.ai zuzugreifen",
+    "addPal": "Familiar hinzufügen",
     "signOut": "Abmelden",
     "signOutConfirmation": "Möchten Sie sich wirklich abmelden?",
     "signOutError": "Abmelden fehlgeschlagen. Bitte erneut versuchen.",
     "account": "Konto",
-    "signInToPalsHub": "Bei PalsHub anmelden",
-    "signInDescription": "Greifen Sie auf Ihre Bibliothek zu, erstellen Sie private Pals und synchronisieren Sie sie geräteübergreifend",
-    "searchAllPals": "Alle Pals durchsuchen...",
+    "signInToPalsHub": "Bei Aster anmelden",
+    "signInDescription": "Greifen Sie auf Ihre Bibliothek zu, erstellen Sie private Familiars und synchronisieren Sie sie geräteübergreifend",
+    "searchAllPals": "Alle Familiars durchsuchen...",
     "deletePalConfirmation": "Möchten Sie „{{palName}}“ wirklich löschen?",
     "filters": {
       "all": "Alle",
-      "myPals": "Meine Pals",
+      "myPals": "Meine Familiars",
       "local": "Lokal",
       "video": "Video",
       "free": "Kostenlos",
@@ -1162,10 +1147,10 @@
       "systemPrompt": "System-Prompt",
       "downloaded": "Heruntergeladen",
       "success": "Erfolgreich",
-      "palAddedToCollection": "Der Pal wurde zu Ihrer Sammlung hinzugefügt!",
+      "palAddedToCollection": "Der Familiar wurde zu Ihrer Sammlung hinzugefügt!",
       "error": "Fehler",
-      "failedToLoadDetails": "Pal-Details konnten nicht geladen werden",
-      "failedToDownload": "Pal konnte nicht heruntergeladen werden",
+      "failedToLoadDetails": "Familiar-Details konnten nicht geladen werden",
+      "failedToDownload": "Familiar konnte nicht heruntergeladen werden",
       "notAvailable": "k. A."
     },
     "purchase": {
@@ -1176,16 +1161,16 @@
       "unlocking": "Wird freigeschaltet",
       "retry": "Erneut versuchen",
       "supportCode": "Support-Code: {{code}}",
-      "noLongerAvailable": "Dieser Pal ist nicht mehr verfügbar. Sie können {{refundLink}}.",
+      "noLongerAvailable": "Dieser Familiar ist nicht mehr verfügbar. Sie können {{refundLink}}.",
       "refundLink": "Apple um eine Rückerstattung bitten",
       "notCompleted": "Dieser Kauf konnte nicht abgeschlossen werden. Google erstattet Ihnen den Betrag.",
-      "withdrawnRefunding": "Dieser Pal wurde zurückgezogen. Wenden Sie sich für eine Rückerstattung an den Support.",
+      "withdrawnRefunding": "Dieser Familiar wurde zurückgezogen. Wenden Sie sich für eine Rückerstattung an den Support.",
       "invalid": "Wir konnten diesen Kauf nicht verifizieren.",
       "heldInvalid": "Wir konnten diesen Kauf nicht freischalten. Wenden Sie sich mit diesem Code an den Support.",
       "recommendedModel": "Empfohlenes Modell",
       "sampleExchange": "Beispielunterhaltung",
       "signInLine": "Bereits gekauft? Anmelden",
-      "licenseNotice": "Sie erwerben eine Lizenz zur Nutzung dieses Pals.",
+      "licenseNotice": "Sie erwerben eine Lizenz zur Nutzung dieses Familiars.",
       "termsOfSale": "Verkaufsbedingungen",
       "appleMediaTerms": "Apple Media Services-Bedingungen",
       "linkPrompt": "Melden Sie sich an, um ihn auch auf Ihren anderen Geräten zu nutzen",
@@ -1205,8 +1190,8 @@
       "modelStep": {
         "download": "Herunterladen · {{size}}",
         "startChat": "Chat starten",
-        "needsMemory": "Dieser Pal benötigt für sein kleinstes Modell ein Gerät mit mindestens {{size}} Speicher.",
-        "noModelFits": "Dieses Gerät hat nicht genug Speicher für diesen Pal."
+        "needsMemory": "Dieser Familiar benötigt für sein kleinstes Modell ein Gerät mit mindestens {{size}} Speicher.",
+        "noModelFits": "Dieses Gerät hat nicht genug Speicher für diesen Familiar."
       }
     }
   },
@@ -1222,7 +1207,7 @@
   },
   "camera": {
     "permissionTitle": "Kameraberechtigung erforderlich",
-    "permissionMessage": "PocketPal benötigt Kamerazugriff, um Bilder zu analysieren",
+    "permissionMessage": "Aster benötigt Kamerazugriff, um Bilder zu analysieren",
     "requestingPermission": "Kameraberechtigung wird angefordert...",
     "noDevice": "Keine Kamera gefunden",
     "errorTitle": "Kamerafehler",
@@ -1236,7 +1221,7 @@
   },
   "video": {
     "permissionTitle": "Kameraberechtigung erforderlich",
-    "permissionMessage": "PocketPal benötigt Kamerazugriff für die Videoanalyse",
+    "permissionMessage": "Aster benötigt Kamerazugriff für die Videoanalyse",
     "requestingPermission": "Kameraberechtigung wird angefordert...",
     "noDevice": "Keine Kamera gefunden",
     "errorTitle": "Kamerafehler",
@@ -1250,20 +1235,20 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "Live-Kommentar",
     "emptyPlaceholder": {
-      "title": "Willkommen bei Lookie",
+      "title": "Willkommen bei Video",
       "subtitle": "Private Echtzeit-Videoanalyse direkt auf dem Gerät",
       "experimentalNotice": "Dies ist eine experimentelle Funktion. Die Genauigkeit hängt vom ausgewählten Modell ab, die Geschwindigkeit von den Spezifikationen Ihres Geräts, und manche Modelle funktionieren möglicherweise nicht.",
       "howToUse": "So geht's:",
       "step1": "• Bearbeiten Sie den Prompt (optional), um die Analyse zu steuern",
       "step2": "• Tippen Sie auf die Kamera-Schaltfläche, um die Live-Videoanalyse zu starten",
       "step3": "• Passen Sie die Snapshot-Häufigkeit an, solange die Kamera aktiv ist",
-      "step4": "• Wechseln Sie zu einem anderen Pal für normalen Text-Chat"
+      "step4": "• Wechseln Sie zu einem anderen Familiar für normalen Text-Chat"
     }
   },
   "screenTitles": {
     "chat": "Chat",
     "models": "Modelle",
-    "pals": "Pals (experimentell)",
+    "pals": "Familiars (experimentell)",
     "benchmark": "Benchmark",
     "settings": "Einstellungen",
     "appInfo": "App-Info",
@@ -1319,7 +1304,7 @@
     "increaseContextReloading": "Modell wird mit größerem Kontext neu geladen…",
     "increaseContextSuccess": "Kontext auf {{target}} Tokens erhöht.",
     "increaseContextFailure": "Die Kontextgröße konnte nicht erhöht werden. Ihre vorherige Einstellung wurde wiederhergestellt.",
-    "palLoadHint": "Dieser Pal benötigt tendenziell mehr Platz, als die aktuelle Kontextgröße zulässt.",
+    "palLoadHint": "Dieser Familiar benötigt tendenziell mehr Platz, als die aktuelle Kontextgröße zulässt.",
     "generatingPreview": "Vorschau wird generiert… ({{tokens}} Tokens)",
     "generatingPreviewPending": "Vorschau wird generiert…",
     "toolUsedChip": "{{name}} verwendet",
@@ -1623,11 +1608,11 @@
     "skip": "Überspringen",
     "skipForNow": "Vorerst überspringen",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "Wofür ist Ihr Pal gedacht?",
-      "body": "Wählen Sie, worüber Sie sprechen möchten – wir finden einen Pal, der zu Ihrem Handy passt.",
+      "title": "Wofür ist Ihr Familiar gedacht?",
+      "body": "Wählen Sie, worüber Sie sprechen möchten – wir finden einen Familiar, der zu Ihrem Handy passt.",
       "topic": {
         "smartchat": "Smart Chat",
         "coding": "Programmieren",
@@ -1642,7 +1627,7 @@
         "education": "Lernen, erklären, abfragen",
         "roleplay": "Charaktere, Szenarien",
         "creative_writing": "Geschichten, Ideen, Entwürfe",
-        "else": "Stöbern Sie später in der App durch alle Pals"
+        "else": "Stöbern Sie später in der App durch alle Familiars"
       }
     },
     "screen6": {
@@ -1661,7 +1646,7 @@
       "subtitleTemplate": "{{name}} setzt auf ein kleines KI-Modell auf Ihrem Handy – wählen Sie eines, das passt.",
       "pal": {
         "pip": {
-          "body": "Wir haben den perfekten Pal für Sie gefunden – einen freundlichen Alltagsbegleiter. Klug genug für die meisten Aufgaben, leicht genug für jedes Handy."
+          "body": "Wir haben den perfekten Familiar für Sie gefunden – einen freundlichen Alltagsbegleiter. Klug genug für die meisten Aufgaben, leicht genug für jedes Handy."
         },
         "codie": {
           "body": "Lernen Sie Codie kennen – Ihren lokalen Pair-Programmer. Er liest Code, schreibt Code und erklärt knifflige Stellen, ohne Ihr Handy jemals zu verlassen."
@@ -1686,7 +1671,7 @@
     "retry": "Erneut versuchen"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "Lokale KI weiterentwickeln."
   },
   "voiceMode": {

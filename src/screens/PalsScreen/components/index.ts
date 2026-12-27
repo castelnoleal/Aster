@@ -6,3 +6,4 @@ export * from './PalGridRow';
 export * from './SquarePalCard';
 export * from './ProfileSheet';
 export * from './AddPalMenu';
+export * from './FamiliarTile';

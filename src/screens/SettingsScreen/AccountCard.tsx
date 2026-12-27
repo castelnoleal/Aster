@@ -2,7 +2,8 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {Alert, View} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
-import {Button, Card} from 'react-native-paper';
+import {Card} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';

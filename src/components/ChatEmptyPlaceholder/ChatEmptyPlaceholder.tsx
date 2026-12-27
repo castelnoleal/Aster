@@ -1,7 +1,8 @@
 import React, {useContext} from 'react';
 import AsterMark from '../../assets/aster-mark.svg';
 import {View} from 'react-native';
-import {Button, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';
@@ -91,10 +92,13 @@ export const ChatEmptyPlaceholder = observer(
       return familiar ? (
         <View style={[styles.container, {marginBottom: bottomComponentHeight}]}>
           <FamiliarForms pal={familiar} />
-          <Text variant="headlineMedium" style={styles.begin}>
+          <Text style={styles.begin}>
             {uiStore.masterName
               ? t(l10n.familiarForms.beginNamed, {name: uiStore.masterName})
               : l10n.familiarForms.begin}
+          </Text>
+          <Text style={styles.description}>
+            {`${familiar.name} · ${l10n.familiars.species[familiarKeyFor(familiar)!]}`}
           </Text>
         </View>
       ) : (

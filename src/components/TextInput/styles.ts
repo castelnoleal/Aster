@@ -6,12 +6,14 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     container: {
       borderWidth: 1,
-      borderColor: theme.colors.border,
-      borderRadius: 10,
-      borderTopStartRadius: 10,
-      borderTopEndRadius: 10,
+      borderColor: theme.colors.outline,
+      borderRadius: 8,
+      borderTopStartRadius: 8,
+      borderTopEndRadius: 8,
+      borderTopLeftRadius: 8,
+      borderTopRightRadius: 8,
       alignSelf: 'stretch',
-      backgroundColor: 'transparent',
+      backgroundColor: theme.colors.accent.field,
     },
     input: {
       backgroundColor: 'transparent',

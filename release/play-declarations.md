@@ -1,10 +1,10 @@
-# Play Console declarations for 0.4.0
+# Play Console declarations for 0.5.0
 
 Drafts based on the code and the tested build. You are the one declaring them, so read each before submitting. This version adds optional sign-ins, so three answers below changed from 0.3.1: App access, Account deletion and Data safety.
 
 | Form | Draft answer | Why |
 | --- | --- | --- |
-| Privacy policy | Link to `docs/privacy-policy.md` once it is on `main`, or host the same text on your site | Play needs a public web address; the app links to the same document |
+| Privacy policy | Host `privacy-policy.html` from the Play kit on your own site and paste its address | Play needs a public web address. The app shows the same text under App Info |
 | App access | Some functionality is restricted. Give reviewers an instApped test account, and say that everything else works without signing in | The Connections page has optional sign-ins |
 | Ads | No | No ad SDK |
 | Target audience | 18 and over | Open-ended AI replies and roleplay |

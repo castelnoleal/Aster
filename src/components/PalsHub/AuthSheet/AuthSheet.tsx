@@ -3,7 +3,8 @@ import {View, Alert, Platform} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Text, Button, TextInput, ActivityIndicator} from 'react-native-paper';
+import {Text, TextInput, ActivityIndicator} from 'react-native-paper';
+import {Button} from '../../AsterButton';
 import {
   AppleButton,
   appleAuth,

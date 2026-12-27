@@ -154,10 +154,14 @@ export const InputSlider: React.FC<InputSliderProps> = ({
             value={value}
             onValueChange={handleSliderChange}
             thumbTintColor={
-              disabled ? theme.colors.outline : theme.colors.primary
+              disabled
+                ? theme.colors.onSurfaceVariant
+                : theme.colors.accent.rose
             }
             minimumTrackTintColor={
-              disabled ? theme.colors.outline : theme.colors.primary
+              disabled
+                ? theme.colors.onSurfaceVariant
+                : theme.colors.accent.rose
             }
             disabled={disabled}
           />

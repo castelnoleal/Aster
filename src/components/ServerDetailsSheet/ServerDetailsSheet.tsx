@@ -9,11 +9,11 @@ import React, {
 import {View, Alert} from 'react-native';
 import {
   Text,
-  Button,
   TextInput as PaperTextInput,
   ActivityIndicator,
   Icon,
 } from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {Dropdown} from '../ui';
 import {observer} from 'mobx-react';
 import debounce from 'lodash/debounce';

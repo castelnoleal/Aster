@@ -2,7 +2,8 @@ import React, {useState, useEffect, useContext} from 'react';
 import {View, Image, Alert} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
-import {Text, Button, Divider} from 'react-native-paper';
+import {Text, Divider} from 'react-native-paper';
+import {Button} from '../../AsterButton';
 
 import {Surface} from '../../ui';
 import {StarIcon, DownloadIcon, UserIcon} from '../../../assets/icons';

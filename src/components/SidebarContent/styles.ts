@@ -6,22 +6,36 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     sidebarContainer: {
       flex: 1,
-      backgroundColor: theme.colors.surface,
+      backgroundColor: theme.colors.background,
     },
     brandRow: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 10,
-      marginHorizontal: 20,
+      marginLeft: 22,
+      marginRight: 10,
       marginVertical: 14,
     },
     brandName: {
+      flex: 1,
+      fontSize: 27,
+      lineHeight: 34,
+      letterSpacing: -0.4,
       fontFamily: theme.typography.headlineH1.fontFamily,
     },
     newChat: {
       marginHorizontal: 14,
-      marginBottom: 12,
-      borderRadius: 10,
+      marginBottom: 14,
+    },
+    newChatContent: {justifyContent: 'flex-start', height: 44},
+    footer: {
+      marginHorizontal: 14,
+      paddingHorizontal: 8,
+      paddingVertical: 14,
+      borderTopWidth: 1,
+      borderTopColor: theme.colors.outline,
+      color: theme.colors.onSurfaceVariant,
+      fontSize: 13,
     },
     divider: {
       marginHorizontal: 16,
@@ -35,10 +49,12 @@ export const createStyles = (theme: Theme) =>
       flexDirection: 'column',
     },
     sessionDrawerItem: {
-      height: 40,
+      height: 42,
+      borderRadius: 10,
     },
     menuDrawerItem: {
       height: 44,
+      borderRadius: 10,
     },
     versionText: {
       color: theme.colors.onSurfaceVariant,
@@ -50,12 +66,16 @@ export const createStyles = (theme: Theme) =>
       marginTop: 10,
     },
     dateLabel: {
-      paddingLeft: 16,
+      paddingLeft: 24,
       paddingVertical: 10,
+      color: theme.colors.onSurfaceVariant,
+      fontSize: 12,
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
     },
     scrollViewContent: {
       flexGrow: 1,
-      minHeight: '100%',
+      paddingBottom: 16,
     },
     mainContent: {
       flex: 1,

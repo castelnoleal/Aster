@@ -129,7 +129,7 @@
     "importError": "Sohbet oturumları içe aktarılamadı. Lütfen dosya biçimini denetleyin.",
     "internetSearch": {
       "title": "İnternette Arama",
-      "description": "Pal'lerin kendi araçlarıyla web'de arama yapmasına izin verin. Kendi API anahtarınızı kullanın — PocketPal anahtarlarınızı tutmaz ve sorgularınızı yönlendirmez.",
+      "description": "Familiar'ların kendi araçlarıyla web'de arama yapmasına izin verin. Kendi API anahtarınızı kullanın — Aster anahtarlarınızı tutmaz ve sorgularınızı yönlendirmez.",
       "providerLabel": "Arama sağlayıcısı",
       "providerGated": "Yakında",
       "keyLabel": "API anahtarı",
@@ -146,7 +146,7 @@
       "resultCountLabel": "Arama başına sonuç sayısı",
       "resultCountDescription": "Daha az sonuç, modelin bağlamında daha çok yer bırakır.",
       "consentTitle": "Aramalar cihazınızdan çıkar",
-      "consentDescription": "Bir Pal web'de arama yaptığında, sorgunuz internet üzerinden seçtiğiniz sağlayıcıya gönderilir. Bir Pal bir sayfayı okuduğunda, seçtiğiniz sağlayıcının kendi okuyucusu yoksa URL ve sayfa içeriği öntanımlı bir okuyucu hizmetine (r.jina.ai) gönderilebilir. Anahtarlar ve sorgular hiçbir zaman PocketPal'a gönderilmez.",
+      "consentDescription": "Bir Familiar web'de arama yaptığında, sorgunuz internet üzerinden seçtiğiniz sağlayıcıya gönderilir. Bir Familiar bir sayfayı okuduğunda, seçtiğiniz sağlayıcının kendi okuyucusu yoksa URL ve sayfa içeriği öntanımlı bir okuyucu hizmetine (r.jina.ai) gönderilebilir. Anahtarlar ve sorgular hiçbir zaman Aster'a gönderilmez.",
       "consentAccept": "Anladım",
       "consentRequired": "Anahtar ayarlamak ve aramayı etkinleştirmek için yukarıdaki bilgilendirmeyi kabul edin.",
       "consentGivenTitle": "Web'de arama etkin",
@@ -162,10 +162,10 @@
     "useHfTokenDescription": "API isteklerinde belirteci kullanmak için etkinleştirin. Belirteç kimlik doğrulama sorunlarına yol açıyorsa kapatın.",
     "cacheStorageTitle": "Önbellek ve Depolama",
     "clearPalCaches": "Kısayol Önbelleklerini Temizle",
-    "clearPalCachesDescription": "Kısayolları hızlandırmak için tutulan önbellek verilerini temizler. Pal'lerinizi veya sohbet geçmişinizi etkilemez.",
+    "clearPalCachesDescription": "Kısayolları hızlandırmak için tutulan önbellek verilerini temizler. Familiar'larınızı veya sohbet geçmişinizi etkilemez.",
     "clearCachesButton": "Önbellekleri Temizle",
     "clearCachesConfirmTitle": "Kısayol önbellekleri temizlensin mi?",
-    "clearCachesConfirmMessage": "Bu işlem önbelleğe alınmış tüm oturum verilerini ({{fileCount}} dosya, {{size}}) temizler. Temizlikten sonraki ilk kullanımda kısayollar daha yavaş olabilir. Pal'lerinizi veya sohbet geçmişinizi etkilemez.",
+    "clearCachesConfirmMessage": "Bu işlem önbelleğe alınmış tüm oturum verilerini ({{fileCount}} dosya, {{size}}) temizler. Temizlikten sonraki ilk kullanımda kısayollar daha yavaş olabilir. Familiar'larınızı veya sohbet geçmişinizi etkilemez.",
     "clearCachesSuccess": "{{count}} önbellek dosyası başarıyla temizlendi.",
     "clearCachesError": "Önbellekler temizlenemedi. Lütfen tekrar deneyin.",
     "noCachesToClear": "Temizlenecek önbellek yok.",
@@ -240,7 +240,7 @@
       "title": "Hesap",
       "deleteAccount": "Hesabı sil",
       "confirmTitle": "Hesap silinsin mi?",
-      "confirmMessage": "Bu işlem PalsHub hesabınızı ve kitaplığını kalıcı olarak siler. App Store veya Google Play üzerinden satın alınan Pal'ler, mağaza hesabınızla bu cihazda geri yüklenebilir kalır. Satın alma kayıtları yasal gereklilikler nedeniyle anonimleştirilerek saklanır.",
+      "confirmMessage": "Bu işlem Aster hesabınızı ve kitaplığını kalıcı olarak siler. App Store veya Google Play üzerinden satın alınan Familiar'lar, mağaza hesabınızla bu cihazda geri yüklenebilir kalır. Satın alma kayıtları yasal gereklilikler nedeniyle anonimleştirilerek saklanır.",
       "confirmWithoutApple": "Apple ile doğrulanamadı. Hesabınız yine de silinsin mi?",
       "deleted": "Hesabınız silindi.",
       "signInAgain": "Lütfen yeniden oturum açın",
@@ -583,27 +583,18 @@
   },
   "about": {
     "screenTitle": "Uygulama Bilgisi",
-    "description": "Dil modellerini doğrudan telefonunuza getiren bir uygulama. llama.cpp ve llama.rn omuzlarında yükseliyor.",
-    "supportProject": "Projeye Destek Olun",
-    "supportProjectDescription": "PocketPal AI'yı kullanmaktan memnunsanız, projeye şu yollarla destek olmayı düşünebilirsiniz:",
-    "githubButton": "GitHub'da yıldız verin",
-    "orBy": "ya da",
     "versionCopiedTitle": "Sürüm kopyalandı",
     "versionCopiedDescription": "Sürüm bilgisi panoya kopyalandı",
-    "tour": "Tanıtım",
-    "tourDescription": "PocketPal AI'nın neler sunduğunu görmek için karşılama ekranlarını yeniden oynatın.",
-    "showIntroButton": "Tanıtımı yeniden göster",
     "privacyPolicy": "Gizlilik Politikası",
     "termsOfService": "Hizmet Koşulları",
-    "openSourceNotices": "Açık kaynak bildirimleri",
     "phononNoticesCredit": "Phonon ses modeli ve sesleri Gradium tarafından hazırlanmıştır, Apache-2.0 ile lisanslanmıştır. Kyutai'nin Pocket TTS ve Mimi kodeki üzerine kuruludur."
   },
   "feedback": {
     "title": "Geri Bildirim Gönder",
-    "description": "Sesiniz önemli! PocketPal AI'nın size nasıl yardımcı olduğunu ve onu daha da kullanışlı kılmak için ne yapabileceğimizi anlatın.",
+    "description": "Sesiniz önemli! Aster AI'nın size nasıl yardımcı olduğunu ve onu daha da kullanışlı kılmak için ne yapabileceğimizi anlatın.",
     "shareThoughtsButton": "Düşüncelerinizi paylaşarak",
     "useCase": {
-      "label": "PocketPal AI'yı ne için kullanıyorsunuz?",
+      "label": "Aster AI'yı ne için kullanıyorsunuz?",
       "placeholder": "örn. özetleme, rol yapma vb."
     },
     "featureRequests": {
@@ -615,7 +606,7 @@
       "placeholder": "Aklınızdaki diğer düşünceleri paylaşın."
     },
     "usageFrequency": {
-      "label": "PocketPal AI'yı ne sıklıkla kullanıyorsunuz? (İsteğe bağlı)",
+      "label": "Aster AI'yı ne sıklıkla kullanıyorsunuz? (İsteğe bağlı)",
       "options": {
         "daily": "Her gün",
         "weekly": "Her hafta",
@@ -686,14 +677,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Kullanılabilir Model Yok",
-      "noModelsDescription": "PocketPal ile sohbete başlamak için bir model indirin",
+      "noModelsDescription": "Aster ile sohbete başlamak için bir model indirin",
       "noModelsButton": "Model İndir",
       "activateModelTitle": "Başlamak için bir model etkinleştirin",
       "activateModelDescription": "Modeli seçip indirin. İndirdikten sonra modelin yanındaki Yükle düğmesine dokunup sohbete başlayın.",
       "activateModelButton": "Model Seç",
       "loading": "Yükleniyor...",
       "gettingReadyTitle": "{{name}} hazırlanıyor",
-      "gettingReadyDescription": "Pal'iniz sohbete hazır olduğu an haber vereceğiz. Nasıl gittiğini görmek için yukarıdaki şeride dokunun."
+      "gettingReadyDescription": "Familiar'ınız sohbete hazır olduğu an haber vereceğiz. Nasıl gittiğini görmek için yukarıdaki şeride dokunun."
     },
     "chatInput": {
       "inputPlaceholder": "İleti",
@@ -739,7 +730,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Model Yükleme Sorununu Bildir",
-      "privacyNote": "Bu hatayla ilgili ayrıntıları paylaşarak PocketPal'ı iyileştirmemize yardımcı olun. Paylaşılacakları aşağıda inceleyin — eklemek istemediğiniz öğelerin seçimini kaldırabilirsiniz.",
+      "privacyNote": "Bu hatayla ilgili ayrıntıları paylaşarak Aster'ı iyileştirmemize yardımcı olun. Paylaşılacakları aşağıda inceleyin — eklemek istemediğiniz öğelerin seçimini kaldırabilirsiniz.",
       "errorMessage": "Hata iletisi",
       "modelInfo": "Model Bilgisi",
       "modelName": "Ad",
@@ -757,7 +748,7 @@
       "submit": "Bildirimi Gönder",
       "success": {
         "title": "Bildirim Gönderildi",
-        "message": "PocketPal'ı iyileştirmemize yardımcı olduğunuz için teşekkürler. Bildiriminiz bu sorunu gidermemize yardımcı olacak."
+        "message": "Aster'ı iyileştirmemize yardımcı olduğunuz için teşekkürler. Bildiriminiz bu sorunu gidermemize yardımcı olacak."
       },
       "error": {
         "title": "Bildirim Başarısız",
@@ -786,7 +777,7 @@
         "title": "Başarılı",
         "message": "Bu ayarlar bundan sonraki tüm oturumlara uygulanacak"
       },
-      "palSettings": "Pal Ayarları",
+      "palSettings": "Familiar Ayarları",
       "settingsSource": "Ayar Kaynağı"
     },
     "palGenerationSettingsSheet": {
@@ -796,10 +787,10 @@
       "pleaseCorrect": "Lütfen şunları düzeltin:",
       "ok": "Tamam",
       "error": "Hata",
-      "failedToSave": "Pal ayarları kaydedilemedi",
+      "failedToSave": "Familiar ayarları kaydedilemedi",
       "resetToGlobal": "Genel Öntanımlılara Sıfırla",
       "resetToSystem": "Sistem Öntanımlılarına Sıfırla",
-      "clearPalSettings": "Pal Ayarlarını Temizle",
+      "clearPalSettings": "Familiar Ayarlarını Temizle",
       "customSettingsFor": "{{palName}} için özel ayarlar",
       "inheritedSettingsFor": "{{palName}} için devralınan ayarlar"
     },
@@ -811,15 +802,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Modeller",
-      "palsTab": "Pal'ler",
-      "noPal": "Pal yok",
-      "disablePal": "Etkin Pal'i kapat",
+      "palsTab": "Familiar'lar",
+      "noPal": "Familiar yok",
+      "disablePal": "Etkin Familiar'ı kapat",
       "noDescription": "Açıklama yok",
       "assistantType": "Asistan",
       "roleplayType": "Rol yapma",
       "videoType": "Video",
       "confirmationTitle": "Onay",
-      "modelSwitchMessage": "Bu Pal'in öntanımlı modeli farklı ({{modelName}}). Pal'in öntanımlı modeline geçmek ister misiniz?",
+      "modelSwitchMessage": "Bu Familiar'ın öntanımlı modeli farklı ({{modelName}}). Familiar'ın öntanımlı modeline geçmek ister misiniz?",
       "keepButton": "Kalsın",
       "switchButton": "Geç"
     },
@@ -921,12 +912,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Pal'i Düzenle",
-        "newPal": "Yeni Pal",
-        "newVideoPal": "Yeni Video Pal'i"
+        "edit": "Familiar'ı Düzenle",
+        "newPal": "Yeni Familiar",
+        "newVideoPal": "Yeni Video Familiar'ı"
       },
       "description": "Açıklama",
-      "descriptionPlaceholder": "Pal'iniz için kısa bir açıklama girin",
+      "descriptionPlaceholder": "Familiar'ınız için kısa bir açıklama girin",
       "parameters": "Parametreler",
       "generationSettings": "Üretim Ayarları",
       "configureGenerationSettings": "Üretim Ayarlarını Yapılandır",
@@ -953,7 +944,7 @@
       "greeting": {
         "sectionLabel": "Karşılama",
         "textLabel": "Karşılama iletisi",
-        "textPlaceholder": "Bu Pal, boş bir sohbette ne söylesin?",
+        "textPlaceholder": "Bu Familiar, boş bir sohbette ne söylesin?",
         "suggestedPromptsLabel": "Önerilen istemler",
         "addPromptButton": "İstem ekle",
         "promptPlaceholder": "Etiket için kısa bir istem",
@@ -962,10 +953,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Asistan Pal'i Oluştur",
-        "edit": "Asistan Pal'ini Düzenle"
+        "create": "Asistan Familiar'ı Oluştur",
+        "edit": "Asistan Familiar'ını Düzenle"
       },
-      "palName": "Pal Adı",
+      "palName": "Familiar Adı",
       "palNamePlaceholder": "Ad",
       "defaultModel": "Öntanımlı Model",
       "defaultModelPlaceholder": "Model seçin",
@@ -978,7 +969,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "Henüz indirilmiş bir modeliniz yok. Lütfen önce bir model indirin.",
       "downloadAModel": "Model indir",
-      "defaultModelNotDownloaded": "Bu Pal, indirilmesi gereken belirli bir modeli öneriyor; dilerseniz başka bir model de seçebilirsiniz.",
+      "defaultModelNotDownloaded": "Bu Familiar, indirilmesi gereken belirli bir modeli öneriyor; dilerseniz başka bir model de seçebilirsiniz.",
       "modelNotDownloadedShort": "Model indirilmemiş",
       "recommendedModel": "Önerilen Model",
       "cancelDownload": "İndirmeyi iptal et",
@@ -986,10 +977,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Rol Yapma Pal'i Oluştur",
-        "edit": "Rol Yapma Pal'ini Düzenle"
+        "create": "Rol Yapma Familiar'ı Oluştur",
+        "edit": "Rol Yapma Familiar'ını Düzenle"
       },
-      "palName": "Pal Adı",
+      "palName": "Familiar Adı",
       "palNamePlaceholder": "Ad",
       "defaultModel": "Öntanımlı Model",
       "defaultModelPlaceholder": "Model seçin",
@@ -1016,11 +1007,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Lookie Pal'i Oluştur",
-        "edit": "Lookie Pal'ini Düzenle"
+        "create": "Video Familiar'ı Oluştur",
+        "edit": "Video Familiar'ını Düzenle"
       },
-      "palName": "Pal Adı",
-      "palNamePlaceholder": "Lookie Pal'iniz için bir ad girin",
+      "palName": "Familiar Adı",
+      "palNamePlaceholder": "Video Familiar'ınız için bir ad girin",
       "visionModel": "Görsel Model",
       "visionModelPlaceholder": "Bir görsel model seçin",
       "requiredModelsSection": "Gerekli Modeller",
@@ -1041,7 +1032,7 @@
       },
       "generatingPrompt": {
         "label": "Amaç ve Bağlam",
-        "placeholder": "Bu Pal için rolü, amacı veya senaryoyu anlatın..."
+        "placeholder": "Bu Familiar için rolü, amacı veya senaryoyu anlatın..."
       },
       "buttons": {
         "loadingModel": "Model yükleniyor...",
@@ -1064,7 +1055,7 @@
       "menuItems": {
         "chat": "Sohbet",
         "models": "Modeller",
-        "pals": "Pal'ler",
+        "pals": "Familiar'lar",
         "benchmark": "Benchmark",
         "settings": "Ayarlar",
         "appInfo": "Uygulama Bilgisi",
@@ -1105,12 +1096,7 @@
         "total": "Toplam: ",
         "usage": "Kullanım: "
       },
-      "byteSizes": [
-        "Bayt",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bayt", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1122,17 +1108,17 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Tüm Pal'leri dışa aktar",
-      "importPals": "Pal'leri içe aktar",
-      "importSuccess": "{{count}} Pal başarıyla içe aktarıldı.",
-      "importError": "Pal'ler içe aktarılamadı. Lütfen dosya biçimini denetleyin."
+      "exportAllPals": "Tüm Familiar'ları dışa aktar",
+      "importPals": "Familiar'ları içe aktar",
+      "importSuccess": "{{count}} Familiar başarıyla içe aktarıldı.",
+      "importError": "Familiar'lar içe aktarılamadı. Lütfen dosya biçimini denetleyin."
     }
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "Pal'lerim (yerel)",
-      "myLibrary": "Kitaplığım (palshub.ai)",
-      "discoverPals": "Pal'leri keşfet (palshub.ai)"
+      "myPalsLocal": "Familiar'lerim (yerel)",
+      "myLibrary": "Kitaplığım",
+      "discoverPals": "Familiar'ları keşfet"
     },
     "systemPrompt": "Sistem İstemi",
     "videoAnalysis": "Video Çözümlemesi",
@@ -1147,26 +1133,25 @@
     "assistant": "Asistan",
     "roleplay": "Rol yapma",
     "video": "Video",
-    "deletePal": "Pal'i Sil",
-    "deletePalMessage": "Bu Pal'i silmek istediğinizden emin misiniz?",
+    "deletePal": "Familiar'ı Sil",
+    "deletePalMessage": "Bu Familiar'ı silmek istediğinizden emin misiniz?",
     "missingModel": "Model Eksik",
-    "missingModelMessage": "Bu Pal'in öntanımlı modeli \"{{modelName}}\" kullanılabilir değil. Lütfen düzenleme panelinden indirin veya başka bir model seçin.",
+    "missingModelMessage": "Bu Familiar'ın öntanımlı modeli \"{{modelName}}\" kullanılabilir değil. Lütfen düzenleme panelinden indirin veya başka bir model seçin.",
     "search": "Ara",
     "profile": "Profil",
     "signIn": "Oturum Aç",
-    "addPal": "Pal Ekle",
-    "signInToAccessLibrary": "palshub.ai'deki kitaplığınıza erişmek için oturum açın",
+    "addPal": "Familiar Ekle",
     "signOut": "Oturumu Kapat",
     "signOutConfirmation": "Oturumu kapatmak istediğinizden emin misiniz?",
     "signOutError": "Oturum kapatılamadı. Lütfen tekrar deneyin.",
     "account": "Hesap",
-    "signInToPalsHub": "PalsHub'a Oturum Aç",
-    "signInDescription": "Kitaplığınıza erişin, özel Pal'ler oluşturun ve cihazlar arasında eşitleyin",
-    "searchAllPals": "Tüm Pal'lerde ara...",
-    "deletePalConfirmation": "\"{{palName}}\" Pal'ini silmek istediğinizden emin misiniz?",
+    "signInToPalsHub": "Aster'a Oturum Aç",
+    "signInDescription": "Kitaplığınıza erişin, özel Familiar'lar oluşturun ve cihazlar arasında eşitleyin",
+    "searchAllPals": "Tüm Familiar'larda ara...",
+    "deletePalConfirmation": "\"{{palName}}\" Familiar'ını silmek istediğinizden emin misiniz?",
     "filters": {
       "all": "Tümü",
-      "myPals": "Pal'lerim",
+      "myPals": "Familiar'lerim",
       "local": "Yerel",
       "video": "Video",
       "free": "Ücretsiz",
@@ -1198,10 +1183,10 @@
       "systemPrompt": "Sistem İstemi",
       "downloaded": "İndirildi",
       "success": "Başarılı",
-      "palAddedToCollection": "Pal derlemenize eklendi!",
+      "palAddedToCollection": "Familiar derlemenize eklendi!",
       "error": "Hata",
-      "failedToLoadDetails": "Pal ayrıntıları yüklenemedi",
-      "failedToDownload": "Pal indirilemedi",
+      "failedToLoadDetails": "Familiar ayrıntıları yüklenemedi",
+      "failedToDownload": "Familiar indirilemedi",
       "notAvailable": "Yok"
     },
     "purchase": {
@@ -1212,16 +1197,16 @@
       "unlocking": "Kilidi açılıyor",
       "retry": "Tekrar dene",
       "supportCode": "Destek kodu: {{code}}",
-      "noLongerAvailable": "Bu Pal artık kullanılamıyor. {{refundLink}}.",
+      "noLongerAvailable": "Bu Familiar artık kullanılamıyor. {{refundLink}}.",
       "refundLink": "Apple'dan geri ödeme isteyebilirsiniz",
       "notCompleted": "Bu satın alma tamamlanamadı. Google size geri ödeme yapacak.",
-      "withdrawnRefunding": "Bu Pal yayından çekildi. Geri ödeme için destekle iletişime geçin.",
+      "withdrawnRefunding": "Bu Familiar yayından çekildi. Geri ödeme için destekle iletişime geçin.",
       "invalid": "Bu satın almayı doğrulayamadık.",
       "heldInvalid": "Bu satın almanın kilidini açamadık. Bu kodla destekle iletişime geçin.",
       "recommendedModel": "Önerilen model",
       "sampleExchange": "Örnek konuşma",
       "signInLine": "Zaten sizde mi? Oturum açın",
-      "licenseNotice": "Bu Pal'i kullanmak için bir lisans satın alıyorsunuz.",
+      "licenseNotice": "Bu Familiar'ı kullanmak için bir lisans satın alıyorsunuz.",
       "termsOfSale": "Satış Koşulları",
       "appleMediaTerms": "Apple Media Services Koşulları",
       "linkPrompt": "Diğer cihazlarınızda da kullanmak için oturum açın",
@@ -1241,8 +1226,8 @@
       "modelStep": {
         "download": "İndir · {{size}}",
         "startChat": "Sohbete başla",
-        "needsMemory": "Bu Pal'in en küçük modeli için en az {{size}} belleğe sahip bir cihaz gerekiyor.",
-        "noModelFits": "Bu cihazın belleği bu Pal için yeterli değil."
+        "needsMemory": "Bu Familiar'ın en küçük modeli için en az {{size}} belleğe sahip bir cihaz gerekiyor.",
+        "noModelFits": "Bu cihazın belleği bu Familiar için yeterli değil."
       }
     }
   },
@@ -1258,7 +1243,7 @@
   },
   "camera": {
     "permissionTitle": "Kamera İzni Gerekli",
-    "permissionMessage": "PocketPal'ın görselleri çözümleyebilmesi için kamera erişimine ihtiyacı var",
+    "permissionMessage": "Aster'ın görselleri çözümleyebilmesi için kamera erişimine ihtiyacı var",
     "requestingPermission": "Kamera izni isteniyor...",
     "noDevice": "Kamera aygıtı bulunamadı",
     "errorTitle": "Kamera Hatası",
@@ -1272,7 +1257,7 @@
   },
   "video": {
     "permissionTitle": "Kamera İzni Gerekli",
-    "permissionMessage": "PocketPal'ın video çözümlemesi için kamera erişimine ihtiyacı var",
+    "permissionMessage": "Aster'ın video çözümlemesi için kamera erişimine ihtiyacı var",
     "requestingPermission": "Kamera izni isteniyor...",
     "noDevice": "Kamera aygıtı bulunamadı",
     "errorTitle": "Kamera Hatası",
@@ -1286,20 +1271,20 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "Canlı Yorum",
     "emptyPlaceholder": {
-      "title": "Lookie'ye hoş geldiniz",
+      "title": "Video'ye hoş geldiniz",
       "subtitle": "Gizli, Cihaz Üzerinde, Gerçek Zamanlı Video Çözümlemesi",
       "experimentalNotice": "Bu deneysel bir özelliktir. İsabet seçtiğiniz modele, hız cihazınızın donanımına bağlıdır ve bazı modeller başarısız olabilir.",
       "howToUse": "Nasıl kullanılır:",
       "step1": "• Çözümlemeyi yönlendirmek için istemi düzenleyin (isteğe bağlı)",
       "step2": "• Canlı video çözümlemesini başlatmak için kamera düğmesine dokunun",
       "step3": "• Kamera etkinken anlık görüntü sıklığını ayarlayın",
-      "step4": "• Normal metin sohbeti için başka bir Pal'e geçin"
+      "step4": "• Normal metin sohbeti için başka bir Familiar'a geçin"
     }
   },
   "screenTitles": {
     "chat": "Sohbet",
     "models": "Modeller",
-    "pals": "Pal'ler (deneysel)",
+    "pals": "Familiar'lar (deneysel)",
     "benchmark": "Benchmark",
     "settings": "Ayarlar",
     "appInfo": "Uygulama Bilgisi",
@@ -1355,7 +1340,7 @@
     "increaseContextReloading": "Model daha büyük bir bağlamla yeniden yükleniyor…",
     "increaseContextSuccess": "Bağlam {{target}} token'a çıkarıldı.",
     "increaseContextFailure": "Bağlam boyutu artırılamadı. Önceki ayarınız geri yüklendi.",
-    "palLoadHint": "Bu Pal, geçerli bağlam boyutunun verdiğinden daha fazla yere ihtiyaç duyuyor.",
+    "palLoadHint": "Bu Familiar, geçerli bağlam boyutunun verdiğinden daha fazla yere ihtiyaç duyuyor.",
     "generatingPreview": "Önizleme üretiliyor… ({{tokens}} token)",
     "generatingPreviewPending": "Önizleme üretiliyor…",
     "toolUsedChip": "{{name}} kullanıldı",
@@ -1719,7 +1704,7 @@
     "continueAnywayCta": "Yine de devam et",
     "chooseSmallerModelCta": "Daha küçük bir model seç",
     "startLabel": "Ses kipini başlat",
-    "startLockedLabel": "Eller serbest ses, PocketPal Plus",
+    "startLockedLabel": "Eller serbest ses, Aster Pro",
     "startLockedHint": "Kısa bir önizleme açar. Yazmak ve dikte etmek ücretsiz kalır.",
     "teaserTitle": "Sesli konuşma bir Plus özelliğidir",
     "teaserBody": "Eller serbest konuşun. Sesli yanıt verir.",
@@ -1731,11 +1716,11 @@
     "skip": "Atla",
     "skipForNow": "Şimdilik atla",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "Pal'iniz ne işe yarasın?",
-      "body": "Nelerden konuşmak istediğinizi seçin - telefonunuza uygun bir Pal bulalım.",
+      "title": "Familiar'ınız ne işe yarasın?",
+      "body": "Nelerden konuşmak istediğinizi seçin - telefonunuza uygun bir Familiar bulalım.",
       "topic": {
         "smartchat": "Akıllı Sohbet",
         "coding": "Kodlama",
@@ -1750,7 +1735,7 @@
         "education": "Öğren, açıkla, kendini sına",
         "roleplay": "Karakterler, senaryolar",
         "creative_writing": "Öyküler, fikirler, taslaklar",
-        "else": "Tüm Pal'lere daha sonra uygulamadan göz atın"
+        "else": "Tüm Familiar'lara daha sonra uygulamadan göz atın"
       }
     },
     "screen6": {
@@ -1769,7 +1754,7 @@
       "subtitleTemplate": "{{name}}, telefonunuzdaki küçük bir yapay zekâ modeliyle düşünür - uygun olanı seçin.",
       "pal": {
         "pip": {
-          "body": "Size tam uygun bir Pal bulduk - günlük hayatta dost canlısı bir yol arkadaşı. Pek çok iş için yeterince akıllı, her telefon için yeterince hafif."
+          "body": "Size tam uygun bir Familiar bulduk - günlük hayatta dost canlısı bir yol arkadaşı. Pek çok iş için yeterince akıllı, her telefon için yeterince hafif."
         },
         "codie": {
           "body": "Codie ile tanışın — yerel eş programcınız. Kodu okur, kod yazar, çetrefilli yerleri telefonunuzdan hiç çıkmadan açıklar."
@@ -1794,11 +1779,10 @@
     "retry": "Tekrar dene"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "Yerel yapay zekâyı daha ileri taşıyın.",
-    "subline": "Plus, PocketPal'ı ücretsiz ve açık kaynak tutuyor. Ek özellikler bizim teşekkürümüz.",
-    "unsupportedSubline": "Plus özellikleri bu telefonda henüz çalışmıyor. Yine de PocketPal'a destek olabilirsiniz.",
-    "thanksHeadline": "PocketPal'ı yaşattığınız için teşekkürler.",
+    "unsupportedSubline": "Plus özellikleri bu telefonda henüz çalışmıyor. Yine de Aster'a destek olabilirsiniz.",
+    "thanksHeadline": "Aster'ı yaşattığınız için teşekkürler.",
     "thanksSubline": "Plus bu cihazda etkin.",
     "features": {
       "handsFreeVoice": "Eller serbest ses",
@@ -1827,14 +1811,13 @@
     "done": "Tamam",
     "oneTimePurchase": "Tek seferlik satın alma",
     "restore": "Geri yükle",
-    "openSource": "Açık kaynak ↗",
     "licence": "Plus'ı kullanmak için tek seferlik lisans satın alımı.",
     "terms": "Koşullar",
     "appleMediaTerms": "Apple Media Services Koşulları",
     "noPurchaseFound": "Plus satın alımı bulunamadı.",
     "restoreFailed": "Mağazaya ulaşılamadı. Tekrar deneyin.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "Etkin",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}, {{second}}",

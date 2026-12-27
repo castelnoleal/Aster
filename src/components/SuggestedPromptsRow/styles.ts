@@ -12,9 +12,9 @@ export const createStyles = (theme: ReturnType<typeof useTheme>) =>
     chip: {
       maxWidth: 260,
       paddingHorizontal: 12,
-      paddingVertical: 6,
-      borderRadius: 16,
-      borderWidth: StyleSheet.hairlineWidth,
+      paddingVertical: 9,
+      borderRadius: 20,
+      borderWidth: 1,
       borderColor: theme.colors.outline,
       // Opaque so chips read cleanly over content scrolling beneath them.
       backgroundColor: theme.colors.surface,

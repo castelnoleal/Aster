@@ -1,7 +1,8 @@
 import React, {useContext} from 'react';
 
 import {observer} from 'mobx-react';
-import {Portal, Dialog, Button, Text, Paragraph} from 'react-native-paper';
+import {Portal, Dialog, Text, Paragraph} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {styles} from './styles';
 

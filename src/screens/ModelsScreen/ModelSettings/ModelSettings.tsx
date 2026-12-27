@@ -2,7 +2,8 @@ import React, {useEffect, useRef, useState, useContext} from 'react';
 import type {TextInputInstance} from 'react-native';
 import {View, Keyboard} from 'react-native';
 
-import {Button, Text, Switch, Chip} from 'react-native-paper';
+import {Text, Switch, Chip} from 'react-native-paper';
+import {Button} from '../../../components/AsterButton';
 import LinearGradient from 'react-native-linear-gradient';
 import {MaskedView} from '../../../components/libraryViews';
 

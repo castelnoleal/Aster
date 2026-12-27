@@ -539,7 +539,9 @@ describe('exportUtils', () => {
       it('should throw error if pal not found', async () => {
         palStore.pals = [];
 
-        await expect(exportPal('nonexistent')).rejects.toThrow('Pal not found');
+        await expect(exportPal('nonexistent')).rejects.toThrow(
+          'Familiar not found',
+        );
       });
 
       // pact (talent set) and greeting are first-class persisted state.

@@ -5,16 +5,11 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import {useNavigation} from '@react-navigation/native';
 import {observer} from 'mobx-react';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
-import {
-  Button,
-  Card,
-  Chip,
-  HelperText,
-  Text,
-  TextInput,
-} from 'react-native-paper';
+import {Card, Chip, HelperText, Text, TextInput} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
+import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';
 import {
@@ -553,9 +548,7 @@ export const ConnectionsScreen: React.FC = observer(() => {
         styles.page,
         {paddingBottom: insets.bottom + 24},
       ]}>
-      <Text variant="bodyMedium" style={styles.muted}>
-        {copy.intro}
-      </Text>
+      <PageTitle title={copy.title} subtitle={copy.intro} />
       <AccountConnection />
       <ChatGptConnection />
       <KeyConnection

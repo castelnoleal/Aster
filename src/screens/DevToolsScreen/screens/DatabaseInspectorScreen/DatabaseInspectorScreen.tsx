@@ -8,7 +8,8 @@ import {
   SafeAreaView,
   Alert,
 } from 'react-native';
-import {Card, Button} from 'react-native-paper';
+import {Card} from 'react-native-paper';
+import {Button} from '../../../../components/AsterButton';
 import {database} from '../../../../database';
 import {chatSessionRepository} from '../../../../repositories/ChatSessionRepository';
 import {palRepository} from '../../../../repositories/PalRepository';

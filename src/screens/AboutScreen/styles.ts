@@ -1,164 +1,81 @@
 import {StyleSheet} from 'react-native';
 import {EdgeInsets} from 'react-native-safe-area-context';
+import {fontStyles} from '../../utils/theme';
 import {Theme} from '../../utils/types';
 
-export const createStyles = (theme: Theme, insets: EdgeInsets) =>
-  StyleSheet.create({
-    safeArea: {
-      flex: 1,
-      backgroundColor: theme.colors.background,
-    },
+export const createStyles = (theme: Theme, insets: EdgeInsets) => {
+  const {colors} = theme;
+  const serif = {
+    fontFamily: theme.typography.headlineH1.fontFamily,
+    color: colors.onSurface,
+    letterSpacing: -0.4,
+  };
+  return StyleSheet.create({
+    safeArea: {flex: 1, backgroundColor: colors.background},
     container: {
       flexGrow: 1,
-      padding: theme.spacing.default,
-      paddingBottom: theme.spacing.default + insets.bottom,
+      gap: 16,
+      padding: 16,
+      paddingBottom: 24 + insets.bottom,
     },
-    card: {
-      backgroundColor: theme.colors.surface,
+    panel: {
+      gap: 10,
+      padding: 20,
       borderWidth: 1,
-      borderColor: theme.colors.outline,
       borderRadius: 16,
+      borderColor: colors.outline,
+      backgroundColor: colors.surface,
+    },
+    portrait: {
+      width: 104,
+      height: 104,
+      borderRadius: 52,
+      borderWidth: 2,
+      borderColor: colors.accent.rose,
+      backgroundColor: colors.accent.wine,
       overflow: 'hidden',
-      shadowColor: theme.colors.shadow,
-      shadowOffset: {
-        width: 0,
-        height: 2,
-      },
-      shadowOpacity: 0.1,
-      shadowRadius: 8,
-      elevation: 4,
     },
-    header: {
-      padding: theme.spacing.default * 2,
-      backgroundColor: theme.colors.surfaceContainerHighest,
-      borderBottomWidth: 1,
-      borderBottomColor: theme.colors.surfaceVariant,
-    },
-    headerContent: {
-      gap: theme.spacing.default,
-    },
-    title: {
-      ...theme.fonts.headlineLarge,
-      color: theme.colors.onSurface,
-      marginBottom: theme.spacing.default / 2,
-      letterSpacing: -0.5,
-    },
-    description: {
-      color: theme.colors.onSurfaceVariant,
-      marginBottom: theme.spacing.default,
-      lineHeight: 24,
-    },
-    versionContainer: {
+    name: {...serif, fontSize: 28, lineHeight: 36, marginTop: 4},
+    heading: {...serif, fontSize: 24, lineHeight: 31},
+    body: {fontSize: 15, lineHeight: 23, color: colors.onSurfaceVariant},
+    version: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: theme.spacing.default / 2,
-    },
-    versionButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: theme.colors.surfaceContainerHigh,
-      paddingHorizontal: theme.spacing.default,
-      paddingVertical: theme.spacing.default / 2,
-      borderRadius: theme.borders.default,
-      gap: theme.spacing.default / 2,
+      alignSelf: 'flex-start',
+      gap: 8,
+      minHeight: 42,
+      paddingHorizontal: 12,
       borderWidth: 1,
-      borderColor: theme.colors.surfaceVariant,
+      borderRadius: 10,
+      borderColor: colors.outline,
+      backgroundColor: colors.accent.field,
     },
-    versionText: {
-      ...theme.fonts.bodyMedium,
-      color: theme.colors.onSurface,
-    },
-    llamaBuildText: {
-      ...theme.fonts.bodySmall,
-      color: theme.colors.onSurfaceVariant,
-      marginTop: theme.spacing.default / 2,
-      opacity: 0.7,
-    },
-    section: {
-      padding: theme.spacing.default * 2,
-      borderBottomWidth: 1,
-      borderBottomColor: theme.colors.surfaceVariant,
-    },
-    sectionTitle: {
-      ...theme.fonts.titleMedium,
-      color: theme.colors.onSurface,
-      marginBottom: theme.spacing.default,
-    },
-    actionButton: {
+    versionText: {fontSize: 14, color: colors.onSurface},
+    rows: {gap: 8, marginTop: 4},
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      minHeight: 48,
+      gap: 10,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
       borderWidth: 1,
-      borderColor: theme.colors.surfaceVariant,
+      borderRadius: 10,
+      borderColor: colors.outline,
+      backgroundColor: colors.accent.field,
     },
-    orText: {
-      ...theme.fonts.bodyMedium,
-      color: theme.colors.onSurfaceVariant,
-      textAlign: 'center',
-      marginVertical: theme.spacing.default,
-      opacity: 0.7,
-    },
-    feedbackButtonContent: {
-      flexDirection: 'row-reverse',
-    },
-    feedbackForm: {
-      padding: theme.spacing.default,
-    },
-    field: {
-      marginBottom: theme.spacing.default,
-    },
-    label: {
-      ...theme.fonts.labelMedium,
-      color: theme.colors.onSurface,
-      marginBottom: theme.spacing.default / 2,
-    },
-    segmentedButtons: {
-      marginTop: theme.spacing.default / 2,
-    },
-    submitButton: {
-      marginTop: theme.spacing.default,
-    },
-    secondaryButtons: {
-      flexDirection: 'row',
-    },
-    legalRow: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingVertical: theme.spacing.default * 1.5,
-      columnGap: theme.spacing.default / 2,
-      rowGap: theme.spacing.default / 4,
-    },
-    legalItem: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: theme.spacing.default / 2,
-    },
-    legalHit: {
-      minHeight: 44,
-      justifyContent: 'center',
-    },
-    legalLink: {
-      ...theme.fonts.bodySmall,
-      color: theme.colors.onSurfaceVariant,
-    },
-    legalSeparator: {
-      ...theme.fonts.bodySmall,
-      color: theme.colors.onSurfaceVariant,
-      opacity: 0.5,
-    },
-    legalSeparatorHidden: {
-      opacity: 0,
-    },
-    noticesContent: {
-      padding: theme.spacing.default,
-      paddingBottom: insets.bottom + theme.spacing.default,
-    },
+    rowPressed: {backgroundColor: colors.primaryContainer},
+    rowWords: {flex: 1, gap: 2},
+    rowLabel: {...fontStyles.semibold, fontSize: 15, color: colors.onSurface},
+    rowValue: {fontSize: 14, lineHeight: 20, color: colors.onSurfaceVariant},
+    storyButton: {alignSelf: 'flex-start'},
+    engine: {fontSize: 12, color: colors.onSurfaceVariant, marginTop: 4},
+    noticesContent: {padding: 16, paddingBottom: insets.bottom + 16},
     noticesCredit: {
       ...theme.fonts.bodyMedium,
-      color: theme.colors.onSurface,
-      marginBottom: theme.spacing.default,
+      color: colors.onSurface,
+      marginBottom: 16,
     },
-    noticesText: {
-      ...theme.fonts.bodySmall,
-      color: theme.colors.onSurfaceVariant,
-    },
+    noticesText: {...theme.fonts.bodySmall, color: colors.onSurfaceVariant},
   });
+};

@@ -1,6 +1,7 @@
 import React, {useContext} from 'react';
 import {View} from 'react-native';
-import {Button, IconButton, Text} from 'react-native-paper';
+import {IconButton, Text} from 'react-native-paper';
+import {Button} from '../../AsterButton';
 import {useFormContext, Controller} from 'react-hook-form';
 
 import {useTheme} from '../../../hooks';

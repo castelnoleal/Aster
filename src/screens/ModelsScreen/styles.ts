@@ -8,9 +8,9 @@ export const createStyles = (theme: Theme) =>
     },
     container: {
       flex: 1,
-      padding: 2,
       backgroundColor: theme.colors.background,
     },
+    pageTitle: {paddingHorizontal: 16, paddingTop: 16, paddingBottom: 6},
     listContainer: {
       paddingBottom: 150,
     },

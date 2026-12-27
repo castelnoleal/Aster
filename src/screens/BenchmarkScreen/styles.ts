@@ -12,7 +12,15 @@ export const createStyles = (theme: Theme) =>
       padding: 16,
     },
     card: {
-      marginBottom: 16,
+      gap: 16,
+      marginBottom: 32,
+    },
+    panel: {
+      padding: 16,
+      borderWidth: 1,
+      borderRadius: 16,
+      borderColor: theme.colors.outline,
+      backgroundColor: theme.colors.surface,
     },
     description: {
       flex: 1,
@@ -21,7 +29,7 @@ export const createStyles = (theme: Theme) =>
       fontSize: 12,
     },
     warning: {
-      color: theme.colors.error,
+      color: theme.colors.onSurfaceVariant,
       marginVertical: 8,
       textAlign: 'center',
     },

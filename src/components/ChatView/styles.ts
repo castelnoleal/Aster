@@ -5,6 +5,7 @@ export const createStyles = ({theme}: {theme: Theme}) =>
   StyleSheet.create({
     container: {
       flex: 1,
+      backgroundColor: theme.colors.background,
     },
     flatList: {
       height: '100%',
@@ -54,17 +55,19 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       backgroundColor: 'transparent',
     },
     inputContainer: {
-      borderTopLeftRadius: 20,
-      borderTopRightRadius: 20,
       position: 'absolute',
       zIndex: 10,
       left: 0,
       right: 0,
       bottom: 0,
-      borderTopWidth: 1,
-      borderLeftWidth: 1,
-      borderRightWidth: 1,
+      paddingHorizontal: 12,
+      backgroundColor: theme.colors.background,
+    },
+    composer: {
+      borderWidth: 1,
+      borderRadius: 19,
       borderColor: theme.colors.outlineVariant,
+      overflow: 'hidden',
     },
     chatContainer: {
       flex: 1,

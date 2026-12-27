@@ -2,7 +2,8 @@ import React, {useState, useContext, useCallback, useRef} from 'react';
 import {TouchableOpacity, View} from 'react-native';
 
 import {observer} from 'mobx-react';
-import {Text, Chip, Button} from 'react-native-paper';
+import {Text, Chip} from 'react-native-paper';
+import {Button} from '../../../../components/AsterButton';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {BottomSheetFlatList} from '@gorhom/bottom-sheet';
 

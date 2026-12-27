@@ -1,7 +1,8 @@
 import React from 'react';
 import {View, ScrollView, Alert} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Card, Text, Button, IconButton} from 'react-native-paper';
+import {Card, Text, IconButton} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 import {createStackNavigator} from '@react-navigation/stack';
 import {useNavigation, ParamListBase} from '@react-navigation/native';
 import {DrawerNavigationProp} from '@react-navigation/drawer';

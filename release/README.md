@@ -1,6 +1,6 @@
 # Aster Android release guide
 
-Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.4.0, code 7, updates the published 0.3.1 (code 6) in place.
+Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.5.0, code 8, updates 0.4.0 (code 7) and 0.3.1 (code 6) in place.
 
 ## Build through instApped
 
@@ -60,7 +60,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 ## Play Console steps
 
 1. Merge instApped's `aster-play-release` branch, add the secrets above, and run a signed build.
-2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 7, API 36 and no 16 KB warning.
+2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 8, API 36 and no 16 KB warning.
 3. **Policy and programs → App content:** complete the forms using [play-declarations.md](play-declarations.md).
 4. **Grow users → Store presence → Main store listing:** use `fastlane/metadata/android/en-US` and `release/assets/play`.
 5. After the phone checks pass, promote to closed testing if your account needs it, then request production access.
@@ -72,5 +72,5 @@ Nothing here publishes to Play. Every upload and rollout is a step you take.
 
 - R8 shortens and removes unused Java and Kotlin names. JavaScript ships as Hermes bytecode. Debug screens, source maps and native debug symbols are left out.
 - This slows casual copying. It does not stop someone from unpacking the app: the bytecode can be disassembled, and text, prompts, images, web addresses and native library functions stay readable.
-- **The Aster source repository is public**, so anyone can already read the source. Making the repository private would do more than any of the above, though PocketPal's MIT license still has to ship with the app.
+- **The Aster repository is public**, so anyone can read the source even though the license does not let them reuse it. Making it private would do more than any of the above. PocketPal's MIT license still has to ship with the app.
 - No service keys are in the app. The report address is public by design and limited per sender on the server.

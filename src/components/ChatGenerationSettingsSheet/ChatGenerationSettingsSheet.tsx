@@ -14,7 +14,10 @@ import {
   validateCompletionSettings,
 } from '../../utils/modelSettings';
 import {Alert, View} from 'react-native';
-import {Button, SegmentedButtons, Text} from 'react-native-paper';
+import {SegmentedButtons, Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
+import {useTheme} from '../../hooks';
+import {t} from '../../locales';
 import {L10nContext} from '../../utils';
 import {ChevronDownIcon} from '../../assets/icons';
 import {Menu} from '../Menu';
@@ -91,6 +94,7 @@ const ChatGenerationSettingsSheetImpl = ({
   isVisible: boolean;
   onClose: () => void;
 }) => {
+  const theme = useTheme();
   const l10n = useContext(L10nContext);
   const session = chatSessionStore.sessions.find(
     item => item.id === chatSessionStore.activeSessionId,
@@ -335,15 +339,28 @@ const ChatGenerationSettingsSheetImpl = ({
               buttons={[
                 {
                   value: 'pal',
-                  label: `Pal (${activePal.name})`,
+                  label: t(
+                    l10n.components.chatGenerationSettingsSheet.familiarChoice,
+                    {name: activePal.name},
+                  ),
                 },
                 {
                   value: 'custom',
-                  label: 'Custom',
+                  label:
+                    l10n.components.chatGenerationSettingsSheet.customChoice,
                 },
               ]}
               density="medium"
             />
+            <Text style={{color: theme.colors.onSurfaceVariant}}>
+              {isUsingPalSettings
+                ? t(
+                    l10n.components.chatGenerationSettingsSheet
+                      .familiarChoiceHint,
+                    {name: activePal.name},
+                  )
+                : l10n.components.chatGenerationSettingsSheet.customChoiceHint}
+            </Text>
           </View>
         )}
 

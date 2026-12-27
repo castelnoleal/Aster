@@ -2,11 +2,11 @@ import React, {useContext} from 'react';
 import {Alert, TouchableOpacity, View} from 'react-native';
 import {
   ActivityIndicator,
-  Button,
   IconButton,
   RadioButton,
   Text,
 } from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';

@@ -3,7 +3,6 @@ import {
   AccessibilityInfo,
   ActivityIndicator,
   type HostInstance,
-  Linking,
   Platform,
   Pressable,
   ScrollView,
@@ -24,7 +23,7 @@ import {
   XIcon,
 } from '../../assets/icons';
 import {LicenseNotice} from '../../components/LicenseNotice';
-import {APPLE_EULA_URL, REPO_URL} from '../../config/urls';
+import {APPLE_EULA_URL} from '../../config/urls';
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';
 import {purchaseStore} from '../../store';
@@ -495,15 +494,6 @@ export const PlusScreen: React.FC<PlusScreenProps> = observer(props => {
               <Text style={styles.footerText}>{copy.oneTimePurchase}</Text>
             )}
             {state.licence ? restoreLink : afterDot(restoreLink)}
-            {afterDot(
-              <Pressable
-                testID="plus-open-source"
-                accessibilityRole="link"
-                onPress={() => Linking.openURL(REPO_URL)}
-                style={styles.footerHit}>
-                <Text style={styles.footerLink}>{copy.openSource}</Text>
-              </Pressable>,
-            )}
           </View>
         )}
       </ScrollView>

@@ -44,15 +44,16 @@ A 64-bit phone with free storage. Models range from a few hundred megabytes to s
 
 AI replies can be wrong. Check important information. To flag a reply, open its menu and choose Report content.
 
-Aster is open source and derived from PocketPal AI under the MIT license.
+CONNECT WITH US
+astercompanion@gmail.com
+facebook.com/AsterAICompanion
 
-## Release notes (0.4.0)
-• Your diary is alive: a new, warmer introduction you can reopen from the menu
-• Tell your familiars what to call you
-• Vesper the fox leads a new look, icon and launch screen
-• Familiars play, doze and react to your touch
-• Optional connections: your ChatGPT plan (beta), Claude, GitHub, and your Google or instApped account
-• Clearer icons in dark mode and better fit on small phones
+## Release notes (0.5.0)
+• One look everywhere: every page, menu and settings sheet now matches Aster's design
+• Larger familiar portraits, with Open chat and Edit on each one
+• Reply settings in plain words
+• Read the privacy policy and terms inside the app
+• New ways to reach us: email and Facebook, under App Info
 
 ## Feature captions, with alt text for each screenshot
 1. **AI chat that runs on your phone.** Alt: A chat with Vesper answering a request for three quiet Sunday ideas

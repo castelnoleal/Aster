@@ -120,7 +120,7 @@
     "clearPalCachesDescription": "Очищає кешовані дані, які використовуються для прискорення роботи ярликів. Це не вплине на ваших друзів або історію чату.",
     "clearCachesButton": "Очистити кеш",
     "clearCachesConfirmTitle": "Очистити кеш ярликів?",
-    "clearCachesConfirmMessage": "Це призведе до очищення всіх кешованих даних сеансу ({{fileCount}} файлів, {{size}}). Після очищення при першому використанні ярлики можуть працювати повільніше. Це не вплине на ваших друзів у Pals та історію чату.",
+    "clearCachesConfirmMessage": "Це призведе до очищення всіх кешованих даних сеансу ({{fileCount}} файлів, {{size}}). Після очищення при першому використанні ярлики можуть працювати повільніше. Це не вплине на ваших друзів у Familiars та історію чату.",
     "clearCachesSuccess": "Успішно очищено {{count}} файлів кешу.",
     "clearCachesError": "Не вдалося очистити кеш. Спробуйте ще раз.",
     "noCachesToClear": "Немає кешів для очищення.",
@@ -167,7 +167,7 @@
     "serverTypeHelp": "Визначається автоматично; змініть, якщо неправильно.",
     "internetSearch": {
       "title": "Пошук в Інтернеті",
-      "description": "Дозвольте Pals шукати в інтернеті за допомогою власних інструментів. Використовуйте власний ключ API — PocketPal ніколи не зберігає ваші ключі й не маршрутизує ваші запити.",
+      "description": "Дозвольте Familiars шукати в інтернеті за допомогою власних інструментів. Використовуйте власний ключ API — Aster ніколи не зберігає ваші ключі й не маршрутизує ваші запити.",
       "providerLabel": "Постачальник пошуку",
       "providerGated": "Незабаром",
       "keyLabel": "Ключ API",
@@ -183,7 +183,7 @@
       "resultCountLabel": "Результатів на пошук",
       "resultCountDescription": "Менша кількість результатів залишає більше місця в контексті моделі.",
       "consentTitle": "Пошукові запити залишають ваш пристрій",
-      "consentDescription": "Коли Pal шукає в інтернеті, ваш запит надсилається вибраному постачальнику через інтернет. Коли Pal читає сторінку, URL-адреса та вміст сторінки можуть натомість надсилатися до стандартного сервісу читання (r.jina.ai), якщо у вибраного постачальника немає власного засобу читання. Ключі та запити ніколи не надсилаються до PocketPal.",
+      "consentDescription": "Коли Familiar шукає в інтернеті, ваш запит надсилається вибраному постачальнику через інтернет. Коли Familiar читає сторінку, URL-адреса та вміст сторінки можуть натомість надсилатися до стандартного сервісу читання (r.jina.ai), якщо у вибраного постачальника немає власного засобу читання. Ключі та запити ніколи не надсилаються до Aster.",
       "consentAccept": "Зрозуміло",
       "consentRequired": "Прийміть застереження вище, щоб встановити ключ і ввімкнути пошук.",
       "consentGivenTitle": "Пошук в інтернеті ввімкнено",
@@ -240,7 +240,7 @@
       "title": "Обліковий запис",
       "deleteAccount": "Видалити обліковий запис",
       "confirmTitle": "Видалити обліковий запис?",
-      "confirmMessage": "Ваш обліковий запис PalsHub і його бібліотеку буде видалено назавжди. Pals, придбані через App Store або Google Play, можна буде відновити на цьому пристрої за допомогою вашого облікового запису в магазині. Записи про покупки зберігаються в анонімізованому вигляді з юридичних причин.",
+      "confirmMessage": "Ваш обліковий запис Aster і його бібліотеку буде видалено назавжди. Familiars, придбані через App Store або Google Play, можна буде відновити на цьому пристрої за допомогою вашого облікового запису в магазині. Записи про покупки зберігаються в анонімізованому вигляді з юридичних причин.",
       "confirmWithoutApple": "Не вдалося отримати підтвердження від Apple. Все одно видалити обліковий запис?",
       "deleted": "Ваш обліковий запис видалено.",
       "signInAgain": "Будь ласка, увійдіть знову",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "Інформація про додаток",
-    "description": "Додаток, що дозволяє використовувати мовні моделі безпосередньо на вашому телефоні. Створено на базі llama.cpp та llama.rn.",
-    "supportProject": "Підтримайте проект",
-    "supportProjectDescription": "Якщо вам подобається користуватися PocketPal AI, будь ласка, розгляньте можливість підтримати проект таким чином:",
-    "githubButton": "Позначити зірочкою на GitHub",
-    "orBy": "або за допомогою",
     "versionCopiedTitle": "Скопійовано версію",
     "versionCopiedDescription": "Інформація про версію скопійована в буфер обміну",
     "privacyPolicy": "Політика конфіденційності",
     "termsOfService": "Умови надання послуг",
-    "tour": "Огляд",
-    "tourDescription": "Перегляньте вітальні екрани ще раз, щоб дізнатися, що пропонує PocketPal AI.",
-    "showIntroButton": "Показати вступ знову",
-    "openSourceNotices": "Повідомлення щодо програмного забезпечення з відкритим кодом",
     "phononNoticesCredit": "Модель голосу Phonon та голоси від Gradium, що розповсюджуються за ліцензією Apache-2.0. Створено на базі Pocket TTS та кодека Mimi від Kyutai."
   },
   "feedback": {
     "title": "Надіслати Відгук",
-    "description": "Ваша думка для нас важлива! Розкажіть нам, як PocketPal AI допомагає вам і що ми можемо зробити, щоб зробити його ще кориснішим.",
+    "description": "Ваша думка для нас важлива! Розкажіть нам, як Aster AI допомагає вам і що ми можемо зробити, щоб зробити його ще кориснішим.",
     "shareThoughtsButton": "Поділіться своїми думками",
     "useCase": {
-      "label": "Для чого ви використовуєте PocketPal AI?",
+      "label": "Для чого ви використовуєте Aster AI?",
       "placeholder": "наприклад, узагальнення, рольові ігри тощо."
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "Поділіться своїми думками."
     },
     "usageFrequency": {
-      "label": "Як часто ви користуєтеся PocketPal AI? (Необов’язково)",
+      "label": "Як часто ви користуєтеся Aster AI? (Необов’язково)",
       "options": {
         "daily": "Щодня",
         "weekly": "Щотижня",
@@ -678,14 +669,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Моделей немає",
-      "noModelsDescription": "Завантажте модель, щоб почати спілкуватися з PocketPal",
+      "noModelsDescription": "Завантажте модель, щоб почати спілкуватися з Aster",
       "noModelsButton": "Завантажити Моделю",
       "activateModelTitle": "Активуйте модель, щоб розпочати роботу",
       "activateModelDescription": "Виберіть модель і завантажте її. Після завантаження натисніть «Завантажити» поруч із моделлю та почніть спілкуватися.",
       "activateModelButton": "Вибрати модель",
       "loading": "Завантаження...",
       "gettingReadyTitle": "{{name}} готується",
-      "gettingReadyDescription": "Ми повідомимо вас, щойно ваш Pal зможе почати чат. Натисніть на банер у верхній частині екрана, щоб дізнатися, як просуваються справи."
+      "gettingReadyDescription": "Ми повідомимо вас, щойно ваш Familiar зможе почати чат. Натисніть на банер у верхній частині екрана, щоб дізнатися, як просуваються справи."
     },
     "chatInput": {
       "inputPlaceholder": "Повідомлення",
@@ -731,7 +722,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Повідомити про проблему із завантаженням моделі",
-      "privacyNote": "Допоможіть нам удосконалити PocketPal, надавши детальну інформацію про цю помилку. Нижче ви можете переглянути, які дані будуть передані — ви можете скасувати вибір тих пунктів, які не бажаєте надавати.",
+      "privacyNote": "Допоможіть нам удосконалити Aster, надавши детальну інформацію про цю помилку. Нижче ви можете переглянути, які дані будуть передані — ви можете скасувати вибір тих пунктів, які не бажаєте надавати.",
       "errorMessage": "Error message",
       "modelInfo": "Інформація про модель",
       "modelName": "Ім'я",
@@ -749,7 +740,7 @@
       "submit": "Надіслати звіт",
       "success": {
         "title": "Звіт подано",
-        "message": "Дякуємо за допомогу в удосконаленні PocketPal. Ваше повідомлення допоможе нам вирішити цю проблему."
+        "message": "Дякуємо за допомогу в удосконаленні Aster. Ваше повідомлення допоможе нам вирішити цю проблему."
       },
       "error": {
         "title": "Повідомлення не вдалося надіслати",
@@ -771,7 +762,7 @@
         "title": "Успіх",
         "message": "Ці налаштування будуть застосовані до всіх майбутніх сеансів"
       },
-      "palSettings": "Налаштування Pal",
+      "palSettings": "Налаштування Familiar",
       "settingsSource": "Джерело налаштувань"
     },
     "palGenerationSettingsSheet": {
@@ -784,7 +775,7 @@
       "failedToSave": "Не вдалося зберегти налаштування друзів",
       "resetToGlobal": "Скинути до загальних налаштувань за замовчуванням",
       "resetToSystem": "Відновити заводські налаштування",
-      "clearPalSettings": "Очистити налаштування Pal",
+      "clearPalSettings": "Очистити налаштування Familiar",
       "customSettingsFor": "Налаштування для {{palName}}",
       "inheritedSettingsFor": "Універсальні налаштування для {{palName}}"
     },
@@ -804,7 +795,7 @@
       "roleplayType": "Рольова гра",
       "videoType": "Відео",
       "confirmationTitle": "Підтвердження",
-      "modelSwitchMessage": "Цей pal має іншу модель за замовчуванням ({{modelName}}). Чи хочете ви перейти на модель за замовчуванням цього pal?",
+      "modelSwitchMessage": "Цей familiar має іншу модель за замовчуванням ({{modelName}}). Чи хочете ви перейти на модель за замовчуванням цього familiar?",
       "keepButton": "Зберігати",
       "switchButton": "Перемикач"
     },
@@ -906,9 +897,9 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Редагувати Pal",
-        "newPal": "Новий Pal",
-        "newVideoPal": "Новий відео Pal"
+        "edit": "Редагувати Familiar",
+        "newPal": "Новий Familiar",
+        "newVideoPal": "Новий відео Familiar"
       },
       "description": "Опис",
       "descriptionPlaceholder": "Введіть короткий опис свого друга",
@@ -947,10 +938,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Створити помічника Pal",
-        "edit": "Редагувати помічника Pal"
+        "create": "Створити помічника Familiar",
+        "edit": "Редагувати помічника Familiar"
       },
-      "palName": "Ім'я Pal",
+      "palName": "Ім'я Familiar",
       "palNamePlaceholder": "Ім'я",
       "defaultModel": "Модель за замовчуванням",
       "defaultModelPlaceholder": "Виберіть модель",
@@ -971,10 +962,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Створити друга для рольової pal",
-        "edit": "Редагувати рольову груPal"
+        "create": "Створити друга для рольової familiar",
+        "edit": "Редагувати рольову груFamiliar"
       },
-      "palName": "Ім'я Pal",
+      "palName": "Ім'я Familiar",
       "palNamePlaceholder": "Ім'я",
       "defaultModel": "Модель за замовчуванням",
       "defaultModelPlaceholder": "Виберіть модель",
@@ -1001,11 +992,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Створити Lookie Pal",
-        "edit": "Редагувати Lookie Pal"
+        "create": "Створити Video Familiar",
+        "edit": "Редагувати Video Familiar"
       },
-      "palName": "Ім'я Pal",
-      "palNamePlaceholder": "Введіть ім'я для свого Lookie Pal",
+      "palName": "Ім'я Familiar",
+      "palNamePlaceholder": "Введіть ім'я для свого Video Familiar",
       "visionModel": "Модель бачення",
       "visionModelPlaceholder": "Виберіть модель зору",
       "requiredModelsSection": "Необхідні моделі",
@@ -1090,12 +1081,7 @@
         "total": "Разом: ",
         "usage": "Спосіб застосування: "
       },
-      "byteSizes": [
-        "Байти",
-        "КБ",
-        "МБ",
-        "ГБ"
-      ]
+      "byteSizes": ["Байти", "КБ", "МБ", "ГБ"]
     },
     "chatView": {
       "menuItems": {
@@ -1107,9 +1093,9 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Експортувати всіх pal",
-      "importPals": "Імпортувати pals",
-      "importSuccess": "Успішно імпортовано {{count}} pal.",
+      "exportAllPals": "Експортувати всіх familiar",
+      "importPals": "Імпортувати familiars",
+      "importSuccess": "Успішно імпортовано {{count}} familiar.",
       "importError": "Не вдалося імпортувати контакти. Перевірте формат файлу."
     },
     "pendingIndicator": {
@@ -1157,9 +1143,9 @@
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "Мої Pal (місцеві)",
-      "myLibrary": "Моя бібліотека (palshub.ai)",
-      "discoverPals": "Відкрийте для себе Pals (palshub.ai)"
+      "myPalsLocal": "Мої Familiar (місцеві)",
+      "myLibrary": "Моя бібліотека",
+      "discoverPals": "Відкрийте для себе Familiars"
     },
     "systemPrompt": "Системне повідомлення",
     "videoAnalysis": "Аналіз відео",
@@ -1174,26 +1160,25 @@
     "assistant": "Асистент",
     "roleplay": "Рольова гра",
     "video": "Відео",
-    "deletePal": "Видалити Pal",
-    "deletePalMessage": "Ти впевнений, що хочеш видалити цього pal?",
+    "deletePal": "Видалити Familiar",
+    "deletePalMessage": "Ти впевнений, що хочеш видалити цього familiar?",
     "missingModel": "Відсутня модель",
     "missingModelMessage": "Стандартна модель «{{modelName}}» для цього палетки недоступна. Завантажте її у вікні редагування або виберіть іншу модель.",
     "search": "Пошук",
     "profile": "Профіль",
     "signIn": "Увійти",
-    "addPal": "Додати Pal",
-    "signInToAccessLibrary": "Увійдіть, щоб отримати доступ до своєї бібліотеки на сайті palshub.ai",
+    "addPal": "Додати Familiar",
     "signOut": "Вийти",
     "signOutConfirmation": "Ви впевнені, що хочете вийти з системи?",
     "signOutError": "Вихід не вдався. Спробуйте ще раз.",
     "account": "Обліковий запис",
-    "signInToPalsHub": "Увійти в PalsHub",
+    "signInToPalsHub": "Увійти в Aster",
     "signInDescription": "Отримуйте доступ до своєї бібліотеки, створюйте приватні списки друзів та синхронізуйте дані між пристроями",
-    "searchAllPals": "Переглянути всіх Pal...",
+    "searchAllPals": "Переглянути всіх Familiar...",
     "deletePalConfirmation": "Ви впевнені, що хочете видалити «{{palName}}»?",
     "filters": {
       "all": "Всі",
-      "myPals": "Мій Pals",
+      "myPals": "Мій Familiars",
       "local": "Локальний",
       "video": "Відео",
       "free": "Безкоштовно",
@@ -1225,10 +1210,10 @@
       "systemPrompt": "Системне повідомлення",
       "downloaded": "Завантажений",
       "success": "Успіх",
-      "palAddedToCollection": "Pal додано до вашої колекції!",
+      "palAddedToCollection": "Familiar додано до вашої колекції!",
       "error": "Помилка",
-      "failedToLoadDetails": "Не вдалося завантажити інформацію про Pal",
-      "failedToDownload": "Не вдалося завантажити pal",
+      "failedToLoadDetails": "Не вдалося завантажити інформацію про Familiar",
+      "failedToDownload": "Не вдалося завантажити familiar",
       "notAvailable": "Н/Д"
     },
     "purchase": {
@@ -1239,16 +1224,16 @@
       "unlocking": "Розблокування",
       "retry": "Повторити",
       "supportCode": "Код підтримки: {{code}}",
-      "noLongerAvailable": "Цей Pal більше недоступний. Ви можете {{refundLink}}.",
+      "noLongerAvailable": "Цей Familiar більше недоступний. Ви можете {{refundLink}}.",
       "refundLink": "попросити в Apple повернення коштів",
       "notCompleted": "Не вдалося завершити цю покупку. Google поверне вам кошти.",
-      "withdrawnRefunding": "Цей Pal знято з продажу. Зверніться до підтримки щодо повернення коштів.",
+      "withdrawnRefunding": "Цей Familiar знято з продажу. Зверніться до підтримки щодо повернення коштів.",
       "invalid": "Не вдалося підтвердити цю покупку.",
       "heldInvalid": "Не вдалося розблокувати цю покупку. Зверніться до підтримки й назвіть цей код.",
       "recommendedModel": "Рекомендована модель",
       "sampleExchange": "Приклад розмови",
       "signInLine": "Вже придбали? Увійдіть",
-      "licenseNotice": "Ви купуєте ліцензію на використання цього Pal.",
+      "licenseNotice": "Ви купуєте ліцензію на використання цього Familiar.",
       "termsOfSale": "Умови продажу",
       "appleMediaTerms": "Умови медійних сервісів Apple",
       "linkPrompt": "Увійдіть, щоб користуватися ним і на інших своїх пристроях",
@@ -1268,8 +1253,8 @@
       "modelStep": {
         "download": "Завантажити · {{size}}",
         "startChat": "Почати чат",
-        "needsMemory": "Для найменшої моделі цього Pal потрібен пристрій з обсягом пам'яті не менше {{size}}.",
-        "noModelFits": "Цьому пристрою не вистачає пам'яті для цього Pal."
+        "needsMemory": "Для найменшої моделі цього Familiar потрібен пристрій з обсягом пам'яті не менше {{size}}.",
+        "noModelFits": "Цьому пристрою не вистачає пам'яті для цього Familiar."
       },
       "storeOnly": "Доступно у версії для Google Play / App Store"
     }
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "Потрібен доступ до камери",
-    "permissionMessage": "PocketPal потребує доступу до камери для аналізу зображень",
+    "permissionMessage": "Aster потребує доступу до камери для аналізу зображень",
     "requestingPermission": "Запит на дозвіл на використання камери...",
     "noDevice": "Камера не знайдено",
     "errorTitle": "Помилка камери",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "Потрібен доступ до камери",
-    "permissionMessage": "PocketPal потребує доступу до камери для аналізу відео",
+    "permissionMessage": "Aster потребує доступу до камери для аналізу відео",
     "requestingPermission": "Запит на дозвіл на використання камери...",
     "noDevice": "Камера не знайдено",
     "errorTitle": "Помилка камери",
@@ -1314,7 +1299,7 @@
     "captureIntervalUnit": "мс",
     "liveCommentary": "Пряма трансляція",
     "emptyPlaceholder": {
-      "title": "Ласкаво просимо до Lookie",
+      "title": "Ласкаво просимо до Video",
       "subtitle": "Приватний аналіз відео в режимі реального часу безпосередньо на пристрої",
       "experimentalNotice": "Це експериментальна функція. Точність залежить від обраної моделі, швидкість — від технічних характеристик вашого пристрою, а деякі моделі можуть не працювати.",
       "howToUse": "Спосіб застосування:",
@@ -1327,7 +1312,7 @@
   "screenTitles": {
     "chat": "Чпт",
     "models": "Моделі",
-    "pals": "Pals (експериментальний)",
+    "pals": "Familiars (експериментальний)",
     "benchmark": "Бенчмарк",
     "settings": "Налаштування",
     "appInfo": "Про додаток",
@@ -1385,7 +1370,7 @@
     "increaseContextReloading": "Перезавантаження моделі з більшим контекстом…",
     "increaseContextSuccess": "Контекст збільшено до {{target}} токенів.",
     "increaseContextFailure": "Не вдалося збільшити розмір контексту. Було відновлено попереднє значення.",
-    "palLoadHint": "Цей pal зазвичай потребує більше місця, ніж дозволяє поточний розмір контексту.",
+    "palLoadHint": "Цей familiar зазвичай потребує більше місця, ніж дозволяє поточний розмір контексту.",
     "webSearch": {
       "searched": "Виконано пошук: {{query}}",
       "noResults": "Немає результатів",
@@ -1651,7 +1636,7 @@
     "systemIosSettingsHint": "Додайте голоси в Налаштування > Доступність > Усний контент > Голоси.",
     "systemLanguageSheetTitle": "Мова голосу",
     "systemLanguageSearchPlaceholder": "Пошук мов",
-    "speakingNotificationTitle": "PocketPal говорить",
+    "speakingNotificationTitle": "Aster говорить",
     "speakingNotificationStop": "Зупинити",
     "speakingNotificationChannel": "Мовлення",
     "systemIosReadAndSpeakHint": "Додайте голоси в Параметри > Доступність > Читання і мовлення > Голоси."
@@ -1669,7 +1654,7 @@
     "skip": "Пропустити",
     "skipForNow": "Пропустити поки що",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
       "title": "Для чого вам приятель?",
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "Спробувати все одно"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "Розкрийте локальний ШІ на повну.",
-    "subline": "Завдяки «Plus» PocketPal залишається безкоштовним і відкритим програмним забезпеченням. Додаткові функції — це наш знак вдячності.",
-    "unsupportedSubline": "Додаткові функції на цьому телефоні поки що не працюють. Ви все одно можете підтримати PocketPal.",
-    "thanksHeadline": "Дякуємо за те, що допомагаєте підтримувати роботу PocketPal.",
+    "unsupportedSubline": "Додаткові функції на цьому телефоні поки що не працюють. Ви все одно можете підтримати Aster.",
+    "thanksHeadline": "Дякуємо за те, що допомагаєте підтримувати роботу Aster.",
     "thanksSubline": "На цьому пристрої функція «Plus» розблокована.",
     "features": {
       "handsFreeVoice": "Голосовий режим без рук",
@@ -1806,14 +1790,13 @@
     "done": "Готово",
     "oneTimePurchase": "Одноразова покупка",
     "restore": "Відновити",
-    "openSource": "Відкритий код ↗",
     "licence": "Одноразова покупка ліцензії на використання Plus.",
     "terms": "Умови",
     "appleMediaTerms": "Умови медійних сервісів Apple",
     "noPurchaseFound": "Покупки Plus не знайдено.",
     "restoreFailed": "Не вдалося зв'язатися з магазином. Спробуйте ще раз.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "Розблоковано",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}, {{second}}",
@@ -1873,7 +1856,7 @@
     "continueAnywayCta": "Продовжити все одно",
     "chooseSmallerModelCta": "Оберіть меншу модель",
     "startLabel": "Увімкнути голосовий режим",
-    "startLockedLabel": "Голосовий режим без рук, PocketPal Plus",
+    "startLockedLabel": "Голосовий режим без рук, Aster Pro",
     "startLockedHint": "Відкриває короткий попередній перегляд. Набір тексту та диктування залишаються безкоштовними.",
     "teaserTitle": "Голосова розмова — це функція Plus",
     "teaserBody": "Розмовляйте, не тримаючи трубку. Пристрій відповідає вголос.",

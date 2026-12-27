@@ -6,12 +6,14 @@ import {observer} from 'mobx-react';
 import RNDeviceInfo from 'react-native-device-info';
 import {Slider} from '../../components/libraryViews';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Text, Button, Card, ActivityIndicator, Icon} from 'react-native-paper';
+import {Text, ActivityIndicator, Icon} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {submitBenchmark} from '../../api/benchmark';
 
 import {Menu, Dialog, Checkbox} from '../../components';
 
+import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
 import {L10nContext} from '../../utils';
 import {t} from '../../locales';
@@ -539,8 +541,12 @@ export const BenchmarkScreen: React.FC = observer(() => {
   return (
     <SafeAreaView style={styles.container} edges={['bottom']}>
       <ScrollView style={styles.scrollView}>
-        <Card elevation={0} style={styles.card}>
-          <Card.Content>
+        <View style={styles.card}>
+          <PageTitle
+            title={l10n.benchmark.pageTitle}
+            subtitle={l10n.benchmark.pageSubtitle}
+          />
+          <View style={styles.panel}>
             <DeviceInfoCard onDeviceInfo={handleDeviceInfo} />
             {renderModelSelector()}
 
@@ -677,8 +683,8 @@ export const BenchmarkScreen: React.FC = observer(() => {
             </Dialog>
 
             {renderShareDialog()}
-          </Card.Content>
-        </Card>
+          </View>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );

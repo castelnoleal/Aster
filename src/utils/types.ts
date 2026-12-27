@@ -357,6 +357,9 @@ export interface SemanticColors {
     wine: string;
     onWine: string;
     greenStrong: string;
+    key: string;
+    onKey: string;
+    field: string;
   };
 }
 

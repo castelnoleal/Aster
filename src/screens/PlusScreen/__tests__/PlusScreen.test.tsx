@@ -28,11 +28,7 @@ import {deviceRam} from '../../../services/plus/deviceRam';
 import {modelStore, voiceModeStore} from '../../../store';
 import {setShipOverride} from '../../../services/plus/shipOverride';
 
-import {
-  APPLE_EULA_URL,
-  APPLE_MEDIA_TERMS_URL,
-  REPO_URL,
-} from '../../../config/urls';
+import {APPLE_EULA_URL, APPLE_MEDIA_TERMS_URL} from '../../../config/urls';
 
 import {PlusScreen} from '../PlusScreen';
 
@@ -140,7 +136,7 @@ describe('PlusScreen', () => {
       expect(getByText('Push local AI further.')).toBeTruthy();
       expect(
         getByText(
-          'Aster Pro keeps Aster AI free and open source. The extra features are our thanks.',
+          'Aster Pro helps keep Aster AI free and private. The extra features are our thanks.',
         ),
       ).toBeTruthy();
       expect(getByTestId('plus-feature-handsFreeVoice')).toHaveTextContent(
@@ -179,7 +175,6 @@ describe('PlusScreen', () => {
       ).toBe(themeFixtures.lightTheme.colors.onBackground);
       expect(getByText('One-time purchase')).toBeTruthy();
       expect(getByTestId('plus-restore')).toBeTruthy();
-      expect(getByTestId('plus-open-source')).toBeTruthy();
       expect(queryByTestId('plus-licence')).toBeNull();
       expect(queryByTestId('plus-error-line')).toBeNull();
     });
@@ -660,15 +655,6 @@ describe('PlusScreen', () => {
   });
 
   describe('footer', () => {
-    it('opens the public repository', () => {
-      const {getByTestId} = renderScreen();
-
-      fireEvent.press(getByTestId('plus-open-source'));
-
-      expect(openURL).toHaveBeenCalledWith(REPO_URL);
-      expect(REPO_URL).toBe('https://github.com/castelnoleal/Aster');
-    });
-
     it('says when no Plus purchase was found', async () => {
       const {getByTestId} = renderScreen();
 
@@ -965,7 +951,7 @@ describe('PlusScreen', () => {
           flexWrap: 'wrap',
           justifyContent: 'center',
         });
-        ['plus-restore', 'plus-open-source'].forEach(testID => {
+        ['plus-restore'].forEach(testID => {
           expect(
             StyleSheet.flatten(getByTestId(testID).props.style).minHeight,
           ).toBeGreaterThanOrEqual(44);
@@ -990,8 +976,8 @@ describe('PlusScreen', () => {
     };
 
     it.each([
-      [false, ['plus-restore', 'plus-open-source']],
-      [true, ['plus-open-source']],
+      [false, ['plus-restore']],
+      [true, []],
     ])(
       'keeps each footer dot with the item after it (licence line %s)',
       (showsLicenseNotice, afterDots) => {
@@ -1027,7 +1013,6 @@ describe('PlusScreen', () => {
       getAllByText('·').forEach(dot => {
         expect(padding(dot.props.style)).toBe(gap);
       });
-      expect(padding(getByTestId('plus-open-source').props.style)).toBe(gap);
     });
 
     it('lets the price tiles and the main button grow with the text', () => {

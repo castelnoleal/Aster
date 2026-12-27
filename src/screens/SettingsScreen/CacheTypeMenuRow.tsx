@@ -1,7 +1,8 @@
 import React from 'react';
 import {View} from 'react-native';
 
-import {Button, Icon, Text} from 'react-native-paper';
+import {Icon, Text} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {Menu} from '../../components';
 

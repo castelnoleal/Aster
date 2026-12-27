@@ -1,19 +1,10 @@
 {
   "about": {
     "screenTitle": "應用程式資訊",
-    "description": "一個能把語言模型直接帶到你手機上的應用程式，基於 llama.cpp 與 llama.rn 構建。",
-    "supportProject": "支援此專案",
-    "supportProjectDescription": "如果您喜歡使用 PocketPal AI，請考慮透過以下方式支援此專案：",
-    "githubButton": "在 GitHub 上點讚",
-    "orBy": "或通過",
     "versionCopiedTitle": "版本已複製",
     "versionCopiedDescription": "版本資訊已複製至剪貼板",
     "privacyPolicy": "隱私權政策",
     "termsOfService": "服務條款",
-    "tourDescription": "重播歡迎畫面，以查看 PocketPal AI 提供的功能。",
-    "showIntroButton": "再次顯示介紹",
-    "tour": "導覽",
-    "openSourceNotices": "開源授權公告",
     "phononNoticesCredit": "由 Gradium 提供並採用 Apache-2.0 授權的 Phonon 語音模型與語音，建構於 Kyutai 的 Pocket TTS 與 Mimi 編碼器之上。"
   },
   "benchmark": {
@@ -287,7 +278,7 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "無可用模型",
-      "noModelsDescription": "下載模型後即可開始使用 PocketPal 進行聊天",
+      "noModelsDescription": "下載模型後即可開始使用 Aster 進行聊天",
       "noModelsButton": "下載模型",
       "activateModelTitle": "啟動模型以開始",
       "activateModelDescription": "請先選擇模型並下載。下載完成後，點擊模型右側的「載入」按鈕即可開始對話。",
@@ -322,7 +313,7 @@
         "title": "成功",
         "message": "這些設定將應用於所有未來會話"
       },
-      "palSettings": "Pal 設定",
+      "palSettings": "使魔設定",
       "settingsSource": "設定來源"
     },
     "modelsHeaderRight": {
@@ -336,12 +327,7 @@
       "confirmReset": "確認重置"
     },
     "usageStats": {
-      "byteSizes": [
-        "位元組",
-        "KB",
-        "MB",
-        "GB"
-      ],
+      "byteSizes": ["位元組", "KB", "MB", "GB"],
       "tooltip": {
         "usage": "使用率： ",
         "total": "總計： ",
@@ -375,7 +361,7 @@
         "appInfo": "應用程式資訊",
         "settings": "設定",
         "benchmark": "基準測試",
-        "pals": "Pal",
+        "pals": "使魔",
         "models": "模型",
         "chat": "聊天"
       },
@@ -418,20 +404,20 @@
       },
       "generatingPrompt": {
         "label": "目的與情境",
-        "placeholder": "請描述這個 Pal 的角色、目的或情境…"
+        "placeholder": "請描述這個使魔的角色、目的或情境…"
       },
       "generationBusy": "回覆仍在執行中。請在完成後再試一次。"
     },
     "chatPalModelPickerSheet": {
-      "palsTab": "Pal",
+      "palsTab": "使魔",
       "modelsTab": "模型",
-      "noPal": "沒 Pal",
-      "disablePal": "停用活躍 pal",
+      "noPal": "沒使魔",
+      "disablePal": "停用活躍使魔",
       "noDescription": "未提供描述",
       "assistantType": "助手",
       "roleplayType": "角色扮演",
       "confirmationTitle": "確認",
-      "modelSwitchMessage": "此 pal 的預設模型不同 ({{modelName}})。您是否想切換到 Pal 的預設模型？",
+      "modelSwitchMessage": "此使魔的預設模型不同 ({{modelName}})。您是否想切換到使魔的預設模型？",
       "keepButton": "保持",
       "switchButton": "切換",
       "videoType": "影片"
@@ -469,10 +455,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "新建助理 Pal",
-        "edit": "編輯助理 Pal"
+        "create": "新建助理使魔",
+        "edit": "編輯助理使魔"
       },
-      "palName": "Pal 名稱",
+      "palName": "使魔名稱",
       "palNamePlaceholder": "名稱",
       "defaultModel": "預設模型",
       "defaultModelPlaceholder": "選擇模型",
@@ -485,7 +471,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "您尚未下載任何模型。請先下載一個模型。",
       "downloadAModel": "下載模型",
-      "defaultModelNotDownloaded": "此 pal 推薦一個需要下載的特定模型，或者您可以選擇不同的模型。",
+      "defaultModelNotDownloaded": "此使魔推薦一個需要下載的特定模型，或者您可以選擇不同的模型。",
       "cancelDownload": "取消下載",
       "download": "下載",
       "modelNotDownloadedShort": "模型未下載",
@@ -493,10 +479,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "新建角色扮演 Pal",
-        "edit": "編輯角色扮演 Pal"
+        "create": "新建角色扮演使魔",
+        "edit": "編輯角色扮演使魔"
       },
-      "palName": "Pal 名稱",
+      "palName": "使魔名稱",
       "palNamePlaceholder": "名稱",
       "defaultModel": "預設模型",
       "defaultModelPlaceholder": "選擇模型",
@@ -553,7 +539,7 @@
       "modelSize": "大小",
       "errorMessage": "錯誤訊息",
       "title": "報告模型載入問題",
-      "privacyNote": "請分享有關此錯誤的細節，以幫助我們改進 PocketPal。以下列出將會分享的內容 - 您可以選擇不包含任何您不希望包含的項目。",
+      "privacyNote": "請分享有關此錯誤的細節，以幫助我們改進 Aster。以下列出將會分享的內容 - 您可以選擇不包含任何您不希望包含的項目。",
       "contextParams": "上下文參數",
       "deviceInfo": "裝置資訊",
       "deviceModel": "裝置",
@@ -564,7 +550,7 @@
       "submit": "提交報告",
       "success": {
         "title": "報告已提交",
-        "message": "感謝您協助我們改進 PocketPal。您的報告將有助於我們解決此問題。"
+        "message": "感謝您協助我們改進 Aster。您的報告將有助於我們解決此問題。"
       },
       "error": {
         "title": "報告失敗",
@@ -574,12 +560,12 @@
     "palGenerationSettingsSheet": {
       "ok": "確定",
       "error": "錯誤",
-      "clearPalSettings": "清除 Pal 設定",
+      "clearPalSettings": "清除使魔設定",
       "title": "生成設定 - {{palName}}",
       "invalidValues": "無效值",
       "invalidNumericValuesMessage": "必須是有效數字",
       "pleaseCorrect": "請更正以下內容：",
-      "failedToSave": "儲存 pal 設定失敗",
+      "failedToSave": "儲存使魔設定失敗",
       "resetToGlobal": "還原為一般預設值",
       "resetToSystem": "還原為系統預設值",
       "customSettingsFor": "{{palName}} 的自訂設定",
@@ -642,12 +628,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "編輯 Pal",
-        "newPal": "新建 Pal",
-        "newVideoPal": "新建影片 Pal"
+        "edit": "編輯使魔",
+        "newPal": "新建使魔",
+        "newVideoPal": "新建影片使魔"
       },
       "description": "描述",
-      "descriptionPlaceholder": "輸入您 pal 的簡短描述",
+      "descriptionPlaceholder": "輸入您使魔的簡短描述",
       "parameters": "參數",
       "generationSettings": "生成設定",
       "configureGenerationSettings": "配置生成設定",
@@ -674,7 +660,7 @@
       "greeting": {
         "sectionLabel": "問候語",
         "textLabel": "問候訊息",
-        "textPlaceholder": "此 pal 在空聊天室中該說什麼？",
+        "textPlaceholder": "此使魔在空聊天室中該說什麼？",
         "suggestedPromptsLabel": "建議提示詞",
         "addPromptButton": "新增提示詞",
         "promptPlaceholder": "用於建議指令（Chip）的簡短提示詞",
@@ -691,14 +677,14 @@
       }
     },
     "lookiePalSheet": {
-      "palName": "Pal 名稱",
+      "palName": "使魔名稱",
       "visionModel": "視覺模型",
       "visionModelPlaceholder": "選擇視覺模型",
       "title": {
-        "create": "新建 Lookie Pal",
-        "edit": "編輯 Lookie Pal"
+        "create": "新建 Video 使魔",
+        "edit": "編輯 Video 使魔"
       },
-      "palNamePlaceholder": "輸入您 Lookie Pal 的名稱",
+      "palNamePlaceholder": "輸入您 Video 使魔的名稱",
       "requiredModelsSection": "所需模型",
       "captureInterval": "捕捉間隔",
       "captureIntervalHelper": "自動捕捉之間的時間（毫秒）",
@@ -749,10 +735,10 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "匯出所有 Pal",
-      "importPals": "匯入 pal",
-      "importSuccess": "已成功匯入 {{count}} 個 pal。",
-      "importError": "匯入 pal 失敗。請檢查檔案格式。"
+      "exportAllPals": "匯出所有使魔",
+      "importPals": "匯入使魔",
+      "importSuccess": "已成功匯入 {{count}} 個使魔。",
+      "importError": "匯入使魔失敗。請檢查檔案格式。"
     },
     "pendingIndicator": {
       "preparingTool": "正在準備工具",
@@ -799,10 +785,10 @@
   },
   "feedback": {
     "title": "送出反饋",
-    "description": "您的意見很重要！請告訴我們 PocketPal AI 如何幫助您，以及我們能做些什麼讓它變得更實用。",
+    "description": "您的意見很重要！請告訴我們 Aster AI 如何幫助您，以及我們能做些什麼讓它變得更實用。",
     "shareThoughtsButton": "分享您的想法",
     "useCase": {
-      "label": "您正在使用 PocketPal AI 做什麼？",
+      "label": "您正在使用 Aster AI 做什麼？",
       "placeholder": "例如：摘要、角色扮演等。"
     },
     "featureRequests": {
@@ -814,7 +800,7 @@
       "placeholder": "分享您可能有的其他想法。"
     },
     "usageFrequency": {
-      "label": "您多久使用一次 PocketPal AI？（可選）",
+      "label": "您多久使用一次 Aster AI？（可選）",
       "options": {
         "daily": "每日",
         "weekly": "每週",
@@ -1104,7 +1090,7 @@
   "screenTitles": {
     "chat": "聊天",
     "models": "模型",
-    "pals": "Pal (實驗)",
+    "pals": "使魔 (實驗)",
     "benchmark": "基準測試",
     "settings": "設定",
     "appInfo": "應用程式資訊",
@@ -1193,10 +1179,10 @@
     "useHfTokenDescription": "請啟用此 Token 以用於 API 請求。如果該 Token 引發了身份驗證問題，則應停用它。",
     "cacheStorageTitle": "快取與儲存",
     "clearPalCaches": "清除捷徑快取",
-    "clearPalCachesDescription": "清除用來加速捷徑的快取資料。這不會影響您的 Pal 或聊天記錄。",
+    "clearPalCachesDescription": "清除用來加速捷徑的快取資料。這不會影響您的使魔或聊天記錄。",
     "clearCachesButton": "清除快取",
     "clearCachesConfirmTitle": "要清除捷徑快取嗎？",
-    "clearCachesConfirmMessage": "這將清除所有快取會話資料（{{fileCount}} 個檔案，大小為 {{size}}）。清除後第一次使用捷徑可能會變慢。這不會影響您的 Pal 或聊天記錄。",
+    "clearCachesConfirmMessage": "這將清除所有快取會話資料（{{fileCount}} 個檔案，大小為 {{size}}）。清除後第一次使用捷徑可能會變慢。這不會影響您的使魔或聊天記錄。",
     "clearCachesSuccess": "成功清除 {{count}} 個快取檔案。",
     "clearCachesError": "清除快取失敗。請再試一次。",
     "noCachesToClear": "沒有需要清除的快取。",
@@ -1243,7 +1229,7 @@
     "serverTypeHelp": "自動偵測；若有誤請修改。",
     "internetSearch": {
       "title": "網路搜尋",
-      "description": "讓 Pals 用自己的工具搜尋網路。請自備 API 金鑰 — PocketPal 絕不會保存你的金鑰，也不會轉送你的查詢。",
+      "description": "讓使魔用自己的工具搜尋網路。請自備 API 金鑰 — Aster 絕不會保存你的金鑰，也不會轉送你的查詢。",
       "providerLabel": "搜尋服務供應商",
       "providerGated": "即將推出",
       "keyLabel": "API 金鑰",
@@ -1259,7 +1245,7 @@
       "resultCountLabel": "每次搜尋的結果數",
       "resultCountDescription": "結果越少，模型的上下文就能保留更多空間。",
       "consentTitle": "搜尋會離開你的裝置",
-      "consentDescription": "當 Pal 搜尋網路時，你的查詢會透過網際網路傳送給所選的供應商。當 Pal 讀取網頁時，若所選供應商沒有內建的閱讀器，網址與頁面內容可能會改為傳送給預設的閱讀器服務（r.jina.ai）。金鑰與查詢絕不會傳送給 PocketPal。",
+      "consentDescription": "當使魔搜尋網路時，你的查詢會透過網際網路傳送給所選的供應商。當使魔讀取網頁時，若所選供應商沒有內建的閱讀器，網址與頁面內容可能會改為傳送給預設的閱讀器服務（r.jina.ai）。金鑰與查詢絕不會傳送給 Aster。",
       "consentAccept": "我了解",
       "consentRequired": "請接受上方的說明，以設定金鑰並啟用搜尋。",
       "consentGivenTitle": "網路搜尋已啟用",
@@ -1316,7 +1302,7 @@
       "title": "帳戶",
       "deleteAccount": "刪除帳戶",
       "confirmTitle": "刪除帳戶？",
-      "confirmMessage": "這將永久刪除您的 PalsHub 帳戶及其庫。透過 App Store 或 Google Play 購買的 Pal，仍可透過您的商店帳號在此裝置上恢復。出於法律考量，購買記錄將以匿名方式保留。",
+      "confirmMessage": "這將永久刪除您的 Aster 帳戶及其庫。透過 App Store 或 Google Play 購買的使魔，仍可透過您的商店帳號在此裝置上恢復。出於法律考量，購買記錄將以匿名方式保留。",
       "confirmWithoutApple": "無法與 Apple 確認。仍要刪除您的帳戶嗎？",
       "deleted": "您的帳戶已刪除。",
       "signInAgain": "請重新登入",
@@ -1404,7 +1390,7 @@
     "stopCamera": "停止相機",
     "errorTitle": "相機錯誤",
     "permissionTitle": "需要相機權限",
-    "permissionMessage": "PocketPal 需要使用相機，以便進行影片分析",
+    "permissionMessage": "Aster 需要使用相機，以便進行影片分析",
     "requestingPermission": "請求相機權限中...",
     "noDevice": "未偵測到相機裝置",
     "errorMessage": "相機發生錯誤",
@@ -1415,14 +1401,14 @@
     "captureIntervalUnit": "毫秒",
     "liveCommentary": "即時解說",
     "emptyPlaceholder": {
-      "title": "歡迎來到 Lookie",
+      "title": "歡迎來到 Video",
       "subtitle": "私密本地即時影片分析",
       "experimentalNotice": "這是一個實驗性功能。準確度取決於所選模型，速度取決於您的設備規格，並且某些模型可能無法正常運作。",
       "howToUse": "如何使用：",
       "step1": "• 可選：編輯提示詞以引導分析",
       "step2": "• 點擊相機按鈕開始即時影片分析",
       "step3": "• 調整相機運作時的快照頻率",
-      "step4": "• 切換到其他 pal 以進行正常文字聊天"
+      "step4": "• 切換到其他使魔以進行正常文字聊天"
     }
   },
   "camera": {
@@ -1431,7 +1417,7 @@
     "startCamera": "啟動相機",
     "stopCamera": "停止相機",
     "permissionTitle": "需要相機權限",
-    "permissionMessage": "PocketPal 需要存取相機，以分析影像",
+    "permissionMessage": "Aster 需要存取相機，以分析影像",
     "requestingPermission": "請求相機權限中...",
     "noDevice": "未偵測到相機裝置",
     "errorMessage": "拍攝照片時發生錯誤",
@@ -1454,13 +1440,13 @@
       "categories": "類別",
       "tags": "標籤",
       "systemPrompt": "系統提示詞",
-      "palAddedToCollection": "Pal 已新增至您的收藏！",
-      "failedToLoadDetails": "載入 pal 詳情失敗",
-      "failedToDownload": "下載 pal 失敗",
+      "palAddedToCollection": "使魔已新增至您的收藏！",
+      "failedToLoadDetails": "載入使魔詳情失敗",
+      "failedToDownload": "下載使魔失敗",
       "notAvailable": "不適用"
     },
     "filters": {
-      "myPals": "我的 Pal",
+      "myPals": "我的使魔",
       "all": "全部",
       "video": "影片",
       "local": "本地",
@@ -1468,13 +1454,13 @@
       "premium": "高級"
     },
     "video": "影片",
-    "addPal": "新增 Pal",
+    "addPal": "新增使魔",
     "systemPrompt": "系統提示詞",
-    "deletePal": "刪除 Pal",
+    "deletePal": "刪除使魔",
     "sectionTitles": {
-      "myPalsLocal": "我的 Pal（本地）",
-      "myLibrary": "我的資料庫（palshub.ai）",
-      "discoverPals": "探索 Pal（palshub.ai）"
+      "myPalsLocal": "我的使魔（本地）",
+      "myLibrary": "我的資料庫",
+      "discoverPals": "探索使魔"
     },
     "videoAnalysis": "影片分析",
     "videoAnalysisDescription": "這是一個基於影片的 AI 助理，可從您裝置相機的影片流中提供即時評論。",
@@ -1487,20 +1473,19 @@
     "prompt": "提示詞",
     "assistant": "助理",
     "roleplay": "角色扮演",
-    "deletePalMessage": "您確定要刪除此 pal 嗎？",
+    "deletePalMessage": "您確定要刪除此使魔嗎？",
     "missingModel": "缺少模型",
-    "missingModelMessage": "此 pal 的預設模型 \"{{modelName}}\" 無法使用。請在編輯表單中下載它或選擇不同的模型。",
+    "missingModelMessage": "此使魔的預設模型 \"{{modelName}}\" 無法使用。請在編輯表單中下載它或選擇不同的模型。",
     "search": "搜尋",
     "profile": "個人資料",
     "signIn": "登入",
-    "signInToAccessLibrary": "登入以從 palshub.ai 存取您的資料庫",
     "signOut": "登出",
     "signOutConfirmation": "您確定要登出嗎？",
     "signOutError": "登出失敗。請再試一次。",
     "account": "帳戶",
-    "signInToPalsHub": "登入 PalsHub",
-    "signInDescription": "存取您的資料庫、建立私人 Pal 並在裝置間同步",
-    "searchAllPals": "搜尋所有 Pal...",
+    "signInToPalsHub": "登入 Aster",
+    "signInDescription": "存取您的資料庫、建立私人使魔並在裝置間同步",
+    "searchAllPals": "搜尋所有使魔...",
     "deletePalConfirmation": "您確定要刪除 \"{{palName}}\" 嗎？",
     "labels": {
       "free": "免費",
@@ -1523,16 +1508,16 @@
       "unlocking": "解鎖中",
       "retry": "重試",
       "supportCode": "客服代碼：{{code}}",
-      "noLongerAvailable": "此 Pal 已不再可用。您可以 {{refundLink}}。",
+      "noLongerAvailable": "此使魔已不再可用。您可以 {{refundLink}}。",
       "refundLink": "向 Apple 申請退款",
       "notCompleted": "此筆購買無法完成。Google 將會為您退款。",
-      "withdrawnRefunding": "此 Pal 已下架。請聯絡客服申請退款。",
+      "withdrawnRefunding": "此使魔已下架。請聯絡客服申請退款。",
       "invalid": "無法驗證此筆購買。",
       "heldInvalid": "我們無法解鎖此項購買。請提供此代碼給客服。",
       "recommendedModel": "推薦模型",
       "sampleExchange": "範例對話",
       "signInLine": "已擁有？登入",
-      "licenseNotice": "您正在購買此 Pal 的使用授權。",
+      "licenseNotice": "您正在購買此使魔的使用授權。",
       "termsOfSale": "銷售條款",
       "appleMediaTerms": "Apple 媒體服務條款",
       "linkPrompt": "登入以在您的其他裝置上使用",
@@ -1552,8 +1537,8 @@
       "modelStep": {
         "download": "下載 · {{size}}",
         "startChat": "開始對話",
-        "needsMemory": "此 Pal 需要至少 {{size}} 的記憶體才能執行其最小模型。",
-        "noModelFits": "此裝置的記憶體不足以執行此 Pal。"
+        "needsMemory": "此使魔需要至少 {{size}} 的記憶體才能執行其最小模型。",
+        "noModelFits": "此裝置的記憶體不足以執行此使魔。"
       },
       "storeOnly": "僅在 Google Play / App Store 版應用程式中可用"
     }
@@ -1651,7 +1636,7 @@
     "systemIosSettingsHint": "請在「設定 > 輔助使用 > 朗讀內容 > 語音」中新增語音。",
     "systemLanguageSheetTitle": "語音語言",
     "systemLanguageSearchPlaceholder": "搜尋語言",
-    "speakingNotificationTitle": "PocketPal 正在朗讀",
+    "speakingNotificationTitle": "Aster 正在朗讀",
     "speakingNotificationStop": "停止",
     "speakingNotificationChannel": "朗讀",
     "systemIosReadAndSpeakHint": "請在「設定 > 輔助使用 > 閱讀與朗讀 > 聲音」中新增語音。"
@@ -1679,7 +1664,7 @@
       "subtitleTemplate": "{{name}} 透過手機上的小型 AI 模型進行推理 - 請選擇適合的選項。",
       "pal": {
         "pip": {
-          "body": "我們為您找到了完美的 Pal - 一位親切的日常伴侶。它足夠聰明以應對大多數需求，且運作輕巧，適合任何手機使用。"
+          "body": "我們為您找到了完美的使魔 - 一位親切的日常伴侶。它足夠聰明以應對大多數需求，且運作輕巧，適合任何手機使用。"
         },
         "codie": {
           "body": "認識 Codie — 您的本地配對程式設計師。它能讀取與編寫程式碼，並在不離開手機的情況下解釋各種棘手的細節。"
@@ -1701,11 +1686,11 @@
       "deviceFreeSuffix": "GB 剩餘空間"
     },
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "您的 Pal 是為了什麼用途？",
-      "body": "選擇您想要討論的主題 - 我們將為您配對一個適合您手機的 Pal。",
+      "title": "您的使魔是為了什麼用途？",
+      "body": "選擇您想要討論的主題 - 我們將為您配對一個適合您手機的使魔。",
       "topic": {
         "smartchat": "智慧對話",
         "coding": "程式開發",
@@ -1720,7 +1705,7 @@
         "education": "學習、解釋、測驗",
         "roleplay": "角色、場景",
         "creative_writing": "故事、創意、草稿",
-        "else": "稍後可在應用程式中瀏覽所有 Pal"
+        "else": "稍後可在應用程式中瀏覽所有使魔"
       }
     }
   },
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "儘管嘗試"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "讓本地 AI 走得更遠。",
-    "subline": "Plus 讓 PocketPal 維持免費與開源。額外的功能是我們的謝意。",
-    "unsupportedSubline": "Plus 功能尚未能在這台手機上執行。您仍可支持 PocketPal。",
-    "thanksHeadline": "謝謝您支持 PocketPal 的發展。",
+    "unsupportedSubline": "Plus 功能尚未能在這台手機上執行。您仍可支持 Aster。",
+    "thanksHeadline": "謝謝您支持 Aster 的發展。",
     "thanksSubline": "此裝置已解鎖 Plus 功能。",
     "features": {
       "handsFreeVoice": "免持語音",
@@ -1806,14 +1790,13 @@
     "done": "完成",
     "oneTimePurchase": "一次性購買",
     "restore": "恢復購買",
-    "openSource": "開放原始碼 ↗",
     "licence": "一次性購買 Plus 的使用授權。",
     "terms": "條款",
     "appleMediaTerms": "Apple 媒體服務條款",
     "noPurchaseFound": "找不到 Plus 的購買記錄。",
     "restoreFailed": "無法連線到商店。請再試一次。",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "已解鎖",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}、{{second}}",
@@ -1873,7 +1856,7 @@
     "continueAnywayCta": "不論如何繼續",
     "chooseSmallerModelCta": "選擇較小的模型",
     "startLabel": "開啟語音模式",
-    "startLockedLabel": "免持語音，PocketPal Plus",
+    "startLockedLabel": "免持語音，Aster Pro",
     "startLockedHint": "開啟簡短預覽。打字與語音輸入仍可免費使用。",
     "teaserTitle": "語音對話 (Plus 功能)",
     "teaserBody": "免持對話。它會以語音回答。",

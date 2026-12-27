@@ -20,9 +20,6 @@ import {CompletionParams} from '../../utils/completionTypes';
 import {SamplerParam, Samplers} from '../../utils/samplerParams';
 import {serverDefaultState, stepOf} from './serverDefaultState';
 
-const displayNameOf = (name: string): string =>
-  name.toUpperCase().replace(/_/g, ' ');
-
 interface Props {
   settings: CompletionParams;
   onChange: (name: string, value: any) => void;
@@ -39,6 +36,9 @@ export const CompletionSettings: React.FC<Props> = ({
   const theme = useTheme();
   const styles = createStyles(theme);
   const l10n = React.useContext(L10nContext);
+
+  const displayNameOf = (name: string): string =>
+    l10n.components.completionSettings.names[name] ?? name.replace(/_/g, ' ');
 
   const renderServerDefault = (name: SamplerParam) => {
     if (!serverDefaults) {
@@ -107,7 +107,7 @@ export const CompletionSettings: React.FC<Props> = ({
         <InputSlider
           testID={`${name}-slider`}
           label={displayNameOf(name)}
-          labelVariant="labelSmall"
+          labelVariant="titleSmall"
           description={l10n.completionParams[name]}
           value={settings[name] as number}
           onValueChange={value => onChange(name, value)}
@@ -134,7 +134,7 @@ export const CompletionSettings: React.FC<Props> = ({
 
     return (
       <View style={styles.settingItem}>
-        <Text variant="labelSmall" style={styles.settingLabel}>
+        <Text variant="titleSmall" style={styles.settingLabel}>
           {displayNameOf(name)}
         </Text>
         <Text style={styles.description}>
@@ -156,14 +156,11 @@ export const CompletionSettings: React.FC<Props> = ({
   };
 
   const renderSwitch = (name: string) => {
-    // Convert snake_case to UPPER CASE with spaces for display
-    const displayName = name.toUpperCase().replace(/_/g, ' ');
-
     return (
       <View style={styles.settingItem}>
         <View style={styles.switchHeader}>
-          <Text variant="labelSmall" style={styles.settingLabel}>
-            {displayName}
+          <Text variant="titleSmall" style={styles.settingLabel}>
+            {displayNameOf(name)}
           </Text>
           <Switch
             value={settings[name]}
@@ -182,7 +179,7 @@ export const CompletionSettings: React.FC<Props> = ({
 
     return (
       <View style={styles.settingItem}>
-        <Text style={styles.settingLabel}>Mirostat</Text>
+        <Text style={styles.settingLabel}>{displayNameOf('mirostat')}</Text>
         {description && <Text style={styles.description}>{description}</Text>}
         <SegmentedButtons
           value={(settings.mirostat ?? 0).toString()}
@@ -191,11 +188,10 @@ export const CompletionSettings: React.FC<Props> = ({
               ? () => {} // No-op function when disabled
               : value => onChange('mirostat', parseInt(value, 10))
           }
-          density="high"
           buttons={[
             {
               value: '0',
-              label: 'Off',
+              label: l10n.components.completionSettings.off,
             },
             {
               value: '1',
@@ -224,8 +220,8 @@ export const CompletionSettings: React.FC<Props> = ({
 
     return (
       <View style={styles.settingItem}>
-        <Text variant="labelSmall" style={styles.settingLabel}>
-          N PREDICT
+        <Text variant="titleSmall" style={styles.settingLabel}>
+          {displayNameOf('n_predict')}
         </Text>
         <Text style={styles.description}>
           {l10n.completionParams.n_predict}
@@ -238,16 +234,15 @@ export const CompletionSettings: React.FC<Props> = ({
               : selected =>
                   onChange('n_predict', selected === 'unlimited' ? -1 : 1024)
           }
-          density="high"
           buttons={[
             {
               value: 'unlimited',
-              label: 'Unlimited',
+              label: l10n.components.completionSettings.unlimited,
               testID: 'n_predict-unlimited-btn',
             },
             {
               value: 'custom',
-              label: 'Custom',
+              label: l10n.components.completionSettings.custom,
               testID: 'n_predict-custom-btn',
             },
           ]}

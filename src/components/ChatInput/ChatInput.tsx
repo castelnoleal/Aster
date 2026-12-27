@@ -17,7 +17,7 @@ import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {observer} from 'mobx-react';
 import {IconButton, Text} from 'react-native-paper';
 
-import {palTint} from '../../utils/familiars';
+import {familiarKeyFor, palTint} from '../../utils/familiars';
 import {hasVideoCapability} from '../../utils/pal-capabilities';
 
 import {
@@ -27,6 +27,7 @@ import {
   AtomIcon,
 } from '../../assets/icons';
 
+import {FamiliarEmblem} from '../FamiliarEmblem';
 import {useTheme, useVoiceCapture} from '../../hooks';
 
 import {createStyles} from './styles';
@@ -591,43 +592,33 @@ export const ChatInput = observer(
                 {/* Pal Selector */}
                 <View testID="pal-selector" style={styles.palSelector}>
                   <TouchableOpacity
-                    style={[
-                      styles.palBtn,
-                      {
-                        backgroundColor: tint?.[0] ?? theme.colors.accent.rose,
-                      },
-                    ]}
+                    style={styles.palBtn}
                     onPress={onPalBtnPress}
                     accessibilityLabel="Select familiar"
                     accessibilityRole="button">
+                    {familiarKeyFor(currentActivePal) ? (
+                      <FamiliarEmblem
+                        familiar={familiarKeyFor(currentActivePal)!}
+                        size={26}
+                      />
+                    ) : null}
+                    <Text
+                      testID="active-pal-name"
+                      numberOfLines={1}
+                      style={[styles.palNameCompact, {color: onSurfaceColor}]}>
+                      {currentActivePal?.name ?? l10n.familiars.choose}
+                    </Text>
                     <Animated.View
                       style={{
                         transform: [{rotate: rotateInterpolate}],
                       }}>
                       <ChevronUpIcon
-                        stroke={
-                          tint
-                            ? inputBackgroundColor
-                            : theme.colors.accent.onRose
-                        }
+                        width={16}
+                        height={16}
+                        stroke={onSurfaceColorVariant}
                       />
                     </Animated.View>
                   </TouchableOpacity>
-
-                  {/* Pal Name Display */}
-                  {currentActivePal?.name && hasActiveModel && (
-                    <Text
-                      testID="active-pal-name"
-                      numberOfLines={1}
-                      style={[
-                        styles.palNameCompact,
-                        {
-                          color: onSurfaceColor,
-                        },
-                      ]}>
-                      {currentActivePal.name}
-                    </Text>
-                  )}
                 </View>
 
                 {/* Thinking Toggle Button. Graded models (axis-2) cycle
@@ -747,8 +738,12 @@ export const ChatInput = observer(
                       style={{opacity: sendButtonOpacity}}
                       pointerEvents="box-none">
                       <SendButton
-                        color={tint?.[0]}
-                        iconColor={tint ? inputBackgroundColor : undefined}
+                        color={tint?.[0] ?? theme.colors.accent.key}
+                        iconColor={
+                          tint
+                            ? inputBackgroundColor
+                            : theme.colors.accent.onKey
+                        }
                         onPress={handleSend}
                         touchableOpacityProps={{
                           disabled: isStopping,

@@ -3,7 +3,8 @@ import {Pressable, View} from 'react-native';
 
 import {Slider} from '../libraryViews';
 import {observer} from 'mobx-react';
-import {Button, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {Sheet} from '..';
 import {useTheme} from '../../hooks';

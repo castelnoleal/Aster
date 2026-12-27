@@ -9,7 +9,6 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {
   Text,
-  Button,
   Card,
   ActivityIndicator,
   Divider,
@@ -18,6 +17,7 @@ import {
   RadioButton,
   TextInput,
 } from 'react-native-paper';
+import {Button} from '../../../../components/AsterButton';
 
 import {Menu} from '../../../../components';
 

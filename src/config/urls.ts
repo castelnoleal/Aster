@@ -3,7 +3,10 @@ import {CONTENT_REPORT_URL, FIREBASE_FUNCTIONS_URL} from '@env';
 export const HF_DOMAIN = 'https://huggingface.co';
 export const HF_API_BASE = `${HF_DOMAIN}/api/models`;
 
-export const REPO_URL = 'https://github.com/castelnoleal/Aster';
+/** The two ways to reach the people behind Aster. */
+export const CONTACT_EMAIL = 'astercompanion@gmail.com';
+export const FACEBOOK_PAGE = 'facebook.com/AsterAICompanion';
+export const FACEBOOK_URL = `https://${FACEBOOK_PAGE}`;
 export const APPLE_EULA_URL =
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 export const APPLE_MEDIA_TERMS_URL =

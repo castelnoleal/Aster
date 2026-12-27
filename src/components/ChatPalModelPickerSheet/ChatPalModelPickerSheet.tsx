@@ -17,6 +17,8 @@ import {getModelSkills, L10nContext, Model} from '../../utils';
 import {t} from '../../locales';
 import type {Pal} from '../../types/pal';
 import {CloseIcon, SettingsIcon} from '../../assets/icons';
+import {FamiliarEmblem} from '../FamiliarEmblem';
+import {familiarKeyFor} from '../../utils/familiars';
 import {SkillsDisplay} from '../SkillsDisplay';
 
 type Tab = 'models' | 'pals';
@@ -205,8 +207,10 @@ export const ChatPalModelPickerSheet = observer(
           key="disable-pal"
           style={styles.listItem}
           onPress={() => handlePalSelect(undefined)}>
-          <CloseIcon stroke={theme.colors.onSurface} />
-          <View style={styles.itemContent}>
+          <View style={styles.itemMark}>
+            <CloseIcon stroke={theme.colors.onSurfaceVariant} />
+          </View>
+          <View style={styles.itemTextContent}>
             <Text style={styles.itemTitle}>
               {l10n.components.chatPalModelPickerSheet.noPal}
             </Text>
@@ -218,7 +222,7 @@ export const ChatPalModelPickerSheet = observer(
       );
     }, [
       styles,
-      theme.colors.onSurface,
+      theme.colors.onSurfaceVariant,
       l10n.components.chatPalModelPickerSheet.noPal,
       l10n.components.chatPalModelPickerSheet.disablePal,
       handlePalSelect,
@@ -253,6 +257,10 @@ export const ChatPalModelPickerSheet = observer(
 
     const getCapabilityText = React.useCallback(
       (pal: Pal): string => {
+        const familiar = familiarKeyFor(pal);
+        if (familiar) {
+          return l10n.familiars.roles[familiar];
+        }
         if (pal.capabilities?.video) {
           return l10n.components.chatPalModelPickerSheet.videoType;
         }
@@ -261,7 +269,7 @@ export const ChatPalModelPickerSheet = observer(
         // Use assistant for now.
         return l10n.components.chatPalModelPickerSheet.assistantType;
       },
-      [l10n.components.chatPalModelPickerSheet],
+      [l10n.components.chatPalModelPickerSheet, l10n.familiars.roles],
     );
 
     const renderPalItem = React.useCallback(
@@ -273,6 +281,15 @@ export const ChatPalModelPickerSheet = observer(
             style={[styles.listItem, isActivePal && styles.activeListItem]}
             onPress={() => handlePalSelect(pal)}>
             <View style={styles.itemContent}>
+              <View style={styles.itemMark}>
+                {familiarKeyFor(pal) ? (
+                  <FamiliarEmblem familiar={familiarKeyFor(pal)!} size={38} />
+                ) : (
+                  <Text style={styles.itemInitial}>
+                    {pal.name?.[0]?.toUpperCase()}
+                  </Text>
+                )}
+              </View>
               <View style={styles.itemTextContent}>
                 <Text
                   style={[
@@ -316,6 +333,8 @@ export const ChatPalModelPickerSheet = observer(
         styles.activeListItem,
         styles.itemContent,
         styles.itemTextContent,
+        styles.itemMark,
+        styles.itemInitial,
         styles.settingsButton,
         styles.itemTitle,
         styles.activeItemTitle,
@@ -331,14 +350,23 @@ export const ChatPalModelPickerSheet = observer(
       ({item}: {item: (typeof TABS)[0]}) => (
         <View style={{width: Dimensions.get('window').width}}>
           <BottomSheetScrollView
-            contentContainerStyle={{paddingBottom: chatInputHeight + 66}}>
+            contentContainerStyle={[
+              styles.list,
+              {paddingBottom: chatInputHeight + 66},
+            ]}>
             {item.id === 'models'
               ? modelStore.availableModels.map(renderModelItem)
               : [renderDisablePalItem(), ...palStore.pals.map(renderPalItem)]}
           </BottomSheetScrollView>
         </View>
       ),
-      [chatInputHeight, renderDisablePalItem, renderModelItem, renderPalItem],
+      [
+        styles.list,
+        chatInputHeight,
+        renderDisablePalItem,
+        renderModelItem,
+        renderPalItem,
+      ],
     );
 
     const onViewableItemsChanged = React.useCallback(
@@ -372,7 +400,7 @@ export const ChatPalModelPickerSheet = observer(
           backgroundColor: theme.colors.background,
         }}
         handleIndicatorStyle={{
-          backgroundColor: theme.colors.primary,
+          backgroundColor: theme.colors.outlineVariant,
         }}
         // Add these props to better handle gestures
         enableContentPanningGesture={false}
@@ -382,6 +410,11 @@ export const ChatPalModelPickerSheet = observer(
         // children from the accessibility tree. Same fix as Sheet.tsx.
         // See: https://github.com/gorhom/react-native-bottom-sheet/issues/1141
         accessible={false}>
+        <Text accessibilityRole="header" style={styles.title}>
+          {activeTab === 'pals'
+            ? l10n.familiars.choose
+            : l10n.familiars.chooseModel}
+        </Text>
         <View style={styles.tabs}>
           {TABS.map((tab, index) => renderTab(tab.id, tab.label, index))}
         </View>

@@ -453,9 +453,19 @@ def screens(_args):
     edit_settings(edit)
     launch(20)
     shot('chat-light')
+    # The chat's own menu is the last of the two menu buttons.
+    tap([n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'][-1])
+    tap(wait(text='eneration', seconds=20))
+    wait(test_id='completion-settings', seconds=20)
+    time.sleep(2)
+    shot('reply-settings-light')
+    words = screen_text()
+    assert not re.search(r'\bPals?\b|N PREDICT', words), 'old wording in reply settings: ' + words[:400]
+    shell('input keyevent KEYCODE_BACK')
+    time.sleep(2)
     opened = []
     for item in ('drawer-item-projects', 'drawer-item-pals', 'drawer-item-models', 'drawer-item-benchmark', 'drawer-item-settings',
-                 'drawer-item-connections'):
+                 'drawer-item-app-info', 'drawer-item-connections'):
         tap(wait(test_id='menu-button', seconds=20))
         if item == 'drawer-item-projects':
             shot('drawer-light')
@@ -463,6 +473,10 @@ def screens(_args):
         time.sleep(4)
         assert_no_crash()
         shot(item.replace('drawer-item', 'screen'))
+        words = screen_text()
+        assert not re.search(r'\bPals?\b|PocketPal|castelnoleal|Star on GitHub', words), f'old wording on {item}: {words[:400]}'
+        if item == 'drawer-item-app-info':
+            assert 'astercompanion@gmail.com' in words, words[:400]
         opened.append(item)
         header = next((n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'), None)
         assert header is not None, f'{item} has no menu button'
@@ -523,6 +537,7 @@ def store(_args):
             time.sleep(4)
             shot(f'store-{scheme}-{item}')
             if item == 'projects':
+                tap(wait(test_id='project-folder', seconds=20))
                 tap(wait(text='^\\s*Garden plan', seconds=20))
                 time.sleep(2)
                 shot(f'store-{scheme}-project')

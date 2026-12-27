@@ -35,4 +35,6 @@ A 64-bit phone with free storage. Models range from a few hundred megabytes to s
 
 AI replies can be wrong. Check important information. To flag a reply, open its menu and choose Report content.
 
-Aster is open source and derived from PocketPal AI under the MIT license.
+CONNECT WITH US
+astercompanion@gmail.com
+facebook.com/AsterAICompanion

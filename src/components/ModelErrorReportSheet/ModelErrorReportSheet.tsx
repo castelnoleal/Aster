@@ -3,7 +3,8 @@ import React, {useContext, useState, useEffect, useCallback} from 'react';
 
 import {ContextParams} from 'llama.rn';
 import DeviceInfo from 'react-native-device-info';
-import {Text, Button, Checkbox, ActivityIndicator} from 'react-native-paper';
+import {Text, Checkbox, ActivityIndicator} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {submitModelLoadErrorReport} from '../../api/feedback';
 

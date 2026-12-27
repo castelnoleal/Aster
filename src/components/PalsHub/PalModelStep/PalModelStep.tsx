@@ -3,7 +3,8 @@ import {View} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
 import {useNavigation} from '@react-navigation/native';
-import {ActivityIndicator, Button, ProgressBar, Text} from 'react-native-paper';
+import {ActivityIndicator, ProgressBar, Text} from 'react-native-paper';
+import {Button} from '../../AsterButton';
 
 import {useTheme} from '../../../hooks';
 import {modelStore} from '../../../store';

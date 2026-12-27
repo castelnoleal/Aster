@@ -9,15 +9,20 @@ export const createStyles = (theme: Theme, scrollableBorderShown?: boolean) =>
     dialog: {
       //maxHeight: '90%',
       backgroundColor: theme.colors.background,
-      borderRadius: 15,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: theme.colors.outline,
       margin: 0,
       padding: 0,
       width: '92%',
       alignSelf: 'center',
     },
     dialogTitle: {
-      fontSize: 16,
-      fontWeight: 'bold',
+      fontFamily: theme.typography.headlineH1.fontFamily,
+      fontSize: 24,
+      lineHeight: 31,
+      letterSpacing: -0.4,
+      color: theme.colors.onBackground,
     },
     dialogContent: {
       maxHeight: dialogHeight,

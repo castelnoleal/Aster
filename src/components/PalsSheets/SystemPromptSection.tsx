@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {View} from 'react-native';
-import {Button, Text, IconButton} from 'react-native-paper';
+import {Text, IconButton} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {observer} from 'mobx-react-lite';
 import {Controller, useFormContext} from 'react-hook-form';
 

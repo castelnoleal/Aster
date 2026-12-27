@@ -115,10 +115,10 @@
     "useHfTokenDescription": "Dayakan untuk menggunakan token dalam permintaan API. Lumpuhkan jika token menyebabkan masalah pengesahan.",
     "cacheStorageTitle": "Cache & Storan",
     "clearPalCaches": "Kosongkan Cache Shortcut",
-    "clearPalCachesDescription": "Memadam data cache yang digunakan untuk mempercepatkan Shortcut. Tidak memberi kesan kepada Pal atau sejarah sembang anda.",
+    "clearPalCachesDescription": "Memadam data cache yang digunakan untuk mempercepatkan Shortcut. Tidak memberi kesan kepada Familiar atau sejarah sembang anda.",
     "clearCachesButton": "Kosongkan Cache",
     "clearCachesConfirmTitle": "Kosongkan Cache Shortcut?",
-    "clearCachesConfirmMessage": "Ini akan memadam semua data sesi cache ({{fileCount}} fail, {{size}}). Shortcut mungkin lebih perlahan apabila digunakan buat pertama kali selepas dikosongkan. Tidak memberi kesan kepada Pal atau sejarah sembang anda.",
+    "clearCachesConfirmMessage": "Ini akan memadam semua data sesi cache ({{fileCount}} fail, {{size}}). Shortcut mungkin lebih perlahan apabila digunakan buat pertama kali selepas dikosongkan. Tidak memberi kesan kepada Familiar atau sejarah sembang anda.",
     "clearCachesSuccess": "Berjaya mengosongkan {{count}} fail cache.",
     "clearCachesError": "Gagal mengosongkan cache. Sila cuba lagi.",
     "noCachesToClear": "Tiada cache untuk dikosongkan.",
@@ -167,7 +167,7 @@
     "serverTypeHelp": "Dikesan secara automatik; tukar jika salah.",
     "internetSearch": {
       "title": "Carian Internet",
-      "description": "Biarkan Pals mencari di web dengan alat mereka sendiri. Bawa kunci API anda sendiri — PocketPal tidak sekali-kali menyimpan kunci atau menghalakan pertanyaan anda.",
+      "description": "Biarkan Familiars mencari di web dengan alat mereka sendiri. Bawa kunci API anda sendiri — Aster tidak sekali-kali menyimpan kunci atau menghalakan pertanyaan anda.",
       "providerLabel": "Penyedia carian",
       "providerGated": "Akan datang",
       "keyLabel": "Kunci API",
@@ -183,7 +183,7 @@
       "resultCountLabel": "Bilangan hasil setiap carian",
       "resultCountDescription": "Lebih sedikit hasil mengekalkan lebih banyak ruang dalam konteks model.",
       "consentTitle": "Carian meninggalkan peranti anda",
-      "consentDescription": "Apabila Pal mencari di web, pertanyaan anda dihantar ke penyedia yang dipilih melalui internet. Apabila Pal membaca sesuatu halaman, URL dan kandungan halaman mungkin dihantar ke perkhidmatan pembaca lalai (r.jina.ai) sebaliknya jika penyedia yang dipilih tiada pembaca natif. Kunci dan pertanyaan tidak sekali-kali dihantar ke PocketPal.",
+      "consentDescription": "Apabila Familiar mencari di web, pertanyaan anda dihantar ke penyedia yang dipilih melalui internet. Apabila Familiar membaca sesuatu halaman, URL dan kandungan halaman mungkin dihantar ke perkhidmatan pembaca lalai (r.jina.ai) sebaliknya jika penyedia yang dipilih tiada pembaca natif. Kunci dan pertanyaan tidak sekali-kali dihantar ke Aster.",
       "consentAccept": "Saya faham",
       "consentRequired": "Terima pendedahan di atas untuk menetapkan kunci dan mendayakan carian.",
       "consentGivenTitle": "Carian web telah didayakan",
@@ -240,7 +240,7 @@
       "title": "Akaun",
       "deleteAccount": "Padam akaun",
       "confirmTitle": "Padam akaun?",
-      "confirmMessage": "Ini akan memadam akaun PalsHub anda dan pustakanya secara kekal. Pal yang dibeli melalui App Store atau Google Play masih boleh dipulihkan pada peranti ini dengan akaun gedung anda. Rekod pembelian disimpan secara anonim atas sebab perundangan.",
+      "confirmMessage": "Ini akan memadam akaun Aster anda dan pustakanya secara kekal. Familiar yang dibeli melalui App Store atau Google Play masih boleh dipulihkan pada peranti ini dengan akaun gedung anda. Rekod pembelian disimpan secara anonim atas sebab perundangan.",
       "confirmWithoutApple": "Tidak dapat mengesahkan dengan Apple. Tetap padam akaun anda?",
       "deleted": "Akaun anda telah dipadam.",
       "signInAgain": "Sila log masuk semula",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "Maklumat Aplikasi",
-    "description": "Aplikasi yang membawa model bahasa terus ke telefon anda. Dibina di atas llama.cpp dan llama.rn.",
-    "supportProject": "Sokong Projek Ini",
-    "supportProjectDescription": "Jika anda menikmati menggunakan PocketPal AI, pertimbangkan untuk menyokong projek ini dengan:",
-    "githubButton": "Beri Bintang di GitHub",
-    "orBy": "atau dengan",
     "versionCopiedTitle": "Versi Disalin",
     "versionCopiedDescription": "Maklumat versi telah disalin ke papan klip",
     "privacyPolicy": "Dasar Privasi",
     "termsOfService": "Terma Perkhidmatan",
-    "tour": "Lawatan",
-    "tourDescription": "Mainkan semula skrin alu-aluan untuk melihat apa yang ditawarkan oleh PocketPal AI.",
-    "showIntroButton": "Tunjuk pengenalan semula",
-    "openSourceNotices": "Notis sumber terbuka",
     "phononNoticesCredit": "Model suara Phonon dan suaranya oleh Gradium, dilesenkan di bawah Apache-2.0. Dibina di atas Pocket TTS dan kodek Mimi daripada Kyutai."
   },
   "feedback": {
     "title": "Hantar Maklum Balas",
-    "description": "Suara anda penting! Ceritakan bagaimana PocketPal AI membantu anda dan apa yang boleh kami lakukan untuk menjadikannya lebih berguna.",
+    "description": "Suara anda penting! Ceritakan bagaimana Aster AI membantu anda dan apa yang boleh kami lakukan untuk menjadikannya lebih berguna.",
     "shareThoughtsButton": "Kongsi pemikiran anda",
     "useCase": {
-      "label": "Untuk apa anda menggunakan PocketPal AI?",
+      "label": "Untuk apa anda menggunakan Aster AI?",
       "placeholder": "cth., meringkaskan, main peranan, dll."
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "Kongsi pemikiran lain yang anda ada."
     },
     "usageFrequency": {
-      "label": "Seberapa kerap anda menggunakan PocketPal AI? (Pilihan)",
+      "label": "Seberapa kerap anda menggunakan Aster AI? (Pilihan)",
       "options": {
         "daily": "Setiap hari",
         "weekly": "Mingguan",
@@ -668,14 +659,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Tiada Model Tersedia",
-      "noModelsDescription": "Muat turun model untuk mula bersembang dengan PocketPal",
+      "noModelsDescription": "Muat turun model untuk mula bersembang dengan Aster",
       "noModelsButton": "Muat Turun Model",
       "activateModelTitle": "Dayakan Model untuk Memulakan",
       "activateModelDescription": "Pilih model dan muat turun. Selepas dimuat turun, ketik Muat di sebelah model dan mula bersembang.",
       "activateModelButton": "Pilih Model",
       "loading": "Memuat...",
       "gettingReadyTitle": "{{name}} sedang bersedia",
-      "gettingReadyDescription": "Kami akan beritahu anda sebaik sahaja pal anda boleh bersembang. Ketik sepanduk di atas untuk melihat perkembangannya."
+      "gettingReadyDescription": "Kami akan beritahu anda sebaik sahaja familiar anda boleh bersembang. Ketik sepanduk di atas untuk melihat perkembangannya."
     },
     "chatInput": {
       "inputPlaceholder": "Mesej",
@@ -721,7 +712,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Laporkan Masalah Pemuatan Model",
-      "privacyNote": "Bantu kami memperbaiki PocketPal dengan berkongsi butiran tentang ralat ini. Semak di bawah apa yang akan dikongsi – anda boleh membatalkan mana-mana item yang tidak mahu disertakan.",
+      "privacyNote": "Bantu kami memperbaiki Aster dengan berkongsi butiran tentang ralat ini. Semak di bawah apa yang akan dikongsi – anda boleh membatalkan mana-mana item yang tidak mahu disertakan.",
       "errorMessage": "Mesej ralat",
       "modelInfo": "Maklumat Model",
       "modelName": "Nama",
@@ -739,7 +730,7 @@
       "submit": "Hantar Laporan",
       "success": {
         "title": "Laporan Dihantar",
-        "message": "Terima kasih kerana membantu kami memperbaiki PocketPal. Laporan anda akan membantu kami membetulkan masalah ini."
+        "message": "Terima kasih kerana membantu kami memperbaiki Aster. Laporan anda akan membantu kami membetulkan masalah ini."
       },
       "error": {
         "title": "Gagal Menghantar Laporan",
@@ -761,7 +752,7 @@
         "title": "Berjaya",
         "message": "Tetapan ini akan diaplikasikan kepada semua sesi akan datang"
       },
-      "palSettings": "Tetapan Pal",
+      "palSettings": "Tetapan Familiar",
       "settingsSource": "Sumber Tetapan"
     },
     "palGenerationSettingsSheet": {
@@ -771,10 +762,10 @@
       "pleaseCorrect": "Sila betulkan yang berikut:",
       "ok": "OK",
       "error": "Ralat",
-      "failedToSave": "Gagal menyimpan tetapan pal",
+      "failedToSave": "Gagal menyimpan tetapan familiar",
       "resetToGlobal": "Tetap Semula ke Lalai Global",
       "resetToSystem": "Tetap Semula ke Lalai Sistem",
-      "clearPalSettings": "Kosongkan Tetapan Pal",
+      "clearPalSettings": "Kosongkan Tetapan Familiar",
       "customSettingsFor": "Tetapan tersuai untuk {{palName}}",
       "inheritedSettingsFor": "Tetapan warisan untuk {{palName}}"
     },
@@ -786,15 +777,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Model",
-      "palsTab": "Pal",
-      "noPal": "Tiada Pal",
-      "disablePal": "Lumpuhkan pal aktif",
+      "palsTab": "Familiar",
+      "noPal": "Tiada Familiar",
+      "disablePal": "Lumpuhkan familiar aktif",
       "noDescription": "Tiada penerangan",
       "assistantType": "Pembantu",
       "roleplayType": "Main Peranan",
       "videoType": "Video",
       "confirmationTitle": "Pengesahan",
-      "modelSwitchMessage": "Pal ini mempunyai model lalai yang berbeza ({{modelName}}). Adakah anda mahu bertukar kepada model lalai pal tersebut?",
+      "modelSwitchMessage": "Familiar ini mempunyai model lalai yang berbeza ({{modelName}}). Adakah anda mahu bertukar kepada model lalai familiar tersebut?",
       "keepButton": "Kekalkan",
       "switchButton": "Tukar"
     },
@@ -896,12 +887,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Sunting Pal",
-        "newPal": "Pal Baharu",
-        "newVideoPal": "Pal Video Baharu"
+        "edit": "Sunting Familiar",
+        "newPal": "Familiar Baharu",
+        "newVideoPal": "Familiar Video Baharu"
       },
       "description": "Penerangan",
-      "descriptionPlaceholder": "Masukkan penerangan ringkas Pal anda",
+      "descriptionPlaceholder": "Masukkan penerangan ringkas Familiar anda",
       "parameters": "Parameter",
       "generationSettings": "Tetapan Penjanaan",
       "configureGenerationSettings": "Konfigurasi Tetapan Penjanaan",
@@ -928,7 +919,7 @@
       "greeting": {
         "sectionLabel": "Sapaan",
         "textLabel": "Mesej sapaan",
-        "textPlaceholder": "Apa yang patut pal ini katakan pada sembang kosong?",
+        "textPlaceholder": "Apa yang patut familiar ini katakan pada sembang kosong?",
         "suggestedPromptsLabel": "Prompt yang dicadangkan",
         "addPromptButton": "Tambah prompt",
         "promptPlaceholder": "Prompt ringkas untuk cip",
@@ -937,10 +928,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Cipta Pal Pembantu",
-        "edit": "Sunting Pal Pembantu"
+        "create": "Cipta Familiar Pembantu",
+        "edit": "Sunting Familiar Pembantu"
       },
-      "palName": "Nama Pal",
+      "palName": "Nama Familiar",
       "palNamePlaceholder": "Nama",
       "defaultModel": "Model Lalai",
       "defaultModelPlaceholder": "Pilih model",
@@ -953,7 +944,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "Anda belum memuat turun sebarang model. Sila muat turun model terlebih dahulu.",
       "downloadAModel": "Muat turun model",
-      "defaultModelNotDownloaded": "Pal ini mengesyorkan model tertentu yang perlu dimuat turun, atau anda boleh memilih model lain.",
+      "defaultModelNotDownloaded": "Familiar ini mengesyorkan model tertentu yang perlu dimuat turun, atau anda boleh memilih model lain.",
       "modelNotDownloadedShort": "Model belum dimuat turun",
       "recommendedModel": "Model yang Disyorkan",
       "cancelDownload": "Batal Muat Turun",
@@ -961,10 +952,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Cipta Pal Main Peranan",
-        "edit": "Sunting Pal Main Peranan"
+        "create": "Cipta Familiar Main Peranan",
+        "edit": "Sunting Familiar Main Peranan"
       },
-      "palName": "Nama Pal",
+      "palName": "Nama Familiar",
       "palNamePlaceholder": "Nama",
       "defaultModel": "Model Lalai",
       "defaultModelPlaceholder": "Pilih model",
@@ -991,11 +982,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Cipta Pal Lookie",
-        "edit": "Sunting Pal Lookie"
+        "create": "Cipta Familiar Video",
+        "edit": "Sunting Familiar Video"
       },
-      "palName": "Nama Pal",
-      "palNamePlaceholder": "Masukkan nama untuk Pal Lookie anda",
+      "palName": "Nama Familiar",
+      "palNamePlaceholder": "Masukkan nama untuk Familiar Video anda",
       "visionModel": "Model Penglihatan",
       "visionModelPlaceholder": "Pilih model penglihatan",
       "requiredModelsSection": "Model yang Diperlukan",
@@ -1016,7 +1007,7 @@
       },
       "generatingPrompt": {
         "label": "Tujuan & Konteks",
-        "placeholder": "Terangkan peranan, tujuan, atau senario untuk Pal ini..."
+        "placeholder": "Terangkan peranan, tujuan, atau senario untuk Familiar ini..."
       },
       "buttons": {
         "loadingModel": "Memuatkan model...",
@@ -1039,7 +1030,7 @@
       "menuItems": {
         "chat": "Sembang",
         "models": "Model",
-        "pals": "Pal",
+        "pals": "Familiar",
         "benchmark": "Tolok Ukur",
         "settings": "Tetapan",
         "appInfo": "Maklumat Aplikasi",
@@ -1080,12 +1071,7 @@
         "total": "Jumlah: ",
         "usage": "Penggunaan: "
       },
-      "byteSizes": [
-        "Bait",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bait", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1097,10 +1083,10 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Eksport semua pal",
-      "importPals": "Import pal",
-      "importSuccess": "Berjaya mengimport {{count}} pal.",
-      "importError": "Gagal mengimport pal. Sila semak format fail."
+      "exportAllPals": "Eksport semua familiar",
+      "importPals": "Import familiar",
+      "importSuccess": "Berjaya mengimport {{count}} familiar.",
+      "importError": "Gagal mengimport familiar. Sila semak format fail."
     },
     "bubble": {
       "msPerToken": "{{value}}ms/token",
@@ -1157,9 +1143,9 @@
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "Pal Saya (tempatan)",
-      "myLibrary": "Pustaka Saya (palshub.ai)",
-      "discoverPals": "Temui Pal (palshub.ai)"
+      "myPalsLocal": "Familiar Saya (tempatan)",
+      "myLibrary": "Pustaka Saya",
+      "discoverPals": "Temui Familiar"
     },
     "systemPrompt": "Prompt Sistem",
     "videoAnalysis": "Analisis Video",
@@ -1174,26 +1160,25 @@
     "assistant": "Pembantu",
     "roleplay": "Main Peranan",
     "video": "Video",
-    "deletePal": "Padam Pal",
-    "deletePalMessage": "Pasti mahu memadam pal ini?",
+    "deletePal": "Padam Familiar",
+    "deletePalMessage": "Pasti mahu memadam familiar ini?",
     "missingModel": "Model Tidak Ditemui",
-    "missingModelMessage": "Model lalai \"{{modelName}}\" untuk pal ini tidak tersedia. Sila muat turun dalam helaian sunting atau pilih model lain.",
+    "missingModelMessage": "Model lalai \"{{modelName}}\" untuk familiar ini tidak tersedia. Sila muat turun dalam helaian sunting atau pilih model lain.",
     "search": "Cari",
     "profile": "Profil",
     "signIn": "Log Masuk",
-    "addPal": "Tambah Pal",
-    "signInToAccessLibrary": "Log masuk untuk mengakses pustaka anda daripada palshub.ai",
+    "addPal": "Tambah Familiar",
     "signOut": "Log Keluar",
     "signOutConfirmation": "Pasti mahu log keluar?",
     "signOutError": "Gagal log keluar. Sila cuba lagi.",
     "account": "Akaun",
-    "signInToPalsHub": "Log Masuk ke PalsHub",
-    "signInDescription": "Akses pustaka anda, cipta Pal persendirian, dan segerak merentas peranti",
-    "searchAllPals": "Cari semua Pal...",
+    "signInToPalsHub": "Log Masuk ke Aster",
+    "signInDescription": "Akses pustaka anda, cipta Familiar persendirian, dan segerak merentas peranti",
+    "searchAllPals": "Cari semua Familiar...",
     "deletePalConfirmation": "Pasti mahu memadam \"{{palName}}\"?",
     "filters": {
       "all": "Semua",
-      "myPals": "Pal Saya",
+      "myPals": "Familiar Saya",
       "local": "Tempatan",
       "video": "Video",
       "free": "Percuma",
@@ -1225,10 +1210,10 @@
       "systemPrompt": "Prompt Sistem",
       "downloaded": "Dimuat Turun",
       "success": "Berjaya",
-      "palAddedToCollection": "Pal telah ditambah ke koleksi anda!",
+      "palAddedToCollection": "Familiar telah ditambah ke koleksi anda!",
       "error": "Ralat",
-      "failedToLoadDetails": "Gagal memuatkan butiran pal",
-      "failedToDownload": "Gagal memuat turun pal",
+      "failedToLoadDetails": "Gagal memuatkan butiran familiar",
+      "failedToDownload": "Gagal memuat turun familiar",
       "notAvailable": "T/A"
     },
     "purchase": {
@@ -1239,16 +1224,16 @@
       "unlocking": "Membuka kunci",
       "retry": "Cuba lagi",
       "supportCode": "Kod sokongan: {{code}}",
-      "noLongerAvailable": "Pal ini tidak lagi tersedia. Anda boleh {{refundLink}}.",
+      "noLongerAvailable": "Familiar ini tidak lagi tersedia. Anda boleh {{refundLink}}.",
       "refundLink": "minta bayaran balik daripada Apple",
       "notCompleted": "Pembelian ini tidak dapat diselesaikan. Google akan mengembalikan bayaran anda.",
-      "withdrawnRefunding": "Pal ini telah ditarik balik. Hubungi sokongan untuk mendapatkan bayaran balik.",
+      "withdrawnRefunding": "Familiar ini telah ditarik balik. Hubungi sokongan untuk mendapatkan bayaran balik.",
       "invalid": "Kami tidak dapat mengesahkan pembelian ini.",
       "heldInvalid": "Kami tidak dapat membuka kunci pembelian ini. Hubungi sokongan dengan kod ini.",
       "recommendedModel": "Model yang disyorkan",
       "sampleExchange": "Contoh perbualan",
       "signInLine": "Sudah memilikinya? Log masuk",
-      "licenseNotice": "Anda membeli lesen untuk menggunakan Pal ini.",
+      "licenseNotice": "Anda membeli lesen untuk menggunakan Familiar ini.",
       "termsOfSale": "Terma Jualan",
       "appleMediaTerms": "Terma Perkhidmatan Media Apple",
       "linkPrompt": "Log masuk untuk menggunakannya pada peranti anda yang lain juga",
@@ -1268,8 +1253,8 @@
       "modelStep": {
         "download": "Muat Turun · {{size}}",
         "startChat": "Mulakan sembang",
-        "needsMemory": "Pal ini memerlukan peranti dengan sekurang-kurangnya {{size}} memori untuk model terkecilnya.",
-        "noModelFits": "Peranti ini tidak mempunyai memori yang mencukupi untuk Pal ini."
+        "needsMemory": "Familiar ini memerlukan peranti dengan sekurang-kurangnya {{size}} memori untuk model terkecilnya.",
+        "noModelFits": "Peranti ini tidak mempunyai memori yang mencukupi untuk Familiar ini."
       },
       "storeOnly": "Tersedia dalam aplikasi versi Google Play / App Store sahaja"
     }
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "Kebenaran Kamera Diperlukan",
-    "permissionMessage": "PocketPal memerlukan capaian kamera untuk menganalisis imej",
+    "permissionMessage": "Aster memerlukan capaian kamera untuk menganalisis imej",
     "requestingPermission": "Memohon kebenaran kamera...",
     "noDevice": "Tiada peranti kamera ditemui",
     "errorTitle": "Ralat Kamera",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "Kebenaran Kamera Diperlukan",
-    "permissionMessage": "PocketPal memerlukan capaian kamera untuk analisis video",
+    "permissionMessage": "Aster memerlukan capaian kamera untuk analisis video",
     "requestingPermission": "Memohon kebenaran kamera...",
     "noDevice": "Tiada peranti kamera ditemui",
     "errorTitle": "Ralat Kamera",
@@ -1314,20 +1299,20 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "Ulasan Langsung",
     "emptyPlaceholder": {
-      "title": "Selamat Datang ke Lookie",
+      "title": "Selamat Datang ke Video",
       "subtitle": "Analisis Video Masa Nyata On-Device Persendirian",
       "experimentalNotice": "Ini adalah ciri percubaan. Ketepatan bergantung kepada model yang dipilih, kelajuan bergantung kepada spesifikasi peranti anda, dan sesetengah model mungkin gagal.",
       "howToUse": "Cara menggunakan:",
       "step1": "• Sunting prompt (pilihan) untuk memandu analisis",
       "step2": "• Ketik butang kamera untuk memulakan analisis video langsung",
       "step3": "• Laraskan kekerapan tangkapan semasa kamera aktif",
-      "step4": "• Bertukar kepada pal lain untuk sembang teks biasa"
+      "step4": "• Bertukar kepada familiar lain untuk sembang teks biasa"
     }
   },
   "screenTitles": {
     "chat": "Sembang",
     "models": "Model",
-    "pals": "Pal (percubaan)",
+    "pals": "Familiar (percubaan)",
     "benchmark": "Tolok Ukur",
     "settings": "Tetapan",
     "appInfo": "Maklumat Aplikasi",
@@ -1381,7 +1366,7 @@
     "increaseContextReloading": "Memuat semula model dengan konteks yang lebih besar…",
     "increaseContextSuccess": "Konteks ditingkatkan kepada {{target}} token.",
     "increaseContextFailure": "Tidak dapat meningkatkan saiz konteks. Tetapan sebelumnya telah dipulihkan.",
-    "palLoadHint": "Pal ini cenderung memerlukan lebih ruang daripada yang dibenarkan oleh saiz konteks semasa.",
+    "palLoadHint": "Familiar ini cenderung memerlukan lebih ruang daripada yang dibenarkan oleh saiz konteks semasa.",
     "generatingPreview": "Menjana pratonton… ({{tokens}} token)",
     "generatingPreviewPending": "Menjana pratonton…",
     "toolUsedChip": "menggunakan {{name}}",
@@ -1659,7 +1644,7 @@
     "systemIosSettingsHint": "Tambah suara dalam Settings > Accessibility > Spoken Content > Voices.",
     "systemLanguageSheetTitle": "Bahasa suara",
     "systemLanguageSearchPlaceholder": "Cari bahasa",
-    "speakingNotificationTitle": "PocketPal sedang bercakap",
+    "speakingNotificationTitle": "Aster sedang bercakap",
     "speakingNotificationStop": "Hentikan",
     "speakingNotificationChannel": "Pertuturan",
     "systemIosReadAndSpeakHint": "Tambah suara dalam Seting > Kebolehcapaian > Baca & Sebut > Suara."
@@ -1669,11 +1654,11 @@
     "skip": "Langkau",
     "skipForNow": "Langkau buat masa ini",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "Untuk apa pal anda?",
-      "body": "Pilih apa yang anda ingin bualkan - kami akan padankan pal yang sesuai dengan telefon anda.",
+      "title": "Untuk apa familiar anda?",
+      "body": "Pilih apa yang anda ingin bualkan - kami akan padankan familiar yang sesuai dengan telefon anda.",
       "topic": {
         "smartchat": "Sembang Pintar",
         "coding": "Pengaturcaraan",
@@ -1688,7 +1673,7 @@
         "education": "Belajar, terangkan, kuiz",
         "roleplay": "Watak, senario",
         "creative_writing": "Cerita, idea, draf",
-        "else": "Layari semua pal kemudian dalam aplikasi"
+        "else": "Layari semua familiar kemudian dalam aplikasi"
       }
     },
     "screen6": {
@@ -1707,7 +1692,7 @@
       "subtitleTemplate": "{{name}} berfikir menggunakan model AI kecil pada telefon anda - pilih satu yang sesuai.",
       "pal": {
         "pip": {
-          "body": "Kami menemui pal yang sempurna untuk anda - teman harian yang mesra. Cukup bijak untuk kebanyakan perkara, cukup ringan untuk mana-mana telefon."
+          "body": "Kami menemui familiar yang sempurna untuk anda - teman harian yang mesra. Cukup bijak untuk kebanyakan perkara, cukup ringan untuk mana-mana telefon."
         },
         "codie": {
           "body": "Kenali Codie — rakan pengaturcaraan tempatan anda. Membaca kod, menulis kod, menerangkan bahagian rumit tanpa keluar dari telefon anda."
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "Tetap cuba"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "Bawa AI tempatan lebih jauh.",
-    "subline": "Plus memastikan PocketPal kekal percuma dan sumber terbuka. Ciri tambahan ialah tanda terima kasih kami.",
-    "unsupportedSubline": "Ciri Plus belum boleh berjalan pada telefon ini. Anda masih boleh menyokong PocketPal.",
-    "thanksHeadline": "Terima kasih kerana memastikan PocketPal terus berjalan.",
+    "unsupportedSubline": "Ciri Plus belum boleh berjalan pada telefon ini. Anda masih boleh menyokong Aster.",
+    "thanksHeadline": "Terima kasih kerana memastikan Aster terus berjalan.",
     "thanksSubline": "Kunci Plus telah dibuka pada peranti ini.",
     "features": {
       "handsFreeVoice": "Suara bebas tangan",
@@ -1806,14 +1790,13 @@
     "done": "Selesai",
     "oneTimePurchase": "Pembelian sekali sahaja",
     "restore": "Pulihkan",
-    "openSource": "Sumber terbuka ↗",
     "licence": "Pembelian lesen sekali sahaja untuk menggunakan Plus.",
     "terms": "Terma",
     "appleMediaTerms": "Terma Perkhidmatan Media Apple",
     "noPurchaseFound": "Tiada pembelian Plus ditemui.",
     "restoreFailed": "Tidak dapat menghubungi gedung. Cuba lagi.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "Kunci dibuka",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}, {{second}}",
@@ -1875,7 +1858,7 @@
     "continueAnywayCta": "Tetap teruskan",
     "chooseSmallerModelCta": "Pilih model yang lebih kecil",
     "startLabel": "Mulakan mod suara",
-    "startLockedLabel": "Suara bebas tangan, PocketPal Plus",
+    "startLockedLabel": "Suara bebas tangan, Aster Pro",
     "startLockedHint": "Membuka pratonton pendek. Menaip dan input suara kekal percuma.",
     "teaserTitle": "Perbualan suara ialah ciri Plus",
     "teaserBody": "Bercakap bebas tangan. Ia menjawab secara lisan.",

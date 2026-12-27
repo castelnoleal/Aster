@@ -115,10 +115,10 @@
     "useHfTokenDescription": "启用后使用令牌进行 API 请求。若令牌导致身份验证问题，请将其禁用。",
     "cacheStorageTitle": "缓存与存储",
     "clearPalCaches": "清除快捷指令缓存",
-    "clearPalCachesDescription": "清除用于加速快捷指令的缓存数据。这不会影响您的 Pal 或聊天历史记录。",
+    "clearPalCachesDescription": "清除用于加速快捷指令的缓存数据。这不会影响您的使魔或聊天历史记录。",
     "clearCachesButton": "清除缓存",
     "clearCachesConfirmTitle": "清除快捷指令缓存？",
-    "clearCachesConfirmMessage": "这将清除所有缓存的会话数据（{{fileCount}} 个文件，{{size}}）。清除后，快捷指令首次使用时可能会变慢。这不会影响您的 Pal 或聊天历史记录。",
+    "clearCachesConfirmMessage": "这将清除所有缓存的会话数据（{{fileCount}} 个文件，{{size}}）。清除后，快捷指令首次使用时可能会变慢。这不会影响您的使魔或聊天历史记录。",
     "clearCachesSuccess": "成功清除{{count}}个缓存文件。",
     "clearCachesError": "清除缓存失败，请重试。",
     "noCachesToClear": "没有可清除的缓存。",
@@ -167,7 +167,7 @@
     "serverTypeHelp": "已自动检测；如有误请手动更改。",
     "internetSearch": {
       "title": "联网搜索",
-      "description": "让 Pal 用自己的工具搜索网络。需自备 API 密钥——PocketPal 绝不保存您的密钥，也不会转发您的查询。",
+      "description": "让使魔用自己的工具搜索网络。需自备 API 密钥——Aster 绝不保存您的密钥，也不会转发您的查询。",
       "providerLabel": "搜索服务供应商",
       "providerGated": "即将推出",
       "keyLabel": "API 密钥",
@@ -183,7 +183,7 @@
       "resultCountLabel": "每次搜索的结果数",
       "resultCountDescription": "结果越少，模型的上下文就能保留更多空间。",
       "consentTitle": "搜索会离开您的设备",
-      "consentDescription": "当 Pal 搜索网络时，您的查询会通过互联网发送给所选服务商。当 Pal 读取网页时，如果所选服务商没有自带的阅读器，网址和网页内容可能会改为发送给默认阅读服务（r.jina.ai）。密钥和查询绝不会发送给 PocketPal。",
+      "consentDescription": "当使魔搜索网络时，您的查询会通过互联网发送给所选服务商。当使魔读取网页时，如果所选服务商没有自带的阅读器，网址和网页内容可能会改为发送给默认阅读服务（r.jina.ai）。密钥和查询绝不会发送给 Aster。",
       "consentAccept": "我已了解",
       "consentRequired": "同意以上声明后，可设置密钥并启用搜索。",
       "consentGivenTitle": "联网搜索已启用",
@@ -240,7 +240,7 @@
       "title": "账户",
       "deleteAccount": "删除账户",
       "confirmTitle": "删除账户？",
-      "confirmMessage": "此操作将永久删除您的 PalsHub 账户及其资料库。通过 App Store 或 Google Play 购买的 Pal 仍可用您的商店账户在本设备上恢复。出于法律原因，购买记录将匿名保留。",
+      "confirmMessage": "此操作将永久删除您的 Aster 账户及其资料库。通过 App Store 或 Google Play 购买的使魔仍可用您的商店账户在本设备上恢复。出于法律原因，购买记录将匿名保留。",
       "confirmWithoutApple": "无法通过 Apple 验证身份，仍要删除您的账户吗？",
       "deleted": "您的账户已删除。",
       "signInAgain": "请重新登录",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "关于",
-    "description": "一款将大语言模型直接部署到您手机上的 App，基于 llama.cpp 与 llama.rn 构建。",
-    "supportProject": "支持项目",
-    "supportProjectDescription": "如果您喜欢使用 PocketPal AI，请考虑通过以下方式支持项目：",
-    "githubButton": "在 GitHub 上点个 Star",
-    "orBy": "或通过",
     "versionCopiedTitle": "版本已复制",
     "versionCopiedDescription": "版本信息已复制到剪贴板",
     "privacyPolicy": "隐私政策",
     "termsOfService": "服务条款",
-    "tour": "导览",
-    "tourDescription": "重新观看欢迎页面，了解 PocketPal AI 提供的功能。",
-    "showIntroButton": "再看一次介绍",
-    "openSourceNotices": "开源声明",
     "phononNoticesCredit": "Phonon 语音模型与语音由 Gradium 提供，采用 Apache-2.0 许可。基于 Pocket TTS 和 Kyutai 的 Mimi 编解码器构建。"
   },
   "feedback": {
     "title": "发送反馈",
-    "description": "您的意见很重要！请告诉我们 PocketPal AI 对您有何帮助，以及我们能做些什么让它更实用。",
+    "description": "您的意见很重要！请告诉我们 Aster AI 对您有何帮助，以及我们能做些什么让它更实用。",
     "shareThoughtsButton": "分享您的想法",
     "useCase": {
-      "label": "您使用 PocketPal AI 的用途是什么？",
+      "label": "您使用 Aster AI 的用途是什么？",
       "placeholder": "例如：摘要、角色扮演等。"
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "如果您有其他想法，请随时分享。"
     },
     "usageFrequency": {
-      "label": "您多久使用一次 PocketPal AI？（可选）",
+      "label": "您多久使用一次 Aster AI？（可选）",
       "options": {
         "daily": "每天",
         "weekly": "每周",
@@ -668,14 +659,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "没有可用的模型",
-      "noModelsDescription": "需要下载一个模型，才能与 PocketPal 开始聊天",
+      "noModelsDescription": "需要下载一个模型，才能与 Aster 开始聊天",
       "noModelsButton": "下载模型",
       "activateModelTitle": "在您开始聊天前，请先激活模型",
       "activateModelDescription": "选择模型并下载。下载完成后，点击模型旁边的“加载”按钮，即可开始聊天。",
       "activateModelButton": "选择模型",
       "loading": "加载中...",
       "gettingReadyTitle": "{{name}} 正在准备中",
-      "gettingReadyDescription": "我们会在您的 Pal 可以开始聊天时通知您，点击顶部的横幅可以查看进度。"
+      "gettingReadyDescription": "我们会在您的使魔可以开始聊天时通知您，点击顶部的横幅可以查看进度。"
     },
     "chatInput": {
       "inputPlaceholder": "消息",
@@ -721,7 +712,7 @@
     },
     "modelErrorReportSheet": {
       "title": "报告模型加载问题",
-      "privacyNote": "通过分享此错误的详细信息帮助我们改进 PocketPal。请查看下方将要分享的内容 - 您可以取消选择不想包含的项目。",
+      "privacyNote": "通过分享此错误的详细信息帮助我们改进 Aster。请查看下方将要分享的内容 - 您可以取消选择不想包含的项目。",
       "errorMessage": "错误消息",
       "modelInfo": "模型信息",
       "modelName": "名称",
@@ -739,7 +730,7 @@
       "submit": "提交报告",
       "success": {
         "title": "报告已提交",
-        "message": "感谢您帮助我们改进 PocketPal。您的报告将帮助我们修复此问题。"
+        "message": "感谢您帮助我们改进 Aster。您的报告将帮助我们修复此问题。"
       },
       "error": {
         "title": "报告失败",
@@ -761,7 +752,7 @@
         "title": "成功",
         "message": "这些设置将应用于所有未来的会话"
       },
-      "palSettings": "Pal设置",
+      "palSettings": "使魔设置",
       "settingsSource": "设置来源"
     },
     "palGenerationSettingsSheet": {
@@ -771,10 +762,10 @@
       "pleaseCorrect": "请纠正以下内容：",
       "ok": "确定",
       "error": "错误",
-      "failedToSave": "保存 Pal 设置失败",
+      "failedToSave": "保存使魔设置失败",
       "resetToGlobal": "重置为全局默认值",
       "resetToSystem": "重置为系统默认值",
-      "clearPalSettings": "清除 Pal 设置",
+      "clearPalSettings": "清除使魔设置",
       "customSettingsFor": "{{palName}} 的自定义设置",
       "inheritedSettingsFor": "{{palName}} 的继承设置"
     },
@@ -786,15 +777,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "模型",
-      "palsTab": "Pal",
-      "noPal": "没有 Pal",
-      "disablePal": "禁用当前 Pal",
+      "palsTab": "使魔",
+      "noPal": "没有使魔",
+      "disablePal": "禁用当前使魔",
       "noDescription": "没有描述",
-      "assistantType": "Pal",
+      "assistantType": "使魔",
       "roleplayType": "角色扮演",
       "videoType": "视频",
       "confirmationTitle": "确认",
-      "modelSwitchMessage": "此 Pal 具有不同的默认模型 ({{modelName}})，要切换到 Pal 的默认模型吗？",
+      "modelSwitchMessage": "此使魔具有不同的默认模型 ({{modelName}})，要切换到使魔的默认模型吗？",
       "keepButton": "保持",
       "switchButton": "切换"
     },
@@ -896,12 +887,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "编辑Pal",
-        "newPal": "新建Pal",
-        "newVideoPal": "新建视频Pal"
+        "edit": "编辑使魔",
+        "newPal": "新建使魔",
+        "newVideoPal": "新建视频使魔"
       },
       "description": "描述",
-      "descriptionPlaceholder": "输入 Pal 的简要描述",
+      "descriptionPlaceholder": "输入使魔的简要描述",
       "parameters": "参数",
       "generationSettings": "生成设置",
       "configureGenerationSettings": "配置生成设置",
@@ -928,7 +919,7 @@
       "greeting": {
         "sectionLabel": "问候语",
         "textLabel": "问候消息",
-        "textPlaceholder": "聊天为空时，这个 Pal 该说些什么？",
+        "textPlaceholder": "聊天为空时，这个使魔该说些什么？",
         "suggestedPromptsLabel": "建议提示词",
         "addPromptButton": "添加提示词",
         "promptPlaceholder": "用于快捷标签的简短提示词",
@@ -937,10 +928,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "创建助手Pal",
-        "edit": "编辑助手Pal"
+        "create": "创建助手使魔",
+        "edit": "编辑助手使魔"
       },
-      "palName": "Pal名",
+      "palName": "使魔名",
       "palNamePlaceholder": "名称",
       "defaultModel": "默认模型",
       "defaultModelPlaceholder": "选择模型",
@@ -953,7 +944,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "您还没有下载任何模型，请先下载一个模型。",
       "downloadAModel": "下载模型",
-      "defaultModelNotDownloaded": "此 Pal 推荐一个需要下载的特定模型，或者您可以选择其他模型。",
+      "defaultModelNotDownloaded": "此使魔推荐一个需要下载的特定模型，或者您可以选择其他模型。",
       "modelNotDownloadedShort": "模型未下载",
       "recommendedModel": "推荐模型",
       "cancelDownload": "取消下载",
@@ -961,10 +952,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "创建角色扮演Pal",
-        "edit": "编辑角色扮演Pal"
+        "create": "创建角色扮演使魔",
+        "edit": "编辑角色扮演使魔"
       },
-      "palName": "Pal名",
+      "palName": "使魔名",
       "palNamePlaceholder": "名称",
       "defaultModel": "默认模型",
       "defaultModelPlaceholder": "选择模型",
@@ -991,11 +982,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "创建Lookie Pal",
-        "edit": "编辑Lookie Pal"
+        "create": "创建Lookie 使魔",
+        "edit": "编辑Lookie 使魔"
       },
-      "palName": "Pal名",
-      "palNamePlaceholder": "输入您的 Lookie Pal 名称",
+      "palName": "使魔名",
+      "palNamePlaceholder": "输入您的 Video 使魔名称",
       "visionModel": "视觉模型",
       "visionModelPlaceholder": "选择视觉模型",
       "requiredModelsSection": "必需模型",
@@ -1016,7 +1007,7 @@
       },
       "generatingPrompt": {
         "label": "目的与背景",
-        "placeholder": "描述此 Pal 的角色、目的或场景..."
+        "placeholder": "描述此使魔的角色、目的或场景..."
       },
       "buttons": {
         "loadingModel": "加载模型中...",
@@ -1039,7 +1030,7 @@
       "menuItems": {
         "chat": "聊天",
         "models": "模型",
-        "pals": "Pals",
+        "pals": "使魔",
         "benchmark": "基准测试",
         "settings": "设置",
         "appInfo": "关于",
@@ -1080,12 +1071,7 @@
         "total": "总计: ",
         "usage": "使用率: "
       },
-      "byteSizes": [
-        "字节",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["字节", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1097,10 +1083,10 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "导出所有 Pal",
-      "importPals": "导入 Pal",
-      "importSuccess": "成功导入 {{count}} 个 Pal。",
-      "importError": "导入 Pal 失败，请检查文件格式。"
+      "exportAllPals": "导出所有使魔",
+      "importPals": "导入使魔",
+      "importSuccess": "成功导入 {{count}} 个使魔。",
+      "importError": "导入使魔失败，请检查文件格式。"
     },
     "bubble": {
       "msPerToken": "{{value}}毫秒/token",
@@ -1157,9 +1143,9 @@
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "我的 Pal (本地)",
-      "myLibrary": "我的库 (palshub.ai)",
-      "discoverPals": "发现 Pal (palshub.ai)"
+      "myPalsLocal": "我的使魔 (本地)",
+      "myLibrary": "我的库",
+      "discoverPals": "发现使魔"
     },
     "systemPrompt": "系统提示词",
     "videoAnalysis": "视频分析",
@@ -1174,26 +1160,25 @@
     "assistant": "助手",
     "roleplay": "角色扮演",
     "video": "视频",
-    "deletePal": "删除Pal",
-    "deletePalMessage": "您确定要删除此 Pal 吗？",
+    "deletePal": "删除使魔",
+    "deletePalMessage": "您确定要删除此使魔吗？",
     "missingModel": "缺少模型",
-    "missingModelMessage": "此 Pal 的默认模型\"{{modelName}}\"不可用，请在编辑表中下载它或选择其他模型。",
+    "missingModelMessage": "此使魔的默认模型\"{{modelName}}\"不可用，请在编辑表中下载它或选择其他模型。",
     "search": "搜索",
     "profile": "个人资料",
     "signIn": "登录",
-    "addPal": "添加Pal",
-    "signInToAccessLibrary": "登录以访问您在 palshub.ai 的资料库",
+    "addPal": "添加使魔",
     "signOut": "退出登录",
     "signOutConfirmation": "您确定要退出登录吗？",
     "signOutError": "退出登录失败，请重试。",
     "account": "账户",
-    "signInToPalsHub": "登录PalsHub",
-    "signInDescription": "访问您的资料库，创建私人 Pal，并在设备间同步",
-    "searchAllPals": "搜索所有 Pal...",
+    "signInToPalsHub": "登录Aster",
+    "signInDescription": "访问您的资料库，创建私人使魔，并在设备间同步",
+    "searchAllPals": "搜索所有使魔...",
     "deletePalConfirmation": "您确定要删除\"{{palName}}\"吗？",
     "filters": {
       "all": "全部",
-      "myPals": "我的Pal",
+      "myPals": "我的使魔",
       "local": "本地",
       "video": "视频",
       "free": "免费",
@@ -1225,10 +1210,10 @@
       "systemPrompt": "系统提示词",
       "downloaded": "已下载",
       "success": "成功",
-      "palAddedToCollection": "Pal已添加到您的收藏！",
+      "palAddedToCollection": "使魔已添加到您的收藏！",
       "error": "错误",
-      "failedToLoadDetails": "加载 Pal 详情失败",
-      "failedToDownload": "下载 Pal 失败",
+      "failedToLoadDetails": "加载使魔详情失败",
+      "failedToDownload": "下载使魔失败",
       "notAvailable": "N/A"
     },
     "purchase": {
@@ -1239,16 +1224,16 @@
       "unlocking": "解锁中",
       "retry": "重试",
       "supportCode": "客服代码：{{code}}",
-      "noLongerAvailable": "此 Pal 已不再提供，您可以{{refundLink}}。",
+      "noLongerAvailable": "此使魔已不再提供，您可以{{refundLink}}。",
       "refundLink": "向 Apple 申请退款",
       "notCompleted": "此次购买未能完成，Google 将为您退款。",
-      "withdrawnRefunding": "此 Pal 已下架，请联系客服申请退款。",
+      "withdrawnRefunding": "此使魔已下架，请联系客服申请退款。",
       "invalid": "我们无法验证此次购买。",
       "heldInvalid": "我们无法解锁此次购买，请凭此代码联系客服。",
       "recommendedModel": "推荐模型",
       "sampleExchange": "对话示例",
       "signInLine": "已经拥有？登录",
-      "licenseNotice": "您购买的是此 Pal 的使用许可。",
+      "licenseNotice": "您购买的是此使魔的使用许可。",
       "termsOfSale": "销售条款",
       "appleMediaTerms": "Apple 媒体服务条款",
       "linkPrompt": "登录后也可在您的其他设备上使用",
@@ -1268,8 +1253,8 @@
       "modelStep": {
         "download": "下载 · {{size}}",
         "startChat": "开始聊天",
-        "needsMemory": "此 Pal 的最小模型需要设备至少有 {{size}} 内存。",
-        "noModelFits": "此设备的内存不足以运行此 Pal。"
+        "needsMemory": "此使魔的最小模型需要设备至少有 {{size}} 内存。",
+        "noModelFits": "此设备的内存不足以运行此使魔。"
       },
       "storeOnly": "仅在 Google Play / App Store 版应用中可用"
     }
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "需要摄像头权限",
-    "permissionMessage": "PocketPal 需要访问摄像头来分析图像",
+    "permissionMessage": "Aster 需要访问摄像头来分析图像",
     "requestingPermission": "请求摄像头权限...",
     "noDevice": "未找到摄像头设备",
     "errorTitle": "摄像头错误",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "需要摄像头权限",
-    "permissionMessage": "PocketPal 需要访问摄像头来分析视频",
+    "permissionMessage": "Aster 需要访问摄像头来分析视频",
     "requestingPermission": "请求摄像头权限...",
     "noDevice": "未找到摄像头设备",
     "errorTitle": "摄像头错误",
@@ -1314,7 +1299,7 @@
     "captureIntervalUnit": "毫秒",
     "liveCommentary": "实时解说",
     "emptyPlaceholder": {
-      "title": "欢迎使用 Lookie",
+      "title": "欢迎使用 Video",
       "subtitle": "私密设备端实时视频分析",
       "experimentalNotice": "这是一个实验性功能，准确性取决于所选模型，速度取决于您的设备性能；并且某些模型可能无法正常运行。",
       "howToUse": "使用方法：",
@@ -1327,7 +1312,7 @@
   "screenTitles": {
     "chat": "聊天",
     "models": "模型",
-    "pals": "Pals（实验性）",
+    "pals": "使魔（实验性）",
     "benchmark": "基准测试",
     "settings": "设置",
     "appInfo": "关于",
@@ -1381,7 +1366,7 @@
     "increaseContextReloading": "正在以更大的上下文重新加载模型…",
     "increaseContextSuccess": "上下文已增大至 {{target}} token。",
     "increaseContextFailure": "无法增大上下文长度，已恢复您之前的设置。",
-    "palLoadHint": "此 Pal 通常需要的空间超出当前上下文长度的限制。",
+    "palLoadHint": "此使魔通常需要的空间超出当前上下文长度的限制。",
     "generatingPreview": "正在生成预览…（{{tokens}} token）",
     "generatingPreviewPending": "正在生成预览…",
     "toolUsedChip": "已使用 {{name}}",
@@ -1651,7 +1636,7 @@
     "systemIosSettingsHint": "添加语音：设置 > 辅助功能 > 朗读内容 > 声音。",
     "systemLanguageSheetTitle": "语音语言",
     "systemLanguageSearchPlaceholder": "搜索语言",
-    "speakingNotificationTitle": "PocketPal 正在朗读",
+    "speakingNotificationTitle": "Aster 正在朗读",
     "speakingNotificationStop": "停止",
     "speakingNotificationChannel": "朗读",
     "systemIosReadAndSpeakHint": "添加语音：设置 > 辅助功能 > 阅读与朗读 > 声音。"
@@ -1669,11 +1654,11 @@
     "skip": "跳过",
     "skipForNow": "暂时跳过",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "您想让 Pal 帮您做什么？",
-      "body": "选一个您想聊的话题 — 我们会为您匹配适合您手机的 Pal。",
+      "title": "您想让使魔帮您做什么？",
+      "body": "选一个您想聊的话题 — 我们会为您匹配适合您手机的使魔。",
       "topic": {
         "smartchat": "智能聊天",
         "coding": "编程",
@@ -1688,7 +1673,7 @@
         "education": "学习、讲解、测验",
         "roleplay": "角色、情景",
         "creative_writing": "故事、灵感、草稿",
-        "else": "稍后在应用内浏览所有 Pal"
+        "else": "稍后在应用内浏览所有使魔"
       }
     },
     "screen6": {
@@ -1707,7 +1692,7 @@
       "subtitleTemplate": "{{name}} 靠手机上的小型 AI 模型来思考——挑一个适合的吧。",
       "pal": {
         "pip": {
-          "body": "我们为您找到了一个完美的 Pal — 贴心的日常小伙伴。够聪明，能应付大多数事情；够轻量，适配任何手机。"
+          "body": "我们为您找到了一个完美的使魔 — 贴心的日常小伙伴。够聪明，能应付大多数事情；够轻量，适配任何手机。"
         },
         "codie": {
           "body": "认识一下 Codie — 您本地的结对编程伙伴。读代码、写代码、讲解难点，全程都不会离开您的手机。"
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "仍要试试"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "让本地 AI 更进一步。",
-    "subline": "Plus 让 PocketPal 保持免费和开源，额外功能是我们的谢意。",
-    "unsupportedSubline": "Plus 功能暂时无法在这部手机上运行。您仍然可以支持 PocketPal。",
-    "thanksHeadline": "感谢您让 PocketPal 持续走下去。",
+    "unsupportedSubline": "Plus 功能暂时无法在这部手机上运行。您仍然可以支持 Aster。",
+    "thanksHeadline": "感谢您让 Aster 持续走下去。",
     "thanksSubline": "Plus 已在本设备解锁。",
     "features": {
       "handsFreeVoice": "免提语音",
@@ -1806,14 +1790,13 @@
     "done": "完成",
     "oneTimePurchase": "一次性购买",
     "restore": "恢复购买",
-    "openSource": "开源 ↗",
     "licence": "您一次性购买的是 Plus 的使用许可。",
     "terms": "条款",
     "appleMediaTerms": "Apple 媒体服务条款",
     "noPurchaseFound": "未找到 Plus 的购买记录。",
     "restoreFailed": "无法连接商店，请重试。",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "已解锁",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}、{{second}}",
@@ -1875,7 +1858,7 @@
     "continueAnywayCta": "仍要继续",
     "chooseSmallerModelCta": "选择更小的模型",
     "startLabel": "启动语音模式",
-    "startLockedLabel": "免提语音，PocketPal Plus",
+    "startLockedLabel": "免提语音，Aster Pro",
     "startLockedHint": "打开简短预览。打字和语音输入始终免费。",
     "teaserTitle": "语音对话是 Plus 功能",
     "teaserBody": "免提对话，它会朗读回答。",

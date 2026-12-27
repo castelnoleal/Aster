@@ -15,11 +15,11 @@ export const createStyles = ({
       flexDirection: 'column',
     },
     palBtn: {
-      height: 28,
-      width: 28,
+      minHeight: 36,
+      flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 100,
+      gap: 7,
+      flexShrink: 1,
     },
     plusButton: {
       height: 28,
@@ -94,7 +94,7 @@ export const createStyles = ({
     },
     textInputArea: {
       flex: 1,
-      paddingHorizontal: 24,
+      paddingHorizontal: 18,
       paddingTop: 20,
       paddingBottom: 8,
     },
@@ -102,8 +102,10 @@ export const createStyles = ({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      paddingHorizontal: 24,
-      paddingVertical: 10,
+      paddingLeft: 16,
+      paddingRight: 12,
+      paddingTop: 6,
+      paddingBottom: 12,
       minHeight: 36,
     },
     leftControls: {
@@ -160,8 +162,8 @@ export const createStyles = ({
     // New compact pal name styles for control bar
     palNameCompact: {
       flexShrink: 1,
-      fontSize: 12,
-      ...fontStyles.semibold,
+      fontSize: 14,
+      ...fontStyles.medium,
       color: theme.colors.inverseOnSurface,
     },
     // Image preview styles

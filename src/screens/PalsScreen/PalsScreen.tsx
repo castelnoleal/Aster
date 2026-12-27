@@ -6,7 +6,8 @@ import {
   RefreshControl,
   useWindowDimensions,
 } from 'react-native';
-import {Button, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 import {observer} from 'mobx-react-lite';
 
 import {PlusIcon} from '../../assets/icons';
@@ -318,8 +319,8 @@ export const PalsScreen: React.FC = observer(() => {
       <PlusIcon stroke={theme.colors.onSurfaceVariant} width={48} height={48} />
       <Text style={styles.emptyStateText}>
         {activeFilter === 'local' || activeFilter === 'my-pals'
-          ? 'No Pals yet.\nCreate your first Pal using the + button!'
-          : 'No Pals found.\nTry adjusting your filters or search.'}
+          ? 'No familiars yet.\nCreate your first one using the + button!'
+          : 'No familiars found.\nTry adjusting your filters or search.'}
       </Text>
     </View>
   );

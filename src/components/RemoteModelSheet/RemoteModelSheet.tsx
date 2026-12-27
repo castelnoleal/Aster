@@ -9,13 +9,13 @@ import React, {
 import {Alert, Keyboard, TouchableOpacity, View} from 'react-native';
 import {
   Text,
-  Button,
   TextInput as PaperTextInput,
   Chip,
   RadioButton,
   ActivityIndicator,
   Icon,
 } from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {Dropdown} from '../ui';
 import {observer} from 'mobx-react';
 import debounce from 'lodash/debounce';

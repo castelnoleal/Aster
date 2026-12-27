@@ -13,8 +13,10 @@ import {clearSecret, readSecret, writeSecret} from './secrets';
  * Sign in with ChatGPT, with the user's own plan paying for replies.
  * https://developers.openai.com/siwc/token-sharing-open-source
  *
- * OpenAI opens this to open-source apps that call it from the user's own
- * device, with no developer key. A paid Aster would need OpenAI's approval.
+ * OpenAI documents this for open-source and locally hosted apps that call it
+ * from the user's own device, with no developer key. Aster runs locally but is
+ * not open source, so this stays a beta until OpenAI confirms it:
+ * https://openai.com/form/sign-in-with-chatgpt-interest
  */
 const ISSUER = 'https://auth.openai.com';
 const AUTHORIZE = `${ISSUER}/api/accounts/authorize`;

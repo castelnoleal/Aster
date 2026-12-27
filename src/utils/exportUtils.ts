@@ -134,7 +134,7 @@ export const exportPal = async (palId: string): Promise<void> => {
   try {
     const pal = palStore.getPals().find(p => p.id === palId);
     if (!pal) {
-      throw new Error('Pal not found');
+      throw new Error('Familiar not found');
     }
 
     const exportData = await transformExportPal(pal);

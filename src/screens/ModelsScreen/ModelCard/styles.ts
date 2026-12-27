@@ -6,8 +6,8 @@ export const createStyles = (theme: Theme) =>
   StyleSheet.create({
     card: {
       borderRadius: 16,
-      margin: 6,
-      //overflow: 'hidden',
+      marginHorizontal: 16,
+      marginVertical: 6,
       backgroundColor: theme.colors.surface,
       borderColor: theme.colors.outline,
       borderWidth: 1,

@@ -1,4 +1,4 @@
-import {Platform, StyleSheet} from 'react-native';
+import {StyleSheet} from 'react-native';
 
 import {Theme} from '../../utils/types';
 
@@ -26,29 +26,15 @@ export const createStyles = (theme: Theme) =>
       justifyContent: 'center',
       overflow: 'hidden',
     },
-    engineLogoSystemBadge: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: Platform.OS === 'ios' ? '#F1F2F5' : '#E8F0E8',
-    },
-    engineLogoSystemBadgeDot: {
-      width: 10,
-      height: 10,
-      borderRadius: 5,
-      backgroundColor: Platform.OS === 'ios' ? '#1A1A1A' : '#3DDC84',
-    },
 
     // Engine groups (used by VoicePickerView)
     engineGroup: {
       marginBottom: 16,
-      borderRadius: 18,
+      borderRadius: 16,
       borderWidth: 1,
       borderColor: theme.colors.outlineVariant,
       backgroundColor: theme.colors.surface,
       overflow: 'hidden',
-    },
-    engineGroupGradientFill: {
-      borderRadius: 18,
     },
     engineGroupHeader: {
       flexDirection: 'row',
@@ -61,10 +47,10 @@ export const createStyles = (theme: Theme) =>
       paddingHorizontal: 12,
     },
     engineGroupTitle: {
+      fontFamily: theme.typography.headlineH1.fontFamily,
       color: theme.colors.onSurface,
-      fontSize: 16,
-      fontWeight: '700',
-      letterSpacing: -0.2,
+      fontSize: 20,
+      lineHeight: 27,
     },
     engineGroupTier: {
       fontSize: 11,
@@ -151,9 +137,10 @@ export const createStyles = (theme: Theme) =>
     heroRow: {
       padding: 14,
       marginBottom: 14,
-      borderRadius: 18,
+      borderRadius: 16,
       borderWidth: 1,
-      backgroundColor: theme.colors.surfaceContainerLow,
+      borderColor: theme.colors.outline,
+      backgroundColor: theme.colors.surface,
     },
     heroRowBody: {
       flexDirection: 'row',
@@ -169,9 +156,10 @@ export const createStyles = (theme: Theme) =>
     },
     heroRowName: {
       color: theme.colors.onSurface,
+      fontFamily: theme.typography.headlineH1.fontFamily,
       fontSize: 26,
-      fontWeight: '700',
-      letterSpacing: -0.3,
+      lineHeight: 34,
+      letterSpacing: -0.4,
     },
     heroSubtitle: {
       color: theme.colors.onSurfaceVariant,

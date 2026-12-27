@@ -784,7 +784,7 @@ describe('PalStore', () => {
         });
 
         await expect(palStore.downloadPalsHubPal(premiumPal)).rejects.toThrow(
-          'You must own this Pal to download it',
+          'You must own this familiar to download it',
         );
 
         // Verify ownership was checked

@@ -3,7 +3,7 @@ import {Platform} from 'react-native';
 import type {EngineId} from '../../services/tts';
 
 /**
- * Per-engine numeric/visual metadata used across the sheet for branding,
+ * Per-engine numeric/visual metadata used across the sheet for
  * spec strips and group headers. Single source of truth — extend here
  * when adding a new engine.
  *
@@ -25,9 +25,6 @@ export interface EngineMeta {
   ramMb: number;
   /** Voice count for spec strip. */
   voices: number;
-  accent: string;
-  gradientFrom: string;
-  gradientTo: string;
 }
 
 export const ENGINE_META: Record<EngineId, EngineMeta> = {
@@ -35,40 +32,25 @@ export const ENGINE_META: Record<EngineId, EngineMeta> = {
     sizeMb: 57,
     ramMb: 350,
     voices: 8,
-    accent: '#F29547',
-    gradientFrom: 'rgba(242, 149, 71, 0.12)',
-    gradientTo: 'rgba(242, 149, 71, 0.02)',
   },
   kokoro: {
     sizeMb: Platform.OS === 'android' ? 107 : 330,
     ramMb: Platform.OS === 'android' ? 310 : 640,
     voices: 30,
-    accent: '#6F5CD6',
-    gradientFrom: 'rgba(111, 92, 214, 0.14)',
-    gradientTo: 'rgba(111, 92, 214, 0.02)',
   },
   supertonic: {
     sizeMb: 380,
     ramMb: 670,
     voices: 10,
-    accent: '#1E4DF6',
-    gradientFrom: 'rgba(30, 77, 246, 0.14)',
-    gradientTo: 'rgba(30, 77, 246, 0.02)',
   },
   phonon: {
     sizeMb: Platform.OS === 'ios' ? 164 : 64,
     ramMb: 300,
     voices: 8,
-    accent: '#0E9F8E',
-    gradientFrom: 'rgba(14, 159, 142, 0.14)',
-    gradientTo: 'rgba(14, 159, 142, 0.02)',
   },
   system: {
     sizeMb: 0,
     ramMb: 0,
     voices: 0,
-    accent: '#7B8896',
-    gradientFrom: 'rgba(123, 136, 150, 0.10)',
-    gradientTo: 'rgba(123, 136, 150, 0.02)',
   },
 };

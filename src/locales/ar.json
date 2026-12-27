@@ -129,7 +129,7 @@
     "importError": "تعذّر استيراد جلسات المحادثات. يُرجى التحقق من تنسيق الملف.",
     "internetSearch": {
       "title": "البحث على الإنترنت",
-      "description": "اسمح لـ Pals بالبحث على الإنترنت باستخدام أدواتها الخاصة. استخدم مفتاح API الخاص بك — لا يحتفظ PocketPal بمفاتيحك ولا يمرّر استعلاماتك عبر خوادمه.",
+      "description": "اسمح لـ Familiars بالبحث على الإنترنت باستخدام أدواتها الخاصة. استخدم مفتاح API الخاص بك — لا يحتفظ Aster بمفاتيحك ولا يمرّر استعلاماتك عبر خوادمه.",
       "providerLabel": "موفّر البحث",
       "providerGated": "قريبًا",
       "keyLabel": "مفتاح API",
@@ -145,7 +145,7 @@
       "resultCountLabel": "عدد النتائج لكل بحث",
       "resultCountDescription": "تقليل عدد النتائج يوفّر مساحة أكبر في سياق النموذج.",
       "consentTitle": "تغادر عمليات البحث جهازك",
-      "consentDescription": "عندما يبحث أحد Pals على الإنترنت، يُرسل استعلام البحث إلى الموفّر المحدد عبر الإنترنت. وعند قراءة صفحة، قد يُرسل عنوان URL ومحتوى الصفحة إلى خدمة القراءة الافتراضية (r.jina.ai) إذا لم يكن لدى الموفّر المحدد قارئ خاص به. لا تُرسل مفاتيح API أو استعلامات البحث إلى PocketPal.",
+      "consentDescription": "عندما يبحث أحد Familiars على الإنترنت، يُرسل استعلام البحث إلى الموفّر المحدد عبر الإنترنت. وعند قراءة صفحة، قد يُرسل عنوان URL ومحتوى الصفحة إلى خدمة القراءة الافتراضية (r.jina.ai) إذا لم يكن لدى الموفّر المحدد قارئ خاص به. لا تُرسل مفاتيح API أو استعلامات البحث إلى Aster.",
       "consentAccept": "أفهم ذلك",
       "consentRequired": "وافق على الإفصاح أعلاه لتعيين مفتاح الـ API و تفعيل البحث.",
       "consentGivenTitle": "تم تفعيل البحث على الإنترنت",
@@ -162,10 +162,10 @@
     "useHfTokenDescription": "‎فعّل هذا الخيار لاستخدام الرمز في طلبات API. عطّله إذا تسبب الرمز في مشكلات بالمصادقة.",
     "cacheStorageTitle": "التخزين المؤقت والتخزين",
     "clearPalCaches": "مسح ذاكرة التخزين المؤقت للاختصارات",
-    "clearPalCachesDescription": "يمسح البيانات المخزّنة مؤقتًا لتسريع الاختصارات. لن يؤثر ذلك على Pals أو سجل المحادثات.",
+    "clearPalCachesDescription": "يمسح البيانات المخزّنة مؤقتًا لتسريع الاختصارات. لن يؤثر ذلك على Familiars أو سجل المحادثات.",
     "clearCachesButton": "مسح ذاكرة التخزين المؤقت",
     "clearCachesConfirmTitle": "هل تريد مسح ذاكرة التخزين المؤقت للاختصارات؟",
-    "clearCachesConfirmMessage": "‎سيؤدي هذا إلى مسح جميع بيانات الجلسات المخزّنة مؤقتًا ({{fileCount}} ملف، {{size}}). قد تكون الاختصارات أبطأ عند استخدامها لأول مرة بعد المسح. لن يؤثر ذلك على Pals أو سجل المحادثات.",
+    "clearCachesConfirmMessage": "‎سيؤدي هذا إلى مسح جميع بيانات الجلسات المخزّنة مؤقتًا ({{fileCount}} ملف، {{size}}). قد تكون الاختصارات أبطأ عند استخدامها لأول مرة بعد المسح. لن يؤثر ذلك على Familiars أو سجل المحادثات.",
     "clearCachesSuccess": "تم مسح {{count}} من ملفات ذاكرة التخزين المؤقت بنجاح.",
     "clearCachesError": "تعذّر مسح ذاكرة التخزين المؤقت. يُرجى المحاولة مرة أخرى.",
     "noCachesToClear": "لا توجد ذاكرة تخزين مؤقت لمسحها.",
@@ -240,7 +240,7 @@
       "title": "الحساب",
       "deleteAccount": "حذف الحساب",
       "confirmTitle": "هل تريد حذف الحساب؟",
-      "confirmMessage": "سيؤدي هذا إلى حذف حسابك في PalsHub ومكتبته نهائيًا. ستظل مشترياتك عبر App Store أو Google Play قابلة للاستعادة على هذا الجهاز باستخدام حساب المتجر. و سيُحتفظ بسجلات المشتريات بعد إخفاء هويتك لأسباب قانونية.",
+      "confirmMessage": "سيؤدي هذا إلى حذف حسابك في Aster ومكتبته نهائيًا. ستظل مشترياتك عبر App Store أو Google Play قابلة للاستعادة على هذا الجهاز باستخدام حساب المتجر. و سيُحتفظ بسجلات المشتريات بعد إخفاء هويتك لأسباب قانونية.",
       "confirmWithoutApple": "تعذّر التأكيد من Apple. هل تريد حذف حسابك على أي حال؟",
       "deleted": "تم حذف حسابك بنجاح.",
       "signInAgain": "يُرجى تسجيل الدخول مجددًا",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "معلومات التطبيق",
-    "description": "تطبيق يتيح لك تشغيل نماذج اللغة مباشرة على هاتفك. يعتمد على llama.cpp وllama.rn.",
-    "supportProject": "دعم المشروع",
-    "supportProjectDescription": "إذا أعجبك استخدام PocketPal AI، يُرجى دعم المشروع من خلال:",
-    "githubButton": "وضع نجمة على GitHub",
-    "orBy": "أو من خلال",
     "versionCopiedTitle": "تم نسخ الإصدار",
     "versionCopiedDescription": "تم نسخ معلومات الإصدار إلى الحافظة",
-    "tour": "جولة",
-    "tourDescription": "إعادة عرض شاشات الترحيب للتعرّف على ما يقدمه PocketPal AI.",
-    "showIntroButton": "عرض المقدمة مرة أخرى",
     "privacyPolicy": "سياسة الخصوصية",
     "termsOfService": "شروط الخدمة",
-    "openSourceNotices": "إشعارات المصدر المفتوح",
     "phononNoticesCredit": "نموذج Phonon الصوتي وأصواته من Gradium، بترخيص Apache-2.0. مبني على Pocket TTS ومرمّز Mimi من Kyutai."
   },
   "feedback": {
     "title": "إرسال ملاحظات",
-    "description": "رأيك يهمنا! أخبرنا كيف يساعدك PocketPal AI وما الذي يمكننا تحسينه ليصبح أكثر فائدة لك.",
+    "description": "رأيك يهمنا! أخبرنا كيف يساعدك Aster AI وما الذي يمكننا تحسينه ليصبح أكثر فائدة لك.",
     "shareThoughtsButton": "مشاركة أفكارك",
     "useCase": {
-      "label": "فيما تستخدم PocketPal AI؟",
+      "label": "فيما تستخدم Aster AI؟",
       "placeholder": "مثل التلخيص، وتمثيل الأدوار، وغيرها."
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "شاركنا أي أفكار أخرى لديك."
     },
     "usageFrequency": {
-      "label": "كم مرة تستخدم PocketPal AI؟ (اختياري)",
+      "label": "كم مرة تستخدم Aster AI؟ (اختياري)",
       "options": {
         "daily": "يومياً",
         "weekly": "أسبوعياً",
@@ -689,7 +680,7 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "لا توجد نماذج متاحة",
-      "noModelsDescription": "نزّل نموذجًا لبدء الدردشة مع PocketPal",
+      "noModelsDescription": "نزّل نموذجًا لبدء الدردشة مع Aster",
       "noModelsButton": "تنزيل النموذج",
       "activateModelTitle": "فعّل النموذج للبدء",
       "activateModelDescription": "اختر النموذج ونزّله. بعد التنزيل، اضغط على \"تحميل\" بجانب النموذج وابدأ الدردشة.",
@@ -742,7 +733,7 @@
     },
     "modelErrorReportSheet": {
       "title": "الإبلاغ عن مشكلة في تحميل النموذج",
-      "privacyNote": "ساعدنا في تحسين PocketPal من خلال مشاركة تفاصيل حول هذا الخطأ. راجع أدناه ما سيتم مشاركته - يمكنك إلغاء تحديد أي عناصر لا تفضّل تضمينها.",
+      "privacyNote": "ساعدنا في تحسين Aster من خلال مشاركة تفاصيل حول هذا الخطأ. راجع أدناه ما سيتم مشاركته - يمكنك إلغاء تحديد أي عناصر لا تفضّل تضمينها.",
       "errorMessage": "رسالة الخطأ",
       "modelInfo": "‎معلومات النموذج",
       "modelName": "الاسم",
@@ -760,7 +751,7 @@
       "submit": "إرسال الإبلاغ",
       "success": {
         "title": "تم إرسال الإبلاغ",
-        "message": "شكرًا لمساعدتك في تحسين PocketPal. سيساعدنا إبلاغك في إصلاح هذه المشكلة."
+        "message": "شكرًا لمساعدتك في تحسين Aster. سيساعدنا إبلاغك في إصلاح هذه المشكلة."
       },
       "error": {
         "title": "فشل الإبلاغ",
@@ -1019,11 +1010,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "إنشاء الرفيق Lookie",
-        "edit": "تحرير الرفيق Lookie"
+        "create": "إنشاء الرفيق Video",
+        "edit": "تحرير الرفيق Video"
       },
       "palName": "اسم الرفيق",
-      "palNamePlaceholder": "أدخل اسمًا لرفيق Lookie الخاص بك",
+      "palNamePlaceholder": "أدخل اسمًا لرفيق Video الخاص بك",
       "visionModel": "نموذج الرؤية",
       "visionModelPlaceholder": "اختر نموذج رؤية",
       "requiredModelsSection": "النماذج المطلوبة",
@@ -1108,12 +1099,7 @@
         "total": "الإجمالي: ",
         "usage": "الاستخدام: "
       },
-      "byteSizes": [
-        "بايت",
-        "كيلوبايت",
-        "ميغابايت",
-        "غيغابايت"
-      ]
+      "byteSizes": ["بايت", "كيلوبايت", "ميغابايت", "غيغابايت"]
     },
     "chatView": {
       "menuItems": {
@@ -1158,8 +1144,8 @@
   "palsScreen": {
     "sectionTitles": {
       "myPalsLocal": "رفاقي (محلي)",
-      "myLibrary": "مكتبتي (palshub.ai)",
-      "discoverPals": "استكشف الرفاق (palshub.ai)"
+      "myLibrary": "مكتبتي",
+      "discoverPals": "استكشف الرفاق"
     },
     "videoAnalysis": "تحليل الفيديو",
     "videoAnalysisDescription": "هذا مساعد ذكاء اصطناعي قائم على الفيديو يقدم تعليقًا فوريًا على تدفقات الفيديو من كاميرا جهازك.",
@@ -1180,12 +1166,11 @@
     "profile": "الملف الشخصي",
     "signIn": "تسجيل الدخول",
     "addPal": "إضافة رفيق",
-    "signInToAccessLibrary": "سجّل الدخول للوصول إلى مكتبتك من palshub.ai",
     "signOut": "تسجيل الخروج",
     "signOutConfirmation": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
     "signOutError": "تعذّر تسجيل الخروج. يرجى المحاولة مرة أخرى.",
     "account": "الحساب",
-    "signInToPalsHub": "تسجيل الدخول إلى PalsHub",
+    "signInToPalsHub": "تسجيل الدخول إلى Aster",
     "signInDescription": "يمكنك الوصول إلى مكتبتك، وإنشاء رفاق خاصين، والمزامنة عبر الأجهزة",
     "searchAllPals": "ابحث في جميع الرفاق...",
     "deletePalConfirmation": "هل أنت متأكد أنك تريد حذف \"{{palName}}\"؟",
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "إذن الكاميرا مطلوب",
-    "permissionMessage": "يحتاج PocketPal إلى الوصول إلى الكاميرا لتحليل الصور",
+    "permissionMessage": "يحتاج Aster إلى الوصول إلى الكاميرا لتحليل الصور",
     "requestingPermission": "جارٍ طلب إذن الكاميرا...",
     "noDevice": "لم يتم العثور على كاميرا",
     "errorTitle": "خطأ في الكاميرا",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "إذن الكاميرا مطلوب",
-    "permissionMessage": "يحتاج PocketPal إلى الوصول إلى الكاميرا لتحليل الفيديو",
+    "permissionMessage": "يحتاج Aster إلى الوصول إلى الكاميرا لتحليل الفيديو",
     "requestingPermission": "جارٍ طلب إذن الكاميرا...",
     "noDevice": "لم يتم العثور على كاميرا",
     "errorTitle": "خطأ في الكاميرا",
@@ -1314,7 +1299,7 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "تعليق مباشر",
     "emptyPlaceholder": {
-      "title": "مرحبًا بك في Lookie",
+      "title": "مرحبًا بك في Video",
       "subtitle": "تحليل فيديو فوري خاص على الجهاز",
       "experimentalNotice": "هذه ميزة تجريبية. تعتمد الدقة على النموذج المحدد، وتعتمد السرعة على مواصفات جهازك، وقد يفشل بعض النماذج.",
       "howToUse": "‎كيفية الاستخدام:",
@@ -1659,7 +1644,7 @@
     "systemIosSettingsHint": "أضف أصواتًا من الإعدادات > تسهيلات الاستخدام > المحتوى المنطوق > الأصوات.",
     "systemLanguageSheetTitle": "لغة الصوت",
     "systemLanguageSearchPlaceholder": "البحث في اللغات",
-    "speakingNotificationTitle": "PocketPal يتحدّث",
+    "speakingNotificationTitle": "Aster يتحدّث",
     "speakingNotificationStop": "إيقاف",
     "speakingNotificationChannel": "الكلام",
     "systemIosReadAndSpeakHint": "أضف أصواتًا من الإعدادات > تسهيلات الاستخدام > القراءة والنطق > الأصوات."
@@ -1669,7 +1654,7 @@
     "skip": "تخطى",
     "skipForNow": "تخطٍى الآن",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
       "title": "ما الغرض من رفيقك؟",
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "حاول على أي حال"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "اذهب بالذكاء الاصطناعي المحلي إلى مدى أبعد.",
-    "subline": "Plus يُبقي PocketPal مجانيًا ومفتوح المصدر. والميزات الإضافية هي شكرنا لك.",
-    "unsupportedSubline": "ميزات Plus لا تعمل على هذا الهاتف بعد. ما زال بإمكانك دعم PocketPal.",
-    "thanksHeadline": "شكرًا لأنك تُبقي PocketPal مستمرًا.",
+    "unsupportedSubline": "ميزات Plus لا تعمل على هذا الهاتف بعد. ما زال بإمكانك دعم Aster.",
+    "thanksHeadline": "شكرًا لأنك تُبقي Aster مستمرًا.",
     "thanksSubline": "تم فتح Plus على هذا الجهاز.",
     "features": {
       "handsFreeVoice": "صوت بدون استخدام اليدين",
@@ -1806,14 +1790,13 @@
     "done": "تم",
     "oneTimePurchase": "شراء لمرة واحدة",
     "restore": "استعادة",
-    "openSource": "مفتوح المصدر ↗",
     "licence": "شراء لمرة واحدة لترخيص استخدام Plus.",
     "terms": "الشروط",
     "appleMediaTerms": "شروط خدمات وسائط Apple",
     "noPurchaseFound": "لم نجد أي عملية شراء لـ Plus.",
     "restoreFailed": "تعذّر الاتصال بالمتجر. حاول مرة أخرى.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "تم الفتح",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}، {{second}}",
@@ -1875,7 +1858,7 @@
     "continueAnywayCta": "متابعة رغم ذلك",
     "chooseSmallerModelCta": "اختيار نموذج أصغر",
     "startLabel": "بدء الوضع الصوتي",
-    "startLockedLabel": "صوت بدون استخدام اليدين، PocketPal Plus",
+    "startLockedLabel": "صوت بدون استخدام اليدين، Aster Pro",
     "startLockedHint": "يفتح معاينة قصيرة. الكتابة والإملاء يبقيان مجانيين.",
     "teaserTitle": "المحادثة الصوتية من ميزات Plus",
     "teaserBody": "تحدّث بدون استخدام يديك، وسيرد عليك بصوت عالٍ.",

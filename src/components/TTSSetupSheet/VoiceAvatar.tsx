@@ -3,12 +3,13 @@ import Svg, {Defs, RadialGradient, Stop, Circle} from 'react-native-svg';
 
 import type {EngineId, Voice} from '../../services/tts';
 
+// Aster's reds, a shade apart for each kind of voice.
 const ENGINE_STOPS: Record<EngineId, [string, string, string]> = {
-  kitten: ['#FFD5B3', '#F29547', '#B8531A'],
-  kokoro: ['#C0BAEF', '#6F5CD6', '#3A2D8A'],
-  supertonic: ['#A4C5FF', '#1E4DF6', '#0B2A8C'],
-  phonon: ['#B5EDE5', '#0E9F8E', '#08695E'],
-  system: ['#D7DCE3', '#7B8896', '#3D4651'],
+  kitten: ['#FBE4E5', '#EFA9AD', '#A34B57'],
+  kokoro: ['#F4C9C4', '#C9686F', '#6E1D2A'],
+  supertonic: ['#EFA9AD', '#A8323F', '#46010A'],
+  phonon: ['#F6DFE1', '#D98A90', '#6E3E47'],
+  system: ['#E6D3D5', '#CEB4B7', '#715E61'],
 };
 
 const hash = (s: string): number => {
@@ -59,15 +60,4 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({voice, size = 40}) => {
       <Circle cx={50} cy={50} r={50} fill={`url(#${gradId})`} />
     </Svg>
   );
-};
-
-export const getEngineAccent = (engine: EngineId): string =>
-  ENGINE_STOPS[engine][1];
-
-export const getEngineTint = (engine: EngineId, opacity: number): string => {
-  const hex = getEngineAccent(engine).replace('#', '');
-  const r = parseInt(hex.slice(0, 2), 16);
-  const g = parseInt(hex.slice(2, 4), 16);
-  const b = parseInt(hex.slice(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 };

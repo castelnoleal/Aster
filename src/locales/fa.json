@@ -167,7 +167,7 @@
     "serverTypeHelp": "به‌صورت خودکار تشخیص داده می‌شود؛ اگر درست نیست تغییرش بدهید.",
     "internetSearch": {
       "title": "جستجوی اینترنتی",
-      "description": "بگذارید پَل‌ها با ابزارهای خودشان در وب جستجو کنند. کلید API خودتان را بیاورید — PocketPal هرگز کلیدهای شما را نگه نمی‌دارد و درخواست‌هایتان را هدایت نمی‌کند.",
+      "description": "بگذارید پَل‌ها با ابزارهای خودشان در وب جستجو کنند. کلید API خودتان را بیاورید — Aster هرگز کلیدهای شما را نگه نمی‌دارد و درخواست‌هایتان را هدایت نمی‌کند.",
       "providerLabel": "ارائه‌دهنده جستجو",
       "providerGated": "به‌زودی",
       "keyLabel": "کلید API",
@@ -183,7 +183,7 @@
       "resultCountLabel": "تعداد نتایج در هر جستجو",
       "resultCountDescription": "نتایج کمتر فضای بیشتری در context مدل باقی می‌گذارد.",
       "consentTitle": "جستجوها از دستگاه شما خارج می‌شوند",
-      "consentDescription": "وقتی یک پَل در وب جستجو می‌کند، درخواست شما از طریق اینترنت به ارائه‌دهنده انتخاب‌شده ارسال می‌شود. وقتی یک پَل صفحه‌ای را می‌خواند، اگر ارائه‌دهنده انتخاب‌شده خواننده اختصاصی نداشته باشد، ممکن است به‌جای آن آدرس و محتوای صفحه به یک سرویس خواننده پیش‌فرض (r.jina.ai) ارسال شود. کلیدها و درخواست‌ها هرگز به PocketPal ارسال نمی‌شوند.",
+      "consentDescription": "وقتی یک پَل در وب جستجو می‌کند، درخواست شما از طریق اینترنت به ارائه‌دهنده انتخاب‌شده ارسال می‌شود. وقتی یک پَل صفحه‌ای را می‌خواند، اگر ارائه‌دهنده انتخاب‌شده خواننده اختصاصی نداشته باشد، ممکن است به‌جای آن آدرس و محتوای صفحه به یک سرویس خواننده پیش‌فرض (r.jina.ai) ارسال شود. کلیدها و درخواست‌ها هرگز به Aster ارسال نمی‌شوند.",
       "consentAccept": "متوجه شدم",
       "consentRequired": "برای تنظیم کلید و فعال‌سازی جستجو، توضیحات بالا را بپذیرید.",
       "consentGivenTitle": "جستجوی وب فعال است",
@@ -240,7 +240,7 @@
       "title": "حساب کاربری",
       "deleteAccount": "حذف حساب کاربری",
       "confirmTitle": "حساب کاربری حذف شود؟",
-      "confirmMessage": "این کار حساب PalsHub شما و کتابخانه‌اش را برای همیشه حذف می‌کند. پَل‌هایی که از App Store یا Google Play خریده‌اید، با حساب فروشگاهتان روی این دستگاه قابل بازیابی می‌مانند. سوابق خرید به دلایل قانونی به‌صورت ناشناس نگه داشته می‌شوند.",
+      "confirmMessage": "این کار حساب Aster شما و کتابخانه‌اش را برای همیشه حذف می‌کند. پَل‌هایی که از App Store یا Google Play خریده‌اید، با حساب فروشگاهتان روی این دستگاه قابل بازیابی می‌مانند. سوابق خرید به دلایل قانونی به‌صورت ناشناس نگه داشته می‌شوند.",
       "confirmWithoutApple": "تأیید با Apple ممکن نشد. باز هم حساب کاربری شما حذف شود؟",
       "deleted": "حساب کاربری شما حذف شد.",
       "signInAgain": "لطفاً دوباره وارد شوید",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "درباره برنامه",
-    "description": "برنامه‌ای که مدل‌های زبانی را مستقیماً به گوشی شما می‌آورد. بر پایه llama.cpp و llama.rn ساخته شده.",
-    "supportProject": "حمایت از پروژه",
-    "supportProjectDescription": "اگر از استفاده PocketPal AI لذت می‌برید، لطفاً حمایت از پروژه را در نظر بگیرید:",
-    "githubButton": "ستاره در GitHub",
-    "orBy": "یا با",
     "versionCopiedTitle": "نسخه کپی شد",
     "versionCopiedDescription": "اطلاعات نسخه در کلیپ‌بورد کپی شد",
     "privacyPolicy": "سیاست حریم خصوصی",
     "termsOfService": "شرایط استفاده از خدمات",
-    "tour": "تور معرفی",
-    "tourDescription": "صفحه‌های خوش‌آمدگویی را دوباره ببینید تا با امکانات PocketPal AI آشنا شوید.",
-    "showIntroButton": "نمایش دوباره معرفی",
-    "openSourceNotices": "مجوزهای متن‌باز",
     "phononNoticesCredit": "مدل صوتی و صداهای Phonon از Gradium، با مجوز Apache-2.0. بر پایه Pocket TTS و کدک Mimi از Kyutai ساخته شده."
   },
   "feedback": {
     "title": "ارسال بازخورد",
-    "description": "نظر شما مهم است! به ما بگویید PocketPal AI چطور به شما کمک می‌کند و چه کاری می‌توانیم انجام دهیم تا مفیدتر شود.",
+    "description": "نظر شما مهم است! به ما بگویید Aster AI چطور به شما کمک می‌کند و چه کاری می‌توانیم انجام دهیم تا مفیدتر شود.",
     "shareThoughtsButton": "نظرات خود را به اشتراک بگذارید",
     "useCase": {
-      "label": "PocketPal AI را برای چه کاری استفاده می‌کنید؟",
+      "label": "Aster AI را برای چه کاری استفاده می‌کنید؟",
       "placeholder": "مثلاً خلاصه‌سازی، ایفای نقش و غیره"
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "هر نظر دیگری دارید با ما به اشتراک بگذارید."
     },
     "usageFrequency": {
-      "label": "چقدر از PocketPal AI استفاده می‌کنید؟ (اختیاری)",
+      "label": "چقدر از Aster AI استفاده می‌کنید؟ (اختیاری)",
       "options": {
         "daily": "روزانه",
         "weekly": "هفتگی",
@@ -668,7 +659,7 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "مدلی موجود نیست",
-      "noModelsDescription": "یک مدل دانلود کنید تا گفتگو با PocketPal را شروع کنید",
+      "noModelsDescription": "یک مدل دانلود کنید تا گفتگو با Aster را شروع کنید",
       "noModelsButton": "دانلود مدل",
       "activateModelTitle": "برای شروع یک مدل را فعال کنید",
       "activateModelDescription": "مدل را انتخاب و دانلود کنید. بعد از دانلود، روی بارگذاری کنار مدل بزنید و گفتگو را شروع کنید.",
@@ -721,7 +712,7 @@
     },
     "modelErrorReportSheet": {
       "title": "گزارش مشکل بارگذاری مدل",
-      "privacyNote": "با اشتراک‌گذاری جزئیات این خطا به بهبود PocketPal کمک کنید. موارد زیر را بررسی کنید — می‌توانید هر موردی که نمی‌خواهید ارسال شود را غیرفعال کنید.",
+      "privacyNote": "با اشتراک‌گذاری جزئیات این خطا به بهبود Aster کمک کنید. موارد زیر را بررسی کنید — می‌توانید هر موردی که نمی‌خواهید ارسال شود را غیرفعال کنید.",
       "errorMessage": "پیام خطا",
       "modelInfo": "اطلاعات مدل",
       "modelName": "نام",
@@ -739,7 +730,7 @@
       "submit": "ارسال گزارش",
       "success": {
         "title": "گزارش ارسال شد",
-        "message": "ممنون که به بهبود PocketPal کمک می‌کنید. گزارش شما به رفع این مشکل کمک خواهد کرد."
+        "message": "ممنون که به بهبود Aster کمک می‌کنید. گزارش شما به رفع این مشکل کمک خواهد کرد."
       },
       "error": {
         "title": "ارسال گزارش ناموفق بود",
@@ -991,11 +982,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "ایجاد پَل Lookie",
-        "edit": "ویرایش پَل Lookie"
+        "create": "ایجاد پَل Video",
+        "edit": "ویرایش پَل Video"
       },
       "palName": "نام پَل",
-      "palNamePlaceholder": "یک نام برای پَل Lookie خود وارد کنید",
+      "palNamePlaceholder": "یک نام برای پَل Video خود وارد کنید",
       "visionModel": "مدل بینایی",
       "visionModelPlaceholder": "یک مدل بینایی انتخاب کنید",
       "requiredModelsSection": "مدل‌های مورد نیاز",
@@ -1080,12 +1071,7 @@
         "total": "کل: ",
         "usage": "مصرف: "
       },
-      "byteSizes": [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bytes", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1158,8 +1144,8 @@
   "palsScreen": {
     "sectionTitles": {
       "myPalsLocal": "پَل‌های من (محلی)",
-      "myLibrary": "کتابخانه من (palshub.ai)",
-      "discoverPals": "کشف پَل‌ها (palshub.ai)"
+      "myLibrary": "کتابخانه من",
+      "discoverPals": "کشف پَل‌ها"
     },
     "systemPrompt": "پرامپت سیستم",
     "videoAnalysis": "تحلیل ویدیو",
@@ -1182,12 +1168,11 @@
     "profile": "پروفایل",
     "signIn": "ورود",
     "addPal": "افزودن پَل",
-    "signInToAccessLibrary": "برای دسترسی به کتابخانه‌تان از palshub.ai وارد شوید",
     "signOut": "خروج",
     "signOutConfirmation": "آیا مطمئنید می‌خواهید خارج شوید؟",
     "signOutError": "خروج با مشکل مواجه شد. لطفاً دوباره تلاش کنید.",
     "account": "حساب کاربری",
-    "signInToPalsHub": "ورود به PalsHub",
+    "signInToPalsHub": "ورود به Aster",
     "signInDescription": "به کتابخانه‌تان دسترسی پیدا کنید، پَل‌های خصوصی بسازید و بین دستگاه‌ها همگام‌سازی کنید",
     "searchAllPals": "جستجو در همه پَل‌ها...",
     "deletePalConfirmation": "آیا مطمئنید می‌خواهید «{{palName}}» را حذف کنید؟",
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "دسترسی به دوربین لازم است",
-    "permissionMessage": "PocketPal برای تحلیل تصاویر به دسترسی دوربین نیاز دارد",
+    "permissionMessage": "Aster برای تحلیل تصاویر به دسترسی دوربین نیاز دارد",
     "requestingPermission": "درخواست دسترسی به دوربین...",
     "noDevice": "دوربینی یافت نشد",
     "errorTitle": "خطای دوربین",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "دسترسی به دوربین لازم است",
-    "permissionMessage": "PocketPal برای تحلیل ویدیو به دسترسی دوربین نیاز دارد",
+    "permissionMessage": "Aster برای تحلیل ویدیو به دسترسی دوربین نیاز دارد",
     "requestingPermission": "درخواست دسترسی به دوربین...",
     "noDevice": "دوربینی یافت نشد",
     "errorTitle": "خطای دوربین",
@@ -1314,7 +1299,7 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "تفسیر زنده",
     "emptyPlaceholder": {
-      "title": "به Lookie خوش آمدید",
+      "title": "به Video خوش آمدید",
       "subtitle": "تحلیل ویدیوی لحظه‌ای و خصوصی روی دستگاه",
       "experimentalNotice": "این یک قابلیت آزمایشی است. دقت به مدل انتخاب‌شده، سرعت به مشخصات دستگاه شما بستگی دارد و برخی مدل‌ها ممکن است کار نکنند.",
       "howToUse": "نحوه استفاده:",
@@ -1651,7 +1636,7 @@
     "systemIosSettingsHint": "صداها را از مسیر Settings > Accessibility > Spoken Content > Voices اضافه کنید.",
     "systemLanguageSheetTitle": "زبان صدا",
     "systemLanguageSearchPlaceholder": "جستجوی زبان‌ها",
-    "speakingNotificationTitle": "PocketPal در حال صحبت است",
+    "speakingNotificationTitle": "Aster در حال صحبت است",
     "speakingNotificationStop": "توقف",
     "speakingNotificationChannel": "گفتار",
     "systemIosReadAndSpeakHint": "صداها را از مسیر Settings > Accessibility > Read & Speak > Voices اضافه کنید."
@@ -1669,7 +1654,7 @@
     "skip": "رد کردن",
     "skipForNow": "فعلاً رد کن",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
       "title": "پَلت را برای چه می‌خواهی؟",
@@ -1778,11 +1763,10 @@
     "memoryAlertTryAnyway": "باز هم ادامه"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "هوش مصنوعی محلی را یک قدم جلوتر ببرید.",
-    "subline": "Plus، PocketPal را رایگان و متن‌باز نگه می‌دارد. قابلیت‌های اضافه، تشکر ما از شماست.",
-    "unsupportedSubline": "قابلیت‌های Plus هنوز روی این گوشی اجرا نمی‌شوند. باز هم می‌توانید از PocketPal حمایت کنید.",
-    "thanksHeadline": "ممنون که PocketPal را زنده نگه می‌دارید.",
+    "unsupportedSubline": "قابلیت‌های Plus هنوز روی این گوشی اجرا نمی‌شوند. باز هم می‌توانید از Aster حمایت کنید.",
+    "thanksHeadline": "ممنون که Aster را زنده نگه می‌دارید.",
     "thanksSubline": "Plus روی این دستگاه فعال است.",
     "features": {
       "handsFreeVoice": "گفتگوی صوتی هندزفری",
@@ -1806,14 +1790,13 @@
     "done": "تمام",
     "oneTimePurchase": "خرید یک‌باره",
     "restore": "بازیابی",
-    "openSource": "متن‌باز ↗",
     "licence": "خرید یک‌باره مجوز استفاده از Plus.",
     "terms": "شرایط",
     "appleMediaTerms": "شرایط خدمات رسانه‌ای Apple",
     "noPurchaseFound": "خریدی برای Plus پیدا نشد.",
     "restoreFailed": "دسترسی به فروشگاه ممکن نشد. دوباره تلاش کنید.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "فعال‌شده",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}، {{second}}",
@@ -1875,7 +1858,7 @@
     "continueAnywayCta": "باز هم ادامه",
     "chooseSmallerModelCta": "انتخاب مدل کوچک‌تر",
     "startLabel": "شروع حالت صوتی",
-    "startLockedLabel": "گفتگوی صوتی هندزفری، PocketPal Plus",
+    "startLockedLabel": "گفتگوی صوتی هندزفری، Aster Pro",
     "startLockedHint": "یک پیش‌نمایش کوتاه باز می‌کند. تایپ و دیکته رایگان می‌مانند.",
     "teaserTitle": "گفتگوی صوتی یک قابلیت Plus است",
     "teaserBody": "بدون نیاز به دست حرف بزنید. با صدای بلند پاسخ می‌دهد.",

@@ -10,7 +10,7 @@ import {View, type TextInputInstance} from 'react-native';
 
 import {z} from 'zod';
 import {observer} from 'mobx-react-lite';
-import {Button} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useForm, FormProvider, Controller} from 'react-hook-form';
 

@@ -137,6 +137,9 @@ export interface TokenColors {
     wine: string;
     onWine: string;
     greenStrong: string;
+    key: string;
+    onKey: string;
+    field: string;
   };
 }
 

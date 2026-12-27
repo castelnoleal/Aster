@@ -129,7 +129,7 @@
     "importError": "Không thể nhập phiên trò chuyện. Vui lòng kiểm tra định dạng file.",
     "internetSearch": {
       "title": "Tìm kiếm Internet",
-      "description": "Cho phép Pal tìm kiếm web bằng công cụ riêng. Tự dùng API key của mình — PocketPal không bao giờ giữ key hay định tuyến truy vấn.",
+      "description": "Cho phép Familiar tìm kiếm web bằng công cụ riêng. Tự dùng API key của mình — Aster không bao giờ giữ key hay định tuyến truy vấn.",
       "providerLabel": "Nhà cung cấp tìm kiếm",
       "providerGated": "Sắp ra mắt",
       "keyLabel": "API key",
@@ -146,7 +146,7 @@
       "resultCountLabel": "Số kết quả mỗi lần tìm kiếm",
       "resultCountDescription": "Ít kết quả hơn giúp chừa nhiều chỗ hơn trong ngữ cảnh của mô hình.",
       "consentTitle": "Tìm kiếm rời khỏi thiết bị",
-      "consentDescription": "Khi Pal tìm kiếm web, truy vấn được gửi qua internet tới nhà cung cấp đã chọn. Khi Pal đọc một trang, URL và nội dung trang có thể được gửi tới dịch vụ đọc mặc định (r.jina.ai) nếu nhà cung cấp đã chọn không có trình đọc tích hợp. Key và truy vấn không bao giờ được gửi tới PocketPal.",
+      "consentDescription": "Khi Familiar tìm kiếm web, truy vấn được gửi qua internet tới nhà cung cấp đã chọn. Khi Familiar đọc một trang, URL và nội dung trang có thể được gửi tới dịch vụ đọc mặc định (r.jina.ai) nếu nhà cung cấp đã chọn không có trình đọc tích hợp. Key và truy vấn không bao giờ được gửi tới Aster.",
       "consentAccept": "Tôi hiểu",
       "consentRequired": "Chấp nhận thông báo trên để đặt key và bật tìm kiếm.",
       "consentGivenTitle": "Đã bật tìm kiếm web",
@@ -162,10 +162,10 @@
     "useHfTokenDescription": "Bật để dùng token cho yêu cầu API. Tắt nếu token gây lỗi xác thực.",
     "cacheStorageTitle": "Bộ nhớ đệm & Lưu trữ",
     "clearPalCaches": "Xóa bộ nhớ đệm Shortcuts",
-    "clearPalCachesDescription": "Xóa dữ liệu đệm dùng để tăng tốc Shortcuts. Không ảnh hưởng Pal hay lịch sử trò chuyện.",
+    "clearPalCachesDescription": "Xóa dữ liệu đệm dùng để tăng tốc Shortcuts. Không ảnh hưởng Familiar hay lịch sử trò chuyện.",
     "clearCachesButton": "Xóa bộ nhớ đệm",
     "clearCachesConfirmTitle": "Xóa bộ nhớ đệm Shortcuts?",
-    "clearCachesConfirmMessage": "Thao tác này sẽ xóa mọi dữ liệu phiên đã đệm ({{fileCount}} file, {{size}}). Shortcuts có thể chậm hơn ở lần dùng đầu sau khi xóa. Không ảnh hưởng Pal hay lịch sử trò chuyện.",
+    "clearCachesConfirmMessage": "Thao tác này sẽ xóa mọi dữ liệu phiên đã đệm ({{fileCount}} file, {{size}}). Shortcuts có thể chậm hơn ở lần dùng đầu sau khi xóa. Không ảnh hưởng Familiar hay lịch sử trò chuyện.",
     "clearCachesSuccess": "Đã xóa thành công {{count}} file đệm.",
     "clearCachesError": "Không thể xóa bộ nhớ đệm. Vui lòng thử lại.",
     "noCachesToClear": "Không có bộ nhớ đệm để xóa.",
@@ -240,7 +240,7 @@
       "title": "Tài khoản",
       "deleteAccount": "Xóa tài khoản",
       "confirmTitle": "Xóa tài khoản?",
-      "confirmMessage": "Thao tác này xóa vĩnh viễn tài khoản PalsHub và thư viện của tài khoản. Pal đã mua qua App Store hoặc Google Play vẫn khôi phục được trên thiết bị này bằng tài khoản cửa hàng. Hồ sơ mua hàng được giữ ở dạng ẩn danh vì lý do pháp lý.",
+      "confirmMessage": "Thao tác này xóa vĩnh viễn tài khoản Aster và thư viện của tài khoản. Familiar đã mua qua App Store hoặc Google Play vẫn khôi phục được trên thiết bị này bằng tài khoản cửa hàng. Hồ sơ mua hàng được giữ ở dạng ẩn danh vì lý do pháp lý.",
       "confirmWithoutApple": "Không thể xác nhận với Apple. Vẫn xóa tài khoản?",
       "deleted": "Tài khoản đã bị xóa.",
       "signInAgain": "Vui lòng đăng nhập lại",
@@ -586,27 +586,18 @@
   },
   "about": {
     "screenTitle": "Thông tin ứng dụng",
-    "description": "Ứng dụng đưa các mô hình ngôn ngữ trực tiếp lên điện thoại. Được xây dựng trên llama.cpp và llama.rn.",
-    "supportProject": "Ủng hộ dự án",
-    "supportProjectDescription": "Nếu thích dùng PocketPal AI, hãy cân nhắc ủng hộ dự án bằng cách:",
-    "githubButton": "Gắn sao trên GitHub",
-    "orBy": "hoặc bằng cách",
     "versionCopiedTitle": "Đã sao chép phiên bản",
     "versionCopiedDescription": "Thông tin phiên bản đã được sao chép vào bộ nhớ tạm",
-    "tour": "Giới thiệu",
-    "tourDescription": "Xem lại màn hình chào mừng để biết PocketPal AI có gì.",
-    "showIntroButton": "Xem lại phần giới thiệu",
     "privacyPolicy": "Chính sách quyền riêng tư",
     "termsOfService": "Điều khoản dịch vụ",
-    "openSourceNotices": "Thông báo mã nguồn mở",
     "phononNoticesCredit": "Mô hình giọng nói Phonon và các giọng nói của Gradium, cấp phép theo Apache-2.0. Xây dựng trên Pocket TTS và codec Mimi của Kyutai."
   },
   "feedback": {
     "title": "Gửi phản hồi",
-    "description": "Ý kiến của bạn rất quan trọng! Hãy cho biết PocketPal AI đang hỗ trợ bạn thế nào và chúng tôi có thể làm gì để ứng dụng hữu ích hơn.",
+    "description": "Ý kiến của bạn rất quan trọng! Hãy cho biết Aster AI đang hỗ trợ bạn thế nào và chúng tôi có thể làm gì để ứng dụng hữu ích hơn.",
     "shareThoughtsButton": "Chia sẻ suy nghĩ",
     "useCase": {
-      "label": "Bạn đang dùng PocketPal AI để làm gì?",
+      "label": "Bạn đang dùng Aster AI để làm gì?",
       "placeholder": "VD: tóm tắt, nhập vai, v.v."
     },
     "featureRequests": {
@@ -618,7 +609,7 @@
       "placeholder": "Chia sẻ thêm suy nghĩ khác nếu có."
     },
     "usageFrequency": {
-      "label": "Bạn dùng PocketPal AI thường xuyên đến đâu? (Tùy chọn)",
+      "label": "Bạn dùng Aster AI thường xuyên đến đâu? (Tùy chọn)",
       "options": {
         "daily": "Hằng ngày",
         "weekly": "Hằng tuần",
@@ -713,14 +704,14 @@
     },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Không có mô hình nào",
-      "noModelsDescription": "Tải xuống một mô hình để bắt đầu trò chuyện với PocketPal",
+      "noModelsDescription": "Tải xuống một mô hình để bắt đầu trò chuyện với Aster",
       "noModelsButton": "Tải xuống mô hình",
       "activateModelTitle": "Kích hoạt mô hình để bắt đầu",
       "activateModelDescription": "Chọn mô hình và tải xuống. Sau khi tải xong, chạm Nạp bên cạnh mô hình và bắt đầu trò chuyện.",
       "activateModelButton": "Chọn mô hình",
       "loading": "Đang tải...",
       "gettingReadyTitle": "{{name}} đang chuẩn bị",
-      "gettingReadyDescription": "Chúng tôi sẽ báo ngay khi Pal có thể trò chuyện. Chạm biểu ngữ ở trên để xem tiến trình."
+      "gettingReadyDescription": "Chúng tôi sẽ báo ngay khi Familiar có thể trò chuyện. Chạm biểu ngữ ở trên để xem tiến trình."
     },
     "chatInput": {
       "inputPlaceholder": "Tin nhắn",
@@ -766,7 +757,7 @@
     },
     "modelErrorReportSheet": {
       "title": "Báo cáo sự cố nạp mô hình",
-      "privacyNote": "Giúp cải thiện PocketPal bằng cách chia sẻ chi tiết lỗi này. Xem bên dưới những gì sẽ được chia sẻ - có thể bỏ chọn mục không muốn kèm theo.",
+      "privacyNote": "Giúp cải thiện Aster bằng cách chia sẻ chi tiết lỗi này. Xem bên dưới những gì sẽ được chia sẻ - có thể bỏ chọn mục không muốn kèm theo.",
       "errorMessage": "Thông báo lỗi",
       "modelInfo": "Thông tin mô hình",
       "modelName": "Tên",
@@ -784,7 +775,7 @@
       "submit": "Gửi báo cáo",
       "success": {
         "title": "Đã gửi báo cáo",
-        "message": "Cảm ơn đã giúp cải thiện PocketPal. Báo cáo sẽ giúp sửa sự cố này."
+        "message": "Cảm ơn đã giúp cải thiện Aster. Báo cáo sẽ giúp sửa sự cố này."
       },
       "error": {
         "title": "Gửi báo cáo thất bại",
@@ -813,7 +804,7 @@
         "title": "Thành công",
         "message": "Các cài đặt này sẽ áp dụng cho mọi phiên sau"
       },
-      "palSettings": "Cài đặt Pal",
+      "palSettings": "Cài đặt Familiar",
       "settingsSource": "Nguồn cài đặt"
     },
     "palGenerationSettingsSheet": {
@@ -823,10 +814,10 @@
       "pleaseCorrect": "Vui lòng sửa các mục sau:",
       "ok": "OK",
       "error": "Lỗi",
-      "failedToSave": "Không lưu được cài đặt Pal",
+      "failedToSave": "Không lưu được cài đặt Familiar",
       "resetToGlobal": "Đặt lại về mặc định toàn cục",
       "resetToSystem": "Đặt lại về mặc định hệ thống",
-      "clearPalSettings": "Xóa cài đặt Pal",
+      "clearPalSettings": "Xóa cài đặt Familiar",
       "customSettingsFor": "Cài đặt tùy chỉnh cho {{palName}}",
       "inheritedSettingsFor": "Cài đặt kế thừa cho {{palName}}"
     },
@@ -838,15 +829,15 @@
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Mô hình",
-      "palsTab": "Pals",
-      "noPal": "Không dùng Pal",
-      "disablePal": "Tắt Pal đang hoạt động",
+      "palsTab": "Familiars",
+      "noPal": "Không dùng Familiar",
+      "disablePal": "Tắt Familiar đang hoạt động",
       "noDescription": "Không có mô tả",
       "assistantType": "Trợ lý",
       "roleplayType": "Nhập vai",
       "videoType": "Video",
       "confirmationTitle": "Xác nhận",
-      "modelSwitchMessage": "Pal này có mô hình mặc định khác ({{modelName}}). Chuyển sang mô hình mặc định của Pal?",
+      "modelSwitchMessage": "Familiar này có mô hình mặc định khác ({{modelName}}). Chuyển sang mô hình mặc định của Familiar?",
       "keepButton": "Giữ nguyên",
       "switchButton": "Chuyển"
     },
@@ -948,12 +939,12 @@
     },
     "palSheet": {
       "title": {
-        "edit": "Chỉnh sửa Pal",
-        "newPal": "Pal mới",
-        "newVideoPal": "Video Pal mới"
+        "edit": "Chỉnh sửa Familiar",
+        "newPal": "Familiar mới",
+        "newVideoPal": "Video Familiar mới"
       },
       "description": "Mô tả",
-      "descriptionPlaceholder": "Nhập mô tả ngắn về Pal",
+      "descriptionPlaceholder": "Nhập mô tả ngắn về Familiar",
       "parameters": "Tham số",
       "generationSettings": "Cài đặt tạo văn bản",
       "configureGenerationSettings": "Cấu hình cài đặt tạo văn bản",
@@ -980,7 +971,7 @@
       "greeting": {
         "sectionLabel": "Lời chào",
         "textLabel": "Tin nhắn chào",
-        "textPlaceholder": "Pal này nên nói gì khi trò chuyện trống?",
+        "textPlaceholder": "Familiar này nên nói gì khi trò chuyện trống?",
         "suggestedPromptsLabel": "Prompt gợi ý",
         "addPromptButton": "Thêm prompt",
         "promptPlaceholder": "Prompt ngắn cho thẻ gợi ý",
@@ -989,10 +980,10 @@
     },
     "assistantPalSheet": {
       "title": {
-        "create": "Tạo Assistant Pal",
-        "edit": "Chỉnh sửa Assistant Pal"
+        "create": "Tạo Assistant Familiar",
+        "edit": "Chỉnh sửa Assistant Familiar"
       },
-      "palName": "Tên Pal",
+      "palName": "Tên Familiar",
       "palNamePlaceholder": "Tên",
       "defaultModel": "Mô hình mặc định",
       "defaultModelPlaceholder": "Chọn mô hình",
@@ -1005,7 +996,7 @@
     "modelNotAvailable": {
       "noModelsDownloaded": "Chưa tải xuống mô hình nào. Hãy tải xuống một mô hình trước.",
       "downloadAModel": "Tải xuống mô hình",
-      "defaultModelNotDownloaded": "Pal này đề xuất một mô hình cụ thể cần tải xuống, hoặc chọn mô hình khác.",
+      "defaultModelNotDownloaded": "Familiar này đề xuất một mô hình cụ thể cần tải xuống, hoặc chọn mô hình khác.",
       "modelNotDownloadedShort": "Chưa tải xuống mô hình",
       "recommendedModel": "Mô hình đề xuất",
       "cancelDownload": "Hủy tải xuống",
@@ -1013,10 +1004,10 @@
     },
     "roleplayPalSheet": {
       "title": {
-        "create": "Tạo Roleplay Pal",
-        "edit": "Chỉnh sửa Roleplay Pal"
+        "create": "Tạo Roleplay Familiar",
+        "edit": "Chỉnh sửa Roleplay Familiar"
       },
-      "palName": "Tên Pal",
+      "palName": "Tên Familiar",
       "palNamePlaceholder": "Tên",
       "defaultModel": "Mô hình mặc định",
       "defaultModelPlaceholder": "Chọn mô hình",
@@ -1043,11 +1034,11 @@
     },
     "lookiePalSheet": {
       "title": {
-        "create": "Tạo Lookie Pal",
-        "edit": "Chỉnh sửa Lookie Pal"
+        "create": "Tạo Video Familiar",
+        "edit": "Chỉnh sửa Video Familiar"
       },
-      "palName": "Tên Pal",
-      "palNamePlaceholder": "Nhập tên cho Lookie Pal",
+      "palName": "Tên Familiar",
+      "palNamePlaceholder": "Nhập tên cho Video Familiar",
       "visionModel": "Mô hình thị giác",
       "visionModelPlaceholder": "Chọn mô hình thị giác",
       "requiredModelsSection": "Mô hình cần thiết",
@@ -1068,7 +1059,7 @@
       },
       "generatingPrompt": {
         "label": "Mục đích & ngữ cảnh",
-        "placeholder": "Mô tả vai trò, mục đích hoặc bối cảnh cho Pal này..."
+        "placeholder": "Mô tả vai trò, mục đích hoặc bối cảnh cho Familiar này..."
       },
       "buttons": {
         "loadingModel": "Đang nạp mô hình...",
@@ -1091,7 +1082,7 @@
       "menuItems": {
         "chat": "Trò chuyện",
         "models": "Mô hình",
-        "pals": "Pals",
+        "pals": "Familiars",
         "benchmark": "Đo hiệu năng",
         "settings": "Cài đặt",
         "appInfo": "Thông tin ứng dụng",
@@ -1132,12 +1123,7 @@
         "total": "Tổng: ",
         "usage": "Mức dùng: "
       },
-      "byteSizes": [
-        "Byte",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Byte", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1149,17 +1135,17 @@
       }
     },
     "palHeaderRight": {
-      "exportAllPals": "Xuất tất cả Pal",
-      "importPals": "Nhập Pal",
-      "importSuccess": "Đã nhập thành công {{count}} Pal.",
-      "importError": "Không nhập được Pal. Hãy kiểm tra định dạng tệp."
+      "exportAllPals": "Xuất tất cả Familiar",
+      "importPals": "Nhập Familiar",
+      "importSuccess": "Đã nhập thành công {{count}} Familiar.",
+      "importError": "Không nhập được Familiar. Hãy kiểm tra định dạng tệp."
     }
   },
   "palsScreen": {
     "sectionTitles": {
-      "myPalsLocal": "Pal của tôi (cục bộ)",
-      "myLibrary": "Thư viện của tôi (palshub.ai)",
-      "discoverPals": "Khám phá Pal (palshub.ai)"
+      "myPalsLocal": "Familiar của tôi (cục bộ)",
+      "myLibrary": "Thư viện của tôi",
+      "discoverPals": "Khám phá Familiar"
     },
     "systemPrompt": "Prompt hệ thống",
     "videoAnalysis": "Phân tích video",
@@ -1174,26 +1160,25 @@
     "assistant": "Trợ lý",
     "roleplay": "Nhập vai",
     "video": "Video",
-    "deletePal": "Xóa Pal",
-    "deletePalMessage": "Chắc chắn muốn xóa Pal này?",
+    "deletePal": "Xóa Familiar",
+    "deletePalMessage": "Chắc chắn muốn xóa Familiar này?",
     "missingModel": "Thiếu mô hình",
-    "missingModelMessage": "Mô hình mặc định \"{{modelName}}\" cho Pal này không khả dụng. Hãy tải xuống trong bảng chỉnh sửa hoặc chọn mô hình khác.",
+    "missingModelMessage": "Mô hình mặc định \"{{modelName}}\" cho Familiar này không khả dụng. Hãy tải xuống trong bảng chỉnh sửa hoặc chọn mô hình khác.",
     "search": "Tìm kiếm",
     "profile": "Hồ sơ",
     "signIn": "Đăng nhập",
-    "addPal": "Thêm Pal",
-    "signInToAccessLibrary": "Đăng nhập để truy cập thư viện từ palshub.ai",
+    "addPal": "Thêm Familiar",
     "signOut": "Đăng xuất",
     "signOutConfirmation": "Chắc chắn muốn đăng xuất?",
     "signOutError": "Đăng xuất thất bại. Hãy thử lại.",
     "account": "Tài khoản",
-    "signInToPalsHub": "Đăng nhập PalsHub",
-    "signInDescription": "Truy cập thư viện, tạo Pal riêng tư và đồng bộ giữa các thiết bị",
-    "searchAllPals": "Tìm mọi Pal...",
+    "signInToPalsHub": "Đăng nhập Aster",
+    "signInDescription": "Truy cập thư viện, tạo Familiar riêng tư và đồng bộ giữa các thiết bị",
+    "searchAllPals": "Tìm mọi Familiar...",
     "deletePalConfirmation": "Chắc chắn muốn xóa \"{{palName}}\"?",
     "filters": {
       "all": "Tất cả",
-      "myPals": "Pal của tôi",
+      "myPals": "Familiar của tôi",
       "local": "Cục bộ",
       "video": "Video",
       "free": "Miễn phí",
@@ -1225,10 +1210,10 @@
       "systemPrompt": "Prompt hệ thống",
       "downloaded": "Đã tải xuống",
       "success": "Thành công",
-      "palAddedToCollection": "Đã thêm Pal vào bộ sưu tập!",
+      "palAddedToCollection": "Đã thêm Familiar vào bộ sưu tập!",
       "error": "Lỗi",
-      "failedToLoadDetails": "Không tải được chi tiết Pal",
-      "failedToDownload": "Không tải xuống được Pal",
+      "failedToLoadDetails": "Không tải được chi tiết Familiar",
+      "failedToDownload": "Không tải xuống được Familiar",
       "notAvailable": "N/A"
     },
     "purchase": {
@@ -1239,17 +1224,17 @@
       "unlocking": "Đang mở khóa",
       "retry": "Thử lại",
       "supportCode": "Mã hỗ trợ: {{code}}",
-      "noLongerAvailable": "Pal này không còn khả dụng. Có thể {{refundLink}}.",
+      "noLongerAvailable": "Familiar này không còn khả dụng. Có thể {{refundLink}}.",
       "refundLink": "yêu cầu Apple hoàn tiền",
       "notCompleted": "Không thể hoàn tất giao dịch mua này. Google sẽ hoàn tiền.",
-      "withdrawnRefunding": "Pal này đã bị gỡ. Liên hệ hỗ trợ để hoàn tiền.",
+      "withdrawnRefunding": "Familiar này đã bị gỡ. Liên hệ hỗ trợ để hoàn tiền.",
       "invalid": "Không thể xác minh giao dịch mua này.",
       "heldInvalid": "Không thể mở khóa giao dịch mua này. Liên hệ hỗ trợ kèm mã này.",
       "recommendedModel": "Mô hình đề xuất",
       "sampleExchange": "Cuộc trò chuyện mẫu",
       "signInLine": "Đã sở hữu? Đăng nhập",
       "storeOnly": "Khả dụng trong phiên bản Google Play / App Store",
-      "licenseNotice": "Đang mua giấy phép sử dụng Pal này.",
+      "licenseNotice": "Đang mua giấy phép sử dụng Familiar này.",
       "termsOfSale": "Điều khoản bán hàng",
       "appleMediaTerms": "Điều khoản Apple Media Services",
       "linkPrompt": "Đăng nhập để dùng trên các thiết bị khác nữa",
@@ -1269,8 +1254,8 @@
       "modelStep": {
         "download": "Tải xuống · {{size}}",
         "startChat": "Bắt đầu trò chuyện",
-        "needsMemory": "Pal này cần thiết bị có ít nhất {{size}} bộ nhớ cho mô hình nhỏ nhất của nó.",
-        "noModelFits": "Thiết bị này không đủ bộ nhớ cho Pal này."
+        "needsMemory": "Familiar này cần thiết bị có ít nhất {{size}} bộ nhớ cho mô hình nhỏ nhất của nó.",
+        "noModelFits": "Thiết bị này không đủ bộ nhớ cho Familiar này."
       }
     }
   },
@@ -1286,7 +1271,7 @@
   },
   "camera": {
     "permissionTitle": "Cần quyền máy ảnh",
-    "permissionMessage": "PocketPal cần quyền truy cập máy ảnh để phân tích hình ảnh",
+    "permissionMessage": "Aster cần quyền truy cập máy ảnh để phân tích hình ảnh",
     "requestingPermission": "Đang yêu cầu quyền máy ảnh...",
     "noDevice": "Không tìm thấy thiết bị máy ảnh",
     "errorTitle": "Lỗi máy ảnh",
@@ -1300,7 +1285,7 @@
   },
   "video": {
     "permissionTitle": "Cần quyền truy cập camera",
-    "permissionMessage": "PocketPal cần quyền truy cập camera để phân tích video",
+    "permissionMessage": "Aster cần quyền truy cập camera để phân tích video",
     "requestingPermission": "Đang xin quyền truy cập camera...",
     "noDevice": "Không tìm thấy thiết bị camera",
     "errorTitle": "Lỗi camera",
@@ -1314,20 +1299,20 @@
     "captureIntervalUnit": "ms",
     "liveCommentary": "Bình luận trực tiếp",
     "emptyPlaceholder": {
-      "title": "Chào mừng đến với Lookie",
+      "title": "Chào mừng đến với Video",
       "subtitle": "Phân tích video thời gian thực riêng tư trên thiết bị",
       "experimentalNotice": "Đây là tính năng thử nghiệm. Độ chính xác phụ thuộc vào mô hình đã chọn, tốc độ phụ thuộc vào cấu hình thiết bị, và một số mô hình có thể không hoạt động.",
       "howToUse": "Cách dùng:",
       "step1": "• Sửa prompt (tùy chọn) để hướng dẫn phân tích",
       "step2": "• Chạm nút camera để bắt đầu phân tích video trực tiếp",
       "step3": "• Điều chỉnh tần suất chụp khi camera đang hoạt động",
-      "step4": "• Chuyển sang Pal khác để trò chuyện văn bản thông thường"
+      "step4": "• Chuyển sang Familiar khác để trò chuyện văn bản thông thường"
     }
   },
   "screenTitles": {
     "chat": "Trò chuyện",
     "models": "Mô hình",
-    "pals": "Pals (thử nghiệm)",
+    "pals": "Familiars (thử nghiệm)",
     "benchmark": "Đo hiệu năng",
     "settings": "Cài đặt",
     "appInfo": "Thông tin ứng dụng",
@@ -1383,7 +1368,7 @@
     "increaseContextReloading": "Đang nạp lại mô hình với ngữ cảnh lớn hơn…",
     "increaseContextSuccess": "Đã tăng ngữ cảnh lên {{target}} token.",
     "increaseContextFailure": "Không thể tăng kích thước ngữ cảnh. Cài đặt trước đó đã được khôi phục.",
-    "palLoadHint": "Pal này thường cần nhiều chỗ hơn kích thước ngữ cảnh hiện tại cho phép.",
+    "palLoadHint": "Familiar này thường cần nhiều chỗ hơn kích thước ngữ cảnh hiện tại cho phép.",
     "generatingPreview": "Đang tạo bản xem trước… ({{tokens}} token)",
     "generatingPreviewPending": "Đang tạo bản xem trước…",
     "toolUsedChip": "đã dùng {{name}}",
@@ -1572,7 +1557,7 @@
     "notSet": "Chưa đặt",
     "previewButton": "Nghe thử",
     "stopPreviewButton": "Dừng nghe thử",
-    "speakingNotificationTitle": "PocketPal đang nói",
+    "speakingNotificationTitle": "Aster đang nói",
     "speakingNotificationStop": "Dừng",
     "speakingNotificationChannel": "Lời nói",
     "voicesTitle": "Giọng nói",
@@ -1764,7 +1749,7 @@
     "continueAnywayCta": "Vẫn tiếp tục",
     "chooseSmallerModelCta": "Chọn mô hình nhỏ hơn",
     "startLabel": "Bắt đầu chế độ giọng nói",
-    "startLockedLabel": "Giọng nói rảnh tay, PocketPal Plus",
+    "startLockedLabel": "Giọng nói rảnh tay, Aster Pro",
     "startLockedHint": "Mở bản xem trước ngắn. Gõ chữ và đọc chính tả vẫn miễn phí.",
     "teaserTitle": "Trò chuyện bằng giọng nói là tính năng Plus",
     "teaserBody": "Trò chuyện rảnh tay. Ứng dụng trả lời bằng giọng nói.",
@@ -1776,11 +1761,11 @@
     "skip": "Bỏ qua",
     "skipForNow": "Bỏ qua lúc này",
     "splash": {
-      "brand": "PocketPal"
+      "brand": "Aster"
     },
     "screen5": {
-      "title": "Pal của bạn dùng để làm gì?",
-      "body": "Chọn chủ đề bạn muốn trao đổi - chúng tôi sẽ ghép một Pal phù hợp với điện thoại của bạn.",
+      "title": "Familiar của bạn dùng để làm gì?",
+      "body": "Chọn chủ đề bạn muốn trao đổi - chúng tôi sẽ ghép một Familiar phù hợp với điện thoại của bạn.",
       "topic": {
         "smartchat": "Trò chuyện thông minh",
         "coding": "Lập trình",
@@ -1795,7 +1780,7 @@
         "education": "Học, giải thích, kiểm tra kiến thức",
         "roleplay": "Nhân vật, bối cảnh",
         "creative_writing": "Truyện, ý tưởng, bản nháp",
-        "else": "Xem tất cả Pal sau trong ứng dụng"
+        "else": "Xem tất cả Familiar sau trong ứng dụng"
       }
     },
     "screen6": {
@@ -1814,7 +1799,7 @@
       "subtitleTemplate": "{{name}} suy nghĩ bằng một mô hình AI nhỏ trên điện thoại của bạn - hãy chọn mô hình phù hợp.",
       "pal": {
         "pip": {
-          "body": "Chúng tôi đã tìm được Pal hoàn hảo cho bạn - một bạn đồng hành thân thiện hằng ngày. Đủ thông minh cho hầu hết mọi việc, đủ nhẹ cho mọi điện thoại."
+          "body": "Chúng tôi đã tìm được Familiar hoàn hảo cho bạn - một bạn đồng hành thân thiện hằng ngày. Đủ thông minh cho hầu hết mọi việc, đủ nhẹ cho mọi điện thoại."
         },
         "codie": {
           "body": "Gặp Codie — bạn đồng hành lập trình cục bộ của bạn. Đọc mã, viết mã, giải thích những phần khó mà không bao giờ rời khỏi điện thoại của bạn."
@@ -1839,11 +1824,10 @@
     "retry": "Thử lại"
   },
   "plus": {
-    "eyebrow": "PocketPal Plus",
+    "eyebrow": "Aster Pro",
     "headline": "Đẩy AI cục bộ đi xa hơn.",
-    "subline": "Plus giúp PocketPal miễn phí và mã nguồn mở. Các tính năng bổ sung là lời cảm ơn của chúng tôi.",
-    "unsupportedSubline": "Tính năng Plus chưa chạy trên điện thoại này. Bạn vẫn có thể hỗ trợ PocketPal.",
-    "thanksHeadline": "Cảm ơn đã giúp PocketPal tiếp tục phát triển.",
+    "unsupportedSubline": "Tính năng Plus chưa chạy trên điện thoại này. Bạn vẫn có thể hỗ trợ Aster.",
+    "thanksHeadline": "Cảm ơn đã giúp Aster tiếp tục phát triển.",
     "thanksSubline": "Plus đã được mở khóa trên thiết bị này.",
     "features": {
       "handsFreeVoice": "Giọng nói rảnh tay",
@@ -1872,14 +1856,13 @@
     "done": "Xong",
     "oneTimePurchase": "Mua một lần",
     "restore": "Khôi phục",
-    "openSource": "Mã nguồn mở ↗",
     "licence": "Mua một lần giấy phép sử dụng Plus.",
     "terms": "Điều khoản",
     "appleMediaTerms": "Điều khoản Dịch vụ Truyền thông Apple",
     "noPurchaseFound": "Không tìm thấy giao dịch mua Plus.",
     "restoreFailed": "Không thể kết nối tới cửa hàng. Thử lại.",
     "sidebar": {
-      "title": "PocketPal Plus",
+      "title": "Aster Pro",
       "unlocked": "Đã mở khóa",
       "subtitleOne": "{{first}}",
       "subtitleTwo": "{{first}}, {{second}}",

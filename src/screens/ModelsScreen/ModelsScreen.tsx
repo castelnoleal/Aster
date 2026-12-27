@@ -9,6 +9,7 @@ import * as RNFS from '@dr.pogodin/react-native-fs';
 import {pick, types} from '@react-native-documents/picker';
 import {Portal, Snackbar} from 'react-native-paper';
 
+import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
 
 import {FABGroup} from './FABGroup';
@@ -405,6 +406,14 @@ export const ModelsScreen: React.FC = observer(() => {
         data={flatListModels}
         keyExtractor={item => item.type}
         extraData={activeModelId}
+        ListHeaderComponent={
+          <View style={styles.pageTitle}>
+            <PageTitle
+              title={l10n.models.pageTitle}
+              subtitle={l10n.models.pageSubtitle}
+            />
+          </View>
+        }
         renderItem={renderGroupHeader}
         refreshControl={
           <RefreshControl

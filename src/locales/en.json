@@ -240,7 +240,7 @@
       "title": "Account",
       "deleteAccount": "Delete account",
       "confirmTitle": "Delete account?",
-      "confirmMessage": "This permanently deletes your PalsHub account and its library. Familiars bought through the App Store or Google Play stay restorable on this device with your store account. Purchase records are kept anonymised for legal reasons.",
+      "confirmMessage": "This permanently deletes your account and its library. Familiars bought through the App Store or Google Play stay restorable on this device with your store account. Purchase records are kept anonymised for legal reasons.",
       "confirmWithoutApple": "Couldn't confirm with Apple. Delete your account anyway?",
       "deleted": "Your account has been deleted.",
       "signInAgain": "Please sign in again",
@@ -282,7 +282,8 @@
         "stoppedListening": "The server stopped unexpectedly. Turn it off and on again.",
         "keyUnavailable": "Could not read the API key. Unlock your phone, then turn the server off and on again."
       }
-    }
+    },
+    "pageTitle": "Settings"
   },
   "memory": {
     "shortWarning": "Memory Warning",
@@ -552,7 +553,9 @@
       "vision": "Vision",
       "mtp": "Speculative (MTP)",
       "mtpDraft": "Speculative draft"
-    }
+    },
+    "pageTitle": "Models",
+    "pageSubtitle": "The minds your familiars think with, kept on this phone."
   },
   "completionParams": {
     "include_thinking_in_context": "Include AI thinking/reasoning parts in the context sent to the model. Disabling this can save context space. It might impact performance.",
@@ -586,11 +589,7 @@
   },
   "about": {
     "screenTitle": "App Info",
-    "description": "An app that brings language models directly to your phone. Sits on the shoulders of llama.cpp and llama.rn.",
-    "supportProject": "Support the Project",
-    "supportProjectDescription": "If you enjoy using Aster AI, please consider supporting the project by:",
-    "githubButton": "Star on GitHub",
-    "orBy": "or by",
+    "description": "A living diary of your imagination, emotions and thoughts, kept by familiars who serve only you. It runs on your phone, and what you share stays there unless you choose an online service.",
     "versionCopiedTitle": "Version copied",
     "versionCopiedDescription": "Version information has been copied to clipboard",
     "tour": "Aster’s story",
@@ -598,8 +597,16 @@
     "showIntroButton": "Open Aster’s story",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
-    "openSourceNotices": "Open-source notices",
-    "phononNoticesCredit": "Phonon voice model and voices by Gradium, licensed under Apache-2.0. Built on Pocket TTS and the Mimi codec by Kyutai."
+    "phononNoticesCredit": "Phonon voice model and voices by Gradium, licensed under Apache-2.0. Built on Pocket TTS and the Mimi codec by Kyutai.",
+    "connect": "Connect with us",
+    "connectDescription": "Questions, ideas or something that went wrong? Write to us or visit our page.",
+    "email": "Email",
+    "facebook": "Facebook",
+    "addressCopied": "Address copied",
+    "promises": "Our promises to you",
+    "ownership": "Aster is our own work and is not open source. The parts made by others are credited under Third-party notices.",
+    "thirdPartyNotices": "Third-party notices",
+    "engine": "Model engine: llama.cpp"
   },
   "feedback": {
     "title": "Send Feedback",
@@ -712,12 +719,12 @@
       "elapsed": "{{seconds}}s"
     },
     "chatEmptyPlaceholder": {
-      "noModelsTitle": "No Models Available",
-      "noModelsDescription": "Download a model to start chatting with Aster AI",
-      "noModelsButton": "Download Model",
-      "activateModelTitle": "Activate Model To Get Started",
-      "activateModelDescription": "Select the model and download it. After downloading, tap Load next to the model and start chatting.",
-      "activateModelButton": "Select Model",
+      "noModelsTitle": "Choose a model to begin",
+      "noModelsDescription": "Your familiars think with a model that lives on your phone. Download one, and chats stay private.",
+      "noModelsButton": "Find a model",
+      "activateModelTitle": "Wake your familiar",
+      "activateModelDescription": "Choose one of your downloaded models to start chatting.",
+      "activateModelButton": "Choose a model",
       "loading": "Loading...",
       "gettingReadyTitle": "{{name}} is getting ready",
       "gettingReadyDescription": "We’ll let you know the moment your familiar can chat. Tap the banner up top to see how it’s going."
@@ -796,7 +803,30 @@
       "usingServerDefault": "Using server default: {{value}}",
       "usingServerDefaultUnreported": "Using server default (not reported)",
       "resetToServerDefault": "Server default: {{value}} · Reset",
-      "resetToServerDefaultAccessibilityLabel": "Reset {{name}} to the server default, {{value}}"
+      "resetToServerDefaultAccessibilityLabel": "Reset {{name}} to the server default, {{value}}",
+      "off": "Off",
+      "unlimited": "Unlimited",
+      "custom": "Custom",
+      "names": {
+        "n_predict": "Reply length",
+        "include_thinking_in_context": "Remember its thinking",
+        "temperature": "Creativity (temperature)",
+        "top_k": "Word choices (top K)",
+        "top_p": "Word range (top P)",
+        "min_p": "Unlikely word filter (min P)",
+        "xtc_threshold": "Surprise threshold (XTC)",
+        "xtc_probability": "Surprise chance (XTC)",
+        "typical_p": "Typical wording (typical P)",
+        "penalty_last_n": "Repetition memory",
+        "penalty_repeat": "Avoid repeating words",
+        "penalty_freq": "Avoid overused words",
+        "penalty_present": "Bring up new topics",
+        "mirostat": "Steady creativity (Mirostat)",
+        "mirostat_tau": "Mirostat target",
+        "mirostat_eta": "Mirostat speed",
+        "seed": "Seed",
+        "jinja": "Model chat format (Jinja)"
+      }
     },
     "chatGenerationSettingsSheet": {
       "invalidValues": "Invalid Values",
@@ -805,8 +835,8 @@
       "ok": "OK",
       "saveChanges": "Save Changes",
       "saveAsPreset": "Save as Preset",
-      "title_session": "Chat Generation Settings (Session)",
-      "title_preset": "Chat Generation Settings (Preset)",
+      "title_session": "Reply settings for this chat",
+      "title_preset": "Reply settings for new chats",
       "resetToSystemDefaults": "Reset to System Defaults",
       "resetToPreset": "Reset to Preset",
       "applytoPresetAlert": {
@@ -814,7 +844,11 @@
         "message": "These settings will be applied to all future sessions"
       },
       "palSettings": "Familiar Settings",
-      "settingsSource": "Settings Source"
+      "settingsSource": "Who decides",
+      "familiarChoice": "{{name}}’s way",
+      "customChoice": "My own",
+      "familiarChoiceHint": "{{name}} chooses these. Pick My own to change them.",
+      "customChoiceHint": "Your choices below shape every reply."
     },
     "palGenerationSettingsSheet": {
       "title": "Generation Settings - {{palName}}",
@@ -1127,7 +1161,8 @@
         "lastMonth": "Last month",
         "older": "Older"
       },
-      "newChat": "New chat"
+      "newChat": "New chat",
+      "savedHere": "Chats saved on this device"
     },
     "usageStats": {
       "tooltip": {
@@ -1136,7 +1171,12 @@
         "total": "Total: ",
         "usage": "Usage: "
       },
-      "byteSizes": ["Bytes", "KB", "MB", "GB"]
+      "byteSizes": [
+        "Bytes",
+        "KB",
+        "MB",
+        "GB"
+      ]
     },
     "chatView": {
       "menuItems": {
@@ -1188,7 +1228,7 @@
     "signOutConfirmation": "Are you sure you want to sign out?",
     "signOutError": "Failed to sign out. Please try again.",
     "account": "Account",
-    "signInToPalsHub": "Sign In to PalsHub",
+    "signInToPalsHub": "Sign in",
     "signInDescription": "Access your library, create private Familiars, and sync across devices",
     "searchAllPals": "Search all Familiars...",
     "deletePalConfirmation": "Are you sure you want to delete \"{{palName}}\"?",
@@ -1545,7 +1585,9 @@
         "no": "✗"
       },
       "versionFormat": "{{version}} ({{buildNumber}})"
-    }
+    },
+    "pageTitle": "Benchmark",
+    "pageSubtitle": "See how fast a model runs on this phone."
   },
   "errors": {
     "unexpectedError": "An unexpected error occurred",
@@ -1896,7 +1938,7 @@
   "plus": {
     "eyebrow": "Aster Pro",
     "headline": "Push local AI further.",
-    "subline": "Aster Pro keeps Aster AI free and open source. The extra features are our thanks.",
+    "subline": "Aster Pro helps keep Aster AI free and private. The extra features are our thanks.",
     "unsupportedSubline": "Aster Pro features don't run on this phone yet. You can still support Aster AI.",
     "thanksHeadline": "Thank you for keeping Aster AI going.",
     "thanksSubline": "Aster Pro is unlocked on this device.",
@@ -1927,7 +1969,6 @@
     "done": "Done",
     "oneTimePurchase": "One-time purchase",
     "restore": "Restore",
-    "openSource": "Open source ↗",
     "licence": "One-time purchase of a licence to use Aster Pro.",
     "terms": "Terms",
     "appleMediaTerms": "Apple Media Services Terms",
@@ -1942,16 +1983,39 @@
     }
   },
   "familiars": {
-    "title": "At your service",
-    "subtitle": "These familiars answer to you alone. Choose one to shape its abilities.",
+    "title": "Familiars",
+    "subtitle": "They answer to you alone. Open a chat, or edit one to shape what it can do.",
     "search": "Find a familiar",
     "empty": "No familiars match your search.",
-    "summon": "Summon a familiar",
-    "vision": "Vision",
-    "roleplay": "Roleplay",
-    "assistant": "Assistant",
+    "summon": "Call one back",
+    "vision": "New vision",
+    "roleplay": "New roleplay",
+    "assistant": "New assistant",
     "catalog": "Online catalog",
-    "back": "Return to your familiars"
+    "back": "Return to your familiars",
+    "choose": "Choose a familiar",
+    "chooseModel": "Choose a model",
+    "openChat": "Open chat",
+    "edit": "Edit",
+    "yours": "Your own creation",
+    "openError": "The chat could not be opened. Try again.",
+    "shareError": "This familiar could not be shared. Try again.",
+    "species": {
+      "vesper": "Scarlet fox spirit",
+      "cinder": "Forge drake",
+      "orison": "Patient sphinx",
+      "mirren": "Shapeshifter",
+      "lyra": "Star phoenix",
+      "argus": "Watchful griffin"
+    },
+    "roles": {
+      "vesper": "Everyday guidance",
+      "cinder": "Code and debugging",
+      "orison": "Learning and research",
+      "mirren": "Roleplay and scenes",
+      "lyra": "Creative writing",
+      "argus": "Live camera"
+    }
   },
   "familiarForms": {
     "depth": "Thinking depth",
@@ -2041,9 +2105,13 @@
     "chatTitle": "Chat title",
     "folder": "Folder",
     "unfiled": "No project",
-    "saveError": "The project could not be saved. Try again."
+    "saveError": "The project could not be saved. Try again.",
+    "title": "Projects",
+    "searchLabel": "Search chats",
+    "searchHint": "Title or message"
   },
   "connections": {
+    "title": "Connections",
     "intro": "Everything in Aster works without connecting anything. Connect only what you want, and disconnect it whenever you like.",
     "online": "Messages to these models leave your phone and go to {{company}}.",
     "models": "Models to show in chat",

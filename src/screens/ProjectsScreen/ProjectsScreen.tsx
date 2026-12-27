@@ -1,15 +1,12 @@
 import React, {useContext, useEffect, useState} from 'react';
-import {FlatList, ScrollView, StyleSheet, View} from 'react-native';
+import {FlatList, Pressable, StyleSheet, View} from 'react-native';
 import {useNavigation, type NavigationProp} from '@react-navigation/native';
 import {observer} from 'mobx-react';
-import {
-  Button,
-  Chip,
-  IconButton,
-  Searchbar,
-  Text,
-  TouchableRipple,
-} from 'react-native-paper';
+import {IconButton, Text, TouchableRipple} from 'react-native-paper';
+import {ChevronDownIcon} from '../../assets/icons';
+import {Menu, TextInput} from '../../components';
+import {Button} from '../../components/AsterButton';
+import {PageTitle} from '../../components/PageTitle';
 
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';
@@ -40,6 +37,7 @@ export const ProjectsScreen: React.FC = observer(() => {
   const [folder, setFolder] = useState<Folder>({kind: 'all'});
   const [query, setQuery] = useState('');
   const [messageHits, setMessageHits] = useState<Set<string>>(new Set());
+  const [folderMenu, setFolderMenu] = useState(false);
   const [projectDialog, setProjectDialog] = useState(false);
   const [organizing, setOrganizing] = useState<SessionMetaData | null>(null);
 
@@ -110,31 +108,20 @@ export const ProjectsScreen: React.FC = observer(() => {
         t(copy.folderOf, {name: palName(folder.id) ?? copy.noLead}));
   const lead = palName(project?.ownerPalId);
 
-  const folderChip = (key: string, label: string, target: Folder) => {
-    const selected =
-      folder.kind === target.kind &&
-      (folder.kind === 'all' ||
-        (target.kind !== 'all' && folder.id === target.id));
-    return (
-      <Chip
-        key={key}
-        testID={`project-folder-${key}`}
-        selected={selected}
-        showSelectedCheck={false}
-        onPress={() => setFolder(target)}
-        style={{
-          backgroundColor: selected
-            ? theme.colors.accent.rose
-            : theme.colors.primaryContainer,
-        }}
-        textStyle={{
-          color: selected
-            ? theme.colors.accent.onRose
-            : theme.colors.onPrimaryContainer,
-        }}>
-        {label}
-      </Chip>
-    );
+  const chooseFolder = (key: string, label: string, target: Folder) => (
+    <Menu.Item
+      key={key}
+      testID={`project-folder-${key}`}
+      label={label}
+      onPress={() => {
+        setFolder(target);
+        setFolderMenu(false);
+      }}
+    />
+  );
+  const fieldLook = {
+    backgroundColor: theme.colors.accent.field,
+    borderColor: theme.colors.outline,
   };
 
   return (
@@ -146,11 +133,17 @@ export const ProjectsScreen: React.FC = observer(() => {
         contentContainerStyle={styles.content}
         ListHeaderComponent={
           <View style={styles.header}>
+            <PageTitle title={copy.title} />
             <View>
               <Text
-                variant="headlineMedium"
                 accessibilityRole="header"
-                style={{fontFamily: theme.typography.headlineH1.fontFamily}}>
+                style={[
+                  styles.heading,
+                  {
+                    color: theme.colors.onBackground,
+                    fontFamily: theme.typography.headlineH1.fontFamily,
+                  },
+                ]}>
                 {heading}
               </Text>
               {folder.kind === 'all' || lead ? (
@@ -175,36 +168,64 @@ export const ProjectsScreen: React.FC = observer(() => {
                 {project ? copy.settings : copy.newProject}
               </Button>
             </View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-              contentContainerStyle={styles.folders}>
-              {folderChip('all', copy.allChats, {kind: 'all'})}
-              {projectStore.projects.map(item =>
-                folderChip(item.id, item.name, {kind: 'project', id: item.id}),
-              )}
-              {familiarFolders.map(pal =>
-                folderChip(pal.id, t(copy.folderOf, {name: pal.name}), {
-                  kind: 'familiar',
-                  id: pal.id,
-                }),
-              )}
-            </ScrollView>
-            <Searchbar
-              testID="projects-search"
-              value={query}
-              placeholder={copy.search}
-              onChangeText={setQuery}
-              style={{backgroundColor: theme.colors.surface}}
-            />
+            <View style={styles.finder}>
+              <View style={styles.folderField}>
+                <Text variant="labelMedium">{copy.folder}</Text>
+                <Menu
+                  visible={folderMenu}
+                  onDismiss={() => setFolderMenu(false)}
+                  anchor={
+                    <Pressable
+                      testID="project-folder"
+                      accessibilityRole="button"
+                      accessibilityLabel={`${copy.folder}: ${heading}`}
+                      onPress={() => setFolderMenu(true)}
+                      style={[styles.folderButton, fieldLook]}>
+                      <Text numberOfLines={1} style={styles.folderName}>
+                        {heading}
+                      </Text>
+                      <ChevronDownIcon
+                        width={18}
+                        height={18}
+                        stroke={theme.colors.onSurfaceVariant}
+                      />
+                    </Pressable>
+                  }>
+                  {[
+                    chooseFolder('all', copy.allChats, {kind: 'all'}),
+                    ...projectStore.projects.map(item =>
+                      chooseFolder(item.id, item.name, {
+                        kind: 'project',
+                        id: item.id,
+                      }),
+                    ),
+                    ...familiarFolders.map(pal =>
+                      chooseFolder(pal.id, t(copy.folderOf, {name: pal.name}), {
+                        kind: 'familiar',
+                        id: pal.id,
+                      }),
+                    ),
+                  ]}
+                </Menu>
+              </View>
+              <View style={styles.searchField}>
+                <Text variant="labelMedium">{copy.searchLabel}</Text>
+                <TextInput
+                  testID="projects-search"
+                  value={query}
+                  placeholder={copy.searchHint}
+                  accessibilityLabel={copy.search}
+                  onChangeText={setQuery}
+                />
+              </View>
+            </View>
             {project?.notes ? (
               <View
                 style={[
                   styles.notes,
                   {
                     backgroundColor: theme.colors.surface,
-                    borderColor: theme.colors.primaryContainer,
+                    borderColor: theme.colors.outline,
                   },
                 ]}>
                 <Text variant="labelMedium">{copy.notes}</Text>
@@ -214,11 +235,7 @@ export const ProjectsScreen: React.FC = observer(() => {
           </View>
         }
         renderItem={({item}) => (
-          <View
-            style={[
-              styles.row,
-              {borderBottomColor: theme.colors.primaryContainer},
-            ]}>
+          <View style={[styles.row, {borderBottomColor: theme.colors.outline}]}>
             <TouchableRipple
               style={styles.chat}
               testID={`project-chat-${item.id}`}
@@ -281,7 +298,20 @@ const styles = StyleSheet.create({
   content: {padding: 16, paddingBottom: 32},
   header: {gap: 16, marginBottom: 12},
   actions: {flexDirection: 'row', flexWrap: 'wrap', gap: 8},
-  folders: {gap: 8},
+  heading: {fontSize: 25, lineHeight: 33, letterSpacing: -0.4},
+  finder: {flexDirection: 'row', gap: 12},
+  folderField: {flex: 2, gap: 7},
+  searchField: {flex: 3, gap: 7},
+  folderButton: {
+    minHeight: 42,
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  folderName: {flex: 1},
   notes: {borderWidth: 1, borderRadius: 12, padding: 12, gap: 6},
   row: {
     flexDirection: 'row',

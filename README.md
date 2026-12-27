@@ -6,6 +6,15 @@
 
 Aster is a private place for your imagination, your emotions and the thoughts you have not said aloud. They take shape as six familiars, led by Vesper the fox, and they serve one master: you.
 
+## What Aster is for
+
+Most AI apps ask you to hand your thoughts to someone else's server. Aster is made for the opposite: a companion that belongs to the person using it.
+
+- **Yours alone.** The familiars answer to you and call you what you ask them to.
+- **Private first.** Chats live on your phone, and nothing goes online unless you turn it on.
+- **Free to talk to.** Chatting costs nothing. If you already pay for ChatGPT or have a Claude key, you can use it here.
+- **Warm, not clinical.** A diary that listens and answers, not a dashboard.
+
 It is an Android app by Castel Noleal. The familiars think with AI models that run on your phone, so what you write to them stays there and no account is needed.
 
 ## The familiars
@@ -60,6 +69,13 @@ Releases are described in [release/README.md](release/README.md).
 
 [Privacy policy](docs/privacy-policy.md) · [Terms](docs/terms.md)
 
-## License
+## Connect with us
 
-MIT. Aster's own work is copyright (c) 2026 Castel Noleal. Aster is built on PocketPal AI, copyright (c) 2024 Asghar Ghorbani, whose license is kept in [LICENSE](LICENSE). Other components are listed in the app under App Info. No affiliation is implied.
+- Email: [astercompanion@gmail.com](mailto:astercompanion@gmail.com)
+- Facebook: [facebook.com/AsterAICompanion](https://facebook.com/AsterAICompanion)
+
+## Not open source
+
+Aster is our own work, all rights reserved. The code here can be read but not copied, republished or built into another product without written permission. See [LICENSE](LICENSE).
+
+Some parts were made by others and keep their own licenses, including PocketPal AI, copyright (c) 2024 Asghar Ghorbani, under the MIT license. They are credited in [LICENSE](LICENSE) and in the app under App Info. No affiliation is implied.

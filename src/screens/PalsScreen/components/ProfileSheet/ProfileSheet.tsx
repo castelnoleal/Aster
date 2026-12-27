@@ -1,6 +1,7 @@
 import React, {useContext} from 'react';
 import {View, Alert} from 'react-native';
-import {Text, Button, Divider} from 'react-native-paper';
+import {Text, Divider} from 'react-native-paper';
+import {Button} from '../../../../components/AsterButton';
 import {observer} from 'mobx-react-lite';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 

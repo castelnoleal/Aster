@@ -1,7 +1,8 @@
 import React, {useState, useRef} from 'react';
 import {View} from 'react-native';
 
-import {Button, Text, Icon} from 'react-native-paper';
+import {Text, Icon} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {useTheme} from '../../hooks';
 

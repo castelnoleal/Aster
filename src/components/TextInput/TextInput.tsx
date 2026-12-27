@@ -37,7 +37,7 @@ export const TextInput = forwardRef<TextInputInstance, TextInputProps>(
           {...rest}
           render={rest.render ?? renderSheetAwareInput}
           dense
-          underlineColor={theme.colors.border}
+          underlineColor="transparent"
           style={[styles.container, style]}
           contentStyle={multilineStyle as PaperTextInputProps['contentStyle']}
           placeholderTextColor={theme.colors.placeholder}

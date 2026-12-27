@@ -9,7 +9,10 @@ export const SheetHandle: React.FC<BottomSheetHandleProps> = () => {
   return (
     <View style={styles.container} testID="sheet-handle">
       <View
-        style={[styles.indicator, {backgroundColor: theme.colors.primary}]}
+        style={[
+          styles.indicator,
+          {backgroundColor: theme.colors.outlineVariant},
+        ]}
       />
     </View>
   );

@@ -1,5 +1,6 @@
 import React, {useContext} from 'react';
-import {Button, Paragraph, ProgressBar, Text} from 'react-native-paper';
+import {Paragraph, ProgressBar, Text} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {modelStore} from '../../store';
 import {Model} from '../../utils/types';
 import {useTheme} from '../../hooks';

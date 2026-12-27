@@ -2,7 +2,8 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {Alert, View} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
-import {ActivityIndicator, Button, Text} from 'react-native-paper';
+import {ActivityIndicator, Text} from 'react-native-paper';
+import {Button} from '../../AsterButton';
 
 import {LicenseNotice} from '../../LicenseNotice';
 import {useTheme} from '../../../hooks';

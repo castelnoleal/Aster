@@ -8,7 +8,8 @@ import {
   validateCompletionSettings,
 } from '../../utils/modelSettings';
 import {Alert, View} from 'react-native';
-import {Button, Text, Icon} from 'react-native-paper';
+import {Text, Icon} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 import {ChevronDownIcon} from '../../assets/icons';

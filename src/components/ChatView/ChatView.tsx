@@ -489,7 +489,7 @@ export const ChatView = observer(
     // Apply bottom padding (safe area inset) only when keyboard is NOT visible
     const inputContainerAnimatedStyle = useAnimatedStyle(() => ({
       transform: [{translateY: -keyboardOcclusion.value}],
-      paddingBottom: isKeyboardVisible.value ? 0 : insets.bottom,
+      paddingBottom: (isKeyboardVisible.value ? 0 : insets.bottom) + 10,
     }));
 
     // Suggested-prompts overlay shares the input's keyboard translation but
@@ -1242,9 +1242,7 @@ export const ChatView = observer(
     // ============ COMPONENT RENDER ============
     return (
       <UserContext.Provider value={user}>
-        <View
-          style={[styles.container, {backgroundColor: inputBackgroundColor}]}
-          onLayout={onLayout}>
+        <View style={styles.container} onLayout={onLayout}>
           {/* Header */}
           <View style={styles.headerWrapper}>
             <ChatHeader />
@@ -1258,75 +1256,77 @@ export const ChatView = observer(
             {/* Chat input */}
             <Reanimated.View
               onLayout={onLayoutChatInput}
-              style={[
-                styles.inputContainer,
-                inputContainerAnimatedStyle,
-                {backgroundColor: inputBackgroundColor},
-              ]}>
-              <BannerRow
-                messages={messages}
-                htmlPreviewCount={htmlPreviewCount}
-                canIncrease={canIncreaseContext}
-                onNewChat={() => chatSessionStore.resetActiveSession()}
-                onIncreaseContext={() => setIncreaseSheetOpen(true)}
-              />
-              {activePal && messages.length > 0 && (
-                <FamiliarForms
-                  pal={activePal}
-                  compact
-                  disabled={isStopVisible}
-                  mood={
-                    isStopVisible
-                      ? 'thinking'
-                      : inputText
-                        ? 'listening'
-                        : 'idle'
-                  }
+              style={[styles.inputContainer, inputContainerAnimatedStyle]}>
+              <View
+                style={[
+                  styles.composer,
+                  {backgroundColor: inputBackgroundColor},
+                ]}>
+                <BannerRow
+                  messages={messages}
+                  htmlPreviewCount={htmlPreviewCount}
+                  canIncrease={canIncreaseContext}
+                  onNewChat={() => chatSessionStore.resetActiveSession()}
+                  onIncreaseContext={() => setIncreaseSheetOpen(true)}
                 />
-              )}
-              <PlanNotice />
-              {onVoiceModePress && voiceModeStore.isOpen ? (
-                <VoiceBar />
-              ) : (
-                <ChatInput
-                  {...{
-                    ...unwrap(inputProps),
-                    isStreaming,
-                    onSendPress: wrappedOnSendPress,
-                    onStopPress,
-                    chatInputHeight,
-                    inputBackgroundColor,
-                    onCancelEdit: handleCancelEdit,
-                    onPalBtnPress: () => setIsPickerVisible(!isPickerVisible),
-                    isStopVisible,
-                    isPickerVisible,
-                    sendButtonVisibilityMode,
-                    showImageUpload,
-                    isVisionEnabled,
-                    defaultImages: inputImages,
-                    onDefaultImagesChange: setInputImages,
-                    appendTranscript: composerShowsPromptText
-                      ? undefined
-                      : appendTranscript,
-                    onVoicePress:
-                      onVoiceModePress &&
-                      ((focusInput: () => void) => {
-                        Keyboard.dismiss();
-                        onVoiceModePress({
-                          openModelPicker: () => setIsPickerVisible(true),
-                          focusInput,
-                        });
-                      }),
-                    textInputProps: {
-                      ...textInputProps,
-                      ...(!composerShowsPromptText && {
-                        value: inputText,
-                        onChangeText: setInputText,
-                      }),
-                    },
-                  }}
-                />
-              )}
+                {activePal && messages.length > 0 && (
+                  <FamiliarForms
+                    pal={activePal}
+                    compact
+                    disabled={isStopVisible}
+                    mood={
+                      isStopVisible
+                        ? 'thinking'
+                        : inputText
+                          ? 'listening'
+                          : 'idle'
+                    }
+                  />
+                )}
+                <PlanNotice />
+                {onVoiceModePress && voiceModeStore.isOpen ? (
+                  <VoiceBar />
+                ) : (
+                  <ChatInput
+                    {...{
+                      ...unwrap(inputProps),
+                      isStreaming,
+                      onSendPress: wrappedOnSendPress,
+                      onStopPress,
+                      chatInputHeight,
+                      inputBackgroundColor,
+                      onCancelEdit: handleCancelEdit,
+                      onPalBtnPress: () => setIsPickerVisible(!isPickerVisible),
+                      isStopVisible,
+                      isPickerVisible,
+                      sendButtonVisibilityMode,
+                      showImageUpload,
+                      isVisionEnabled,
+                      defaultImages: inputImages,
+                      onDefaultImagesChange: setInputImages,
+                      appendTranscript: composerShowsPromptText
+                        ? undefined
+                        : appendTranscript,
+                      onVoicePress:
+                        onVoiceModePress &&
+                        ((focusInput: () => void) => {
+                          Keyboard.dismiss();
+                          onVoiceModePress({
+                            openModelPicker: () => setIsPickerVisible(true),
+                            focusInput,
+                          });
+                        }),
+                      textInputProps: {
+                        ...textInputProps,
+                        ...(!composerShowsPromptText && {
+                          value: inputText,
+                          onChangeText: setInputText,
+                        }),
+                      },
+                    }}
+                  />
+                )}
+              </View>
             </Reanimated.View>
 
             {/* Suggested prompts — float above the input container, share

@@ -1,6 +1,7 @@
 import React, {useContext, useState} from 'react';
 import {Platform, View} from 'react-native';
-import {Button, Text, TouchableRipple} from 'react-native-paper';
+import {Text, TouchableRipple} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {observer} from 'mobx-react';
 import Speech from '@pocketpalai/react-native-speech';
 

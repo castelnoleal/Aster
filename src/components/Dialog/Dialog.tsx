@@ -7,7 +7,8 @@ import {
 } from 'react-native';
 
 import {ScrollView} from 'react-native-gesture-handler';
-import {Button, Portal, Dialog as PaperDialog} from 'react-native-paper';
+import {Portal, Dialog as PaperDialog} from 'react-native-paper';
+import {Button} from '../AsterButton';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
 
 import {useTheme} from '../../hooks';

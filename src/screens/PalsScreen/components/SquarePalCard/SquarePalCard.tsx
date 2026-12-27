@@ -314,9 +314,11 @@ export const SquarePalCard: React.FC<SquarePalCardProps> = observer(
         await exportPal(pal.id);
       } catch (error) {
         console.error('Error sharing pal:', error);
-        Alert.alert('Share Error', 'Failed to share pal. Please try again.', [
-          {text: 'OK'},
-        ]);
+        Alert.alert(
+          'Share Error',
+          'Could not share this familiar. Please try again.',
+          [{text: 'OK'}],
+        );
       }
     };
 

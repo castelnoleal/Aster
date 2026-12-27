@@ -9,8 +9,9 @@ export const createStyles = (theme: Theme) =>
       color: theme.colors.onSurface,
     },
     description: {
-      fontSize: 12,
-      color: theme.colors.textSecondary,
+      fontSize: 13,
+      lineHeight: 19,
+      color: theme.colors.onSurfaceVariant,
       marginTop: 2,
       marginBottom: 8,
     },
@@ -26,7 +27,6 @@ export const createStyles = (theme: Theme) =>
     textInput: {},
     disabledTextInput: {
       opacity: 0.7,
-      backgroundColor: theme.colors.surfaceDisabled,
     },
     rangeContainer: {
       flexDirection: 'row',

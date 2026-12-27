@@ -165,6 +165,10 @@ export const lightColors: TokenColors = {
     onWine: '#FBE4E5',
     // Progress-bar fill (canonical Figma `Color/Green/Strong`).
     greenStrong: '#7c8e8a',
+    // Filled buttons, and fields set into a panel.
+    key: '#322225',
+    onKey: '#FFFFFF',
+    field: '#FFFDFC',
   },
 };
 
@@ -309,5 +313,9 @@ export const darkColors: TokenColors = {
     onWine: '#FBE4E5',
     // Progress-bar fill — dark binding mirrors the light token (same hue).
     greenStrong: '#7c8e8a',
+    // Filled buttons, and fields set into a panel.
+    key: '#6E3E47',
+    onKey: '#FFFFFF',
+    field: '#2B2225',
   },
 };

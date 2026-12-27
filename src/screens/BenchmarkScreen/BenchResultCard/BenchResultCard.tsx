@@ -2,7 +2,8 @@ import React, {useState, useContext} from 'react';
 import {Linking, Share, View} from 'react-native';
 import {FIREBASE_FUNCTIONS_URL} from '@env';
 
-import {Card, Text, Button, Tooltip} from 'react-native-paper';
+import {Card, Text, Tooltip} from 'react-native-paper';
+import {Button} from '../../../components/AsterButton';
 
 import brand from '../../../config/brand.json';
 import {useTheme} from '../../../hooks';

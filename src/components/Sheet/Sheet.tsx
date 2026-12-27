@@ -121,7 +121,19 @@ export const Sheet = forwardRef(
           <CloseOnBack onBack={onDismiss} />
         )}
         <View style={styles.header}>
-          {title && <Text variant="titleMedium">{title}</Text>}
+          {title && (
+            <Text
+              accessibilityRole="header"
+              style={[
+                styles.title,
+                {
+                  color: theme.colors.onBackground,
+                  fontFamily: theme.typography.headlineH1.fontFamily,
+                },
+              ]}>
+              {title}
+            </Text>
+          )}
           {showCloseButton && (
             <TouchableOpacity
               style={styles.closeBtn}
@@ -130,7 +142,7 @@ export const Sheet = forwardRef(
               testID="sheet-close-button"
               accessibilityLabel="Close"
               accessibilityRole="button">
-              <CloseIcon stroke={theme.colors.primary} />
+              <CloseIcon stroke={theme.colors.onSurfaceVariant} />
             </TouchableOpacity>
           )}
         </View>

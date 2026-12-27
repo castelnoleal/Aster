@@ -3,13 +3,8 @@ import {Keyboard, View} from 'react-native';
 
 import Clipboard from '@react-native-clipboard/clipboard';
 import {observer} from 'mobx-react-lite';
-import {
-  ActivityIndicator,
-  Button,
-  Card,
-  Switch,
-  Text,
-} from 'react-native-paper';
+import {ActivityIndicator, Card, Switch, Text} from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {SparkleFilledIcon} from '../../assets/icons';
 import {Divider, Sheet, TextInput} from '../../components';

@@ -28,6 +28,7 @@ jest.mock('../../../hooks', () => ({
       onPrimaryContainer: '#0d47a1',
     },
     dark: false,
+    typography: {headlineH1: {fontFamily: 'Fraunces-Medium'}},
   }),
 }));
 

@@ -110,6 +110,8 @@ export const buildTheme = ({
 
   return {
     ...baseTheme,
+    // Paper multiplies this: buttons and selectors 10, dialogs and search 14.
+    roundness: 2,
     colors: {
       // Keep any Paper-internal keys (e.g. elevation tints) the tokens
       // module doesn't explicitly enumerate.
@@ -138,7 +140,7 @@ export const buildTheme = ({
       ...tokens.colors,
     },
     borders: {
-      inputBorderRadius: 16,
+      inputBorderRadius: 8,
       messageBorderRadius: 15,
       default: 12,
     },

@@ -21,11 +21,11 @@ import {
   Switch,
   Text,
   Card,
-  Button,
   Icon,
   List,
   SegmentedButtons,
 } from 'react-native-paper';
+import {Button} from '../../components/AsterButton';
 
 import {
   GlobeIcon,
@@ -52,6 +52,7 @@ import {AccountCard} from './AccountCard';
 import {LocalApiServerCard} from './LocalApiServerCard';
 import {PurchasesCard} from './PurchasesCard';
 
+import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
 
 import {createStyles} from './styles';
@@ -358,6 +359,7 @@ export const SettingsScreen: React.FC = observer(() => {
         <ScrollView
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled">
+          <PageTitle title={l10n.settings.pageTitle} />
           <Card elevation={0} style={styles.card}>
             <Card.Title
               title={brand.name}

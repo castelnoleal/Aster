@@ -7,6 +7,8 @@ import AsterMark from '../../assets/aster-mark.svg';
 import brand from '../../config/brand.json';
 import {chatSessionStore, modelStore} from '../../store';
 
+import {fontStyles} from '../../utils/theme';
+
 import {styles} from './styles';
 
 export const ChatHeaderTitle: React.FC = observer(() => {
@@ -23,7 +25,7 @@ export const ChatHeaderTitle: React.FC = observer(() => {
       <View style={styles.container}>
         <Text
           numberOfLines={1}
-          variant="titleMedium"
+          style={[fontStyles.semibold, styles.title]}
           accessibilityRole="header"
           testID="chat-header-brand">
           {brand.shortName}

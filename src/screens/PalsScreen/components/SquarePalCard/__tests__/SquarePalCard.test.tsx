@@ -590,7 +590,7 @@ describe('SquarePalCard', () => {
       await waitFor(() => {
         expect(Alert.alert).toHaveBeenCalledWith(
           'Share Error',
-          'Failed to share pal. Please try again.',
+          'Could not share this familiar. Please try again.',
           [{text: 'OK'}],
         );
       });

@@ -16,7 +16,7 @@ import {ttsStore} from '../../store';
 import {L10nContext} from '../../utils';
 
 import {createStyles} from './styles';
-import {VoiceAvatar, getEngineAccent, getEngineTint} from './VoiceAvatar';
+import {VoiceAvatar} from './VoiceAvatar';
 
 const engineChipKey = {
   kitten: 'engineChipKitten',
@@ -68,9 +68,7 @@ export const HeroRow: React.FC = observer(() => {
     return null;
   }
 
-  const accent = getEngineAccent(current.engine);
-  const tint = getEngineTint(current.engine, 0.1);
-  const border = getEngineTint(current.engine, 0.18);
+  const accent = theme.colors.secondary;
 
   const isPreviewing = ttsStore.isPreviewingVoice(current);
 
@@ -106,9 +104,7 @@ export const HeroRow: React.FC = observer(() => {
   ].filter(Boolean);
 
   return (
-    <View
-      style={[styles.heroRow, {backgroundColor: tint, borderColor: border}]}
-      testID="tts-hero-row">
+    <View style={styles.heroRow} testID="tts-hero-row">
       <View style={styles.heroRowBody}>
         <View style={styles.heroAvatarWrap}>
           <VoiceAvatar voice={current} size={48} />
@@ -157,15 +153,6 @@ export const HeroRow: React.FC = observer(() => {
             onValueChange={value =>
               ttsStore.setSupertonicSteps(Number(value) as SupertonicSteps)
             }
-            // Tint the selected pill with the engine accent so the control
-            // matches the Supertonic brand instead of RNP's default
-            // secondaryContainer color.
-            theme={{
-              colors: {
-                secondaryContainer: accent,
-                onSecondaryContainer: '#FFFFFF',
-              },
-            }}
             buttons={STEPS_BUTTONS.map(b => ({
               ...b,
               showSelectedCheck: false,

@@ -1,5 +1,6 @@
 import React, {useState, useEffect, memo, useContext} from 'react';
-import {Button, Text, Divider, Switch, Chip} from 'react-native-paper';
+import {Text, Divider, Switch, Chip} from 'react-native-paper';
+import {Button} from '../AsterButton';
 
 import {ModelSettings} from '../../screens/ModelsScreen/ModelSettings';
 import {Sheet} from '../Sheet';

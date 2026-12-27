@@ -146,7 +146,7 @@ async function executeOne(
 
   if (!fnName || !allowedTalentNames.includes(fnName)) {
     const summary = fnName
-      ? `Talent "${fnName}" is not enabled for this Pal`
+      ? `Talent "${fnName}" is not enabled for this familiar`
       : NO_FUNCTION_NAME;
     const result: TalentResult = {
       type: 'error',

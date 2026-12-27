@@ -1,6 +1,6 @@
 # Aster AI privacy policy
 
-Effective: 27 December 2026. Publisher: Castel Noleal. Contact: instapped@gmail.com
+Effective: 27 December 2026. Publisher: Castel Noleal. Contact: astercompanion@gmail.com
 
 Aster AI runs language models on your device. You can use it without an account.
 
@@ -14,16 +14,16 @@ If Android backup is switched on, Android may include chats and settings in your
 
 Each of these happens only when you use the feature.
 
-| Feature | What is sent | To |
-| --- | --- | --- |
-| Browse or download models and voices | Your search words, the file requested, your IP address, app version, and your Hugging Face token if you add one | Hugging Face |
-| Remote model you connect | The messages in that chat and any key you enter | The server you choose |
-| ChatGPT plan, OpenAI or Claude, if you connect one | The messages in chats that use those models, and proof of your sign-in or key | OpenAI or Anthropic |
-| Sign in with Google or instApped | You sign in on instApped's page, not inside Aster. Aster then receives your display name and the names of your instApped apps, for seven days at a time. Your chats are not sent | instapped.com, and Google if you choose it |
-| Send to GitHub | The file you review and send, its title, and your GitHub token | GitHub |
-| Web search | The search words | The search provider you choose |
-| Reading a web page | The page address | A page-reading service, and the site itself |
-| Report content, feedback or a model error | What you type, plus the details you leave switched on in the form, and the app version. The service sees your IP address to limit abuse | Our report service at api.instapped.com |
+| Feature                                            | What is sent                                                                                                                                                                     | To                                          |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Browse or download models and voices               | Your search words, the file requested, your IP address, app version, and your Hugging Face token if you add one                                                                  | Hugging Face                                |
+| Remote model you connect                           | The messages in that chat and any key you enter                                                                                                                                  | The server you choose                       |
+| ChatGPT plan, OpenAI or Claude, if you connect one | The messages in chats that use those models, and proof of your sign-in or key                                                                                                    | OpenAI or Anthropic                         |
+| Sign in with Google or instApped                   | You sign in on instApped's page, not inside Aster. Aster then receives your display name and the names of your instApped apps, for seven days at a time. Your chats are not sent | instapped.com, and Google if you choose it  |
+| Send to GitHub                                     | The file you review and send, its title, and your GitHub token                                                                                                                   | GitHub                                      |
+| Web search                                         | The search words                                                                                                                                                                 | The search provider you choose              |
+| Reading a web page                                 | The page address                                                                                                                                                                 | A page-reading service, and the site itself |
+| Report content, feedback or a model error          | What you type, plus the details you leave switched on in the form, and the app version. The service sees your IP address to limit abuse                                          | Our report service at api.instapped.com     |
 
 Those providers handle data under their own policies. Keys, tokens and sign-ins are kept in Android's secure storage and are removed when you choose Disconnect or Sign out. If a familiar uses an online model, the name you gave it is part of what that model reads.
 

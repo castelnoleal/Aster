@@ -118,6 +118,7 @@ export const FABGroup: React.FC<FABGroupProps> = ({
           console.log('FAB Group opened');
         }
       }}
+      color={theme.colors.accent.onKey}
       fabStyle={styles.fab}
       backdropColor={theme.colors.surface}
       accessibilityLabel={open ? 'Close menu' : 'Open menu'}

@@ -36,7 +36,7 @@ export const useDeepLinking = () => {
 
           // Show user-friendly error message
           Alert.alert(
-            'Pal Not Found',
+            'Familiar not found',
             `The pal "${palName || palId}" could not be found. It may have been deleted or is not available on this device.`,
             [{text: 'OK'}],
           );

@@ -162,7 +162,10 @@ const App = observer(() => {
                             headerLeft: () => <HeaderLeft />,
                             drawerStyle: {
                               width:
-                                screenWidth > 400 ? 320 : screenWidth * 0.8,
+                                screenWidth > 400 ? 320 : screenWidth * 0.82,
+                              borderTopRightRadius: 16,
+                              borderBottomRightRadius: 16,
+                              overflow: 'hidden',
                             },
                             headerStyle: {
                               backgroundColor: theme.colors.background,
