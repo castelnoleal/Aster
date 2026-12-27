@@ -1,0 +1,29 @@
+    <0>com.aster.ai::timeout-reg:
+    <0>com.aster.ai::.schedulePersisted():
+    <0>com.aster.ai::anr:
+    <0>com.aster.ai::timeout-total:
+  JOB androidx.work.systemjobscheduler:u0a216/0: b033716 @androidx.work.systemjobscheduler@com.aster.ai/androidx.work.impl.background.systemjob.SystemJobService
+    u0a216 tag=*job*r/@androidx.work.systemjobscheduler@com.aster.ai/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a216 user=0 pkg=com.aster.ai
+      Service: com.aster.ai/androidx.work.impl.background.systemjob.SystemJobService
+  JOB #u0a216/263922154: 2d591c6 com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+    u0a216 tag=*job*r/com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+    Source: uid=u0a216 user=0 pkg=com.aster.ai
+      Service: com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+    JobStatus{2d591c6 #u0a216/263922154 com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService u=0 s=10216 TIME=+7m37s881ms:none NET satisfied:0x3600000 unsatisfied:0x90000000}: 22647513
+    JobStatus{b033716 androidx.work.systemjobscheduler:u0a216/0 @androidx.work.systemjobscheduler@com.aster.ai/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10216 TIME=+22h7m48s263ms:none satisfied:0x3600000 unsatisfied:0x80000000}: 101857897
+    10216:com.aster.ai=false
+    #androidx.work.systemjobscheduler:u0a216/0 from u0a216 active, exempted: com.aster.ai [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    ##u0a216/263922154 from u0a216 active, exempted: com.aster.ai [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+    #androidx.work.systemjobscheduler:u0a216/0 from u0a216: com.aster.ai RUNNABLE
+    ##u0a216/263922154 from u0a216: com.aster.ai RUNNABLE
+    Timer<REG>{<0>com.aster.ai} NOT active, 0 running bg jobs
+    TopAppTimer{<0>com.aster.ai} NOT active
+      <0>com.aster.ai
+      <0>com.aster.ai: ShrinkableDebits { debit tally: 0, bucket: 0 }
+  0-ComponentInfo{com.aster.ai/androidx.work.impl.background.systemjob.SystemJobService}: com.aster.ai
+  0-ComponentInfo{com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService}: com.aster.ai
+  10216: {com.aster.ai}
+  u0a216 / com.aster.ai:
+        -7m22s708ms   START: #u0a216/263922154 com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+        -7m21s925ms    STOP: #u0a216/263922154 com.aster.ai/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService app called jobFinished

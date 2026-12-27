@@ -1,0 +1,107 @@
+{
+  "device": [
+    "16",
+    "36",
+    "sdk_gphone64_x86_64"
+  ],
+  "Upgrade keeps chats and settings": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "before": "versionCode=6 minSdk=24 targetSdk=36",
+      "after": "versionCode=9 minSdk=24 targetSdk=36",
+      "database_schema": [
+        9,
+        9
+      ]
+    }
+  },
+  "Offline chat in airplane mode": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "model": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "reply": "I'm Vesper, a scarlet fox familiar of Aster AI.I'm Vesper, a scarlet fox familiar of Aster AI.",
+      "seconds": 33
+    }
+  },
+  "Reads a document": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "kind": "PDF",
+      "pages": 1,
+      "text": "The greenhouse key hangs behind the blue door.\nWater the figs on Tuesday."
+    }
+  },
+  "Voice controls": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "opened": {
+        "dictation": "Bottom sheet backdrop | Open drawer | Aster | Choose a model: SmolLM2 135M Instruct | SmolLM2 135M Instruct | Vesper\u2019s chats | Vesper\u2019s chats | Say hello in one short sentence | New chat | Chat options | Vesper \u00b7 SmolLM2 135M Instruct | Noel no, no. Noel no, no. | Noel no, no. Noel no, no. | Play me",
+        "read aloud": "Bottom sheet backdrop | Open drawer | Aster | Choose a model: SmolLM2 135M Instruct | SmolLM2 135M Instruct | Vesper\u2019s chats | Vesper\u2019s chats | Say hello in one short sentence | New chat | Chat options | Vesper \u00b7 SmolLM2 135M Instruct | Noel no, no. Noel no, no. | Noel no, no. Noel no, no. | Play me"
+      },
+      "dictation_offered_on_this_device": true,
+      "not_covered": "recording and hearing speech need a physical device"
+    }
+  },
+  "Handoff question": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "keyboard_open": false,
+      "now_leading": "Cinder"
+    }
+  },
+  "Notices": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "after_reply": [
+        "aster_replies"
+      ],
+      "after_evening": [
+        "aster_evening",
+        "aster_replies"
+      ]
+    }
+  },
+  "Screens open without errors": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": [
+      "projects",
+      "pals",
+      "connection-models",
+      "connection-benchmark",
+      "settings-app-info",
+      "story"
+    ]
+  },
+  "Store screenshots": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "projects": 2,
+      "chats": 4
+    }
+  },
+  "Clean install and cold launch": {
+    "result": "PASS",
+    "versionCode": "9",
+    "detail": {
+      "launch": [
+        [
+          "Status",
+          "ok"
+        ],
+        [
+          "TotalTime",
+          "980"
+        ]
+      ],
+      "screen": "Vesper | Welcome to Aster | Your diary | is alive. | A private place for your imagination, your emotions and the thoughts you have not said aloud. Here they take shape as familiars, and they serve one master: you. | Open your diary | Open your diary | Step 1 of 4 | Skip | Skip"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+Android payload check
+manifest: /home/runner/work/Aster/Aster/scripts/android-payload-manifest.json
+
+artifact: android/app/build/outputs/bundle/prodRelease/app-prod-release.aab (aab)
+  ABIs in the artifact: arm64-v8a, x86_64
+  arm64-v8a
+    libraries: 12/12 present
+    assets: 5/5 present
+    extra rnllama libraries: none
+    librnllama_v8_2_dotprod_i8mm_hexagon_opencl.so: 8347 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  ggml_backend_hexagon_reg
+      present  ggml_backend_is_hexagon
+    librnllama.so: 8084 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni.so: 309 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_v8.so: 8144 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_v8.so: 309 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_v8_2.so: 8142 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_v8_2.so: 306 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_v8_2_dotprod.so: 8142 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_v8_2_dotprod.so: 306 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_v8_2_dotprod_i8mm.so: 8142 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_v8_2_dotprod_i8mm.so: 306 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_v8_2_dotprod_i8mm_hexagon_opencl.so: 8347 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_v8_2_dotprod_i8mm_hexagon_opencl.so: 307 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+  x86_64
+    libraries: 4/4 present
+    assets: 0/0 present
+    extra rnllama libraries: none
+    librnllama.so: 8083 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni.so: 304 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+    librnllama_x86_64.so: 8123 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_patch_abort_v4
+    librnllama_jni_x86_64.so: 304 .dynsym entries, llama.rn 0.13.0-rc.11
+      present  rnllama_jsi_patch_ownership_v4
+
+PASS: every declared library, asset and backend symbol is present.
