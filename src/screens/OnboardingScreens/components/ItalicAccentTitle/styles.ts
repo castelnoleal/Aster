@@ -22,8 +22,10 @@ export const createStyles = (theme: Theme, align: 'left' | 'center') => {
       color: theme.colors.onBackground,
       textAlign: align,
     },
+    // The cut is already italic. Asking for the style too makes Android look
+    // for a second font file and fall back to the system face.
     italic: isFraunces
-      ? {fontFamily: FONT_FAMILIES.FRAUNCES_ITALIC, fontStyle: 'italic'}
+      ? {fontFamily: FONT_FAMILIES.FRAUNCES_ITALIC}
       : {fontFamily: FONT_FAMILIES.INTER_MEDIUM, fontStyle: 'italic'},
   });
 };

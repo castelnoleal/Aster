@@ -166,7 +166,6 @@ export const typography: TokenTypography = {
     fontSize: 14,
     lineHeight: 14,
     fontWeight: '400',
-    fontStyle: 'italic',
   },
 
   // Code (JetBrains Mono — locale-agnostic)

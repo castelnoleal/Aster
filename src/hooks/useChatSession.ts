@@ -850,9 +850,7 @@ export const useChatSession = (
         ? [
             FORM_INSTRUCTIONS[chatSessionStore.formFor(pal.id)],
             ...(uiStore.masterName
-              ? [
-                  `The person you serve is called ${uiStore.masterName}. Use the name warmly but sparingly.`,
-                ]
+              ? [`The user's name is ${uiStore.masterName}.`]
               : []),
           ]
         : []),

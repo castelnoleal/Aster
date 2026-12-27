@@ -32,7 +32,7 @@ describe('typography tokens', () => {
       expect(typography.styledXs.fontFamily).toBe(
         FONT_FAMILIES.FRAUNCES_ITALIC,
       );
-      expect(typography.styledXs.fontStyle).toBe('italic');
+      expect(typography.styledXs.fontStyle).toBeUndefined();
     });
 
     it('every typography token has a numeric absolute lineHeight', () => {
@@ -66,7 +66,7 @@ describe('typography tokens', () => {
     it('styledXs in en resolves to Fraunces-Italic', () => {
       const resolved = typographyForLocale('styledXs', 'en');
       expect(resolved.fontFamily).toBe(FONT_FAMILIES.FRAUNCES_ITALIC);
-      expect(resolved.fontStyle).toBe('italic');
+      expect(resolved.fontStyle).toBeUndefined();
     });
   });
 
