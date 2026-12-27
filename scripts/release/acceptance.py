@@ -538,7 +538,8 @@ def store(_args):
             shot(f'store-{scheme}-{item}')
             if item == 'projects':
                 tap(wait(test_id='project-folder', seconds=20))
-                tap(wait(text='^\\s*Garden plan', seconds=20))
+                tap(wait(text='^\\s*Garden plan\\s*$', seconds=20))
+                wait(text='Project settings', seconds=20)
                 time.sleep(2)
                 shot(f'store-{scheme}-project')
     assert_no_crash()
