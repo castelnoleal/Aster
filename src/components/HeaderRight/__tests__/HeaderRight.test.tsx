@@ -5,7 +5,7 @@ import {render, fireEvent} from '../../../../jest/test-utils';
 
 import {HeaderRight} from '../HeaderRight';
 
-import {chatSessionStore, modelStore, uiStore} from '../../../store';
+import {chatSessionStore, modelStore} from '../../../store';
 import {defaultCompletionSettings} from '../../../store/ChatSessionStore';
 import {L10nContext} from '../../../utils';
 import {modelsList} from '../../../../jest/fixtures/models';
@@ -44,20 +44,10 @@ describe('HeaderRight', () => {
     chatSessionStore.activeSessionId = null;
   });
 
-  it('renders without UsageStats when displayMemUsage is false', () => {
-    uiStore.displayMemUsage = false;
+  it('offers a new chat and the chat menu', () => {
     const {queryByTestId} = renderWithI18n(<HeaderRight />);
-    expect(queryByTestId('usage-stats')).toBeNull();
     expect(queryByTestId('reset-button')).toBeTruthy();
-    expect(queryByTestId('menu-button')).toBeTruthy();
-  });
-
-  it('renders UsageStats when displayMemUsage is true', () => {
-    uiStore.displayMemUsage = true;
-    const {queryByTestId} = renderWithI18n(<HeaderRight />);
-    expect(queryByTestId('usage-stats')).toBeTruthy();
-    expect(queryByTestId('reset-button')).toBeTruthy();
-    expect(queryByTestId('menu-button')).toBeTruthy();
+    expect(queryByTestId('chat-menu-button')).toBeTruthy();
   });
 
   it('calls resetActiveSession when reset button is pressed', () => {
@@ -73,7 +63,7 @@ describe('HeaderRight', () => {
   describe('Menu functionality', () => {
     it('opens menu when menu button is pressed', () => {
       const {getByTestId} = renderWithI18n(<HeaderRight />);
-      const menuButton = getByTestId('menu-button');
+      const menuButton = getByTestId('chat-menu-button');
       fireEvent.press(menuButton);
       // Menu should be visible now
       expect(getByTestId('menu-view')).toBeTruthy();
@@ -104,7 +94,7 @@ describe('HeaderRight', () => {
 
       it('shows session-specific menu items', async () => {
         const {getByTestId, findByText} = renderWithI18n(<HeaderRight />);
-        const menuButton = getByTestId('menu-button');
+        const menuButton = getByTestId('chat-menu-button');
         fireEvent.press(menuButton);
 
         expect(
@@ -122,7 +112,7 @@ describe('HeaderRight', () => {
 
       it('handles generation settings press', async () => {
         const {getByTestId, findByText} = renderWithI18n(<HeaderRight />);
-        const menuButton = getByTestId('menu-button');
+        const menuButton = getByTestId('chat-menu-button');
         fireEvent.press(menuButton);
 
         const settingsButton = await findByText(
@@ -135,7 +125,7 @@ describe('HeaderRight', () => {
 
       it('handles delete action with confirmation', async () => {
         const {getByTestId, findByText} = renderWithI18n(<HeaderRight />);
-        const menuButton = getByTestId('menu-button');
+        const menuButton = getByTestId('chat-menu-button');
         fireEvent.press(menuButton);
 
         const deleteButton = await findByText('Delete');
@@ -171,7 +161,7 @@ describe('HeaderRight', () => {
 
       it('handles duplicate action', async () => {
         const {getByTestId, findByText} = renderWithI18n(<HeaderRight />);
-        const menuButton = getByTestId('menu-button');
+        const menuButton = getByTestId('chat-menu-button');
         fireEvent.press(menuButton);
 
         const duplicateButton = await findByText('Duplicate chat history');

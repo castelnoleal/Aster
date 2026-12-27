@@ -5,10 +5,12 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import {useNavigation} from '@react-navigation/native';
 import {observer} from 'mobx-react';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-controller';
-import {Card, Chip, HelperText, Text, TextInput} from 'react-native-paper';
+import {Chip, HelperText, Text} from 'react-native-paper';
+import {RemoteModelSheet, TextInput} from '../../components';
 import {Button} from '../../components/AsterButton';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
+import {Panel, PanelRow} from '../../components/Panel';
 import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';
@@ -19,7 +21,12 @@ import {
 } from '../../services/connections/chatgpt';
 import {GITHUB_TOKEN_URL} from '../../services/connections/github';
 import {InstappedError} from '../../services/connections/instapped';
-import {chatSessionStore, connectionsStore, uiStore} from '../../store';
+import {
+  chatSessionStore,
+  connectionsStore,
+  modelStore,
+  uiStore,
+} from '../../store';
 import type {KeyProvider} from '../../store/ConnectionsStore';
 import {L10nContext} from '../../utils';
 import {ROUTES} from '../../utils/navigationConstants';
@@ -35,26 +42,6 @@ const open = (url: string) => {
 };
 
 const useCopy = () => useContext(L10nContext).connections;
-
-const ConnectionCard: React.FC<{
-  title: string;
-  badge?: string;
-  testID: string;
-  children: React.ReactNode;
-}> = ({title, badge, testID, children}) => {
-  const styles = createStyles(useTheme());
-  return (
-    <Card elevation={0} style={styles.card} testID={testID}>
-      <Card.Content style={styles.content}>
-        <View style={styles.titleRow}>
-          <Text style={styles.title}>{title}</Text>
-          {badge ? <Text style={styles.badge}>{badge}</Text> : null}
-        </View>
-        {children}
-      </Card.Content>
-    </Card>
-  );
-};
 
 /** Runs one action at a time and shows what went wrong in the card itself. */
 const useAction = () => {
@@ -103,7 +90,6 @@ const SecretField: React.FC<{
     <>
       <TextInput
         testID={`${testID}-input`}
-        mode="outlined"
         label={label}
         value={value}
         onChangeText={setValue}
@@ -112,7 +98,6 @@ const SecretField: React.FC<{
         autoCorrect={false}
         autoComplete="off"
         importantForAutofill="no"
-        outlineStyle={styles.outline}
       />
       <View style={styles.actions}>
         <Button
@@ -199,7 +184,7 @@ const AccountConnection: React.FC = observer(() => {
   );
 
   return (
-    <ConnectionCard title={own.title} testID="connection-account">
+    <Panel title={own.title} testID="connection-account">
       {account ? (
         <>
           <Text variant="bodyLarge">{t(own.hello, {name: account.name})}</Text>
@@ -258,13 +243,11 @@ const AccountConnection: React.FC = observer(() => {
           </Text>
           <TextInput
             testID="account-code"
-            mode="outlined"
             label={own.code}
             value={code}
             onChangeText={setCode}
             autoCapitalize="none"
             autoCorrect={false}
-            outlineStyle={styles.outline}
           />
           <View style={styles.actions}>
             <Button
@@ -303,7 +286,7 @@ const AccountConnection: React.FC = observer(() => {
           {own.signOut}
         </Button>
       ) : null}
-    </ConnectionCard>
+    </Panel>
   );
 });
 
@@ -341,10 +324,7 @@ const ChatGptConnection: React.FC = observer(() => {
   };
 
   return (
-    <ConnectionCard
-      title={own.title}
-      badge={own.beta}
-      testID="connection-chatgpt">
+    <Panel title={own.title} badge={own.beta} testID="connection-chatgpt">
       {connected ? (
         <>
           {connectionsStore.chatGptEmail ? (
@@ -390,7 +370,7 @@ const ChatGptConnection: React.FC = observer(() => {
           <ErrorLine error={error} />
         </>
       )}
-    </ConnectionCard>
+    </Panel>
   );
 });
 
@@ -408,7 +388,7 @@ const KeyConnection: React.FC<{
   const {busy, error, run} = useAction();
   const testID = `connection-${provider.toLowerCase()}`;
   return (
-    <ConnectionCard title={title} testID={testID}>
+    <Panel title={title} testID={testID}>
       {connectionsStore.serverOf(provider) ? (
         <>
           <ModelChoices type={provider} company={company} />
@@ -450,7 +430,7 @@ const KeyConnection: React.FC<{
           {note}
         </Text>
       ) : null}
-    </ConnectionCard>
+    </Panel>
   );
 });
 
@@ -470,7 +450,7 @@ const GitHubConnection: React.FC = observer(() => {
   }, []);
 
   return (
-    <ConnectionCard title={own.title} testID="connection-github">
+    <Panel title={own.title} testID="connection-github">
       <Text variant="bodyMedium" style={styles.muted}>
         {own.body}
       </Text>
@@ -528,9 +508,58 @@ const GitHubConnection: React.FC = observer(() => {
           <ErrorLine error={error} />
         </>
       )}
-    </ConnectionCard>
+    </Panel>
   );
 });
+
+/** Models that live on this phone, and how fast it runs them. */
+const OnThisPhone: React.FC = observer(() => {
+  const l10n = useContext(L10nContext);
+  const own = l10n.connections.phone;
+  const navigation = useNavigation<any>();
+  const ready = modelStore.availableModels.length;
+  return (
+    <Panel title={own.title} note={own.body} testID="connection-phone">
+      <PanelRow
+        testID="connection-models"
+        icon="chip"
+        label={own.models}
+        value={t(own.ready, {count: String(ready)})}
+        onPress={() => navigation.navigate(ROUTES.MODELS)}
+      />
+      <PanelRow
+        testID="connection-benchmark"
+        icon="chart"
+        label={own.benchmark}
+        value={own.benchmarkNote}
+        onPress={() => navigation.navigate(ROUTES.BENCHMARK)}
+      />
+    </Panel>
+  );
+});
+
+/** A server of one's own that speaks the usual chat protocol. */
+const Endpoint: React.FC = () => {
+  const own = useCopy().endpoint;
+  const styles = createStyles(useTheme());
+  const [adding, setAdding] = useState(false);
+  return (
+    <Panel
+      kicker={own.kicker}
+      title={own.title}
+      note={own.body}
+      testID="connection-endpoint">
+      <Button
+        mode="outlined"
+        testID="connection-endpoint-add"
+        style={styles.start}
+        onPress={() => setAdding(true)}>
+        {own.add}
+      </Button>
+      <RemoteModelSheet isVisible={adding} onDismiss={() => setAdding(false)} />
+    </Panel>
+  );
+};
 
 /** Optional services, each off until the user turns it on. */
 export const ConnectionsScreen: React.FC = observer(() => {
@@ -549,7 +578,7 @@ export const ConnectionsScreen: React.FC = observer(() => {
         {paddingBottom: insets.bottom + 24},
       ]}>
       <PageTitle title={copy.title} subtitle={copy.intro} />
-      <AccountConnection />
+      <OnThisPhone />
       <ChatGptConnection />
       <KeyConnection
         provider="Anthropic"
@@ -563,7 +592,6 @@ export const ConnectionsScreen: React.FC = observer(() => {
           {label: copy.claude.getKey, url: CLAUDE_KEYS_URL},
         ]}
       />
-      <GitHubConnection />
       <KeyConnection
         provider="OpenAI"
         company="OpenAI"
@@ -572,6 +600,9 @@ export const ConnectionsScreen: React.FC = observer(() => {
         label={copy.openai.key}
         links={[{label: copy.openai.getKey, url: OPENAI_KEYS_URL}]}
       />
+      <Endpoint />
+      <AccountConnection />
+      <GitHubConnection />
     </KeyboardAwareScrollView>
   );
 });
@@ -579,32 +610,8 @@ export const ConnectionsScreen: React.FC = observer(() => {
 const createStyles = (theme: Theme) =>
   StyleSheet.create({
     screen: {flex: 1, backgroundColor: theme.colors.background},
-    page: {padding: 16, gap: 16},
-    card: {
-      borderRadius: 16,
-      borderWidth: 1,
-      borderColor: theme.colors.outline,
-      backgroundColor: theme.colors.surface,
-    },
-    content: {gap: 12},
-    titleRow: {flexDirection: 'row', alignItems: 'center', gap: 10},
-    title: {
-      fontFamily: theme.typography.headlineH1.fontFamily,
-      fontSize: 22,
-      lineHeight: 30,
-      color: theme.colors.onSurface,
-    },
-    badge: {
-      ...theme.typography.captionM,
-      color: theme.colors.accent.onRose,
-      backgroundColor: theme.colors.accent.rose,
-      borderRadius: 6,
-      paddingHorizontal: 8,
-      paddingVertical: 2,
-      overflow: 'hidden',
-    },
+    page: {padding: 16, gap: 15},
     muted: {color: theme.colors.onSurfaceVariant},
-    outline: {borderRadius: 14},
     actions: {flexDirection: 'row', flexWrap: 'wrap', gap: 8},
     chips: {flexDirection: 'row', flexWrap: 'wrap', gap: 8},
     chipOn: {

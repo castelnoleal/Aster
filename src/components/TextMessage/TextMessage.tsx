@@ -20,6 +20,7 @@ import {
 import {useTheme} from '../../hooks';
 
 import {styles} from './styles';
+import {SentFiles} from '../FileChip';
 import {MarkdownView} from '../MarkdownView';
 
 import {AgentStep, MessageType} from '../../utils/types';
@@ -29,6 +30,7 @@ import {
   UserContext,
 } from '../../utils';
 import {visibleStepContent} from '../../utils/chat';
+import {filesOf} from '../../utils/chatFiles';
 
 export interface TextMessageTopLevelProps {
   /** @see {@link LinkPreviewProps.onPreviewDataFetched} */
@@ -278,6 +280,12 @@ export const TextMessage = ({
 
           {/* Render images above the text — legacy Text path only. */}
           {!step && renderImages()}
+          {!step && filesOf(message).length > 0 ? (
+            <SentFiles
+              files={filesOf(message)}
+              color={theme.colors.onSurface}
+            />
+          ) : null}
 
           <MarkdownView
             markdownText={visibleText.trim()}

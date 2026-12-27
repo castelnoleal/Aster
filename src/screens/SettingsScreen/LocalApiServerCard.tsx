@@ -3,7 +3,8 @@ import {Keyboard, View} from 'react-native';
 
 import Clipboard from '@react-native-clipboard/clipboard';
 import {observer} from 'mobx-react-lite';
-import {ActivityIndicator, Card, Switch, Text} from 'react-native-paper';
+import {ActivityIndicator, Card, Text} from 'react-native-paper';
+import {Tick} from '../../components/Tick';
 import {Button} from '../../components/AsterButton';
 
 import {SparkleFilledIcon} from '../../assets/icons';
@@ -144,7 +145,7 @@ export const LocalApiServerCard: React.FC = observer(() => {
                   {copy.enableDescription}
                 </Text>
               </View>
-              <Switch
+              <Tick
                 testID="local-api-server-switch"
                 value={store.enabled}
                 onValueChange={onSwitchChange}
@@ -235,7 +236,7 @@ export const LocalApiServerCard: React.FC = observer(() => {
                   </Text>
                 )}
               </View>
-              <Switch
+              <Tick
                 testID="local-api-server-lan-switch"
                 value={store.lanEnabled}
                 disabled={!editable}
@@ -262,7 +263,7 @@ export const LocalApiServerCard: React.FC = observer(() => {
                   </Text>
                 )}
               </View>
-              <Switch
+              <Tick
                 testID="local-api-server-web-apps-switch"
                 value={store.webAppsEnabled}
                 disabled={!editable}

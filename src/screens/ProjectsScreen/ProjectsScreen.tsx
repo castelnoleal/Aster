@@ -1,11 +1,17 @@
 import React, {useContext, useEffect, useState} from 'react';
 import {FlatList, Pressable, StyleSheet, View} from 'react-native';
-import {useNavigation, type NavigationProp} from '@react-navigation/native';
+import {
+  useNavigation,
+  useRoute,
+  type NavigationProp,
+} from '@react-navigation/native';
 import {observer} from 'mobx-react';
 import {IconButton, Text, TouchableRipple} from 'react-native-paper';
 import {ChevronDownIcon} from '../../assets/icons';
 import {Menu, TextInput} from '../../components';
 import {Button} from '../../components/AsterButton';
+import {AsterIcon} from '../../components/AsterIcon';
+import {Arrive} from '../../components/Motion';
 import {PageTitle} from '../../components/PageTitle';
 
 import {useTheme} from '../../hooks';
@@ -40,6 +46,24 @@ export const ProjectsScreen: React.FC = observer(() => {
   const [folderMenu, setFolderMenu] = useState(false);
   const [projectDialog, setProjectDialog] = useState(false);
   const [organizing, setOrganizing] = useState<SessionMetaData | null>(null);
+
+  // The drawer can ask for one folder, or for a new project.
+  const {folder: asked, create} =
+    (useRoute().params as {folder?: string; create?: number} | undefined) ?? {};
+  useEffect(() => {
+    if (asked) {
+      setFolder(asked === 'all' ? {kind: 'all'} : {kind: 'project', id: asked});
+      setQuery('');
+      navigation.setParams({folder: undefined});
+    }
+  }, [asked, navigation]);
+  useEffect(() => {
+    if (create) {
+      setFolder({kind: 'all'});
+      setProjectDialog(true);
+      navigation.setParams({create: undefined});
+    }
+  }, [create, navigation]);
 
   const project =
     folder.kind === 'project' ? projectStore.find(folder.id) : undefined;
@@ -156,13 +180,13 @@ export const ProjectsScreen: React.FC = observer(() => {
             </View>
             <View style={styles.actions}>
               <Button
-                mode="contained"
+                mode="outlined"
                 testID="projects-new-chat"
                 onPress={newChat}>
                 {copy.newChat}
               </Button>
               <Button
-                mode="outlined"
+                mode="contained-tonal"
                 testID="projects-edit"
                 onPress={() => setProjectDialog(true)}>
                 {project ? copy.settings : copy.newProject}
@@ -234,15 +258,17 @@ export const ProjectsScreen: React.FC = observer(() => {
             ) : null}
           </View>
         }
-        renderItem={({item}) => (
-          <View style={[styles.row, {borderBottomColor: theme.colors.outline}]}>
+        renderItem={({item, index}) => (
+          <Arrive
+            delay={Math.min(index, 8) * 35}
+            style={[styles.row, {borderBottomColor: theme.colors.outline}]}>
             <TouchableRipple
               style={styles.chat}
               testID={`project-chat-${item.id}`}
               accessibilityRole="button"
               onPress={() => openChat(item.id)}>
               <View>
-                <Text variant="titleSmall" numberOfLines={1}>
+                <Text numberOfLines={1} style={styles.chatTitle}>
                   {item.title}
                 </Text>
                 <Text
@@ -259,12 +285,18 @@ export const ProjectsScreen: React.FC = observer(() => {
               </View>
             </TouchableRipple>
             <IconButton
-              icon="pencil-outline"
+              icon={() => (
+                <AsterIcon
+                  name="edit"
+                  size={18}
+                  color={theme.colors.onSurface}
+                />
+              )}
               testID={`project-organize-${item.id}`}
               accessibilityLabel={`${copy.organize}: ${item.title}`}
               onPress={() => setOrganizing(item)}
             />
-          </View>
+          </Arrive>
         )}
         ListEmptyComponent={
           <Text style={{color: theme.colors.onSurfaceVariant}}>
@@ -318,5 +350,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: 1,
   },
-  chat: {flex: 1, paddingVertical: 12},
+  chat: {flex: 1, paddingVertical: 13},
+  chatTitle: {fontSize: 16, lineHeight: 23},
 });

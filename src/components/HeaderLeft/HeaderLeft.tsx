@@ -5,7 +5,7 @@ import {useFocusEffect, useNavigation} from '@react-navigation/native';
 
 import {styles} from './styles';
 import {claimPlusReturnFocus, releasePlusReturnFocus} from './plusReturnFocus';
-import {MenuIcon} from '../../assets/icons';
+import {AsterIcon} from '../AsterIcon';
 import {useTheme} from '../../hooks';
 
 export const HeaderLeft: React.FC = () => {
@@ -28,7 +28,7 @@ export const HeaderLeft: React.FC = () => {
       testID="menu-button"
       accessibilityLabel="Open drawer"
       onPress={() => navigation.openDrawer()}>
-      <MenuIcon stroke={theme.colors.primary} />
+      <AsterIcon name="menu" size={20} color={theme.colors.onBackground} />
     </TouchableOpacity>
   );
 };

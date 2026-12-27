@@ -103,8 +103,8 @@ android {
         applicationId "com.aster.ai"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 8
-        versionName "0.5.0"
+        versionCode 9
+        versionName "0.6.0"
         ndk {
             abiFilters "arm64-v8a", "x86_64"
         }
@@ -237,6 +237,8 @@ dependencies {
     kapt("androidx.room:room-compiler:$room_version")
     // WorkManager for DownloadModule
     implementation "androidx.work:work-runtime-ktx:2.10.5"
+    // Updates that Google Play installs from inside the app
+    implementation "com.google.android.play:app-update:2.1.0"
     // Lifecycle for DownloadModule
     implementation "androidx.lifecycle:lifecycle-livedata-ktx:2.9.4"
     // Coroutines for DownloadModule (wait)

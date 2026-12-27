@@ -981,6 +981,7 @@ describe('ChatScreen on/off toggle → reasoning carrier (remote)', () => {
 // screen is already on screen: the probe is detached and a lazily-started
 // server can take seconds to answer.
 describe('ChatScreen remote vision reactivity', () => {
+  const BLIND = 'Photos (needs a model that can see)';
   const modelId = 'srv-1/gemma-4-e2b';
   let savedModels: any[];
 
@@ -1026,11 +1027,12 @@ describe('ChatScreen remote vision reactivity', () => {
   });
 
   it('enables attach when capabilities land, with no further user action', () => {
-    const {getByLabelText} = render(<ChatScreen />, {withNavigation: true});
+    const {getByLabelText, queryByText} = render(<ChatScreen />, {
+      withNavigation: true,
+    });
+    fireEvent.press(getByLabelText('Attach'));
 
-    expect(getByLabelText('Add image').props.accessibilityState.disabled).toBe(
-      true,
-    );
+    expect(queryByText(BLIND)).toBeTruthy();
 
     act(() => {
       runInAction(() => {
@@ -1038,9 +1040,7 @@ describe('ChatScreen remote vision reactivity', () => {
       });
     });
 
-    expect(getByLabelText('Add image').props.accessibilityState.disabled).toBe(
-      false,
-    );
+    expect(queryByText(BLIND)).toBeNull();
   });
 
   it('enables attach when a local model finishes loading its projection', () => {
@@ -1059,11 +1059,12 @@ describe('ChatScreen remote vision reactivity', () => {
       modelStore.isMultimodalActive = false;
     });
 
-    const {getByLabelText} = render(<ChatScreen />, {withNavigation: true});
+    const {getByLabelText, queryByText} = render(<ChatScreen />, {
+      withNavigation: true,
+    });
+    fireEvent.press(getByLabelText('Attach'));
 
-    expect(getByLabelText('Add image').props.accessibilityState.disabled).toBe(
-      true,
-    );
+    expect(queryByText(BLIND)).toBeTruthy();
 
     // What `proceedWithInitialization` writes once the native init verifies.
     act(() => {
@@ -1072,9 +1073,7 @@ describe('ChatScreen remote vision reactivity', () => {
       });
     });
 
-    expect(getByLabelText('Add image').props.accessibilityState.disabled).toBe(
-      false,
-    );
+    expect(queryByText(BLIND)).toBeNull();
 
     runInAction(() => {
       modelStore.isMultimodalActive = false;
@@ -1088,10 +1087,11 @@ describe('ChatScreen remote vision reactivity', () => {
       });
     });
 
-    const {getByLabelText} = render(<ChatScreen />, {withNavigation: true});
+    const {getByLabelText, queryByText} = render(<ChatScreen />, {
+      withNavigation: true,
+    });
+    fireEvent.press(getByLabelText('Attach'));
 
-    expect(getByLabelText('Add image').props.accessibilityState.disabled).toBe(
-      true,
-    );
+    expect(queryByText(BLIND)).toBeTruthy();
   });
 });

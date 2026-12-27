@@ -20,9 +20,9 @@ import {
   Text,
   TouchableRipple,
   Snackbar,
-  Switch,
   HelperText,
 } from 'react-native-paper';
+import {Tick} from '../../../components/Tick';
 import {Button} from '../../../components/AsterButton';
 
 import {ProjectionModelSelector, MemoryRequirement} from '../../../components';
@@ -951,7 +951,7 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
                           {l10n.models.modelCard.labels.vision}
                         </Text>
                       </View>
-                      <Switch
+                      <Tick
                         testID="vision-toggle-switch"
                         accessibilityLabel={l10n.models.modelCard.labels.vision}
                         value={modelStore.getModelVisionPreference(model)}

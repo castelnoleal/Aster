@@ -11,6 +11,7 @@ import type {UndoneSend} from '../../../hooks/useChatSession';
 jest.useFakeTimers();
 
 jest.mock('../../ChatEmptyPlaceholder', () => ({
+  ...jest.requireActual('../../ChatEmptyPlaceholder'),
   ChatEmptyPlaceholder: jest.fn(() => null),
 }));
 

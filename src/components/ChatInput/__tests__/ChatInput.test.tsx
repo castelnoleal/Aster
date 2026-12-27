@@ -7,6 +7,7 @@ import {runInAction} from 'mobx';
 import {user} from '../../../../jest/fixtures';
 import {l10n} from '../../../locales';
 import {UserContext} from '../../../utils';
+import type {ComposerFile} from '../../../utils/chatFiles';
 import {ChatInput} from '../ChatInput';
 import {render} from '../../../../jest/test-utils';
 import {
@@ -313,7 +314,7 @@ describe('input', () => {
       </UserContext.Provider>,
     );
 
-    const plusButton = getByLabelText('Add image');
+    const plusButton = getByLabelText('Attach');
     expect(plusButton).toBeDefined();
   });
 
@@ -332,7 +333,7 @@ describe('input', () => {
       </UserContext.Provider>,
     );
 
-    const plusButton = queryByLabelText('Add image');
+    const plusButton = queryByLabelText('Attach');
     expect(plusButton).toBeNull();
   });
 
@@ -352,7 +353,7 @@ describe('input', () => {
       </UserContext.Provider>,
     );
 
-    const plusButton = getByLabelText('Add image');
+    const plusButton = getByLabelText('Attach');
     expect(plusButton).toBeTruthy();
     expect(plusButton.props.accessibilityState.disabled).toBe(false);
   });
@@ -373,12 +374,12 @@ describe('input', () => {
       </UserContext.Provider>,
     );
 
-    const palButton = getByLabelText('Select familiar');
+    const palButton = getByLabelText(/^Choose a familiar/);
     fireEvent.press(palButton);
     expect(onPalBtnPress).toHaveBeenCalledTimes(1);
   });
 
-  it('lets the pal name and Think label shrink to fit beside the mic', async () => {
+  it('keeps a long familiar name from pushing the other tools away', async () => {
     const pal = await palStore.createPal({
       type: 'local',
       name: 'A Pal With A Name Too Long For The Composer Row',
@@ -420,19 +421,17 @@ describe('input', () => {
         StyleSheet.flatten(getByTestId(testID).props.style).flexShrink;
       expect(getByTestId('active-pal-name').props.numberOfLines).toBe(1);
       expect(getByTestId('thinking-toggle-label').props.numberOfLines).toBe(1);
-      expect(shrinkOf('pal-selector')).toBe(1);
+      for (const testID of [
+        'pal-selector',
+        'active-pal-name',
+        'thinking-toggle',
+        'thinking-toggle-label',
+      ]) {
+        expect(shrinkOf(testID)).toBe(1);
+      }
       expect(
-        StyleSheet.flatten(getByTestId('pal-selector').props.style).minWidth,
-      ).toBe(32);
-      expect(shrinkOf('active-pal-name')).toBe(1);
-      expect(shrinkOf('thinking-toggle')).toBeGreaterThan(0);
-      expect(shrinkOf('thinking-toggle')).toBeLessThan(
-        shrinkOf('pal-selector') / 100,
-      );
-      expect(shrinkOf('thinking-toggle-label')).toBe(1);
-      expect(
-        StyleSheet.flatten(getByTestId('thinking-toggle').props.style).minWidth,
-      ).toBe(32);
+        StyleSheet.flatten(getByTestId('pal-selector').props.style).maxWidth,
+      ).toBeLessThan(200);
     } finally {
       runInAction(() => {
         modelStore.activeModelId = originalActiveModelId;
@@ -574,44 +573,84 @@ describe('input', () => {
     }
   });
 
-  it('disables plus button when vision is not enabled', () => {
-    expect.assertions(1);
-    const onSendPress = jest.fn();
-    const {getByLabelText} = render(
+  it('offers files without a model that sees, and photos only with one', () => {
+    const onPickFiles = jest.fn();
+    const composer = (sees: boolean) => (
       <UserContext.Provider value={user}>
         <ChatInput
-          {...{
-            onSendPress,
-            showImageUpload: true,
-            isVisionEnabled: false,
-            sendButtonVisibilityMode: 'editing',
-          }}
+          onSendPress={jest.fn()}
+          onPickFiles={onPickFiles}
+          showImageUpload
+          isVisionEnabled={sees}
         />
-      </UserContext.Provider>,
+      </UserContext.Provider>
     );
+    const {getByTestId, getByText, rerender} = render(composer(false));
+    fireEvent.press(getByTestId('attach-button'));
+    expect(getByText('Photos (needs a model that can see)')).toBeTruthy();
+    fireEvent.press(getByText('File or document'));
+    expect(onPickFiles).toHaveBeenCalledTimes(1);
 
-    const plusButton = getByLabelText('Add image');
-    expect(plusButton.props.accessibilityState.disabled).toBe(true);
+    rerender(composer(true));
+    fireEvent.press(getByTestId('attach-button'));
+    expect(getByText('Gallery')).toBeTruthy();
   });
 
-  it('enables plus button when vision is enabled', () => {
-    expect.assertions(1);
-    const onSendPress = jest.fn();
-    const {getByLabelText} = render(
-      <UserContext.Provider value={user}>
-        <ChatInput
-          {...{
-            onSendPress,
-            showImageUpload: true,
-            isVisionEnabled: true,
-            sendButtonVisibilityMode: 'editing',
-          }}
-        />
-      </UserContext.Provider>,
-    );
+  describe('files', () => {
+    const content = {name: 'lease.pdf', kind: 'PDF', pages: 2, text: 'Rent'};
+    const ready = {
+      id: '1',
+      name: 'lease.pdf',
+      state: 'ready' as const,
+      content,
+    };
+    const reading = {id: '2', name: 'b.txt', state: 'reading' as const};
+    const renderWith = (files: ComposerFile[]) => {
+      const onSendPress = jest.fn();
+      const onRemoveFile = jest.fn();
+      const view = render(
+        <UserContext.Provider value={user}>
+          <ChatInput
+            {...{onSendPress, onRemoveFile, files}}
+            sendButtonVisibilityMode="always"
+          />
+        </UserContext.Provider>,
+      );
+      return {...view, onSendPress, onRemoveFile};
+    };
+    beforeEach(() => {
+      runInAction(() => {
+        modelStore.activeModelId = 'model-1';
+      });
+    });
 
-    const plusButton = getByLabelText('Add image');
-    expect(plusButton.props.accessibilityState.disabled).toBe(false);
+    it('sends a file by itself with a plain question', () => {
+      const {getByTestId, getByText, onSendPress} = renderWith([ready]);
+      expect(getByText('PDF · 2 pages · 1 words')).toBeTruthy();
+      fireEvent.press(getByTestId('send-button'));
+      expect(onSendPress).toHaveBeenCalledWith(
+        expect.objectContaining({
+          text: 'Read this and tell me what matters most.',
+          metadata: {files: [content]},
+        }),
+      );
+    });
+
+    it('waits until every file has been read', () => {
+      const {getByTestId, onSendPress} = renderWith([ready, reading]);
+      fireEvent.changeText(getByTestId('chat-input'), 'What is the rent?');
+      fireEvent.press(getByTestId('send-button'));
+      expect(onSendPress).not.toHaveBeenCalled();
+    });
+
+    it('says why a file cannot be read, and lets it go', () => {
+      const {getByTestId, getByText, onRemoveFile} = renderWith([
+        {id: '3', name: 'x.pdf', state: 'problem', problem: 'locked'},
+      ]);
+      expect(getByText('This file is protected with a password.')).toBeTruthy();
+      fireEvent.press(getByTestId('file-remove'));
+      expect(onRemoveFile).toHaveBeenCalledWith('3');
+    });
   });
 
   it('shows send button with always visibility mode', () => {
@@ -688,7 +727,7 @@ describe('input', () => {
         </UserContext.Provider>,
       );
 
-      const plusButton = getByLabelText('Add image');
+      const plusButton = getByLabelText('Attach');
       fireEvent.press(plusButton);
 
       // Menu should be visible after pressing plus button
@@ -715,7 +754,7 @@ describe('input', () => {
         </UserContext.Provider>,
       );
 
-      const plusButton = getByLabelText('Add image');
+      const plusButton = getByLabelText('Attach');
       fireEvent.press(plusButton);
 
       // Since testing the menu interaction is complex, let's test that the camera function works
@@ -745,7 +784,7 @@ describe('input', () => {
         </UserContext.Provider>,
       );
 
-      const plusButton = getByLabelText('Add image');
+      const plusButton = getByLabelText('Attach');
       fireEvent.press(plusButton);
 
       // Test that the component renders correctly even when camera errors are configured
@@ -770,7 +809,7 @@ describe('input', () => {
     const pressCameraMenuItem = async (
       screen: ReturnType<typeof renderWithImageUpload>,
     ) => {
-      fireEvent.press(screen.getByLabelText('Add image'));
+      fireEvent.press(screen.getByLabelText('Attach'));
       fireEvent.press(await screen.findByText(l10n.en.camera.takePhoto));
     };
 
@@ -877,7 +916,7 @@ describe('input', () => {
         </UserContext.Provider>,
       );
 
-      const plusButton = getByLabelText('Add image');
+      const plusButton = getByLabelText('Attach');
       fireEvent.press(plusButton);
 
       // Test that the component renders correctly with image library functionality
@@ -1100,10 +1139,10 @@ describe('voice mode button', () => {
     });
   });
 
-  it('shows the voice button while empty and Send once the user types', () => {
+  it('offers Talk while empty, beside Send, and puts it away once the user types', () => {
     const {getByTestId, queryByTestId, getByPlaceholderText} = renderInput();
     expect(getByTestId('voice-mode-button')).toBeTruthy();
-    expect(queryByTestId('send-button')).toBeNull();
+    expect(getByTestId('send-button')).toBeTruthy();
 
     const input = getByPlaceholderText(
       l10n.en.components.chatInput.inputPlaceholder,
@@ -1125,12 +1164,6 @@ describe('voice mode button', () => {
     focus.mockClear();
     onVoicePress.mock.calls[0][0]();
     expect(focus).toHaveBeenCalledTimes(1);
-  });
-
-  it('shows the lock badge when voice mode is locked', () => {
-    voiceModeStore.setUnlockOverride(false);
-    const {getByTestId} = renderInput();
-    expect(getByTestId('voice-mode-lock')).toBeTruthy();
   });
 
   it.each([

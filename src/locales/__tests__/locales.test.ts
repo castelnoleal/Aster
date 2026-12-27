@@ -47,6 +47,9 @@ const EXPECTED_SECTIONS = [
   'connections',
   'handoff',
   'projects',
+  'look',
+  'files',
+  'settingsPage',
 ];
 
 const ALL_LANGUAGES: AvailableLanguage[] = [

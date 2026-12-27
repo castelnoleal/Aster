@@ -5,6 +5,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 import {chatSessionStore, modelStore} from '../store';
 
 import {derivedText} from '../utils/chat';
+import {filesOf, type ChatFile} from '../utils/chatFiles';
 import {MessageType, User} from '../utils/types';
 
 /**
@@ -21,7 +22,14 @@ interface UseMessageActionsProps {
   handleSendPress: (message: MessageType.PartialText) => Promise<void>;
   setInputText?: (text: string) => void;
   setInputImages?: (images: string[]) => void;
+  setInputFiles?: (files: ChatFile[]) => void;
 }
+
+/** The documents sent with a message travel again when it is sent again. */
+const filesWith = (message: MessageType.Text) => {
+  const files = filesOf(message);
+  return files.length > 0 ? {metadata: {files}} : {};
+};
 
 export const useMessageActions = ({
   user,
@@ -29,6 +37,7 @@ export const useMessageActions = ({
   handleSendPress,
   setInputText,
   setInputImages,
+  setInputFiles,
 }: UseMessageActionsProps) => {
   const handleCopy = useCallback((message: CopyableMessage) => {
     if (message.type !== 'text' && message.type !== 'assistant_turn') {
@@ -49,8 +58,9 @@ export const useMessageActions = ({
       chatSessionStore.enterEditMode(message.id);
       setInputText?.(message.text);
       setInputImages?.(message.imageUris || []);
+      setInputFiles?.(filesOf(message));
     },
-    [setInputText, setInputImages, user.id],
+    [setInputText, setInputImages, setInputFiles, user.id],
   );
 
   const handleTryAgain = useCallback(
@@ -73,6 +83,7 @@ export const useMessageActions = ({
             relatedImages && relatedImages.length > 0
               ? relatedImages
               : undefined,
+          ...filesWith(message),
         });
         return;
       }
@@ -99,6 +110,7 @@ export const useMessageActions = ({
             relatedImages && relatedImages.length > 0
               ? relatedImages
               : undefined,
+          ...filesWith(previousMessage),
         });
       }
     },

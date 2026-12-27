@@ -7,13 +7,14 @@ export const styles = ({theme}: {theme: Theme}) =>
     container: {
       flexDirection: 'row',
       alignItems: 'center',
-      paddingBottom: 12,
-      gap: 5,
+      flexWrap: 'wrap',
+      paddingTop: 4,
+      paddingBottom: 14,
+      columnGap: 6,
     },
     copyButton: {
       minWidth: 44,
       minHeight: 44,
-      marginVertical: -14,
       alignItems: 'center',
       justifyContent: 'center',
       flexShrink: 0,
@@ -29,10 +30,10 @@ export const styles = ({theme}: {theme: Theme}) =>
     },
     timing: {
       color: theme.colors.textSecondary,
-      fontSize: 10,
+      fontSize: 11,
     },
     interruptedStatus: {
       color: theme.colors.error,
-      fontSize: 10,
+      fontSize: 11,
     },
   });

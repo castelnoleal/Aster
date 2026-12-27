@@ -29,6 +29,12 @@ import {
   ASR_TIERS,
 } from '../../../services/asr';
 
+// Folded sections are drawn open here; Panel has its own test for folding.
+jest.mock('../../../components/Panel', () => {
+  const actual = jest.requireActual('../../../components/Panel');
+  return {...actual, Fold: actual.Panel};
+});
+
 jest.useFakeTimers();
 
 const render = (ui: React.ReactElement, options: any = {}) =>
@@ -97,7 +103,7 @@ describe('SettingsScreen', () => {
 
     expect(getByText('Model Initialization Settings')).toBeTruthy();
     expect(getByText('Model Loading Settings')).toBeTruthy();
-    expect(getByText('App Settings')).toBeTruthy();
+    expect(getByText('Appearance')).toBeTruthy();
     expect(getByDisplayValue('2048')).toBeTruthy(); // Context size
   });
 
@@ -1265,7 +1271,7 @@ describe('SettingsScreen', () => {
       });
 
       const sw = getByTestId('tts-availability-switch');
-      expect(sw.props.value).toBe(true);
+      expect(sw.props.accessibilityState.checked).toBe(true);
       expect(
         queryByText(l10n.en.settings.ttsAvailabilityLowMemoryWarning),
       ).toBeNull();
@@ -1282,7 +1288,7 @@ describe('SettingsScreen', () => {
       });
 
       const sw = getByTestId('tts-availability-switch');
-      expect(sw.props.value).toBe(false);
+      expect(sw.props.accessibilityState.checked).toBe(false);
       expect(
         getByText(l10n.en.settings.ttsAvailabilityLowMemoryWarning),
       ).toBeTruthy();
@@ -1335,7 +1341,7 @@ describe('SettingsScreen', () => {
       });
 
       const sw = getByTestId('tts-availability-switch');
-      expect(sw.props.value).toBe(true);
+      expect(sw.props.accessibilityState.checked).toBe(true);
       // Helper line tracks deviceMeetsMemory, NOT the override.
       expect(
         getByText(l10n.en.settings.ttsAvailabilityLowMemoryWarning),
@@ -1443,7 +1449,9 @@ describe('SettingsScreen', () => {
         asrStore.userASROverride = null;
       });
       const {getByTestId} = renderSettings();
-      expect(getByTestId('asr-availability-switch').props.value).toBe(true);
+      expect(
+        getByTestId('asr-availability-switch').props.accessibilityState.checked,
+      ).toBe(true);
     });
 
     it('toggle reflects an explicit user override over the device default', () => {
@@ -1452,7 +1460,9 @@ describe('SettingsScreen', () => {
         asrStore.userASROverride = false;
       });
       const {getByTestId} = renderSettings();
-      expect(getByTestId('asr-availability-switch').props.value).toBe(false);
+      expect(
+        getByTestId('asr-availability-switch').props.accessibilityState.checked,
+      ).toBe(false);
     });
 
     it('shows the unsupported-device helper only when the device gate fails', () => {
@@ -1677,9 +1687,10 @@ describe('SettingsScreen', () => {
         modelStore.deviceTier = 'high';
       });
       const {getByTestId, queryByText} = renderSettings();
-      expect(getByTestId('voice-mode-availability-switch').props.value).toBe(
-        true,
-      );
+      expect(
+        getByTestId('voice-mode-availability-switch').props.accessibilityState
+          .checked,
+      ).toBe(true);
       expect(queryByText(l10n.en.voiceMode.unsupportedDeviceHelper)).toBeNull();
     });
 
@@ -1689,7 +1700,7 @@ describe('SettingsScreen', () => {
       });
       const {getByTestId, getByText} = renderSettings();
       const toggle = getByTestId('voice-mode-availability-switch');
-      expect(toggle.props.value).toBe(false);
+      expect(toggle.props.accessibilityState.checked).toBe(false);
       expect(getByText(l10n.en.voiceMode.unsupportedDeviceHelper)).toBeTruthy();
 
       act(() => {
@@ -1698,9 +1709,10 @@ describe('SettingsScreen', () => {
       expect(voiceModeStore.setUserVoiceModeOverride).toHaveBeenCalledWith(
         true,
       );
-      expect(getByTestId('voice-mode-availability-switch').props.value).toBe(
-        true,
-      );
+      expect(
+        getByTestId('voice-mode-availability-switch').props.accessibilityState
+          .checked,
+      ).toBe(true);
     });
   });
 

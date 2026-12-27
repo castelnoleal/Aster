@@ -7,9 +7,12 @@ import 'react-native-get-random-values';
 import {observer} from 'mobx-react-lite';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import {pick, types} from '@react-native-documents/picker';
+import {useNavigation, type NavigationProp} from '@react-navigation/native';
 import {Portal, Snackbar} from 'react-native-paper';
 
+import {ModelsHeaderRight} from '../../components/ModelsHeaderRight';
 import {PageTitle} from '../../components/PageTitle';
+import {ROUTES} from '../../utils/navigationConstants';
 import {useTheme} from '../../hooks';
 
 import {FABGroup} from './FABGroup';
@@ -35,6 +38,7 @@ import {excludeModelsFromBackup} from '../../utils/backupExclusion';
 import {ErrorState} from '../../utils/errors';
 
 export const ModelsScreen: React.FC = observer(() => {
+  const navigation = useNavigation<NavigationProp<any>>();
   const l10n = useContext(L10nContext);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [hfSearchVisible, setHFSearchVisible] = useState(false);
@@ -411,6 +415,11 @@ export const ModelsScreen: React.FC = observer(() => {
             <PageTitle
               title={l10n.models.pageTitle}
               subtitle={l10n.models.pageSubtitle}
+              back={{
+                label: l10n.connections.title,
+                onPress: () => navigation.navigate(ROUTES.CONNECTIONS),
+              }}
+              action={<ModelsHeaderRight />}
             />
           </View>
         }

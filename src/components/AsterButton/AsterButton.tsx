@@ -21,7 +21,13 @@ export const Button: React.FC<ButtonProps> = ({
       mode={mode}
       buttonColor={
         buttonColor ??
-        (filled ? colors.accent.key : quiet ? colors.surface : undefined)
+        (filled
+          ? colors.accent.key
+          : mode === 'contained-tonal'
+            ? colors.secondaryContainer
+            : quiet
+              ? 'transparent'
+              : undefined)
       }
       textColor={
         props.disabled

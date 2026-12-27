@@ -1,6 +1,7 @@
 import React, {useState, useContext, useMemo} from 'react';
 import {View} from 'react-native';
-import {Text, Switch, Divider, ActivityIndicator} from 'react-native-paper';
+import {Text, Divider, ActivityIndicator} from 'react-native-paper';
+import {Tick} from '../Tick';
 import {Button} from '../AsterButton';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
@@ -89,7 +90,7 @@ export const VisionDownloadSheet: React.FC<VisionDownloadSheetProps> = ({
             {l10n.models.multimodal.visionControls.visionEnabled}
           </Text>
         </View>
-        <Switch value={visionEnabled} onValueChange={handleVisionToggle} />
+        <Tick value={visionEnabled} onValueChange={handleVisionToggle} />
       </View>
     </View>
   );

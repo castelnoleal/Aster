@@ -15,6 +15,12 @@ export const createStyles = (theme: Theme) =>
       alignSelf: 'stretch',
       backgroundColor: theme.colors.accent.field,
     },
+    label: {
+      marginBottom: 7,
+      fontSize: 14,
+      lineHeight: 20,
+      color: theme.colors.onSurface,
+    },
     input: {
       backgroundColor: 'transparent',
     },

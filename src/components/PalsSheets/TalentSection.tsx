@@ -1,6 +1,7 @@
 import React, {useContext, useMemo} from 'react';
 import {View} from 'react-native';
-import {Switch, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Tick} from '../Tick';
 import {observer} from 'mobx-react-lite';
 import {useFormContext, Controller} from 'react-hook-form';
 
@@ -49,7 +50,7 @@ export const TalentSection = observer(() => {
                       {description}
                     </Text>
                   </View>
-                  <Switch
+                  <Tick
                     testID={`talent-switch-${engine.name}`}
                     value={isEnabled}
                     onValueChange={checked => {

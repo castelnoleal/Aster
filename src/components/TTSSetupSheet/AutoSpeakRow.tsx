@@ -1,6 +1,7 @@
 import React, {useContext} from 'react';
 import {View} from 'react-native';
-import {Switch, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Tick} from '../Tick';
 import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';
@@ -28,7 +29,7 @@ export const AutoSpeakRow: React.FC = observer(() => {
           {l10n.voiceAndSpeech.autoSpeakDescription}
         </Text>
       </View>
-      <Switch
+      <Tick
         value={ttsStore.autoSpeakEnabled}
         onValueChange={v => ttsStore.setAutoSpeak(v)}
         testID="tts-auto-speak-switch"

@@ -31,9 +31,15 @@ CHOOSE YOUR MODEL
 • Measure speed on your phone with the built-in benchmark
 • Connect your ChatGPT plan, a Claude key or your own server if you want to
 
+READ YOUR DOCUMENTS
+• Attach PDF, Word, Excel, PowerPoint, EPUB, web pages and text
+• Files are opened and read on your phone
+• With a long file, your familiar reads the parts that fit your question
+
 ALSO INCLUDED
 • Dictation and read-aloud, with voices you can download
 • Picture questions with models that support vision
+• Notices for finished replies and new versions, and an evening note if you want one
 • Chat export, and light and dark themes
 
 PRIVACY
@@ -48,12 +54,12 @@ CONNECT WITH US
 astercompanion@gmail.com
 facebook.com/AsterAICompanion
 
-## Release notes (0.5.0)
-• One look everywhere: every page, menu and settings sheet now matches Aster's design
-• Larger familiar portraits, with Open chat and Edit on each one
-• Reply settings in plain words
-• Read the privacy policy and terms inside the app
-• New ways to reach us: email and Facebook, under App Info
+## Release notes (0.6.0)
+• A new look for every screen: a calmer drawer, one page to begin on, and panels you can read at a glance
+• Attach documents: PDF, Word, Excel, PowerPoint, EPUB and text, read on your phone
+• New versions install from inside Aster
+• Notices for finished replies, updates and, if you like, an evening note
+• Livelier familiars: they rise to greet you, follow your finger and can be tickled
 
 ## Feature captions, with alt text for each screenshot
 1. **AI chat that runs on your phone.** Alt: A chat with Vesper answering a request for three quiet Sunday ideas

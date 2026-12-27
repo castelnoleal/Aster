@@ -7,7 +7,6 @@ import {act, fireEvent, render} from '../../../../jest/test-utils';
 import {L10nContext} from '../../../utils';
 import {l10n} from '../../../locales';
 import {asrStore, modelStore} from '../../../store';
-import {lightTheme} from '../../../utils/theme';
 
 import {MicButton} from '../MicButton';
 
@@ -170,12 +169,9 @@ describe('MicButton', () => {
     });
   });
 
-  it('colours the icon through `color`, which its currentColor strokes use', () => {
+  it('says Dictate in words', () => {
     const {getByTestId} = renderMic();
-    const icon = getByTestId('mic-button').findAll(
-      node => node.props.color !== undefined,
-    )[0];
-    expect(icon.props.color).toBe(lightTheme.colors.onSurfaceVariant);
+    expect(getByTestId('mic-button')).toHaveTextContent('Dictate');
   });
 
   it('is disabled while the permission prompt is open', () => {

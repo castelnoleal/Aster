@@ -1,15 +1,27 @@
 import React, {useContext} from 'react';
-import {Pressable, StyleSheet} from 'react-native';
+import {StyleSheet} from 'react-native';
+import {Text} from 'react-native-paper';
 import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';
 import {modelStore, ttsStore, voiceModeStore} from '../../store';
 import {L10nContext} from '../../utils';
 import {assistant, derivedText} from '../../utils/chat';
-import {PlayIcon, StopIcon} from '../../assets/icons';
+import {AsterIcon} from '../AsterIcon';
+import {Press} from '../Motion';
 import type {MessageType} from '../../utils/types';
 
 const styles = StyleSheet.create({
+  button: {
+    minHeight: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+  },
+  label: {fontSize: 15, lineHeight: 21},
   disabled: {
     opacity: 0.5,
   },
@@ -79,14 +91,15 @@ export const PlayButton: React.FC<PlayButtonProps> = observer(({message}) => {
     ttsStore.play(message.id, speakableText, {hadReasoning}).catch(() => {});
   };
 
-  const iconSize = 16;
-
   return (
-    <Pressable
+    <Press
       onPress={handlePress}
       disabled={voiceModeOpen}
-      style={voiceModeOpen && styles.disabled}
-      hitSlop={8}
+      style={[
+        styles.button,
+        {borderColor: theme.colors.outline},
+        voiceModeOpen && styles.disabled,
+      ]}
       accessibilityRole="button"
       accessibilityState={{disabled: voiceModeOpen}}
       accessibilityLabel={
@@ -95,19 +108,14 @@ export const PlayButton: React.FC<PlayButtonProps> = observer(({message}) => {
           : l10n.voiceAndSpeech.playMessageLabel
       }
       testID={`playbutton-${message.id}`}>
-      {isThisPlaying ? (
-        <StopIcon
-          width={iconSize}
-          height={iconSize}
-          stroke={theme.colors.textSecondary}
-        />
-      ) : (
-        <PlayIcon
-          width={iconSize}
-          height={iconSize}
-          stroke={theme.colors.textSecondary}
-        />
-      )}
-    </Pressable>
+      <AsterIcon
+        name={isThisPlaying ? 'stop' : 'listen'}
+        size={17}
+        color={theme.colors.onSurface}
+      />
+      <Text style={styles.label}>
+        {isThisPlaying ? l10n.look.stopReading : l10n.look.readAloud}
+      </Text>
+    </Press>
   );
 });

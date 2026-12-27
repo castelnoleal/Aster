@@ -2,7 +2,9 @@ import {TouchableOpacity, View} from 'react-native';
 import React from 'react';
 
 import {InputSlider} from '../InputSlider';
-import {Text, Switch, SegmentedButtons} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Segments} from '../Segments';
+import {Tick} from '../Tick';
 
 import {TextInput} from '..';
 
@@ -162,7 +164,7 @@ export const CompletionSettings: React.FC<Props> = ({
           <Text variant="titleSmall" style={styles.settingLabel}>
             {displayNameOf(name)}
           </Text>
-          <Switch
+          <Tick
             value={settings[name]}
             onValueChange={disabled ? () => {} : value => onChange(name, value)}
             disabled={disabled}
@@ -181,14 +183,14 @@ export const CompletionSettings: React.FC<Props> = ({
       <View style={styles.settingItem}>
         <Text style={styles.settingLabel}>{displayNameOf('mirostat')}</Text>
         {description && <Text style={styles.description}>{description}</Text>}
-        <SegmentedButtons
+        <Segments
           value={(settings.mirostat ?? 0).toString()}
-          onValueChange={
+          onChange={
             disabled
               ? () => {} // No-op function when disabled
               : value => onChange('mirostat', parseInt(value, 10))
           }
-          buttons={[
+          options={[
             {
               value: '0',
               label: l10n.components.completionSettings.off,
@@ -202,7 +204,6 @@ export const CompletionSettings: React.FC<Props> = ({
               label: 'v2',
             },
           ]}
-          style={styles.segmentedButtons}
         />
         {renderServerDefault('mirostat')}
       </View>
@@ -226,15 +227,15 @@ export const CompletionSettings: React.FC<Props> = ({
         <Text style={styles.description}>
           {l10n.completionParams.n_predict}
         </Text>
-        <SegmentedButtons
+        <Segments
           value={isUnlimited ? 'unlimited' : 'custom'}
-          onValueChange={
+          onChange={
             disabled
               ? () => {}
               : selected =>
                   onChange('n_predict', selected === 'unlimited' ? -1 : 1024)
           }
-          buttons={[
+          options={[
             {
               value: 'unlimited',
               label: l10n.components.completionSettings.unlimited,
@@ -246,7 +247,6 @@ export const CompletionSettings: React.FC<Props> = ({
               testID: 'n_predict-custom-btn',
             },
           ]}
-          style={styles.segmentedButtons}
         />
         {!isUnlimited && (
           <TextInput

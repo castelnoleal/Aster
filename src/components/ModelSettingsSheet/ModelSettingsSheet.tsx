@@ -1,5 +1,6 @@
 import React, {useState, useEffect, memo, useContext} from 'react';
-import {Text, Divider, Switch, Chip} from 'react-native-paper';
+import {Text, Divider, Chip} from 'react-native-paper';
+import {Tick} from '../Tick';
 import {Button} from '../AsterButton';
 
 import {ModelSettings} from '../../screens/ModelsScreen/ModelSettings';
@@ -212,7 +213,7 @@ export const ModelSettingsSheet: React.FC<ModelSettingsSheetProps> = memo(
           </Text>
           <View style={styles.reasoningRow}>
             <Text>{l10n.components.modelSettingsSheet.isReasoningModel}</Text>
-            <Switch
+            <Tick
               testID="reasoning-is-reasoning-switch"
               value={isReasoningModel}
               onValueChange={onIsReasoningModelChange}
@@ -225,7 +226,7 @@ export const ModelSettingsSheet: React.FC<ModelSettingsSheetProps> = memo(
             <>
               <View style={styles.reasoningRow}>
                 <Text>{l10n.components.modelSettingsSheet.supportsEffort}</Text>
-                <Switch
+                <Tick
                   testID="reasoning-supports-effort-switch"
                   value={supportsEffort}
                   onValueChange={onSupportsEffortChange}

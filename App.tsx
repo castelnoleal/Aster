@@ -9,7 +9,7 @@ import {
 
 import {observer} from 'mobx-react';
 import {isHydrated} from 'mobx-persist-store';
-import {NavigationContainer} from '@react-navigation/native';
+import {NavigationContainer, useIsFocused} from '@react-navigation/native';
 import {Provider as PaperProvider} from 'react-native-paper';
 import {BottomSheetModalProvider} from '@gorhom/bottom-sheet';
 import {createDrawerNavigator} from '@react-navigation/drawer';
@@ -21,10 +21,10 @@ import {
 } from 'react-native-gesture-handler';
 
 import {asrStore, purchaseStore, ttsStore, uiStore} from './src/store';
+import {notices} from './src/services/notices';
 import {useTheme} from './src/hooks';
 import {useDeepLinking} from './src/hooks/useDeepLinking';
 import {useNavigationBarAppearance} from './src/hooks/useNavigationBarAppearance';
-import {Theme} from './src/utils/types';
 
 import {l10n, initLocale} from './src/locales';
 import {L10nContext} from './src/utils';
@@ -32,10 +32,8 @@ import {ROUTES} from './src/utils/navigationConstants';
 
 import {
   SidebarContent,
-  ModelsHeaderRight,
-  PalHeaderRight,
-  BrandedHeaderTitle,
-  HeaderLeft,
+  AsterHeader,
+  DocumentReaderHost,
   AppWithMigration,
   TTSSetupSheet,
   DownloadOverlay,
@@ -60,6 +58,7 @@ import {
   ConnectionsScreen,
 } from './src/screens';
 import PalsScreen from './src/screens/PalsScreen';
+import {Arrive} from './src/components/Motion';
 import {OnboardingStack, StoryOverlay} from './src/screens/OnboardingScreens';
 
 // Check if app is in debug mode
@@ -76,6 +75,32 @@ if (__E2E__) {
 }
 
 const Drawer = createDrawerNavigator();
+
+/** Each page settles into place when it is opened. */
+const page = (Screen: React.ComponentType<any>) =>
+  gestureHandlerRootHOC(function Page(props: object) {
+    const isFocused = useIsFocused();
+    return (
+      <Arrive style={splashStyles.fill} replay={isFocused} y={10}>
+        <Screen {...props} />
+      </Arrive>
+    );
+  });
+
+// Made once: a component made while drawing would lose its state each time.
+const pages = {
+  ChatScreen: page(ChatScreen),
+  ProjectsScreen: page(ProjectsScreen),
+  PalsScreen: page(PalsScreen),
+  ModelsScreen: page(ModelsScreen),
+  BenchmarkScreen: page(BenchmarkScreen),
+  SettingsScreen: page(SettingsScreen),
+  AboutScreen: page(AboutScreen),
+  ConnectionsScreen: page(ConnectionsScreen),
+  BenchmarkRunnerScreen: page(BenchmarkRunnerScreen),
+  PlusTestFeatureScreen: page(PlusTestFeatureScreen),
+  DevToolsScreen: DevToolsScreen && page(DevToolsScreen),
+};
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -118,7 +143,6 @@ const SwitchPoint: React.FC<SwitchPointProps> = observer(({drawer}) => {
 const App = observer(() => {
   const theme = useTheme();
   useNavigationBarAppearance();
-  const styles = createStyles(theme);
   const currentL10n = l10n[uiStore.language];
 
   // Initialize locale with the current language
@@ -137,6 +161,8 @@ const App = observer(() => {
     });
   }, []);
 
+  React.useEffect(() => notices.start(), []);
+
   React.useEffect(() => {
     purchaseStore
       .start(__E2E__ ? {store: fakeStore, beforeInit: fakeStore.restore} : {})
@@ -144,7 +170,7 @@ const App = observer(() => {
   }, []);
 
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <GestureHandlerRootView style={splashStyles.fill}>
       <StatusBar barStyle={theme.dark ? 'light-content' : 'dark-content'} />
       {__E2E__ ? <AutomationBridge /> : null}
       <SafeAreaProvider>
@@ -159,99 +185,86 @@ const App = observer(() => {
                       drawer={
                         <Drawer.Navigator
                           screenOptions={{
-                            headerLeft: () => <HeaderLeft />,
+                            header: ({options, route}) => (
+                              <AsterHeader
+                                title={String(options.title ?? route.name)}
+                              />
+                            ),
                             drawerStyle: {
-                              width:
-                                screenWidth > 400 ? 320 : screenWidth * 0.82,
+                              width: Math.min(300, screenWidth * 0.82),
                               borderTopRightRadius: 16,
                               borderBottomRightRadius: 16,
                               overflow: 'hidden',
                             },
-                            headerStyle: {
-                              backgroundColor: theme.colors.background,
-                            },
-                            headerTintColor: theme.colors.onBackground,
-                            headerTitle: ({children}) => (
-                              <BrandedHeaderTitle title={children} />
-                            ),
                           }}
+                          backBehavior="history"
                           drawerContent={props => (
                             <SidebarContent {...props} />
                           )}>
                           <Drawer.Screen
                             name={ROUTES.CHAT}
-                            component={gestureHandlerRootHOC(ChatScreen)}
+                            component={pages.ChatScreen}
                             options={{
                               headerShown: false,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.PROJECTS}
-                            component={gestureHandlerRootHOC(ProjectsScreen)}
+                            component={pages.ProjectsScreen}
                             options={{
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.projects,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.PALS}
-                            component={gestureHandlerRootHOC(PalsScreen)}
+                            component={pages.PalsScreen}
                             options={{
-                              headerRight: () => <PalHeaderRight />,
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.pals,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.MODELS}
-                            component={gestureHandlerRootHOC(ModelsScreen)}
+                            component={pages.ModelsScreen}
                             options={{
-                              headerRight: () => <ModelsHeaderRight />,
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.models,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.BENCHMARK}
-                            component={gestureHandlerRootHOC(BenchmarkScreen)}
+                            component={pages.BenchmarkScreen}
                             options={{
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.benchmark,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.SETTINGS}
-                            component={gestureHandlerRootHOC(SettingsScreen)}
+                            component={pages.SettingsScreen}
                             options={{
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.settings,
                             }}
                           />
                           <Drawer.Screen
                             name={ROUTES.APP_INFO}
-                            component={gestureHandlerRootHOC(AboutScreen)}
+                            component={pages.AboutScreen}
                             options={{
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.appInfo,
                             }}
                           />
 
                           <Drawer.Screen
                             name={ROUTES.CONNECTIONS}
-                            component={gestureHandlerRootHOC(ConnectionsScreen)}
+                            component={pages.ConnectionsScreen}
                             options={{
-                              headerStyle: styles.headerWithoutDivider,
                               title: currentL10n.screenTitles.connections,
                             }}
                           />
 
                           {/* Only show Dev Tools screen in debug mode */}
-                          {isDebugMode && DevToolsScreen && (
+                          {isDebugMode && pages.DevToolsScreen && (
                             <Drawer.Screen
                               name={ROUTES.DEV_TOOLS}
-                              component={gestureHandlerRootHOC(DevToolsScreen)}
+                              component={pages.DevToolsScreen}
                               options={{
-                                headerStyle: styles.headerWithoutDivider,
                                 title: 'Dev Tools',
                               }}
                             />
@@ -268,11 +281,8 @@ const App = observer(() => {
                           {__E2E__ && (
                             <Drawer.Screen
                               name={ROUTES.BENCHMARK_RUNNER}
-                              component={gestureHandlerRootHOC(
-                                BenchmarkRunnerScreen,
-                              )}
+                              component={pages.BenchmarkRunnerScreen}
                               options={{
-                                headerStyle: styles.headerWithoutDivider,
                                 title: 'Benchmark Runner',
                                 drawerItemStyle: {display: 'none'},
                               }}
@@ -281,11 +291,8 @@ const App = observer(() => {
                           {__E2E__ && (
                             <Drawer.Screen
                               name={ROUTES.PLUS_TEST_FEATURE}
-                              component={gestureHandlerRootHOC(
-                                PlusTestFeatureScreen,
-                              )}
+                              component={pages.PlusTestFeatureScreen}
                               options={{
-                                headerStyle: styles.headerWithoutDivider,
                                 title: 'Plus Test Feature',
                                 drawerItemStyle: {display: 'none'},
                               }}
@@ -297,6 +304,7 @@ const App = observer(() => {
                     <TTSSetupSheet />
                     <DownloadOverlay />
                     <HubRunSheetHost />
+                    <DocumentReaderHost />
                   </BottomSheetModalProvider>
                 </PlusA11yScope>
                 <PlusHost />
@@ -308,23 +316,6 @@ const App = observer(() => {
     </GestureHandlerRootView>
   );
 });
-
-const createStyles = (theme: Theme) =>
-  StyleSheet.create({
-    root: {
-      flex: 1,
-    },
-    headerWithoutDivider: {
-      elevation: 0,
-      shadowOpacity: 0,
-      borderBottomWidth: 1,
-      borderBottomColor: theme.colors.outline,
-      backgroundColor: theme.colors.background,
-    },
-    headerWithDivider: {
-      backgroundColor: theme.colors.background,
-    },
-  });
 
 // Neutral background-only hold, rendered until mobx-persist-store has
 // loaded UIStore from AsyncStorage. It is a single full-screen View whose

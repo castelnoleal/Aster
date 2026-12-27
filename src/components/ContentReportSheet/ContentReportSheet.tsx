@@ -1,7 +1,8 @@
 import {View, Alert} from 'react-native';
 import React, {useContext, useState} from 'react';
 
-import {Text, Switch, ActivityIndicator} from 'react-native-paper';
+import {Text, ActivityIndicator} from 'react-native-paper';
+import {Tick} from '../Tick';
 import {Button} from '../AsterButton';
 
 import {Sheet} from '../Sheet/Sheet';
@@ -183,7 +184,7 @@ export const ContentReportSheet: React.FC<ContentReportSheetProps> = ({
               ]}>
               {l10n.components.contentReportSheet.includeModelInfo}
             </Text>
-            <Switch
+            <Tick
               value={includeModelInfo && hasActiveModel}
               onValueChange={hasActiveModel ? setIncludeModelInfo : undefined}
               disabled={!hasActiveModel}

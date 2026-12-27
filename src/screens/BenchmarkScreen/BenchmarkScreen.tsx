@@ -13,7 +13,9 @@ import {submitBenchmark} from '../../api/benchmark';
 
 import {Menu, Dialog, Checkbox} from '../../components';
 
+import {useNavigation, type NavigationProp} from '@react-navigation/native';
 import {PageTitle} from '../../components/PageTitle';
+import {ROUTES} from '../../utils/navigationConstants';
 import {useTheme} from '../../hooks';
 import {L10nContext} from '../../utils';
 import {t} from '../../locales';
@@ -67,6 +69,7 @@ const BENCHMARK_PARAMS_METADATA = {
 };
 
 export const BenchmarkScreen: React.FC = observer(() => {
+  const navigation = useNavigation<NavigationProp<any>>();
   const [isRunning, setIsRunning] = useState(false);
   const [runError, setRunError] = useState(false);
   const [selectedConfig, setSelectedConfig] = useState<BenchmarkConfig>(
@@ -545,6 +548,10 @@ export const BenchmarkScreen: React.FC = observer(() => {
           <PageTitle
             title={l10n.benchmark.pageTitle}
             subtitle={l10n.benchmark.pageSubtitle}
+            back={{
+              label: l10n.connections.title,
+              onPress: () => navigation.navigate(ROUTES.CONNECTIONS),
+            }}
           />
           <View style={styles.panel}>
             <DeviceInfoCard onDeviceInfo={handleDeviceInfo} />

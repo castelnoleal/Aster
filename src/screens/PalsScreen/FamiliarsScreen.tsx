@@ -1,6 +1,10 @@
 import React, {useContext, useState} from 'react';
 import {FlatList, StyleSheet, View, useWindowDimensions} from 'react-native';
-import {Searchbar, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {TextInput} from '../../components';
+import {PalHeaderRight} from '../../components/PalHeaderRight';
+import {Arrive} from '../../components/Motion';
+import {Panel} from '../../components/Panel';
 import {Button} from '../../components/AsterButton';
 import {PageTitle} from '../../components/PageTitle';
 import {observer} from 'mobx-react-lite';
@@ -86,27 +90,11 @@ export const FamiliarsScreen = observer(() => {
         keyExtractor={item => item.id}
         ListHeaderComponent={
           <View style={styles.header}>
-            <PageTitle title={copy.title} subtitle={copy.subtitle} />
-            <View style={styles.actions}>
-              <Button
-                compact
-                mode="contained"
-                onPress={() => setDraft(createNewAssistantPal())}>
-                {copy.assistant}
-              </Button>
-              <Button
-                compact
-                mode="outlined"
-                onPress={() => setDraft(createNewRoleplayPal())}>
-                {copy.roleplay}
-              </Button>
-              <Button
-                compact
-                mode="outlined"
-                onPress={() => setDraft(createNewVideoPal())}>
-                {copy.vision}
-              </Button>
-            </View>
+            <PageTitle
+              title={copy.title}
+              subtitle={copy.subtitle}
+              action={<PalHeaderRight />}
+            />
             {missing.length > 0 && (
               <View style={styles.summon}>
                 <Text variant="labelLarge" style={{color: colors.onSurface}}>
@@ -127,31 +115,56 @@ export const FamiliarsScreen = observer(() => {
                 </View>
               </View>
             )}
-            <Searchbar
-              value={query}
-              placeholder={copy.search}
-              onChangeText={setQuery}
-              style={{
-                backgroundColor: colors.surface,
-                borderColor: colors.outline,
-                borderWidth: 1,
-              }}
-            />
+            {collection.length > 6 || needle ? (
+              <TextInput
+                testID="familiars-search"
+                value={query}
+                placeholder={copy.search}
+                accessibilityLabel={copy.search}
+                onChangeText={setQuery}
+              />
+            ) : null}
           </View>
         }
-        renderItem={({item}) => (
-          <View style={{width: cardWidth}}>
+        renderItem={({item, index}) => (
+          <Arrive
+            y={18}
+            duration={360}
+            delay={Math.min(index, 4) * 70}
+            style={{width: cardWidth}}>
             <FamiliarTile
               pal={item}
               onEdit={() => setDraft(preparePalForEditing(item))}
             />
-          </View>
+          </Arrive>
         )}
         ListEmptyComponent={<Text>{copy.empty}</Text>}
         ListFooterComponent={
-          ENABLE_PALSHUB_INTEGRATION === 'true' ? (
-            <Button onPress={() => setCatalog(true)}>{copy.catalog}</Button>
-          ) : undefined
+          <Panel title={copy.newTitle} note={copy.newNote} icon="plus">
+            <View style={styles.actions}>
+              <Button
+                mode="outlined"
+                testID="familiar-new-assistant"
+                onPress={() => setDraft(createNewAssistantPal())}>
+                {copy.assistant}
+              </Button>
+              <Button
+                mode="outlined"
+                testID="familiar-new-roleplay"
+                onPress={() => setDraft(createNewRoleplayPal())}>
+                {copy.roleplay}
+              </Button>
+              <Button
+                mode="outlined"
+                testID="familiar-new-vision"
+                onPress={() => setDraft(createNewVideoPal())}>
+                {copy.vision}
+              </Button>
+            </View>
+            {ENABLE_PALSHUB_INTEGRATION === 'true' ? (
+              <Button onPress={() => setCatalog(true)}>{copy.catalog}</Button>
+            ) : null}
+          </Panel>
         }
       />
       {draft && (

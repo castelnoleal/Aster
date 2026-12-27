@@ -16,27 +16,18 @@ import {debounce} from 'lodash';
 import {observer} from 'mobx-react-lite';
 import {toJS} from 'mobx';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {useIsFocused} from '@react-navigation/native';
 import {
-  Switch,
-  Text,
-  Card,
-  Icon,
-  List,
-  SegmentedButtons,
-} from 'react-native-paper';
+  useIsFocused,
+  useNavigation,
+  type NavigationProp,
+} from '@react-navigation/native';
+import {Text, Card, Icon, List} from 'react-native-paper';
 import {Button} from '../../components/AsterButton';
+import {Fold, Panel, PanelRow} from '../../components/Panel';
+import {Segments} from '../../components/Segments';
+import {Tick} from '../../components/Tick';
 
-import {
-  GlobeIcon,
-  MoonIcon,
-  CpuChipIcon,
-  ShareIcon,
-  LinkExternalIcon,
-  VolumeOnIcon,
-  MicrophoneIcon,
-  VoiceWaveformIcon,
-} from '../../assets/icons';
+import {CpuChipIcon, LinkExternalIcon} from '../../assets/icons';
 
 import {
   TextInput,
@@ -46,11 +37,14 @@ import {
   LanguageSelector,
   SearchProviderKeySheet,
   InputSlider,
+  ChatGenerationSettingsSheet,
 } from '../../components';
 import {AuthSheet} from '../../components/PalsHub';
 import {AccountCard} from './AccountCard';
 import {LocalApiServerCard} from './LocalApiServerCard';
 import {PurchasesCard} from './PurchasesCard';
+import {ArchivePanel} from './ArchivePanel';
+import {NoticesPanel} from './NoticesPanel';
 
 import {PageTitle} from '../../components/PageTitle';
 import {useTheme} from '../../hooks';
@@ -89,7 +83,7 @@ import {
 import {type AvailableLanguage, languageDisplayNames, t} from '../../locales';
 import {asrTierHint, asrTierLabel} from '../../utils/asrTierLabel';
 import {checkGpuSupport} from '../../utils/deviceCapabilities';
-import {exportLegacyChatSessions} from '../../utils/exportUtils';
+import {ROUTES} from '../../utils/navigationConstants';
 import {getDeviceOptions, DeviceOption} from '../../utils/deviceSelection';
 import {
   inferBackendType,
@@ -111,6 +105,10 @@ export const SettingsScreen: React.FC = observer(() => {
   const theme = useTheme();
   const styles = createStyles(theme);
   const isFocused = useIsFocused();
+  const navigation = useNavigation<NavigationProp<any>>();
+  const copy = l10n.settingsPage;
+  const [showReplies, setShowReplies] = useState(false);
+  const downloaded = modelStore.models.filter(model => model.isDownloaded);
   const [contextSize, setContextSize] = useState(
     modelStore.contextInitParams.n_ctx.toString(),
   );
@@ -360,1328 +358,1316 @@ export const SettingsScreen: React.FC = observer(() => {
           contentContainerStyle={styles.container}
           keyboardShouldPersistTaps="handled">
           <PageTitle title={l10n.settings.pageTitle} />
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={brand.name}
-              titleStyle={styles.cardTitle}
-              subtitle="Model performance profiles"
+
+          <Panel
+            testID="settings-voice"
+            icon="listen"
+            order={0}
+            title={copy.voice.title}
+            note={copy.voice.note}>
+            <PanelRow
+              testID="settings-reading-voice"
+              label={copy.voice.reading}
+              value={ttsStore.currentVoice?.name ?? copy.voice.none}
+              onPress={() => ttsStore.openSetupSheet()}
             />
-            <Card.Content>
-              <Text variant="bodySmall">
-                Choose a context budget for your next model load. Larger
-                contexts can use substantially more memory.
-              </Text>
-              <SegmentedButtons
-                style={styles.segmentedButtons}
-                value={
-                  ['1024', '2048', '4096'].includes(contextSize)
-                    ? contextSize
-                    : ''
-                }
-                onValueChange={value => {
-                  const size = Number(value);
-                  if (size < modelStore.MIN_CONTEXT_SIZE) {
-                    return;
-                  }
-                  debouncedUpdateStore.cancel();
-                  modelStore.setNContext(size);
-                  setContextSize(value);
-                  setIsValidInput(true);
-                }}
-                buttons={[
-                  {
-                    value: '1024',
-                    label: 'Lite',
-                    disabled: modelStore.MIN_CONTEXT_SIZE > 1024,
-                  },
-                  {
-                    value: '2048',
-                    label: 'Balanced',
-                    disabled: modelStore.MIN_CONTEXT_SIZE > 2048,
-                  },
-                  {
-                    value: '4096',
-                    label: 'Extended',
-                    disabled: modelStore.MIN_CONTEXT_SIZE > 4096,
-                  },
-                ]}
-              />
-              <Text variant="bodySmall">
-                Lite: 1K · Balanced: 2K · Extended: 4K tokens. Reload the model
-                to apply changes. Hardware compatibility depends on the selected
-                model and available memory.
-              </Text>
-            </Card.Content>
-          </Card>
-
-          {/* Model Initialization Settings */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.modelInitializationSettings}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              {/* Device Selection */}
-
-              <View style={styles.settingItemContainer}>
-                {/* Show full UI when multiple device options available */}
-                {deviceOptions.length > 1 ? (
-                  <>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {Platform.OS === 'ios'
-                        ? l10n.settings.deviceSelectionIOS
-                        : l10n.settings.deviceSelection}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {Platform.OS === 'ios'
-                        ? l10n.settings.deviceSelectionIOSDescription
-                        : l10n.settings.deviceSelectionAndroidDescription}
-                    </Text>
-                    <SegmentedButtons
-                      value={getCurrentDeviceId()}
-                      onValueChange={deviceId => {
-                        const option = deviceOptions.find(
-                          opt => opt.id === deviceId,
-                        );
-                        if (option) {
-                          handleDeviceSelect(option);
-                        }
-                      }}
-                      density="medium"
-                      buttons={deviceOptions.map(option => ({
-                        value: option.id,
-                        label: option.label,
-                        labelStyle: {
-                          fontSize: 10,
-                        },
-                        testID: `device-option-${option.id}`,
-                      }))}
-                      style={styles.segmentedButtons}
-                    />
-
-                    {/* GPU Layers Slider */}
-                    <InputSlider
-                      testID="gpu-layers-slider"
-                      value={modelStore.contextInitParams.n_gpu_layers}
-                      onValueChange={value =>
-                        modelStore.setNGPULayers(Math.round(value))
-                      }
-                      min={0}
-                      max={99}
-                      step={1}
-                    />
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {t(l10n.settings.layersOnGPU, {
-                        gpuLayers:
-                          modelStore.contextInitParams.n_gpu_layers.toString(),
-                      })}
-                    </Text>
-                  </>
-                ) : (
-                  /* Simplified UI when only CPU available */
-                  <>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.deviceSelection}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.cpuOnlyNoAccelerators}
-                    </Text>
-                  </>
-                )}
-
-                {/* OpenCL quantization note for Android */}
-                {Platform.OS === 'android' &&
-                  gpuSupported &&
-                  (modelStore.contextInitParams.n_gpu_layers ?? 0) > 0 && (
-                    <View>
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.settings.openCLQuantizationNote}
-                      </Text>
-                      <TouchableOpacity
-                        onPress={() => Linking.openURL(OPENCL_DOCS_URL)}
-                        style={styles.linkContainer}>
-                        <Text
-                          variant="labelSmall"
-                          style={[
-                            styles.textDescription,
-                            {color: theme.colors.primary},
-                          ]}>
-                          {l10n.settings.openCLDocsLink}
-                        </Text>
-                        <LinkExternalIcon
-                          width={12}
-                          height={12}
-                          stroke={theme.colors.primary}
-                          style={styles.linkIcon}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  )}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <Text style={styles.textLabel}>{copy.voice.readAloud}</Text>
               </View>
-              <Divider />
-
-              {/* Context Size */}
-              <View style={styles.settingItemContainer}>
-                <Text variant="titleMedium" style={styles.textLabel}>
-                  {l10n.settings.contextSize}
+              <Tick
+                testID="settings-read-aloud"
+                disabled={!ttsStore.currentVoice}
+                value={ttsStore.autoSpeakEnabled}
+                onValueChange={value => ttsStore.setAutoSpeak(value)}
+              />
+            </View>
+            {/* Text-to-speech availability toggle */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <View style={styles.labelWithIconContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.ttsAvailability}
+                  </Text>
+                </View>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.settings.ttsAvailabilityDescription}
                 </Text>
-                <TextInput
-                  ref={inputRef}
-                  testID="context-size-input"
-                  style={[
-                    styles.textInput,
-                    !isValidInput && styles.invalidInput,
-                  ]}
-                  keyboardType="numeric"
-                  value={contextSize}
-                  onChangeText={handleContextSizeChange}
-                  placeholder={t(l10n.settings.contextSizePlaceholder, {
-                    minContextSize: modelStore.MIN_CONTEXT_SIZE.toString(),
-                  })}
-                />
-                {!isValidInput && (
-                  <Text style={styles.errorText}>
-                    {t(l10n.settings.invalidContextSizeError, {
-                      minContextSize: modelStore.MIN_CONTEXT_SIZE.toString(),
-                    })}
+                {!ttsStore.deviceMeetsMemory && (
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.ttsAvailabilityLowMemoryWarning}
                   </Text>
                 )}
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {l10n.settings.modelReloadNotice}
-                </Text>
               </View>
+              <Tick
+                testID="tts-availability-switch"
+                value={ttsStore.userTTSOverride ?? ttsStore.deviceMeetsMemory}
+                onValueChange={value => ttsStore.setUserTTSOverride(value)}
+              />
+            </View>
 
-              {/* Advanced Settings */}
-              <List.Accordion
-                testID="advanced-settings-accordion"
-                title={l10n.settings.advancedSettings}
-                titleStyle={styles.accordionTitle}
-                style={styles.advancedAccordion}
-                expanded={showAdvancedSettings}
-                onPress={() => setShowAdvancedSettings(!showAdvancedSettings)}>
-                <View style={styles.advancedSettingsContent}>
-                  {/* Batch Size Slider */}
-                  <View style={styles.settingItemContainer}>
-                    <InputSlider
-                      testID="batch-size-slider"
-                      label={l10n.settings.batchSize}
-                      value={modelStore.contextInitParams.n_batch}
-                      onValueChange={value =>
-                        modelStore.setNBatch(Math.round(value))
-                      }
-                      min={1}
-                      max={4096}
-                      step={1}
-                    />
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {t(l10n.settings.batchSizeDescription, {
-                        batchSize:
-                          modelStore.contextInitParams.n_batch.toString(),
-                        effectiveBatch:
-                          modelStore.contextInitParams.n_batch >
-                          modelStore.contextInitParams.n_ctx
-                            ? ` (${l10n.settings.effectiveLabel}: ${modelStore.contextInitParams.n_ctx})`
-                            : '',
-                      })}
-                    </Text>
-                  </View>
-                  <Divider />
+            <Divider />
 
-                  {/* Physical Batch Size Slider */}
-                  <View style={styles.settingItemContainer}>
-                    <InputSlider
-                      testID="ubatch-size-slider"
-                      label={l10n.settings.physicalBatchSize}
-                      value={modelStore.contextInitParams.n_ubatch}
-                      onValueChange={value =>
-                        modelStore.setNUBatch(Math.round(value))
-                      }
-                      min={1}
-                      max={4096}
-                      step={1}
-                    />
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {t(l10n.settings.physicalBatchSizeDescription, {
-                        physicalBatchSize:
-                          modelStore.contextInitParams.n_ubatch.toString(),
-                        effectivePhysicalBatch:
-                          modelStore.contextInitParams.n_ubatch >
-                          Math.min(
-                            modelStore.contextInitParams.n_batch,
-                            modelStore.contextInitParams.n_ctx,
-                          )
-                            ? ` (${l10n.settings.effectiveLabel}: ${Math.min(
-                                modelStore.contextInitParams.n_batch,
-                                modelStore.contextInitParams.n_ctx,
-                              )})`
-                            : '',
-                      })}
-                    </Text>
-                  </View>
-                  <Divider />
+            {/* Voice input (ASR) availability toggle */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <View style={styles.labelWithIconContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.voiceInput.settingTitle}
+                  </Text>
+                </View>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.voiceInput.settingDescription}
+                </Text>
+                {!asrStore.deviceSupported && (
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.voiceInput.unsupportedDeviceHelper}
+                  </Text>
+                )}
+              </View>
+              <Tick
+                testID="asr-availability-switch"
+                value={asrStore.userASROverride ?? asrStore.deviceSupported}
+                onValueChange={value => asrStore.setUserASROverride(value)}
+              />
+            </View>
 
-                  {/* Thread Count Slider */}
-                  <View style={styles.settingItemContainer}>
-                    <InputSlider
-                      testID="thread-count-slider"
-                      label={l10n.settings.cpuThreads}
-                      value={modelStore.contextInitParams.n_threads}
-                      onValueChange={value =>
-                        modelStore.setNThreads(Math.round(value))
-                      }
-                      min={1}
-                      max={modelStore.max_threads}
-                      step={1}
-                    />
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {t(l10n.settings.cpuThreadsDescription, {
-                        threads:
-                          modelStore.contextInitParams.n_threads.toString(),
-                        maxThreads: modelStore.max_threads.toString(),
-                      })}
-                    </Text>
-                  </View>
-                  <Divider />
+            {asrStore.asrAvailable && (
+              <View style={styles.switchContainer}>
+                <View style={styles.textContainer}>
+                  <Text variant="bodyMedium" style={styles.textLabel}>
+                    {l10n.voiceInput.spokenLanguageLabel}
+                  </Text>
+                  <Text
+                    variant="labelSmall"
+                    style={styles.textDescription}
+                    testID="asr-spoken-language">
+                    {asrStore.spokenLanguage
+                      ? t(l10n.voiceInput.spokenLanguageDetected, {
+                          language: languageName(asrStore.spokenLanguage),
+                        })
+                      : l10n.voiceInput.spokenLanguageAuto}
+                  </Text>
+                </View>
+                {asrStore.spokenLanguage && (
+                  <Button
+                    mode="outlined"
+                    testID="asr-reset-language"
+                    onPress={() => asrStore.setSpokenLanguage(null)}
+                    style={styles.menuButton}>
+                    {l10n.voiceInput.resetLanguageCta}
+                  </Button>
+                )}
+              </View>
+            )}
 
-                  {/* Image Max Tokens Slider */}
-                  <View style={styles.settingItemContainer}>
-                    <InputSlider
-                      testID="image-max-tokens-slider"
-                      label={l10n.settings.imageMaxTokens}
-                      value={
-                        modelStore.contextInitParams.image_max_tokens ?? 512
-                      }
-                      onValueChange={value =>
-                        modelStore.setImageMaxTokens(Math.round(value))
-                      }
-                      min={256}
-                      max={4096}
-                      step={1}
-                    />
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {t(l10n.settings.imageMaxTokensDescription, {
-                        tokens: (
-                          modelStore.contextInitParams.image_max_tokens ?? 512
-                        ).toString(),
-                        effectiveTokens:
-                          (modelStore.contextInitParams.image_max_tokens ??
-                            512) > modelStore.contextInitParams.n_ctx
-                            ? ` (${l10n.settings.effectiveLabel}: ${modelStore.contextInitParams.n_ctx})`
-                            : '',
-                      })}
-                    </Text>
-                  </View>
-                  <Divider />
+            <Divider />
 
-                  {/* Flash Attention Type */}
-                  <View style={styles.settingItemContainer}>
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <View style={styles.labelWithIconContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.voiceMode.settingTitle}
+                  </Text>
+                </View>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.voiceMode.settingDescription}
+                </Text>
+                {!voiceModeStore.deviceSupported && (
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.voiceMode.unsupportedDeviceHelper}
+                  </Text>
+                )}
+              </View>
+              <Tick
+                testID="voice-mode-availability-switch"
+                value={voiceModeStore.supported}
+                onValueChange={value =>
+                  voiceModeStore.setUserVoiceModeOverride(value)
+                }
+              />
+            </View>
+
+            {(asrStore.asrAvailable || voiceModeStore.supported) && (
+              <>
+                <Divider />
+                <View style={styles.switchContainer} testID="asr-models-header">
+                  <View style={styles.textContainer}>
                     <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.flashAttention}
+                      {l10n.voiceMode.sttRowTitle}
                     </Text>
                     <Text variant="labelSmall" style={styles.textDescription}>
-                      {Platform.OS === 'ios'
-                        ? l10n.settings.flashAttentionIOSDescription
-                        : l10n.settings.flashAttentionAndroidDescription}
+                      {l10n.voiceInput.modelSectionHelper}
                     </Text>
-                    <SegmentedButtons
-                      value={
-                        modelStore.contextInitParams.flash_attn_type ??
-                        (Platform.OS === 'ios' ? 'auto' : 'off')
-                      }
-                      onValueChange={value =>
-                        modelStore.setFlashAttnType(
-                          value as 'auto' | 'on' | 'off',
-                        )
-                      }
-                      density="high"
-                      buttons={(() => {
-                        const currentDeviceId = getCurrentDeviceId();
-                        const currentDevice = deviceOptions.find(
-                          opt => opt.id === currentDeviceId,
-                        );
-                        const validTypes =
-                          currentDevice?.valid_flash_attn_types || [
-                            'auto',
-                            'on',
-                            'off',
-                          ];
-
-                        return [
-                          {
-                            value: 'auto',
-                            label: l10n.settings.flashAttentionAuto,
-                            disabled: !validTypes.includes('auto'),
-                          },
-                          {
-                            value: 'on',
-                            label: l10n.settings.flashAttentionOn,
-                            disabled: !validTypes.includes('on'),
-                          },
-                          {
-                            value: 'off',
-                            label: l10n.settings.flashAttentionOff,
-                            disabled: !validTypes.includes('off'),
-                          },
-                        ];
-                      })()}
-                      style={styles.segmentedButtons}
-                    />
                   </View>
-                  <Divider />
-
-                  <CacheTypeMenuRow
-                    menu={keyCacheMenu}
-                    styles={styles}
-                    testID="key-cache-type-button"
-                    label={l10n.settings.keyCacheType}
-                    description={
-                      flashAttnOff
-                        ? l10n.settings.keyCacheTypeDisabledDescription
-                        : l10n.settings.keyCacheTypeDescription
-                    }
-                    value={modelStore.contextInitParams.cache_type_k}
-                    valueLabel={getCacheTypeLabel(
-                      modelStore.contextInitParams.cache_type_k,
-                      false,
-                    )}
-                    options={cacheTypeKOptions}
-                    disabled={flashAttnOff}
-                    onSelect={value => modelStore.setCacheTypeK(value)}
-                  />
-                  <Divider />
-
-                  <CacheTypeMenuRow
-                    menu={valueCacheMenu}
-                    styles={styles}
-                    testID="value-cache-type-button"
-                    label={l10n.settings.valueCacheType}
-                    description={
-                      flashAttnOff
-                        ? l10n.settings.valueCacheTypeDisabledDescription
-                        : l10n.settings.valueCacheTypeDescription
-                    }
-                    value={modelStore.contextInitParams.cache_type_v}
-                    valueLabel={getCacheTypeLabel(
-                      modelStore.contextInitParams.cache_type_v,
-                      true,
-                    )}
-                    options={cacheTypeVOptions}
-                    disabled={flashAttnOff}
-                    onSelect={value => modelStore.setCacheTypeV(value)}
-                  />
-                  <Divider />
-
-                  {/* Speculative Decoding (draft model) */}
-                  <View style={styles.settingItemContainer}>
-                    <View style={styles.switchContainer}>
+                </View>
+                {ASR_TIER_ORDER.map((tier: AsrTier) => {
+                  const state = asrStore.downloadStates[tier];
+                  const sizeMb = Math.round(
+                    ASR_TIERS[tier].estimatedBytes / (1024 * 1024),
+                  );
+                  // Match the preflight threshold (estimated * headroom) so a
+                  // user who frees exactly this amount clears the disk gate.
+                  const requiredMb = Math.ceil(
+                    (ASR_TIERS[tier].estimatedBytes *
+                      ASR_DISK_HEADROOM_FACTOR) /
+                      (1024 * 1024),
+                  );
+                  const lowDisk =
+                    state === 'error' &&
+                    asrStore.downloadError[tier] === ASR_INSUFFICIENT_STORAGE;
+                  const freeMb =
+                    asrStore.freeDiskBytes != null
+                      ? Math.floor(asrStore.freeDiskBytes / (1024 * 1024))
+                      : null;
+                  return (
+                    <View key={tier} style={styles.switchContainer}>
                       <View style={styles.textContainer}>
-                        <Text variant="titleMedium" style={styles.textLabel}>
-                          {l10n.settings.speculativeDecoding}
+                        <Text variant="bodyMedium" style={styles.textLabel}>
+                          {asrTierLabel(tier, l10n)}
                         </Text>
                         <Text
                           variant="labelSmall"
                           style={styles.textDescription}>
-                          {l10n.settings.speculativeDecodingDescription}
-                        </Text>
-                      </View>
-                      <Switch
-                        testID="speculative-decoding-switch"
-                        value={speculativeEnabled}
-                        accessibilityLabel={l10n.settings.speculativeDecoding}
-                        accessibilityHint={
-                          l10n.settings.speculativeDecodingDescription
-                        }
-                        onValueChange={value =>
-                          modelStore.setSpeculativeEnabled(value)
-                        }
-                      />
-                    </View>
-                    {showSpeculativeNoEffectNote && (
-                      <Text
-                        variant="labelSmall"
-                        style={styles.textDescription}
-                        testID="speculative-no-effect-note">
-                        {l10n.settings.speculativeNotMTPCapable}
-                      </Text>
-                    )}
-                  </View>
-
-                  {speculativeEnabled && (
-                    <>
-                      <Divider />
-
-                      {/* Draft Model Picker: full-row control — model names
-                          are too long to share a row with the title. */}
-                      <View style={styles.settingItemContainer}>
-                        <Text variant="titleMedium" style={styles.textLabel}>
-                          {l10n.settings.speculativeDraftModel}
+                          {asrTierHint(tier, l10n)}
                         </Text>
                         <Text
                           variant="labelSmall"
                           style={styles.textDescription}>
-                          {l10n.settings.speculativeDraftModelDescription}
+                          {t(l10n.voiceInput.tierSizeLabel, {sizeMb})}
                         </Text>
-                        <View style={styles.fullRowControl}>
-                          <View>
-                            <Button
-                              ref={draftModelMenu.buttonRef}
-                              mode="outlined"
-                              onPress={draftModelMenu.open}
-                              style={styles.menuButton}
-                              contentStyle={styles.buttonContent}
-                              testID="speculative-draft-model-picker"
-                              accessibilityLabel={`${
-                                l10n.settings.speculativeDraftModel
-                              }, ${
-                                selectedDraftModel?.name ??
-                                l10n.settings.speculativeDraftModelNone
-                              }`}
-                              accessibilityHint={
-                                l10n.settings.speculativeDraftModelDescription
-                              }
-                              icon={({size, color}) => (
-                                <Icon
-                                  source="chevron-down"
-                                  size={size}
-                                  color={color}
-                                />
-                              )}>
-                              {selectedDraftModel?.name ??
-                                l10n.settings.speculativeDraftModelNone}
-                            </Button>
-                            <Menu
-                              visible={draftModelMenu.visible}
-                              onDismiss={draftModelMenu.close}
-                              anchor={draftModelMenu.anchor}
-                              selectable>
-                              <Menu.Item
-                                style={styles.menu}
-                                label={l10n.settings.speculativeDraftModelNone}
-                                selected={!selectedDraftModel}
-                                onPress={() => {
-                                  modelStore.setSelectedDraftModel(undefined);
-                                  draftModelMenu.close();
-                                }}
-                              />
-                              {eligibleDraftModels.map(model => (
-                                <Menu.Item
-                                  key={model.id}
-                                  style={styles.menu}
-                                  label={model.name}
-                                  selected={model.id === selectedDraftModel?.id}
-                                  onPress={() => {
-                                    modelStore.setSelectedDraftModel(model.id);
-                                    draftModelMenu.close();
-                                  }}
-                                />
-                              ))}
-                            </Menu>
-                          </View>
-                        </View>
-                        {draftPickIgnoredNote !== undefined && (
+                        {lowDisk && freeMb != null ? (
                           <Text
                             variant="labelSmall"
-                            style={styles.textDescription}
-                            testID="speculative-draft-model-ignored-note">
-                            {draftPickIgnoredNote}
+                            style={styles.errorText}
+                            testID={`asr-insufficient-storage-${tier}`}>
+                            {t(l10n.voiceInput.insufficientStorage, {
+                              requiredMb,
+                              freeMb,
+                            })}
                           </Text>
-                        )}
+                        ) : null}
                       </View>
-                      <Divider />
+                      {state === 'ready' ? (
+                        <View style={styles.tierActions}>
+                          {tier === asrStore.selectedTier ? (
+                            <Text
+                              variant="labelLarge"
+                              style={styles.inUseLabel}
+                              testID={`asr-in-use-${tier}`}>
+                              {l10n.voiceInput.inUseLabel}
+                            </Text>
+                          ) : (
+                            <Button
+                              mode="outlined"
+                              compact
+                              testID={`asr-use-${tier}`}
+                              onPress={() => asrStore.selectTier(tier)}>
+                              {l10n.voiceInput.useCta}
+                            </Button>
+                          )}
+                          <Button
+                            mode="outlined"
+                            compact
+                            testID={`asr-remove-${tier}`}
+                            onPress={() => asrStore.deleteModel(tier)}>
+                            {l10n.voiceInput.removeCta}
+                          </Button>
+                        </View>
+                      ) : state === 'downloading' ? (
+                        <Button
+                          mode="outlined"
+                          disabled
+                          style={styles.menuButton}>
+                          {l10n.voiceInput.downloadingLabel}
+                        </Button>
+                      ) : (
+                        <Button
+                          mode="contained"
+                          testID={`asr-install-${tier}`}
+                          onPress={() => asrStore.downloadModel(tier)}
+                          style={styles.menuButton}>
+                          {state === 'error'
+                            ? l10n.voiceInput.retryCta
+                            : l10n.voiceInput.installCta}
+                        </Button>
+                      )}
+                    </View>
+                  );
+                })}
+              </>
+            )}
+            {ttsStore.currentVoice ? (
+              <Button
+                mode="outlined"
+                testID="settings-preview-voice"
+                style={styles.start}
+                onPress={() => {
+                  if (ttsStore.currentVoice) {
+                    ttsStore.preview(ttsStore.currentVoice).catch(() => {});
+                  }
+                }}>
+                {copy.voice.preview}
+              </Button>
+            ) : null}
+          </Panel>
 
-                      {/* Draft GPU Layers Slider */}
-                      <View style={styles.settingItemContainer}>
-                        <Text variant="titleMedium" style={styles.textLabel}>
-                          {l10n.settings.speculativeDraftNGpuLayers}
-                        </Text>
-                        <Text
-                          variant="labelSmall"
-                          style={styles.textDescription}>
-                          {l10n.settings.speculativeDraftNGpuLayersDescription}
-                        </Text>
-                        <InputSlider
-                          testID="speculative-draft-gpu-layers-slider"
-                          accessibilityLabel={
-                            l10n.settings.speculativeDraftNGpuLayers
-                          }
-                          value={
-                            modelStore.contextInitParams
-                              .spec_draft_n_gpu_layers ?? 99
-                          }
-                          onValueChange={value =>
-                            modelStore.setSpecDraftNGpuLayers(Math.round(value))
-                          }
-                          min={0}
-                          max={99}
-                          step={1}
-                        />
-                      </View>
-                      <Divider />
-
-                      <CacheTypeMenuRow
-                        menu={draftKeyCacheMenu}
-                        styles={styles}
-                        testID="speculative-draft-key-cache-button"
-                        label={l10n.settings.speculativeDraftKeyCacheType}
-                        description={
-                          draftMode === 'off'
-                            ? l10n.settings
-                                .speculativeDraftCacheTypeInactiveDescription
-                            : undefined
-                        }
-                        value={
-                          modelStore.contextInitParams.spec_draft_cache_type_k
-                        }
-                        valueLabel={getDraftCacheTypeLabel(
-                          modelStore.contextInitParams.spec_draft_cache_type_k,
-                          false,
-                        )}
-                        options={draftCacheTypeKOptions}
-                        disabled={draftMode === 'off'}
-                        onSelect={value =>
-                          modelStore.setSpecDraftCacheTypeK(value)
-                        }
-                      />
-                      <Divider />
-
-                      <CacheTypeMenuRow
-                        menu={draftValueCacheMenu}
-                        styles={styles}
-                        testID="speculative-draft-value-cache-button"
-                        label={l10n.settings.speculativeDraftValueCacheType}
-                        description={
-                          draftMode === 'off'
-                            ? l10n.settings
-                                .speculativeDraftCacheTypeInactiveDescription
-                            : undefined
-                        }
-                        value={
-                          modelStore.contextInitParams.spec_draft_cache_type_v
-                        }
-                        valueLabel={getDraftCacheTypeLabel(
-                          modelStore.contextInitParams.spec_draft_cache_type_v,
-                          true,
-                        )}
-                        options={draftCacheTypeVOptions}
-                        disabled={draftMode === 'off'}
-                        onSelect={value =>
-                          modelStore.setSpecDraftCacheTypeV(value)
-                        }
-                      />
-                    </>
-                  )}
-                </View>
-              </List.Accordion>
-            </Card.Content>
-          </Card>
-
-          {/* Memory Settings */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.memorySettings}
-              titleStyle={styles.cardTitle}
+          <Panel
+            testID="settings-replies"
+            icon="settings"
+            order={1}
+            title={copy.replies.title}
+            note={copy.replies.note}>
+            <PanelRow
+              testID="settings-reply-controls"
+              label={copy.replies.open}
+              onPress={() => setShowReplies(true)}
             />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                {/* Use Memory Lock */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.useMlock}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.useMlockDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="use-mlock-switch"
-                    value={modelStore.contextInitParams.use_mlock}
-                    onValueChange={value => modelStore.setUseMlock(value)}
-                  />
+          </Panel>
+
+          <NoticesPanel order={2} />
+
+          <Panel icon="sun" order={3} title={copy.appearance}>
+            {/* Dark Mode */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <View style={styles.labelWithIconContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.darkMode}
+                  </Text>
                 </View>
               </View>
-              <Divider />
-
-              {/* Memory Mapping */}
-              <View style={styles.settingItemContainer}>
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.useMmap}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.useMmapDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="use-mmap-switch"
-                    value={
-                      modelStore.contextInitParams.use_mmap !== 'false' &&
-                      modelStore.contextInitParams.use_mmap !== 'smart'
-                    }
-                    onValueChange={value =>
-                      modelStore.setUseMmap(value ? 'true' : 'false')
-                    }
-                  />
+              <Tick
+                testID="dark-mode-switch"
+                value={uiStore.colorScheme === 'dark'}
+                onValueChange={value =>
+                  uiStore.setColorScheme(value ? 'dark' : 'light')
+                }
+              />
+            </View>
+            {/* Language Selection */}
+            <View style={styles.switchContainer}>
+              <View style={styles.textContainer}>
+                <View style={styles.labelWithIconContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.language}
+                  </Text>
                 </View>
               </View>
-              <Divider />
-
-              {/* Enable Weight Repacking (Android only) */}
-              {Platform.OS === 'android' && (
-                <View style={styles.settingItemContainer}>
-                  <View style={styles.switchContainer}>
-                    <View style={styles.textContainer}>
+              <LanguageSelector />
+            </View>
+            {/* Display Memory Usage (iOS only) */}
+            {Platform.OS === 'ios' && (
+              <>
+                <Divider />
+                <View style={styles.tickRow}>
+                  <View style={styles.textContainer}>
+                    <View style={styles.labelWithIconContainer}>
+                      <CpuChipIcon
+                        width={20}
+                        height={20}
+                        style={styles.settingIcon}
+                        stroke={theme.colors.onSurface}
+                      />
                       <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.weightRepacking}
-                      </Text>
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.settings.weightRepackingDescription}
+                        {l10n.settings.displayMemoryUsage}
                       </Text>
                     </View>
-                    <Switch
-                      testID="weight-repacking-switch"
-                      value={
-                        !(modelStore.contextInitParams.no_extra_bufts ?? false)
-                      }
-                      onValueChange={value =>
-                        modelStore.setNoExtraBufts(!value)
-                      }
-                    />
+                    <Text variant="labelSmall" style={styles.textDescription}>
+                      {l10n.settings.displayMemoryUsageDescription}
+                    </Text>
                   </View>
+                  <Tick
+                    testID="display-memory-usage-switch"
+                    value={uiStore.displayMemUsage}
+                    onValueChange={value => uiStore.setDisplayMemUsage(value)}
+                  />
                 </View>
-              )}
-              {Platform.OS === 'android' && <Divider />}
+              </>
+            )}
+          </Panel>
 
+          <Panel
+            testID="settings-memory"
+            icon="projects"
+            order={4}
+            title={copy.memory.title}
+            note={copy.memory.note}>
+            <Segments
+              testID="settings-context"
+              value={
+                ['1024', '2048', '4096'].includes(contextSize)
+                  ? contextSize
+                  : ''
+              }
+              onChange={value => {
+                const size = Number(value);
+                if (size < modelStore.MIN_CONTEXT_SIZE) {
+                  return;
+                }
+                debouncedUpdateStore.cancel();
+                modelStore.setNContext(size);
+                setContextSize(value);
+                setIsValidInput(true);
+              }}
+              options={[
+                {
+                  value: '1024',
+                  label: copy.memory.lean,
+                  disabled: modelStore.MIN_CONTEXT_SIZE > 1024,
+                },
+                {
+                  value: '2048',
+                  label: copy.memory.balanced,
+                  disabled: modelStore.MIN_CONTEXT_SIZE > 2048,
+                },
+                {
+                  value: '4096',
+                  label: copy.memory.extended,
+                  disabled: modelStore.MIN_CONTEXT_SIZE > 4096,
+                },
+              ]}
+            />
+            {/* Familiar handoffs */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {l10n.handoff.setting}
+                </Text>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.handoff.settingDescription}
+                </Text>
+              </View>
+              <Tick
+                testID="handoff-hints-switch"
+                value={uiStore.handoffHints}
+                onValueChange={value => uiStore.setHandoffHints(value)}
+              />
+            </View>
+          </Panel>
+
+          <Panel
+            testID="settings-storage"
+            icon="archive"
+            order={5}
+            title={copy.storage.title}
+            note={t(copy.storage.note, {
+              count: String(downloaded.length),
+              size: formatBytes(
+                downloaded.reduce((sum, model) => sum + (model.size ?? 0), 0),
+              ),
+            })}>
+            <View style={styles.buttons}>
+              <Button
+                mode="outlined"
+                testID="settings-models"
+                onPress={() => navigation.navigate(ROUTES.MODELS)}>
+                {copy.storage.manage}
+              </Button>
+              <Button
+                mode="outlined"
+                testID="settings-unload"
+                disabled={!modelStore.activeModelId}
+                onPress={() => modelStore.manualReleaseContext()}>
+                {copy.storage.unload}
+              </Button>
+            </View>
+          </Panel>
+
+          <ArchivePanel order={6} />
+
+          <Panel icon="heart" order={7} title={brand.name}>
+            <PanelRow
+              testID="settings-story"
+              icon="familiars"
+              label={l10n.components.sidebarContent.menuItems.story}
+              onPress={() => uiStore.openStory()}
+            />
+            <PanelRow
+              testID="settings-app-info"
+              icon="info"
+              label={l10n.components.sidebarContent.menuItems.appInfo}
+              value={copy.infoNote}
+              onPress={() => navigation.navigate(ROUTES.APP_INFO)}
+            />
+          </Panel>
+
+          <Text style={styles.moreTitle}>{copy.more}</Text>
+
+          <Fold
+            testID="settings-engine"
+            icon="chip"
+            title={l10n.settings.modelInitializationSettings}>
+            {/* Device Selection */}
+
+            <View style={styles.settingItemContainer}>
+              {/* Show full UI when multiple device options available */}
+              {deviceOptions.length > 1 ? (
+                <>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {Platform.OS === 'ios'
+                      ? l10n.settings.deviceSelectionIOS
+                      : l10n.settings.deviceSelection}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {Platform.OS === 'ios'
+                      ? l10n.settings.deviceSelectionIOSDescription
+                      : l10n.settings.deviceSelectionAndroidDescription}
+                  </Text>
+                  <Segments
+                    value={getCurrentDeviceId()}
+                    onChange={deviceId => {
+                      const option = deviceOptions.find(
+                        opt => opt.id === deviceId,
+                      );
+                      if (option) {
+                        handleDeviceSelect(option);
+                      }
+                    }}
+                    options={deviceOptions.map(option => ({
+                      value: option.id,
+                      label: option.label,
+                      testID: `device-option-${option.id}`,
+                    }))}
+                  />
+
+                  {/* GPU Layers Slider */}
+                  <InputSlider
+                    testID="gpu-layers-slider"
+                    value={modelStore.contextInitParams.n_gpu_layers}
+                    onValueChange={value =>
+                      modelStore.setNGPULayers(Math.round(value))
+                    }
+                    min={0}
+                    max={99}
+                    step={1}
+                  />
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {t(l10n.settings.layersOnGPU, {
+                      gpuLayers:
+                        modelStore.contextInitParams.n_gpu_layers.toString(),
+                    })}
+                  </Text>
+                </>
+              ) : (
+                /* Simplified UI when only CPU available */
+                <>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.deviceSelection}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.cpuOnlyNoAccelerators}
+                  </Text>
+                </>
+              )}
+
+              {/* OpenCL quantization note for Android */}
+              {Platform.OS === 'android' &&
+                gpuSupported &&
+                (modelStore.contextInitParams.n_gpu_layers ?? 0) > 0 && (
+                  <View>
+                    <Text variant="labelSmall" style={styles.textDescription}>
+                      {l10n.settings.openCLQuantizationNote}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => Linking.openURL(OPENCL_DOCS_URL)}
+                      style={styles.linkContainer}>
+                      <Text
+                        variant="labelSmall"
+                        style={[
+                          styles.textDescription,
+                          {color: theme.colors.primary},
+                        ]}>
+                        {l10n.settings.openCLDocsLink}
+                      </Text>
+                      <LinkExternalIcon
+                        width={12}
+                        height={12}
+                        stroke={theme.colors.primary}
+                        style={styles.linkIcon}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                )}
+            </View>
+            <Divider />
+
+            {/* Context Size */}
+            <View style={styles.settingItemContainer}>
+              <Text variant="titleMedium" style={styles.textLabel}>
+                {l10n.settings.contextSize}
+              </Text>
+              <TextInput
+                ref={inputRef}
+                testID="context-size-input"
+                style={[styles.textInput, !isValidInput && styles.invalidInput]}
+                keyboardType="numeric"
+                value={contextSize}
+                onChangeText={handleContextSizeChange}
+                placeholder={t(l10n.settings.contextSizePlaceholder, {
+                  minContextSize: modelStore.MIN_CONTEXT_SIZE.toString(),
+                })}
+              />
+              {!isValidInput && (
+                <Text style={styles.errorText}>
+                  {t(l10n.settings.invalidContextSizeError, {
+                    minContextSize: modelStore.MIN_CONTEXT_SIZE.toString(),
+                  })}
+                </Text>
+              )}
               <Text variant="labelSmall" style={styles.textDescription}>
                 {l10n.settings.modelReloadNotice}
               </Text>
-            </Card.Content>
-          </Card>
+            </View>
 
-          {/* Model Loading Settings */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.modelLoadingSettings}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                {/* Auto Offload/Load */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.autoOffloadLoad}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.autoOffloadLoadDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="auto-offload-load-switch"
-                    value={modelStore.useAutoRelease}
+            {/* Advanced Settings */}
+            <List.Accordion
+              testID="advanced-settings-accordion"
+              title={l10n.settings.advancedSettings}
+              titleStyle={styles.accordionTitle}
+              style={styles.advancedAccordion}
+              expanded={showAdvancedSettings}
+              onPress={() => setShowAdvancedSettings(!showAdvancedSettings)}>
+              <View style={styles.advancedSettingsContent}>
+                {/* Batch Size Slider */}
+                <View style={styles.settingItemContainer}>
+                  <InputSlider
+                    testID="batch-size-slider"
+                    label={l10n.settings.batchSize}
+                    value={modelStore.contextInitParams.n_batch}
                     onValueChange={value =>
-                      modelStore.updateUseAutoRelease(value)
+                      modelStore.setNBatch(Math.round(value))
                     }
+                    min={1}
+                    max={4096}
+                    step={1}
                   />
-                </View>
-                <Divider />
-
-                {/* Auto Navigate to Chat */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.autoNavigateToChat}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.autoNavigateToChatDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="auto-navigate-to-chat-switch"
-                    value={uiStore.autoNavigatetoChat}
-                    onValueChange={value =>
-                      uiStore.setAutoNavigateToChat(value)
-                    }
-                  />
-                </View>
-                <Divider />
-
-                {/* Familiar handoffs */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.handoff.setting}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.handoff.settingDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="handoff-hints-switch"
-                    value={uiStore.handoffHints}
-                    onValueChange={value => uiStore.setHandoffHints(value)}
-                  />
-                </View>
-              </View>
-            </Card.Content>
-          </Card>
-
-          {/* UI Settings */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.appSettings}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                {/* Language Selection */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <GlobeIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        stroke={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.language}
-                      </Text>
-                    </View>
-                  </View>
-                  <LanguageSelector />
-                </View>
-                <Divider />
-
-                {/* Dark Mode */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <MoonIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        stroke={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.darkMode}
-                      </Text>
-                    </View>
-                  </View>
-                  <Switch
-                    testID="dark-mode-switch"
-                    value={uiStore.colorScheme === 'dark'}
-                    onValueChange={value =>
-                      uiStore.setColorScheme(value ? 'dark' : 'light')
-                    }
-                  />
-                </View>
-                <Divider />
-
-                {/* Text-to-speech availability toggle */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <VolumeOnIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        color={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.ttsAvailability}
-                      </Text>
-                    </View>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.ttsAvailabilityDescription}
-                    </Text>
-                    {!ttsStore.deviceMeetsMemory && (
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.settings.ttsAvailabilityLowMemoryWarning}
-                      </Text>
-                    )}
-                  </View>
-                  <Switch
-                    testID="tts-availability-switch"
-                    value={
-                      ttsStore.userTTSOverride ?? ttsStore.deviceMeetsMemory
-                    }
-                    onValueChange={value => ttsStore.setUserTTSOverride(value)}
-                  />
-                </View>
-
-                <Divider />
-
-                {/* Voice input (ASR) availability toggle */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <MicrophoneIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        color={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.voiceInput.settingTitle}
-                      </Text>
-                    </View>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.voiceInput.settingDescription}
-                    </Text>
-                    {!asrStore.deviceSupported && (
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.voiceInput.unsupportedDeviceHelper}
-                      </Text>
-                    )}
-                  </View>
-                  <Switch
-                    testID="asr-availability-switch"
-                    value={asrStore.userASROverride ?? asrStore.deviceSupported}
-                    onValueChange={value => asrStore.setUserASROverride(value)}
-                  />
-                </View>
-
-                {asrStore.asrAvailable && (
-                  <View style={styles.switchContainer}>
-                    <View style={styles.textContainer}>
-                      <Text variant="bodyMedium" style={styles.textLabel}>
-                        {l10n.voiceInput.spokenLanguageLabel}
-                      </Text>
-                      <Text
-                        variant="labelSmall"
-                        style={styles.textDescription}
-                        testID="asr-spoken-language">
-                        {asrStore.spokenLanguage
-                          ? t(l10n.voiceInput.spokenLanguageDetected, {
-                              language: languageName(asrStore.spokenLanguage),
-                            })
-                          : l10n.voiceInput.spokenLanguageAuto}
-                      </Text>
-                    </View>
-                    {asrStore.spokenLanguage && (
-                      <Button
-                        mode="outlined"
-                        testID="asr-reset-language"
-                        onPress={() => asrStore.setSpokenLanguage(null)}
-                        style={styles.menuButton}>
-                        {l10n.voiceInput.resetLanguageCta}
-                      </Button>
-                    )}
-                  </View>
-                )}
-
-                <Divider />
-
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <VoiceWaveformIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        color={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.voiceMode.settingTitle}
-                      </Text>
-                    </View>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.voiceMode.settingDescription}
-                    </Text>
-                    {!voiceModeStore.deviceSupported && (
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.voiceMode.unsupportedDeviceHelper}
-                      </Text>
-                    )}
-                  </View>
-                  <Switch
-                    testID="voice-mode-availability-switch"
-                    value={voiceModeStore.supported}
-                    onValueChange={value =>
-                      voiceModeStore.setUserVoiceModeOverride(value)
-                    }
-                  />
-                </View>
-
-                {(asrStore.asrAvailable || voiceModeStore.supported) && (
-                  <>
-                    <Divider />
-                    <View
-                      style={styles.switchContainer}
-                      testID="asr-models-header">
-                      <View style={styles.textContainer}>
-                        <Text variant="titleMedium" style={styles.textLabel}>
-                          {l10n.voiceMode.sttRowTitle}
-                        </Text>
-                        <Text
-                          variant="labelSmall"
-                          style={styles.textDescription}>
-                          {l10n.voiceInput.modelSectionHelper}
-                        </Text>
-                      </View>
-                    </View>
-                    {ASR_TIER_ORDER.map((tier: AsrTier) => {
-                      const state = asrStore.downloadStates[tier];
-                      const sizeMb = Math.round(
-                        ASR_TIERS[tier].estimatedBytes / (1024 * 1024),
-                      );
-                      // Match the preflight threshold (estimated * headroom) so a
-                      // user who frees exactly this amount clears the disk gate.
-                      const requiredMb = Math.ceil(
-                        (ASR_TIERS[tier].estimatedBytes *
-                          ASR_DISK_HEADROOM_FACTOR) /
-                          (1024 * 1024),
-                      );
-                      const lowDisk =
-                        state === 'error' &&
-                        asrStore.downloadError[tier] ===
-                          ASR_INSUFFICIENT_STORAGE;
-                      const freeMb =
-                        asrStore.freeDiskBytes != null
-                          ? Math.floor(asrStore.freeDiskBytes / (1024 * 1024))
-                          : null;
-                      return (
-                        <View key={tier} style={styles.switchContainer}>
-                          <View style={styles.textContainer}>
-                            <Text variant="bodyMedium" style={styles.textLabel}>
-                              {asrTierLabel(tier, l10n)}
-                            </Text>
-                            <Text
-                              variant="labelSmall"
-                              style={styles.textDescription}>
-                              {asrTierHint(tier, l10n)}
-                            </Text>
-                            <Text
-                              variant="labelSmall"
-                              style={styles.textDescription}>
-                              {t(l10n.voiceInput.tierSizeLabel, {sizeMb})}
-                            </Text>
-                            {lowDisk && freeMb != null ? (
-                              <Text
-                                variant="labelSmall"
-                                style={styles.errorText}
-                                testID={`asr-insufficient-storage-${tier}`}>
-                                {t(l10n.voiceInput.insufficientStorage, {
-                                  requiredMb,
-                                  freeMb,
-                                })}
-                              </Text>
-                            ) : null}
-                          </View>
-                          {state === 'ready' ? (
-                            <View style={styles.tierActions}>
-                              {tier === asrStore.selectedTier ? (
-                                <Text
-                                  variant="labelLarge"
-                                  style={styles.inUseLabel}
-                                  testID={`asr-in-use-${tier}`}>
-                                  {l10n.voiceInput.inUseLabel}
-                                </Text>
-                              ) : (
-                                <Button
-                                  mode="outlined"
-                                  compact
-                                  testID={`asr-use-${tier}`}
-                                  onPress={() => asrStore.selectTier(tier)}>
-                                  {l10n.voiceInput.useCta}
-                                </Button>
-                              )}
-                              <Button
-                                mode="outlined"
-                                compact
-                                testID={`asr-remove-${tier}`}
-                                onPress={() => asrStore.deleteModel(tier)}>
-                                {l10n.voiceInput.removeCta}
-                              </Button>
-                            </View>
-                          ) : state === 'downloading' ? (
-                            <Button
-                              mode="outlined"
-                              disabled
-                              style={styles.menuButton}>
-                              {l10n.voiceInput.downloadingLabel}
-                            </Button>
-                          ) : (
-                            <Button
-                              mode="contained"
-                              testID={`asr-install-${tier}`}
-                              onPress={() => asrStore.downloadModel(tier)}
-                              style={styles.menuButton}>
-                              {state === 'error'
-                                ? l10n.voiceInput.retryCta
-                                : l10n.voiceInput.installCta}
-                            </Button>
-                          )}
-                        </View>
-                      );
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {t(l10n.settings.batchSizeDescription, {
+                      batchSize:
+                        modelStore.contextInitParams.n_batch.toString(),
+                      effectiveBatch:
+                        modelStore.contextInitParams.n_batch >
+                        modelStore.contextInitParams.n_ctx
+                          ? ` (${l10n.settings.effectiveLabel}: ${modelStore.contextInitParams.n_ctx})`
+                          : '',
                     })}
-                  </>
-                )}
+                  </Text>
+                </View>
+                <Divider />
 
-                {/* Display Memory Usage (iOS only) */}
-                {Platform.OS === 'ios' && (
+                {/* Physical Batch Size Slider */}
+                <View style={styles.settingItemContainer}>
+                  <InputSlider
+                    testID="ubatch-size-slider"
+                    label={l10n.settings.physicalBatchSize}
+                    value={modelStore.contextInitParams.n_ubatch}
+                    onValueChange={value =>
+                      modelStore.setNUBatch(Math.round(value))
+                    }
+                    min={1}
+                    max={4096}
+                    step={1}
+                  />
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {t(l10n.settings.physicalBatchSizeDescription, {
+                      physicalBatchSize:
+                        modelStore.contextInitParams.n_ubatch.toString(),
+                      effectivePhysicalBatch:
+                        modelStore.contextInitParams.n_ubatch >
+                        Math.min(
+                          modelStore.contextInitParams.n_batch,
+                          modelStore.contextInitParams.n_ctx,
+                        )
+                          ? ` (${l10n.settings.effectiveLabel}: ${Math.min(
+                              modelStore.contextInitParams.n_batch,
+                              modelStore.contextInitParams.n_ctx,
+                            )})`
+                          : '',
+                    })}
+                  </Text>
+                </View>
+                <Divider />
+
+                {/* Thread Count Slider */}
+                <View style={styles.settingItemContainer}>
+                  <InputSlider
+                    testID="thread-count-slider"
+                    label={l10n.settings.cpuThreads}
+                    value={modelStore.contextInitParams.n_threads}
+                    onValueChange={value =>
+                      modelStore.setNThreads(Math.round(value))
+                    }
+                    min={1}
+                    max={modelStore.max_threads}
+                    step={1}
+                  />
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {t(l10n.settings.cpuThreadsDescription, {
+                      threads:
+                        modelStore.contextInitParams.n_threads.toString(),
+                      maxThreads: modelStore.max_threads.toString(),
+                    })}
+                  </Text>
+                </View>
+                <Divider />
+
+                {/* Image Max Tokens Slider */}
+                <View style={styles.settingItemContainer}>
+                  <InputSlider
+                    testID="image-max-tokens-slider"
+                    label={l10n.settings.imageMaxTokens}
+                    value={modelStore.contextInitParams.image_max_tokens ?? 512}
+                    onValueChange={value =>
+                      modelStore.setImageMaxTokens(Math.round(value))
+                    }
+                    min={256}
+                    max={4096}
+                    step={1}
+                  />
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {t(l10n.settings.imageMaxTokensDescription, {
+                      tokens: (
+                        modelStore.contextInitParams.image_max_tokens ?? 512
+                      ).toString(),
+                      effectiveTokens:
+                        (modelStore.contextInitParams.image_max_tokens ?? 512) >
+                        modelStore.contextInitParams.n_ctx
+                          ? ` (${l10n.settings.effectiveLabel}: ${modelStore.contextInitParams.n_ctx})`
+                          : '',
+                    })}
+                  </Text>
+                </View>
+                <Divider />
+
+                {/* Flash Attention Type */}
+                <View style={styles.settingItemContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.flashAttention}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {Platform.OS === 'ios'
+                      ? l10n.settings.flashAttentionIOSDescription
+                      : l10n.settings.flashAttentionAndroidDescription}
+                  </Text>
+                  <Segments
+                    value={
+                      modelStore.contextInitParams.flash_attn_type ??
+                      (Platform.OS === 'ios' ? 'auto' : 'off')
+                    }
+                    onChange={value =>
+                      modelStore.setFlashAttnType(
+                        value as 'auto' | 'on' | 'off',
+                      )
+                    }
+                    options={(() => {
+                      const currentDeviceId = getCurrentDeviceId();
+                      const currentDevice = deviceOptions.find(
+                        opt => opt.id === currentDeviceId,
+                      );
+                      const validTypes =
+                        currentDevice?.valid_flash_attn_types || [
+                          'auto',
+                          'on',
+                          'off',
+                        ];
+
+                      return [
+                        {
+                          value: 'auto',
+                          label: l10n.settings.flashAttentionAuto,
+                          disabled: !validTypes.includes('auto'),
+                        },
+                        {
+                          value: 'on',
+                          label: l10n.settings.flashAttentionOn,
+                          disabled: !validTypes.includes('on'),
+                        },
+                        {
+                          value: 'off',
+                          label: l10n.settings.flashAttentionOff,
+                          disabled: !validTypes.includes('off'),
+                        },
+                      ];
+                    })()}
+                  />
+                </View>
+                <Divider />
+
+                <CacheTypeMenuRow
+                  menu={keyCacheMenu}
+                  styles={styles}
+                  testID="key-cache-type-button"
+                  label={l10n.settings.keyCacheType}
+                  description={
+                    flashAttnOff
+                      ? l10n.settings.keyCacheTypeDisabledDescription
+                      : l10n.settings.keyCacheTypeDescription
+                  }
+                  value={modelStore.contextInitParams.cache_type_k}
+                  valueLabel={getCacheTypeLabel(
+                    modelStore.contextInitParams.cache_type_k,
+                    false,
+                  )}
+                  options={cacheTypeKOptions}
+                  disabled={flashAttnOff}
+                  onSelect={value => modelStore.setCacheTypeK(value)}
+                />
+                <Divider />
+
+                <CacheTypeMenuRow
+                  menu={valueCacheMenu}
+                  styles={styles}
+                  testID="value-cache-type-button"
+                  label={l10n.settings.valueCacheType}
+                  description={
+                    flashAttnOff
+                      ? l10n.settings.valueCacheTypeDisabledDescription
+                      : l10n.settings.valueCacheTypeDescription
+                  }
+                  value={modelStore.contextInitParams.cache_type_v}
+                  valueLabel={getCacheTypeLabel(
+                    modelStore.contextInitParams.cache_type_v,
+                    true,
+                  )}
+                  options={cacheTypeVOptions}
+                  disabled={flashAttnOff}
+                  onSelect={value => modelStore.setCacheTypeV(value)}
+                />
+                <Divider />
+
+                {/* Speculative Decoding (draft model) */}
+                <View style={styles.settingItemContainer}>
+                  <View style={styles.tickRow}>
+                    <View style={styles.textContainer}>
+                      <Text variant="titleMedium" style={styles.textLabel}>
+                        {l10n.settings.speculativeDecoding}
+                      </Text>
+                      <Text variant="labelSmall" style={styles.textDescription}>
+                        {l10n.settings.speculativeDecodingDescription}
+                      </Text>
+                    </View>
+                    <Tick
+                      testID="speculative-decoding-switch"
+                      value={speculativeEnabled}
+                      accessibilityLabel={l10n.settings.speculativeDecoding}
+                      accessibilityHint={
+                        l10n.settings.speculativeDecodingDescription
+                      }
+                      onValueChange={value =>
+                        modelStore.setSpeculativeEnabled(value)
+                      }
+                    />
+                  </View>
+                  {showSpeculativeNoEffectNote && (
+                    <Text
+                      variant="labelSmall"
+                      style={styles.textDescription}
+                      testID="speculative-no-effect-note">
+                      {l10n.settings.speculativeNotMTPCapable}
+                    </Text>
+                  )}
+                </View>
+
+                {speculativeEnabled && (
                   <>
                     <Divider />
-                    <View style={styles.switchContainer}>
-                      <View style={styles.textContainer}>
-                        <View style={styles.labelWithIconContainer}>
-                          <CpuChipIcon
-                            width={20}
-                            height={20}
-                            style={styles.settingIcon}
-                            stroke={theme.colors.onSurface}
-                          />
-                          <Text variant="titleMedium" style={styles.textLabel}>
-                            {l10n.settings.displayMemoryUsage}
-                          </Text>
+
+                    {/* Draft Model Picker: full-row control — model names
+                        are too long to share a row with the title. */}
+                    <View style={styles.settingItemContainer}>
+                      <Text variant="titleMedium" style={styles.textLabel}>
+                        {l10n.settings.speculativeDraftModel}
+                      </Text>
+                      <Text variant="labelSmall" style={styles.textDescription}>
+                        {l10n.settings.speculativeDraftModelDescription}
+                      </Text>
+                      <View style={styles.fullRowControl}>
+                        <View>
+                          <Button
+                            ref={draftModelMenu.buttonRef}
+                            mode="outlined"
+                            onPress={draftModelMenu.open}
+                            style={styles.menuButton}
+                            contentStyle={styles.buttonContent}
+                            testID="speculative-draft-model-picker"
+                            accessibilityLabel={`${
+                              l10n.settings.speculativeDraftModel
+                            }, ${
+                              selectedDraftModel?.name ??
+                              l10n.settings.speculativeDraftModelNone
+                            }`}
+                            accessibilityHint={
+                              l10n.settings.speculativeDraftModelDescription
+                            }
+                            icon={({size, color}) => (
+                              <Icon
+                                source="chevron-down"
+                                size={size}
+                                color={color}
+                              />
+                            )}>
+                            {selectedDraftModel?.name ??
+                              l10n.settings.speculativeDraftModelNone}
+                          </Button>
+                          <Menu
+                            visible={draftModelMenu.visible}
+                            onDismiss={draftModelMenu.close}
+                            anchor={draftModelMenu.anchor}
+                            selectable>
+                            <Menu.Item
+                              style={styles.menu}
+                              label={l10n.settings.speculativeDraftModelNone}
+                              selected={!selectedDraftModel}
+                              onPress={() => {
+                                modelStore.setSelectedDraftModel(undefined);
+                                draftModelMenu.close();
+                              }}
+                            />
+                            {eligibleDraftModels.map(model => (
+                              <Menu.Item
+                                key={model.id}
+                                style={styles.menu}
+                                label={model.name}
+                                selected={model.id === selectedDraftModel?.id}
+                                onPress={() => {
+                                  modelStore.setSelectedDraftModel(model.id);
+                                  draftModelMenu.close();
+                                }}
+                              />
+                            ))}
+                          </Menu>
                         </View>
+                      </View>
+                      {draftPickIgnoredNote !== undefined && (
                         <Text
                           variant="labelSmall"
-                          style={styles.textDescription}>
-                          {l10n.settings.displayMemoryUsageDescription}
+                          style={styles.textDescription}
+                          testID="speculative-draft-model-ignored-note">
+                          {draftPickIgnoredNote}
                         </Text>
-                      </View>
-                      <Switch
-                        testID="display-memory-usage-switch"
-                        value={uiStore.displayMemUsage}
-                        onValueChange={value =>
-                          uiStore.setDisplayMemUsage(value)
+                      )}
+                    </View>
+                    <Divider />
+
+                    {/* Draft GPU Layers Slider */}
+                    <View style={styles.settingItemContainer}>
+                      <Text variant="titleMedium" style={styles.textLabel}>
+                        {l10n.settings.speculativeDraftNGpuLayers}
+                      </Text>
+                      <Text variant="labelSmall" style={styles.textDescription}>
+                        {l10n.settings.speculativeDraftNGpuLayersDescription}
+                      </Text>
+                      <InputSlider
+                        testID="speculative-draft-gpu-layers-slider"
+                        accessibilityLabel={
+                          l10n.settings.speculativeDraftNGpuLayers
                         }
+                        value={
+                          modelStore.contextInitParams
+                            .spec_draft_n_gpu_layers ?? 99
+                        }
+                        onValueChange={value =>
+                          modelStore.setSpecDraftNGpuLayers(Math.round(value))
+                        }
+                        min={0}
+                        max={99}
+                        step={1}
                       />
                     </View>
+                    <Divider />
+
+                    <CacheTypeMenuRow
+                      menu={draftKeyCacheMenu}
+                      styles={styles}
+                      testID="speculative-draft-key-cache-button"
+                      label={l10n.settings.speculativeDraftKeyCacheType}
+                      description={
+                        draftMode === 'off'
+                          ? l10n.settings
+                              .speculativeDraftCacheTypeInactiveDescription
+                          : undefined
+                      }
+                      value={
+                        modelStore.contextInitParams.spec_draft_cache_type_k
+                      }
+                      valueLabel={getDraftCacheTypeLabel(
+                        modelStore.contextInitParams.spec_draft_cache_type_k,
+                        false,
+                      )}
+                      options={draftCacheTypeKOptions}
+                      disabled={draftMode === 'off'}
+                      onSelect={value =>
+                        modelStore.setSpecDraftCacheTypeK(value)
+                      }
+                    />
+                    <Divider />
+
+                    <CacheTypeMenuRow
+                      menu={draftValueCacheMenu}
+                      styles={styles}
+                      testID="speculative-draft-value-cache-button"
+                      label={l10n.settings.speculativeDraftValueCacheType}
+                      description={
+                        draftMode === 'off'
+                          ? l10n.settings
+                              .speculativeDraftCacheTypeInactiveDescription
+                          : undefined
+                      }
+                      value={
+                        modelStore.contextInitParams.spec_draft_cache_type_v
+                      }
+                      valueLabel={getDraftCacheTypeLabel(
+                        modelStore.contextInitParams.spec_draft_cache_type_v,
+                        true,
+                      )}
+                      options={draftCacheTypeVOptions}
+                      disabled={draftMode === 'off'}
+                      onSelect={value =>
+                        modelStore.setSpecDraftCacheTypeV(value)
+                      }
+                    />
                   </>
                 )}
               </View>
-            </Card.Content>
-          </Card>
+            </List.Accordion>
+          </Fold>
 
-          {/* Internet Search */}
-          <Card elevation={0} style={styles.card} testID="internet-search-card">
-            <Card.Title
-              title={l10n.settings.internetSearch.title}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {l10n.settings.internetSearch.description}
-                </Text>
-
-                {/* First-enable consent gate / revoke affordance */}
-                {!searchHasConsent ? (
-                  <View
-                    testID="internet-search-consent"
-                    style={styles.consentContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.internetSearch.consentTitle}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.internetSearch.consentDescription}
-                    </Text>
-                    <Button
-                      testID="internet-search-consent-accept"
-                      mode="contained"
-                      onPress={() => searchProviderStore.setConsent(true)}
-                      style={styles.consentButton}>
-                      {l10n.settings.internetSearch.consentAccept}
-                    </Button>
-                  </View>
-                ) : (
-                  <View
-                    testID="internet-search-consent-given"
-                    style={styles.consentContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.internetSearch.consentGivenTitle}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.internetSearch.consentGivenDescription}
-                    </Text>
-                    <Button
-                      testID="internet-search-consent-revoke"
-                      mode="outlined"
-                      onPress={() => searchProviderStore.setConsent(false)}
-                      style={styles.consentButton}>
-                      {l10n.settings.internetSearch.consentRevoke}
-                    </Button>
-                  </View>
-                )}
-
-                {/* Provider picker */}
-                <Divider style={styles.divider} />
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.internetSearch.providerLabel}
-                    </Text>
-                  </View>
-                  <View style={styles.menuContainer}>
-                    <Button
-                      ref={searchProviderMenu.buttonRef}
-                      testID="search-provider-selector-button"
-                      mode="outlined"
-                      onPress={searchProviderMenu.open}
-                      style={styles.menuButton}
-                      contentStyle={styles.buttonContent}
-                      icon={({size, color}) => (
-                        <Icon source="chevron-down" size={size} color={color} />
-                      )}>
-                      {activeSearchProvider?.label ?? activeSearchProviderId}
-                    </Button>
-                    <Menu
-                      visible={searchProviderMenu.visible}
-                      onDismiss={searchProviderMenu.close}
-                      anchor={searchProviderMenu.anchor}
-                      selectable>
-                      {searchProviderStore.providers.map(provider => (
-                        <Menu.Item
-                          key={provider.id}
-                          testID={`search-provider-option-${provider.id}`}
-                          disabled={!provider.selectable}
-                          style={styles.menu}
-                          label={
-                            provider.selectable
-                              ? provider.label
-                              : `${provider.label} (${l10n.settings.internetSearch.providerGated})`
-                          }
-                          selected={provider.id === activeSearchProviderId}
-                          onPress={() => {
-                            searchProviderStore.setActiveProvider(
-                              provider.id as SearchProviderId,
-                            );
-                            searchProviderMenu.close();
-                          }}
-                        />
-                      ))}
-                    </Menu>
-                  </View>
+          <Fold
+            testID="settings-ram"
+            icon="chart"
+            title={l10n.settings.memorySettings}>
+            <View style={styles.settingItemContainer}>
+              {/* Use Memory Lock */}
+              <View style={styles.tickRow}>
+                <View style={styles.textContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.useMlock}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.useMlockDescription}
+                  </Text>
                 </View>
+                <Tick
+                  testID="use-mlock-switch"
+                  value={modelStore.contextInitParams.use_mlock}
+                  onValueChange={value => modelStore.setUseMlock(value)}
+                />
+              </View>
+            </View>
+            <Divider />
 
-                {/* Per-provider BYOK key entry */}
-                <Divider style={styles.divider} />
-                <View style={styles.switchContainer}>
+            {/* Memory Mapping */}
+            <View style={styles.settingItemContainer}>
+              <View style={styles.tickRow}>
+                <View style={styles.textContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.useMmap}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.useMmapDescription}
+                  </Text>
+                </View>
+                <Tick
+                  testID="use-mmap-switch"
+                  value={
+                    modelStore.contextInitParams.use_mmap !== 'false' &&
+                    modelStore.contextInitParams.use_mmap !== 'smart'
+                  }
+                  onValueChange={value =>
+                    modelStore.setUseMmap(value ? 'true' : 'false')
+                  }
+                />
+              </View>
+            </View>
+            <Divider />
+
+            {/* Enable Weight Repacking (Android only) */}
+            {Platform.OS === 'android' && (
+              <View style={styles.settingItemContainer}>
+                <View style={styles.tickRow}>
                   <View style={styles.textContainer}>
                     <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.internetSearch.keyLabel}
+                      {l10n.settings.weightRepacking}
                     </Text>
                     <Text variant="labelSmall" style={styles.textDescription}>
-                      {searchProviderStore.hasKey(activeSearchProviderId)
-                        ? t(l10n.settings.internetSearch.keyIsSet, {
+                      {l10n.settings.weightRepackingDescription}
+                    </Text>
+                  </View>
+                  <Tick
+                    testID="weight-repacking-switch"
+                    value={
+                      !(modelStore.contextInitParams.no_extra_bufts ?? false)
+                    }
+                    onValueChange={value => modelStore.setNoExtraBufts(!value)}
+                  />
+                </View>
+              </View>
+            )}
+            {Platform.OS === 'android' && <Divider />}
+
+            <Text variant="labelSmall" style={styles.textDescription}>
+              {l10n.settings.modelReloadNotice}
+            </Text>
+          </Fold>
+
+          <Fold
+            testID="settings-loading"
+            icon="update"
+            title={l10n.settings.modelLoadingSettings}>
+            {/* Auto Offload/Load */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {l10n.settings.autoOffloadLoad}
+                </Text>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.settings.autoOffloadLoadDescription}
+                </Text>
+              </View>
+              <Tick
+                testID="auto-offload-load-switch"
+                value={modelStore.useAutoRelease}
+                onValueChange={value => modelStore.updateUseAutoRelease(value)}
+              />
+            </View>
+            <Divider />
+
+            {/* Auto Navigate to Chat */}
+            <View style={styles.tickRow}>
+              <View style={styles.textContainer}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {l10n.settings.autoNavigateToChat}
+                </Text>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.settings.autoNavigateToChatDescription}
+                </Text>
+              </View>
+              <Tick
+                testID="auto-navigate-to-chat-switch"
+                value={uiStore.autoNavigatetoChat}
+                onValueChange={value => uiStore.setAutoNavigateToChat(value)}
+              />
+            </View>
+          </Fold>
+
+          <Fold
+            testID="internet-search-card"
+            icon="search"
+            title={l10n.settings.internetSearch.title}>
+            <View style={styles.settingItemContainer}>
+              <Text variant="labelSmall" style={styles.textDescription}>
+                {l10n.settings.internetSearch.description}
+              </Text>
+
+              {/* First-enable consent gate / revoke affordance */}
+              {!searchHasConsent ? (
+                <View
+                  testID="internet-search-consent"
+                  style={styles.consentContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.internetSearch.consentTitle}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.internetSearch.consentDescription}
+                  </Text>
+                  <Button
+                    testID="internet-search-consent-accept"
+                    mode="contained"
+                    onPress={() => searchProviderStore.setConsent(true)}
+                    style={styles.consentButton}>
+                    {l10n.settings.internetSearch.consentAccept}
+                  </Button>
+                </View>
+              ) : (
+                <View
+                  testID="internet-search-consent-given"
+                  style={styles.consentContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.internetSearch.consentGivenTitle}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.internetSearch.consentGivenDescription}
+                  </Text>
+                  <Button
+                    testID="internet-search-consent-revoke"
+                    mode="outlined"
+                    onPress={() => searchProviderStore.setConsent(false)}
+                    style={styles.consentButton}>
+                    {l10n.settings.internetSearch.consentRevoke}
+                  </Button>
+                </View>
+              )}
+
+              {/* Provider picker */}
+              <Divider style={styles.divider} />
+              <View style={styles.switchContainer}>
+                <View style={styles.textContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.internetSearch.providerLabel}
+                  </Text>
+                </View>
+                <View style={styles.menuContainer}>
+                  <Button
+                    ref={searchProviderMenu.buttonRef}
+                    testID="search-provider-selector-button"
+                    mode="outlined"
+                    onPress={searchProviderMenu.open}
+                    style={styles.menuButton}
+                    contentStyle={styles.buttonContent}
+                    icon={({size, color}) => (
+                      <Icon source="chevron-down" size={size} color={color} />
+                    )}>
+                    {activeSearchProvider?.label ?? activeSearchProviderId}
+                  </Button>
+                  <Menu
+                    visible={searchProviderMenu.visible}
+                    onDismiss={searchProviderMenu.close}
+                    anchor={searchProviderMenu.anchor}
+                    selectable>
+                    {searchProviderStore.providers.map(provider => (
+                      <Menu.Item
+                        key={provider.id}
+                        testID={`search-provider-option-${provider.id}`}
+                        disabled={!provider.selectable}
+                        style={styles.menu}
+                        label={
+                          provider.selectable
+                            ? provider.label
+                            : `${provider.label} (${l10n.settings.internetSearch.providerGated})`
+                        }
+                        selected={provider.id === activeSearchProviderId}
+                        onPress={() => {
+                          searchProviderStore.setActiveProvider(
+                            provider.id as SearchProviderId,
+                          );
+                          searchProviderMenu.close();
+                        }}
+                      />
+                    ))}
+                  </Menu>
+                </View>
+              </View>
+
+              {/* Per-provider BYOK key entry */}
+              <Divider style={styles.divider} />
+              <View style={styles.switchContainer}>
+                <View style={styles.textContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.internetSearch.keyLabel}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {searchProviderStore.hasKey(activeSearchProviderId)
+                      ? t(l10n.settings.internetSearch.keyIsSet, {
+                          provider:
+                            activeSearchProvider?.label ??
+                            activeSearchProviderId,
+                        })
+                      : searchProviderStore.isKeyOptional(
+                            activeSearchProviderId,
+                          )
+                        ? t(l10n.settings.internetSearch.keyOptional, {
                             provider:
                               activeSearchProvider?.label ??
                               activeSearchProviderId,
                           })
-                        : searchProviderStore.isKeyOptional(
+                        : t(l10n.settings.internetSearch.keyNotSet, {
+                            provider:
+                              activeSearchProvider?.label ??
                               activeSearchProviderId,
-                            )
-                          ? t(l10n.settings.internetSearch.keyOptional, {
-                              provider:
-                                activeSearchProvider?.label ??
-                                activeSearchProviderId,
-                            })
-                          : t(l10n.settings.internetSearch.keyNotSet, {
-                              provider:
-                                activeSearchProvider?.label ??
-                                activeSearchProviderId,
-                            })}
+                          })}
+                  </Text>
+                  {!searchHasConsent && (
+                    <Text variant="labelSmall" style={styles.textDescription}>
+                      {l10n.settings.internetSearch.consentRequired}
                     </Text>
-                    {!searchHasConsent && (
-                      <Text variant="labelSmall" style={styles.textDescription}>
-                        {l10n.settings.internetSearch.consentRequired}
-                      </Text>
-                    )}
-                  </View>
-                  <Button
-                    testID="search-provider-key-button"
-                    mode="outlined"
-                    disabled={!searchHasConsent}
-                    onPress={() => setShowSearchKeySheet(true)}
-                    style={styles.menuButton}>
-                    {searchProviderStore.hasKey(activeSearchProviderId)
-                      ? l10n.settings.internetSearch.updateKeyButton
-                      : l10n.settings.internetSearch.setKeyButton}
-                  </Button>
+                  )}
                 </View>
+                <Button
+                  testID="search-provider-key-button"
+                  mode="outlined"
+                  disabled={!searchHasConsent}
+                  onPress={() => setShowSearchKeySheet(true)}
+                  style={styles.menuButton}>
+                  {searchProviderStore.hasKey(activeSearchProviderId)
+                    ? l10n.settings.internetSearch.updateKeyButton
+                    : l10n.settings.internetSearch.setKeyButton}
+                </Button>
+              </View>
 
-                {/* Result-count control */}
-                <Divider style={styles.divider} />
+              {/* Result-count control */}
+              <Divider style={styles.divider} />
+              <View style={styles.textContainer}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {l10n.settings.internetSearch.resultCountLabel}
+                </Text>
+                <InputSlider
+                  testID="search-result-count-slider"
+                  accessibilityLabel={
+                    l10n.settings.internetSearch.resultCountLabel
+                  }
+                  value={searchProviderStore.resultCount}
+                  onValueChange={value =>
+                    searchProviderStore.setResultCount(Math.round(value))
+                  }
+                  min={1}
+                  max={8}
+                  step={1}
+                />
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {l10n.settings.internetSearch.resultCountDescription}
+                </Text>
+              </View>
+            </View>
+          </Fold>
+
+          <Fold
+            testID="settings-tokens"
+            icon="key"
+            title={l10n.settings.apiSettingsTitle}>
+            <View style={styles.settingItemContainer}>
+              {/* Hugging Face Token */}
+              <View style={styles.switchContainer}>
                 <View style={styles.textContainer}>
                   <Text variant="titleMedium" style={styles.textLabel}>
-                    {l10n.settings.internetSearch.resultCountLabel}
+                    {l10n.settings.huggingFaceTokenLabel}
                   </Text>
-                  <InputSlider
-                    testID="search-result-count-slider"
-                    accessibilityLabel={
-                      l10n.settings.internetSearch.resultCountLabel
-                    }
-                    value={searchProviderStore.resultCount}
-                    onValueChange={value =>
-                      searchProviderStore.setResultCount(Math.round(value))
-                    }
-                    min={1}
-                    max={8}
-                    step={1}
-                  />
                   <Text variant="labelSmall" style={styles.textDescription}>
-                    {l10n.settings.internetSearch.resultCountDescription}
+                    {hfStore.isTokenPresent
+                      ? l10n.settings.tokenIsSetDescription
+                      : l10n.settings.setTokenDescription}
                   </Text>
                 </View>
+                <Button
+                  mode="outlined"
+                  onPress={() => setShowHfTokenDialog(true)}
+                  style={styles.menuButton}>
+                  {hfStore.isTokenPresent
+                    ? l10n.common.update
+                    : l10n.settings.setTokenButton}
+                </Button>
               </View>
-            </Card.Content>
-          </Card>
 
-          {/* API Settings */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.apiSettingsTitle}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                {/* Hugging Face Token */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.huggingFaceTokenLabel}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {hfStore.isTokenPresent
-                        ? l10n.settings.tokenIsSetDescription
-                        : l10n.settings.setTokenDescription}
-                    </Text>
-                  </View>
-                  <Button
-                    mode="outlined"
-                    onPress={() => setShowHfTokenDialog(true)}
-                    style={styles.menuButton}>
-                    {hfStore.isTokenPresent
-                      ? l10n.common.update
-                      : l10n.settings.setTokenButton}
-                  </Button>
+              {/* Use HF Token Switch */}
+              <Divider style={styles.divider} />
+              <View style={styles.tickRow}>
+                <View style={styles.textContainer}>
+                  <Text variant="titleMedium" style={styles.textLabel}>
+                    {l10n.settings.useHfTokenLabel}
+                  </Text>
+                  <Text variant="labelSmall" style={styles.textDescription}>
+                    {l10n.settings.useHfTokenDescription}
+                  </Text>
                 </View>
-
-                {/* Use HF Token Switch */}
-                <Divider style={styles.divider} />
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <Text variant="titleMedium" style={styles.textLabel}>
-                      {l10n.settings.useHfTokenLabel}
-                    </Text>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.useHfTokenDescription}
-                    </Text>
-                  </View>
-                  <Switch
-                    testID="use-hf-token-switch"
-                    value={hfStore.useHfToken}
-                    disabled={!hfStore.isTokenPresent}
-                    onValueChange={value => hfStore.setUseHfToken(value)}
-                  />
-                </View>
+                <Tick
+                  testID="use-hf-token-switch"
+                  value={hfStore.useHfToken}
+                  disabled={!hfStore.isTokenPresent}
+                  onValueChange={value => hfStore.setUseHfToken(value)}
+                />
               </View>
-            </Card.Content>
-          </Card>
+            </View>
+          </Fold>
 
           {/* Cache & Storage Settings - iOS only (for Shortcuts) */}
           {Platform.OS === 'ios' && (
@@ -1786,54 +1772,12 @@ export const SettingsScreen: React.FC = observer(() => {
           <AccountCard />
 
           <LocalApiServerCard />
-
-          {/* Export Options */}
-          <Card elevation={0} style={styles.card}>
-            <Card.Title
-              title={l10n.settings.exportOptions}
-              titleStyle={styles.cardTitle}
-            />
-            <Card.Content>
-              <View style={styles.settingItemContainer}>
-                {/* Legacy Export */}
-                <View style={styles.switchContainer}>
-                  <View style={styles.textContainer}>
-                    <View style={styles.labelWithIconContainer}>
-                      <ShareIcon
-                        width={20}
-                        height={20}
-                        style={styles.settingIcon}
-                        stroke={theme.colors.onSurface}
-                      />
-                      <Text variant="titleMedium" style={styles.textLabel}>
-                        {l10n.settings.exportLegacyChats}
-                      </Text>
-                    </View>
-                    <Text variant="labelSmall" style={styles.textDescription}>
-                      {l10n.settings.exportLegacyChatsDescription}
-                    </Text>
-                  </View>
-                  <Button
-                    mode="outlined"
-                    onPress={async () => {
-                      try {
-                        await exportLegacyChatSessions();
-                      } catch {
-                        Alert.alert(
-                          'Export Error',
-                          'Failed to export legacy chat sessions. The file may not exist.',
-                        );
-                      }
-                    }}
-                    style={styles.menuButton}>
-                    {l10n.settings.exportButton}
-                  </Button>
-                </View>
-              </View>
-            </Card.Content>
-          </Card>
         </ScrollView>
       </TouchableWithoutFeedback>
+      <ChatGenerationSettingsSheet
+        isVisible={showReplies}
+        onClose={() => setShowReplies(false)}
+      />
       <HFTokenSheet
         isVisible={showHfTokenDialog}
         onDismiss={() => setShowHfTokenDialog(false)}

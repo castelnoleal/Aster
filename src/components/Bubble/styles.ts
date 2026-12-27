@@ -5,12 +5,10 @@ import {MessageType, Theme} from '../../utils/types';
 export const styles = ({
   currentUserIsAuthor,
   message,
-  roundBorder,
   theme,
 }: {
   currentUserIsAuthor: boolean;
   message: MessageType.Any;
-  roundBorder: boolean;
   theme: Theme;
 }) => {
   return StyleSheet.create({
@@ -19,17 +17,10 @@ export const styles = ({
         !currentUserIsAuthor || message.type === 'image'
           ? 'transparent' //theme.colors.secondary
           : theme.colors.authorBubbleBackground,
-      borderBottomLeftRadius:
-        currentUserIsAuthor || roundBorder
-          ? theme.borders.messageBorderRadius
-          : 0,
-      borderBottomRightRadius: currentUserIsAuthor
-        ? roundBorder
-          ? theme.borders.messageBorderRadius
-          : 0
-        : theme.borders.messageBorderRadius,
       borderColor: 'transparent',
-      borderRadius: theme.borders.messageBorderRadius,
+      borderRadius: 16,
+      // The corner nearest the writer is drawn in.
+      borderBottomRightRadius: currentUserIsAuthor ? 4 : 16,
       overflow: 'hidden',
     },
     dateHeader0: {

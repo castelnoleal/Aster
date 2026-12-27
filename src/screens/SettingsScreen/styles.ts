@@ -10,13 +10,32 @@ export const createStyles = (theme: Theme) =>
     },
     container: {
       padding: 16,
+      gap: 15,
+      paddingBottom: 40,
+    },
+    tickRow: {
+      flexDirection: 'row-reverse',
+      alignItems: 'flex-start',
+      gap: 12,
+      marginVertical: 6,
+    },
+    buttons: {gap: 10},
+    start: {alignSelf: 'flex-start'},
+    moreTitle: {
+      marginTop: 14,
+      marginLeft: 4,
+      fontSize: 12,
+      lineHeight: 18,
+      letterSpacing: 1.4,
+      textTransform: 'uppercase',
+      color: theme.colors.onSurfaceVariant,
     },
     scrollViewContent: {
       paddingVertical: 16,
       paddingHorizontal: 16,
     },
     card: {
-      marginVertical: 8,
+      marginVertical: 0,
       borderRadius: 16,
       borderWidth: 1,
       borderColor: theme.colors.outline,
@@ -39,7 +58,7 @@ export const createStyles = (theme: Theme) =>
     },
     textContainer: {
       flex: 1,
-      marginRight: 16,
+      marginRight: 0,
     },
     labelWithIconContainer: {
       flexDirection: 'row',
@@ -50,9 +69,15 @@ export const createStyles = (theme: Theme) =>
       marginRight: 8,
     },
     textLabel: {
+      ...theme.fonts.bodyMedium,
+      fontSize: 15,
+      lineHeight: 23,
       color: theme.colors.onSurface,
     },
     textDescription: {
+      fontSize: 13,
+      lineHeight: 19,
+      letterSpacing: 0,
       color: theme.colors.onSurfaceVariant,
       //marginTop: 4,
     },

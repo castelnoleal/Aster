@@ -1,9 +1,23 @@
 import type {PortraitFrame} from '../../assets/familiars';
 import type {FamiliarForm, FamiliarKey} from '../../utils/familiars';
 
-export type FamiliarMood = 'idle' | 'listening' | 'thinking' | 'concerned';
-export type FamiliarReaction = 'greet' | 'leap' | 'twirl' | 'pet';
-export type Pose = 'rest' | 'tiltLeft' | 'tiltRight' | 'stretch' | 'leanIn';
+export type FamiliarMood =
+  | 'idle'
+  | 'listening'
+  | 'reading'
+  | 'thinking'
+  | 'speaking'
+  | 'concerned';
+export type FamiliarReaction = 'greet' | 'leap' | 'twirl' | 'pet' | 'tickle';
+export type Pose =
+  | 'rest'
+  | 'tiltLeft'
+  | 'tiltRight'
+  | 'stretch'
+  | 'leanIn'
+  | 'nod'
+  | 'duck'
+  | 'proud';
 
 /** One beat of a familiar's performance. */
 export interface Beat {
@@ -15,7 +29,9 @@ export interface Beat {
 export const RESTING_FRAME: Record<FamiliarMood, PortraitFrame> = {
   idle: 'idle',
   listening: 'idle',
+  reading: 'left',
   thinking: 'right',
+  speaking: 'idle',
   concerned: 'concerned',
 };
 
@@ -23,6 +39,9 @@ export const RESTING_FRAME: Record<FamiliarMood, PortraitFrame> = {
 export const DOZE_AFTER_MS = 30000;
 /** Taps closer together than this build from a greeting to a twirl. */
 export const COMBO_MS = 650;
+
+/** Sideways strokes in one touch that count as tickling. */
+export const TICKLE_TURNS = 4;
 
 const BLINK: Beat[] = [
   {frame: 'half', ms: 60},
@@ -48,6 +67,28 @@ export const nextIdleBeats = (
         ? [{frame: 'left', ms: hold, pose: 'tiltLeft'}]
         : [{frame: 'right', ms: hold, pose: 'tiltRight'}];
   }
+  if (mood === 'reading') {
+    // Follows the lines of a page from side to side.
+    return [
+      {frame: 'left', ms: 420, pose: 'nod'},
+      {frame: 'idle', ms: 200, pose: 'nod'},
+      {frame: 'right', ms: 420, pose: 'nod'},
+      ...(roll < 0.3 ? BLINK : []),
+    ];
+  }
+  if (mood === 'speaking') {
+    return roll < 0.35
+      ? BLINK
+      : [
+          {frame: roll < 0.7 ? 'smile' : 'idle', ms: 320, pose: 'nod'},
+          {frame: 'idle', ms: 260},
+          {
+            frame: 'idle',
+            ms: 340,
+            pose: length < 0.5 ? 'tiltLeft' : 'tiltRight',
+          },
+        ];
+  }
   if (mood === 'listening') {
     return roll < 0.55 ? BLINK : [{frame: 'idle', ms: hold, pose: 'leanIn'}];
   }
@@ -61,29 +102,50 @@ export const nextIdleBeats = (
       {frame: 'half', ms: 300},
     ];
   }
-  if (roll < 0.4) {
+  if (roll < 0.34) {
     return BLINK;
   }
-  if (roll < 0.52) {
+  if (roll < 0.44) {
     return [...BLINK, {frame: 'idle', ms: 110}, ...BLINK];
   }
-  if (roll < 0.66) {
+  if (roll < 0.56) {
     return [{frame: 'left', ms: hold}];
   }
-  if (roll < 0.8) {
+  if (roll < 0.68) {
     return [{frame: 'right', ms: hold}];
   }
-  if (roll < 0.88) {
+  if (roll < 0.75) {
     return [
       {frame: 'idle', ms: hold, pose: length < 0.5 ? 'tiltLeft' : 'tiltRight'},
     ];
   }
-  if (roll < 0.94) {
+  if (roll < 0.81) {
+    // A long stretch with the eyes shut.
     return [
       {frame: 'half', ms: 240},
       {frame: 'closed', ms: 700, pose: 'stretch'},
       {frame: 'half', ms: 160},
     ];
+  }
+  if (roll < 0.87) {
+    // Something moved over there: a double take.
+    return [
+      {frame: 'left', ms: 420},
+      {frame: 'right', ms: 620, pose: 'tiltRight'},
+      {frame: 'idle', ms: 200, pose: 'leanIn'},
+    ];
+  }
+  if (roll < 0.92) {
+    // Hides below the edge, then looks to see whether you noticed.
+    return [
+      {frame: 'half', ms: 200, pose: 'duck'},
+      {frame: 'closed', ms: 650, pose: 'duck'},
+      {frame: 'idle', ms: 420, pose: 'leanIn'},
+      {frame: 'smile', ms: 1100},
+    ];
+  }
+  if (roll < 0.96) {
+    return [{frame: 'smile', ms: 1500, pose: 'proud'}];
   }
   return [{frame: 'smile', ms: 1700}];
 };

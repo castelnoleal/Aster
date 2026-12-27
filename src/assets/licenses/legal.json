@@ -2,7 +2,7 @@
   "privacy": [
     {
       "heading": false,
-      "text": "Effective: 27 December 2026. Publisher: Castel Noleal. Contact: astercompanion@gmail.com"
+      "text": "Effective: 28 December 2026. Publisher: Castel Noleal. Contact: astercompanion@gmail.com"
     },
     {
       "heading": false,
@@ -14,7 +14,7 @@
     },
     {
       "heading": false,
-      "text": "The name you ask your familiars to use, chats, projects, project notes, familiars, settings, recordings made for dictation and downloaded models are stored on your device. When you use a downloaded model, your messages are processed on your device and are not sent to us. We do not operate a chat server, show ads or use analytics or advertising identifiers."
+      "text": "The name you ask your familiars to use, chats, projects, project notes, familiars, settings, the words of documents you attach, recordings made for dictation and downloaded models are stored on your device. Documents are opened and read on the device, on a page with no internet access; the file itself is not kept. When you use a downloaded model, your messages are processed on your device and are not sent to us. We do not operate a chat server, show ads or use analytics or advertising identifiers."
     },
     {
       "heading": false,
@@ -34,11 +34,11 @@
     },
     {
       "heading": false,
-      "text": "• Remote model you connect\nSent: The messages in that chat and any key you enter\nTo: The server you choose"
+      "text": "• Remote model you connect\nSent: The messages in that chat, the words of files and the pictures you attach to them, and any key you enter\nTo: The server you choose"
     },
     {
       "heading": false,
-      "text": "• ChatGPT plan, OpenAI or Claude, if you connect one\nSent: The messages in chats that use those models, and proof of your sign-in or key\nTo: OpenAI or Anthropic"
+      "text": "• ChatGPT plan, OpenAI or Claude, if you connect one\nSent: The messages in chats that use those models, the words of files and the pictures you attach to them, and proof of your sign-in or key\nTo: OpenAI or Anthropic"
     },
     {
       "heading": false,
@@ -78,7 +78,7 @@
     },
     {
       "heading": false,
-      "text": "• Notifications and background work: download progress and speech playback."
+      "text": "• Notifications and background work: download progress, speech playback, a finished reply, a new version and, if you switch it on, a short note in the evening. These notices are made on your device. To learn of a new version, Aster asks Google Play about twice a day. Each one can be switched off in Settings."
     },
     {
       "heading": true,

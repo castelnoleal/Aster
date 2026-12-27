@@ -1,4 +1,4 @@
-# Play Console declarations for 0.5.0
+# Play Console declarations for 0.6.0
 
 Drafts based on the code and the tested build. You are the one declaring them, so read each before submitting. This version adds optional sign-ins, so three answers below changed from 0.3.1: App access, Account deletion and Data safety.
 
@@ -24,6 +24,8 @@ Drafts based on the code and the tested build. You are the one declaring them, s
 
 - Encrypted in transit: **Yes** for the above. Aster also lets users connect to a server on their own network over plain HTTP, which they set up themselves.
 - Chats with downloaded models stay on the phone, so they are not "collected".
+- Documents and pictures a user attaches are read on the phone. With a downloaded model they stay there; with an online model their words go to the service the user chose, as chat messages do.
+- The update check asks Google Play through Play's own library and sends nothing else.
 - Messages sent to ChatGPT, Claude, GitHub, a remote server or a search provider the user adds are user-initiated transfers to a service they chose. Play treats those differently from sharing, but check Google's current wording before answering.
 
 ## Permission declarations
@@ -33,3 +35,4 @@ Drafts based on the code and the tested build. You are the one declaring them, s
 | `FOREGROUND_SERVICE_DATA_SYNC` | Model downloads the user starts | Start a download, leave the app, see the progress notification |
 | `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Reading replies aloud | Start read-aloud, leave the app, stop it from the notification |
 | `CAMERA`, `RECORD_AUDIO` | Vision and dictation | Asked for on first use |
+| `POST_NOTIFICATIONS` | Finished replies, new versions, downloads, evening note | Asked for once at first launch; each notice has its own switch in Settings |

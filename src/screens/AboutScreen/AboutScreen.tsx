@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import DeviceInfo from 'react-native-device-info';
+import {useNavigation, type NavigationProp} from '@react-navigation/native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {Text} from 'react-native-paper';
 import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -27,11 +28,13 @@ import {CONTACT_EMAIL, FACEBOOK_PAGE, FACEBOOK_URL} from '../../config/urls';
 import {useTheme} from '../../hooks';
 import {uiStore} from '../../store';
 import {L10nContext} from '../../utils';
+import {ROUTES} from '../../utils/navigationConstants';
 
 import {createStyles} from './styles';
 import {reflowNotice} from './reflowNotice';
 
 export const AboutScreen: React.FC = () => {
+  const navigation = useNavigation<NavigationProp<any>>();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const styles = createStyles(theme, insets);
@@ -107,7 +110,13 @@ export const AboutScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.container}>
-        <PageTitle title={copy.screenTitle} />
+        <PageTitle
+          title={copy.screenTitle}
+          back={{
+            label: l10n.screenTitles.settings,
+            onPress: () => navigation.navigate(ROUTES.SETTINGS),
+          }}
+        />
 
         <View style={styles.panel}>
           <View style={styles.portrait}>

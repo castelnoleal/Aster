@@ -18,6 +18,7 @@ import {useIsFocused} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {
+  KeyboardAwareScrollView,
   KeyboardStickyView,
   useReanimatedKeyboardAnimation,
 } from 'react-native-keyboard-controller';
@@ -32,6 +33,7 @@ import Reanimated, {
 import {useComponentSize} from '../KeyboardAccessoryView/hooks';
 
 import {
+  useChatFiles,
   useTheme,
   useMessageActions,
   usePrevious,
@@ -42,6 +44,9 @@ import ImageView from './ImageView';
 import {BannerRow} from './BannerRow';
 import {RouterLoadStatus, boundRouterLoad} from '../RouterLoadStatus';
 import {derivedText} from '../../utils/chat';
+import {fileBudget, filesOf} from '../../utils/chatFiles';
+import type {FamiliarMood} from '../FamiliarPortrait';
+import {Arrive} from '../Motion';
 import {palTint} from '../../utils/familiars';
 import {createStyles} from './styles';
 
@@ -71,7 +76,12 @@ import type {VoiceEntryActions} from '../../hooks/useVoiceMode';
 import {finiteNumber} from '../../utils/finite';
 import {openMicSettings} from '../../utils/asrMicPermission';
 import type {AsrErrorKind} from '../../services/asr';
-import {MessageType, PressPointEvent, User} from '../../utils/types';
+import {
+  MessageType,
+  ModelOrigin,
+  PressPointEvent,
+  User,
+} from '../../utils/types';
 import {Pal} from '../../types/pal';
 import {
   calculateChatMessages,
@@ -92,14 +102,14 @@ import {
   PendingIndicator,
   ChatPalModelPickerSheet,
   ChatHeader,
+  ChatBar,
   ChatEmptyPlaceholder,
+  ChatStarters,
   FamiliarForms,
   VideoPalEmptyPlaceholder,
   ContentReportSheet,
   GitHubSendSheet,
   PlanNotice,
-  GreetingBubble,
-  SuggestedPromptsRow,
   VoiceBar,
 } from '..';
 import {
@@ -307,7 +317,19 @@ export const ChatView = observer(
     const inputTextRef = React.useRef(inputText);
     inputTextRef.current = inputText;
     const [inputImages, setInputImages] = React.useState<string[]>([]);
-    const [isPickerVisible, setIsPickerVisible] = React.useState(false);
+    const [picker, setPicker] = React.useState<'pals' | 'models' | null>(null);
+    const isPickerVisible = picker !== null;
+    const openModels = React.useCallback(() => setPicker('models'), []);
+    const addPictures = React.useCallback(
+      (uris: string[]) => setInputImages(prev => [...prev, ...uris]),
+      [],
+    );
+    const files = useChatFiles({
+      canSee: isVisionEnabled,
+      onPictures: addPictures,
+    });
+    const {replace: setInputFiles, restore: restoreInputFiles} = files;
+    const [composerFocused, setComposerFocused] = React.useState(false);
     const [_selectedModel, setSelectedModel] = React.useState<string | null>(
       null,
     );
@@ -492,14 +514,6 @@ export const ChatView = observer(
       paddingBottom: (isKeyboardVisible.value ? 0 : insets.bottom) + 10,
     }));
 
-    // Suggested-prompts overlay shares the input's keyboard translation but
-    // must NOT inherit paddingBottom (which the input uses to clear the
-    // home indicator). Applying it here would create a large empty gap
-    // between the chips and the input when the keyboard is closed.
-    const suggestedPromptsAnimatedStyle = useAnimatedStyle(() => ({
-      transform: [{translateY: -keyboardOcclusion.value}],
-    }));
-
     // ============ SCROLL TRACKING & SCROLL-TO-BOTTOM ============
     // Shared values for tracking scroll position and content overflow
     const underflow = useSharedValue(true);
@@ -575,6 +589,7 @@ export const ChatView = observer(
         if (sessionId === chatSessionStore.activeSessionId) {
           setInputText(prev => prependText(message.text, prev));
           setInputImages(prev => [...(message.imageUris ?? []), ...prev]);
+          restoreInputFiles(filesOf(message));
         } else {
           chatSessionStore.saveDraft(
             sessionId,
@@ -582,7 +597,7 @@ export const ChatView = observer(
           );
         }
       },
-      [],
+      [restoreInputFiles],
     );
 
     const wrappedOnSendPress = React.useCallback(
@@ -603,6 +618,7 @@ export const ChatView = observer(
         }
         const sent = onSendPress(message);
         setInputText('');
+        setInputFiles([]);
         syncedDraftRef.current = '';
         chatSessionStore.clearDraft(draftKey);
         Keyboard.dismiss();
@@ -611,14 +627,15 @@ export const ChatView = observer(
           restoreUndone(undone);
         }
       },
-      [beforeSend, onSendPress, restoreUndone],
+      [beforeSend, onSendPress, restoreUndone, setInputFiles],
     );
 
     const handleCancelEdit = React.useCallback(() => {
       setInputText('');
       setInputImages([]);
+      setInputFiles([]);
       chatSessionStore.exitEditMode();
-    }, []);
+    }, [setInputFiles]);
 
     // Voice-input seam: append a transcript to the current composer text.
     // Reuses the prop-driven external-write mechanism of `initialInputText`
@@ -639,6 +656,7 @@ export const ChatView = observer(
         handleSendPress: wrappedOnSendPress,
         setInputText,
         setInputImages,
+        setInputFiles,
       });
 
     // ============ AUTO-SCROLL ON NEW USER MESSAGE ============
@@ -962,7 +980,7 @@ export const ChatView = observer(
           message.type !== 'dateHeader' &&
           message.author?.id !== user.id
             ? Math.floor(Math.min(size.width * 0.9, 900))
-            : Math.floor(Math.min(size.width * 0.92, 900));
+            : Math.floor(Math.min(size.width - 30, 900));
 
         const roundBorder =
           message.type !== 'dateHeader' && message.nextMessageInGroup;
@@ -977,7 +995,14 @@ export const ChatView = observer(
           message.id === newestMessageId;
 
         return (
-          <View>
+          <Arrive
+            // Only words being added now arrive; an opened chat is just there.
+            active={
+              message.type !== 'dateHeader' &&
+              Date.now() - (message.createdAt ?? 0) < 1500
+            }
+            y={16}
+            duration={320}>
             <Message
               {...{
                 enableAnimation,
@@ -1006,7 +1031,7 @@ export const ChatView = observer(
                 usePreviewData,
               }}
             />
-          </View>
+          </Arrive>
         );
       },
       [
@@ -1041,18 +1066,8 @@ export const ChatView = observer(
         );
       }
 
-      return (
-        <>
-          {activePal?.greeting?.text && modelStore.activeModelId ? (
-            <GreetingBubble text={activePal.greeting.text} />
-          ) : null}
-          <ChatEmptyPlaceholder
-            bottomComponentHeight={bottomComponentHeight}
-            onSelectModel={() => setIsPickerVisible(true)}
-          />
-        </>
-      );
-    }, [bottomComponentHeight, setIsPickerVisible, activePal]);
+      return null;
+    }, [bottomComponentHeight, activePal]);
 
     // Render footer (loading indicator or spacer)
     const renderListFooterComponent = React.useCallback(
@@ -1203,12 +1218,12 @@ export const ChatView = observer(
     // ============ PAL/MODEL PICKER HANDLERS ============
     const handleModelSelect = React.useCallback((model: string) => {
       setSelectedModel(model);
-      setIsPickerVisible(false);
+      setPicker(null);
     }, []);
 
     const handlePalSelect = React.useCallback((pal: string | undefined) => {
       setSelectedPal(pal);
-      setIsPickerVisible(false);
+      setPicker(null);
     }, []);
 
     // ============ COMPUTED VALUES ============
@@ -1239,120 +1254,167 @@ export const ChatView = observer(
         }, 0),
       [messages],
     );
+    const starting =
+      messages.length === 0 && !composerShowsPromptText && !customContent;
+    const mood: FamiliarMood =
+      agentStatus === 'streaming_text'
+        ? 'speaking'
+        : isStopVisible
+          ? 'thinking'
+          : files.items.some(file => file.state === 'reading')
+            ? 'reading'
+            : modelStore.modelLoadError
+              ? 'concerned'
+              : inputText || files.items.length > 0
+                ? 'listening'
+                : 'idle';
+    // A long file does not fit a small model whole; say so before sending.
+    const fileChars = files.items.reduce(
+      (sum, file) =>
+        sum + (file.state === 'ready' ? file.content.text.length : 0),
+      0,
+    );
+    const fileRoom = fileBudget(
+      activeModel?.origin === ModelOrigin.REMOTE ? undefined : currentNCtx,
+    );
+    const filesNote =
+      activeModel && fileChars > fileRoom
+        ? t(l10n.files.partial, {
+            name: activePal?.name ?? 'Aster',
+            percent: String(
+              Math.max(1, Math.round((fileRoom / fileChars) * 100)),
+            ),
+          })
+        : undefined;
+    const composer = (
+      <View
+        style={[
+          styles.composer,
+          {
+            backgroundColor: inputBackgroundColor,
+            borderColor: composerFocused
+              ? theme.colors.accent.rose
+              : theme.colors.outlineVariant,
+          },
+        ]}>
+        <BannerRow
+          messages={messages}
+          htmlPreviewCount={htmlPreviewCount}
+          canIncrease={canIncreaseContext}
+          onNewChat={() => chatSessionStore.resetActiveSession()}
+          onIncreaseContext={() => setIncreaseSheetOpen(true)}
+        />
+        <PlanNotice />
+        {onVoiceModePress && voiceModeStore.isOpen ? (
+          <VoiceBar />
+        ) : (
+          <ChatInput
+            {...{
+              ...unwrap(inputProps),
+              isStreaming,
+              onSendPress: wrappedOnSendPress,
+              onStopPress,
+              chatInputHeight,
+              inputBackgroundColor,
+              onCancelEdit: handleCancelEdit,
+              onPalBtnPress: () => setPicker('pals'),
+              onModelBtnPress: openModels,
+              files: files.items,
+              onPickFiles: files.pick,
+              onRemoveFile: files.remove,
+              filesNote,
+              isStopVisible,
+              sendButtonVisibilityMode,
+              showImageUpload,
+              isVisionEnabled,
+              defaultImages: inputImages,
+              onDefaultImagesChange: setInputImages,
+              appendTranscript: composerShowsPromptText
+                ? undefined
+                : appendTranscript,
+              onVoicePress:
+                onVoiceModePress &&
+                ((focusInput: () => void) => {
+                  Keyboard.dismiss();
+                  onVoiceModePress({
+                    openModelPicker: openModels,
+                    focusInput,
+                  });
+                }),
+              textInputProps: {
+                ...textInputProps,
+                onFocus: event => {
+                  setComposerFocused(true);
+                  textInputProps?.onFocus?.(event);
+                },
+                onBlur: event => {
+                  setComposerFocused(false);
+                  textInputProps?.onBlur?.(event);
+                },
+                ...(!composerShowsPromptText && {
+                  value: inputText,
+                  onChangeText: setInputText,
+                }),
+              },
+            }}
+          />
+        )}
+      </View>
+    );
+
     // ============ COMPONENT RENDER ============
     return (
       <UserContext.Provider value={user}>
         <View style={styles.container} onLayout={onLayout}>
           {/* Header */}
           <View style={styles.headerWrapper}>
-            <ChatHeader />
+            <ChatHeader onEnginePress={openModels} />
+            {starting || composerShowsPromptText ? null : <ChatBar />}
           </View>
 
           {/* Main chat container */}
           <Reanimated.View style={styles.chatContainer}>
             {customContent}
-            {renderChatList()}
-
-            {/* Chat input */}
-            <Reanimated.View
-              onLayout={onLayoutChatInput}
-              style={[styles.inputContainer, inputContainerAnimatedStyle]}>
-              <View
-                style={[
-                  styles.composer,
-                  {backgroundColor: inputBackgroundColor},
+            {starting ? (
+              <KeyboardAwareScrollView
+                testID="chat-start-page"
+                style={styles.startPage}
+                bottomOffset={96}
+                keyboardShouldPersistTaps="handled"
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={[
+                  styles.startContent,
+                  {paddingBottom: insets.bottom + 24},
                 ]}>
-                <BannerRow
-                  messages={messages}
-                  htmlPreviewCount={htmlPreviewCount}
-                  canIncrease={canIncreaseContext}
-                  onNewChat={() => chatSessionStore.resetActiveSession()}
-                  onIncreaseContext={() => setIncreaseSheetOpen(true)}
-                />
-                {activePal && messages.length > 0 && (
-                  <FamiliarForms
+                <ChatEmptyPlaceholder mood={mood} />
+                {composer}
+                {voiceModeOpen ? null : (
+                  <ChatStarters
                     pal={activePal}
-                    compact
-                    disabled={isStopVisible}
-                    mood={
-                      isStopVisible
-                        ? 'thinking'
-                        : inputText
-                          ? 'listening'
-                          : 'idle'
-                    }
+                    onFill={setInputText}
+                    onSend={text => wrappedOnSendPress({type: 'text', text})}
+                    onReadFile={files.pick}
                   />
                 )}
-                <PlanNotice />
-                {onVoiceModePress && voiceModeStore.isOpen ? (
-                  <VoiceBar />
-                ) : (
-                  <ChatInput
-                    {...{
-                      ...unwrap(inputProps),
-                      isStreaming,
-                      onSendPress: wrappedOnSendPress,
-                      onStopPress,
-                      chatInputHeight,
-                      inputBackgroundColor,
-                      onCancelEdit: handleCancelEdit,
-                      onPalBtnPress: () => setIsPickerVisible(!isPickerVisible),
-                      isStopVisible,
-                      isPickerVisible,
-                      sendButtonVisibilityMode,
-                      showImageUpload,
-                      isVisionEnabled,
-                      defaultImages: inputImages,
-                      onDefaultImagesChange: setInputImages,
-                      appendTranscript: composerShowsPromptText
-                        ? undefined
-                        : appendTranscript,
-                      onVoicePress:
-                        onVoiceModePress &&
-                        ((focusInput: () => void) => {
-                          Keyboard.dismiss();
-                          onVoiceModePress({
-                            openModelPicker: () => setIsPickerVisible(true),
-                            focusInput,
-                          });
-                        }),
-                      textInputProps: {
-                        ...textInputProps,
-                        ...(!composerShowsPromptText && {
-                          value: inputText,
-                          onChangeText: setInputText,
-                        }),
-                      },
-                    }}
-                  />
-                )}
-              </View>
-            </Reanimated.View>
-
-            {/* Suggested prompts — float above the input container, share
-                its keyboard-tracking transform so they rise together but
-                render as a sibling (no shared background / rounded top). */}
-            {messages.length === 0 &&
-            !isStreaming &&
-            !voiceModeOpen &&
-            modelStore.activeModelId !== undefined &&
-            activePal?.greeting?.suggestedPrompts &&
-            activePal.greeting.suggestedPrompts.length > 0 ? (
-              <Reanimated.View
-                pointerEvents="box-none"
-                style={[
-                  styles.suggestedPromptsOverlay,
-                  suggestedPromptsAnimatedStyle,
-                  {bottom: chatInputHeight.height},
-                ]}>
-                <SuggestedPromptsRow
-                  prompts={activePal.greeting.suggestedPrompts}
-                  onSelect={prompt =>
-                    wrappedOnSendPress({type: 'text', text: prompt})
-                  }
-                />
-              </Reanimated.View>
-            ) : null}
+              </KeyboardAwareScrollView>
+            ) : (
+              <>
+                {renderChatList()}
+                <Reanimated.View
+                  onLayout={onLayoutChatInput}
+                  style={[styles.inputContainer, inputContainerAnimatedStyle]}>
+                  {activePal && !composerShowsPromptText && (
+                    <FamiliarForms
+                      pal={activePal}
+                      compact
+                      disabled={isStopVisible}
+                      mood={mood}
+                    />
+                  )}
+                  {composer}
+                </Reanimated.View>
+              </>
+            )}
 
             {/* Pal/Model picker sheet */}
             {/* Conditionally render the sheet to avoid keyboard issues.
@@ -1360,7 +1422,8 @@ export const ChatView = observer(
             {isPickerVisible && (
               <ChatPalModelPickerSheet
                 isVisible={isPickerVisible}
-                onClose={() => setIsPickerVisible(false)}
+                startTab={picker ?? 'pals'}
+                onClose={() => setPicker(null)}
                 onModelSelect={handleModelSelect}
                 onPalSelect={handlePalSelect}
                 onPalSettingsSelect={onPalSettingsSelect}

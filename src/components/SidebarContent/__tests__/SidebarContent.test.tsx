@@ -75,9 +75,9 @@ describe('SidebarContent Component', () => {
     const {getByText, queryByText} = render(<TestNavigator />);
 
     // Navigate to a differnet page (as the default is chat screen)
-    fireEvent.press(getByText('Models'));
+    fireEvent.press(getByText('Settings'));
     expect(queryByText('Chat Screen')).toBeNull();
-    expect(getByText('Models Screen')).toBeTruthy();
+    expect(getByText('Settings Screen')).toBeTruthy();
 
     // Pressing a session should navigate to the Chat screen
     fireEvent.press(getByText('Session 1'));
@@ -111,18 +111,22 @@ describe('SidebarContent Component', () => {
     });
   });
 
-  it('navigates to correct screen from drawer items', () => {
-    const {getByText, queryByText} = render(<TestNavigator />);
+  it('lists five places, and opens the one pressed', () => {
+    const {getByTestId, getByText, queryByText} = render(<TestNavigator />);
+    for (const item of [
+      'chat',
+      'projects',
+      'pals',
+      'connections',
+      'settings',
+    ]) {
+      expect(getByTestId(`drawer-item-${item}`)).toBeTruthy();
+    }
+    expect(queryByText('Models')).toBeNull();
 
-    // Ensure the Models screen is rendered by pressing the 'Models' drawer item
-    fireEvent.press(getByText('Models'));
-    expect(getByText('Models Screen')).toBeTruthy();
-    expect(queryByText('Chat Screen')).toBeNull();
-
-    // Ensure the Settings screen is rendered by pressing the 'Settings' drawer item
-    fireEvent.press(getByText('Settings'));
+    fireEvent.press(getByTestId('drawer-item-settings'));
     expect(getByText('Settings Screen')).toBeTruthy();
-    expect(queryByText('Models Screen')).toBeNull();
+    expect(queryByText('Chat Screen')).toBeNull();
   });
 
   describe('Selection Mode', () => {

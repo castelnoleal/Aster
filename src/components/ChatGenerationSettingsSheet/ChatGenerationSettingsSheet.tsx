@@ -14,7 +14,8 @@ import {
   validateCompletionSettings,
 } from '../../utils/modelSettings';
 import {Alert, View} from 'react-native';
-import {SegmentedButtons, Text} from 'react-native-paper';
+import {Segments} from '../Segments';
+import {Text} from 'react-native-paper';
 import {Button} from '../AsterButton';
 import {useTheme} from '../../hooks';
 import {t} from '../../locales';
@@ -307,9 +308,9 @@ const ChatGenerationSettingsSheetImpl = ({
             <Text variant="labelMedium" style={styles.settingsSourceTitle}>
               {l10n.components.chatGenerationSettingsSheet.settingsSource}
             </Text>
-            <SegmentedButtons
+            <Segments
               value={effectiveSettingsSource || 'pal'}
-              onValueChange={async value => {
+              onChange={async value => {
                 const newSource = value as 'pal' | 'custom';
                 setLocalSettingsSource(newSource);
 
@@ -336,7 +337,7 @@ const ChatGenerationSettingsSheetImpl = ({
                   );
                 }
               }}
-              buttons={[
+              options={[
                 {
                   value: 'pal',
                   label: t(
@@ -350,7 +351,6 @@ const ChatGenerationSettingsSheetImpl = ({
                     l10n.components.chatGenerationSettingsSheet.customChoice,
                 },
               ]}
-              density="medium"
             />
             <Text style={{color: theme.colors.onSurfaceVariant}}>
               {isUsingPalSettings

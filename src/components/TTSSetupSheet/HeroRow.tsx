@@ -1,6 +1,7 @@
 import React, {useContext, useMemo, useState} from 'react';
 import {View} from 'react-native';
-import {IconButton, SegmentedButtons, Text} from 'react-native-paper';
+import {Segments} from '../Segments';
+import {IconButton, Text} from 'react-native-paper';
 import {observer} from 'mobx-react';
 
 import type {SupertonicLanguage} from '@pocketpalai/react-native-speech';
@@ -147,16 +148,12 @@ export const HeroRow: React.FC = observer(() => {
           <Text style={styles.heroQualityLabel}>
             {l10n.voiceAndSpeech.supertonicStepsLabel}
           </Text>
-          <SegmentedButtons
-            density="high"
+          <Segments
             value={String(ttsStore.supertonicSteps)}
-            onValueChange={value =>
+            onChange={value =>
               ttsStore.setSupertonicSteps(Number(value) as SupertonicSteps)
             }
-            buttons={STEPS_BUTTONS.map(b => ({
-              ...b,
-              showSelectedCheck: false,
-            }))}
+            options={[...STEPS_BUTTONS]}
           />
           <View style={styles.heroLanguageWrap}>
             <Text style={styles.heroQualityLabel}>

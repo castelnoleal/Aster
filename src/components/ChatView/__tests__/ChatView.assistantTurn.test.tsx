@@ -13,6 +13,7 @@ import {ChatView} from '../ChatView';
 jest.useFakeTimers();
 
 jest.mock('../../ChatEmptyPlaceholder', () => ({
+  ...jest.requireActual('../../ChatEmptyPlaceholder'),
   ChatEmptyPlaceholder: jest.fn(() => null),
 }));
 

@@ -116,6 +116,14 @@ export class UIStore {
   familiarForms: Record<string, FamiliarForm> = {};
   // Offer a better-suited familiar before sending. Always asks first.
   handoffHints = true;
+  /** What Aster may say outside its own window. */
+  noticeReplies = true;
+  noticeUpdates = true;
+  noticeEvening = false;
+  /** The notification question is asked once; settings can ask again. */
+  noticesAsked = false;
+  /** The version Google Play's update window was last opened for. */
+  offeredVersion = 0;
   // Familiar that leads new chats: null when the user chose none, undefined
   // before any choice.
   lastFamiliarId: string | null | undefined = undefined;
@@ -143,6 +151,11 @@ export class UIStore {
         'onboardingTopicsSnapshot',
         'familiarForms',
         'handoffHints',
+        'noticeReplies',
+        'noticeUpdates',
+        'noticeEvening',
+        'noticesAsked',
+        'offeredVersion',
         'lastFamiliarId',
         'masterName',
         'storySeen',

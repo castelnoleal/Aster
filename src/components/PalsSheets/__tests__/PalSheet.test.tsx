@@ -780,11 +780,18 @@ describe('PalSheet', () => {
       );
 
       // render_html and calculate should be on
-      expect(getByTestId('talent-switch-render_html').props.value).toBe(true);
-      expect(getByTestId('talent-switch-calculate').props.value).toBe(true);
+      expect(
+        getByTestId('talent-switch-render_html').props.accessibilityState
+          .checked,
+      ).toBe(true);
+      expect(
+        getByTestId('talent-switch-calculate').props.accessibilityState.checked,
+      ).toBe(true);
 
       // datetime should be off
-      expect(getByTestId('talent-switch-datetime').props.value).toBe(false);
+      expect(
+        getByTestId('talent-switch-datetime').props.accessibilityState.checked,
+      ).toBe(false);
     });
 
     it('removing all talents results in pact with empty talents array', async () => {
@@ -797,7 +804,9 @@ describe('PalSheet', () => {
       );
 
       // Verify calculate is initially on
-      expect(getByTestId('talent-switch-calculate').props.value).toBe(true);
+      expect(
+        getByTestId('talent-switch-calculate').props.accessibilityState.checked,
+      ).toBe(true);
 
       // Toggle calculate off
       await act(async () => {

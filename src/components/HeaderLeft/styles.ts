@@ -5,7 +5,8 @@ export const styles = StyleSheet.create({
     // Minimum 44pt touch target for iOS accessibility guidelines
     height: 44,
     width: 44,
-    marginHorizontal: 11,
+    marginLeft: 8,
+    marginRight: -6,
     justifyContent: 'center',
     alignItems: 'center',
   },

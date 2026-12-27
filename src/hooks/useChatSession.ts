@@ -49,7 +49,15 @@ import {
   visibleStepContent,
 } from '../utils/chat';
 import {FORM_INSTRUCTIONS, familiarKeyFor} from '../utils/familiars';
+import {
+  fileBudget,
+  filesOf,
+  fitToKeep,
+  restoreFiles,
+  withFiles,
+} from '../utils/chatFiles';
 import {withExcerpts, type ProjectExcerpt} from '../utils/projectContext';
+import {notices} from '../services/notices';
 import {acquireKeepAwake} from '../utils/keepAwake';
 import {vtrace} from '../utils/voiceTrace';
 import {LLAMARN_ERROR_PATTERNS} from '../utils/llamaRnErrors';
@@ -117,7 +125,24 @@ const prepareCompletion = async ({
   // Create user message content - use array format only for multimodal,
   // string for text-only.
   let userMessageContent: any;
-  const requestText = withExcerpts(message.text, excerpts);
+  // Words of attached files go in within what this model can hold. They are
+  // material to read, so they never widen which web pages may be opened.
+  const isRemote = modelStore.activeModel?.origin === ModelOrigin.REMOTE;
+  const budget = fileBudget(
+    isRemote ? undefined : modelStore.activeContextSettings?.n_ctx,
+  );
+  const ownText = withFiles(
+    message.text,
+    filesOf(message),
+    message.text,
+    budget,
+  );
+  const {messages: history} = restoreFiles(
+    currentMessages,
+    message.text,
+    budget - (ownText.length - message.text.length),
+  );
+  const requestText = withExcerpts(ownText, excerpts);
 
   if (hasImages && isMultimodalEnabled) {
     userMessageContent = [
@@ -146,7 +171,7 @@ const prepareCompletion = async ({
   // message). AssistantTurn rows pass through to convertToChatMessages,
   // which expands each step into assistant + tool API messages.
   let chatMessages = convertToChatMessages(
-    currentMessages.filter(msg => msg.type !== 'image'),
+    history.filter(msg => msg.type !== 'image'),
     isMultimodalEnabled,
   );
 
@@ -184,7 +209,13 @@ const prepareCompletion = async ({
 
   // Reseed the read_url exfiltration allowlist for this run; the trust policy
   // (which sources count) lives in the talents module.
-  seedReadUrlAllowlist(messages, currentMessages);
+  seedReadUrlAllowlist(
+    [
+      ...convertToChatMessages(currentMessages, false),
+      {role: 'user', content: withExcerpts(message.text, excerpts)},
+    ],
+    currentMessages,
+  );
 
   const completionParamsWithAppProps = {
     ...sessionCompletionSettings,
@@ -276,6 +307,13 @@ const prepareCompletion = async ({
       // partial content.
       multimodal: hasImages,
       ...(spoken ? {spoken: true} : {}),
+      // Who answered, and with what, for the small line above the reply.
+      byline: [
+        palStore.pals.find(p => p.id === chatSessionStore.activePalId)?.name,
+        modelStore.activeModel?.name,
+      ]
+        .filter(Boolean)
+        .join(' · '),
     },
   };
 
@@ -762,7 +800,7 @@ export const useChatSession = (
     }
 
     try {
-      return await sendUnderLease(message, lease, opts, {
+      const undone = await sendUnderLease(message, lease, opts, {
         stop: uiStop,
         isStopped: () => uiStopped,
         holdAwake: () => {
@@ -771,6 +809,10 @@ export const useChatSession = (
           }
         },
       });
+      if (!undone && !lease.signal.aborted) {
+        notices.replyFinished();
+      }
+      return undone;
     } finally {
       lease.signal.removeEventListener('abort', uiStop);
       uiStop();
@@ -818,6 +860,9 @@ export const useChatSession = (
         copyable: true,
         multimodal: hasImages,
         ...(opts.spoken ? {spoken: true} : {}),
+        ...(filesOf(message).length > 0
+          ? {files: fitToKeep(filesOf(message))}
+          : {}),
       },
     };
     const wasUntitled =

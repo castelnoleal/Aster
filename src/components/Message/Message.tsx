@@ -459,6 +459,17 @@ export const Message = observer(
     const innerContent =
       message.type === 'assistant_turn' ? (
         <View style={{width: messageWidth}}>
+          {message.metadata?.byline ? (
+            <Text
+              testID="message-byline"
+              numberOfLines={1}
+              style={[
+                turnBlockStyles.byline,
+                {color: theme.colors.onSurfaceVariant},
+              ]}>
+              {message.metadata.byline}
+            </Text>
+          ) : null}
           {renderAssistantTurn()}
           {assistantFooter}
         </View>

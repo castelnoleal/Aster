@@ -3,6 +3,7 @@ import {View, type TextInputInstance} from 'react-native';
 
 import {
   HelperText,
+  Text,
   TextInput as PaperTextInput,
   TextInputProps as PaperTextInputProps,
 } from 'react-native-paper';
@@ -19,7 +20,7 @@ export type TextInputProps = PaperTextInputProps & {
 };
 
 export const TextInput = forwardRef<TextInputInstance, TextInputProps>(
-  ({style, showDivider = false, error, helperText, ...rest}, ref) => {
+  ({style, showDivider = false, error, helperText, label, ...rest}, ref) => {
     const theme = useTheme();
     const styles = createStyles(theme);
     const multilineStyle =
@@ -32,8 +33,10 @@ export const TextInput = forwardRef<TextInputInstance, TextInputProps>(
 
     return (
       <View>
+        {label ? <Text style={styles.label}>{label}</Text> : null}
         <PaperTextInput
           ref={ref}
+          accessibilityLabel={typeof label === 'string' ? label : undefined}
           {...rest}
           render={rest.render ?? renderSheetAwareInput}
           dense

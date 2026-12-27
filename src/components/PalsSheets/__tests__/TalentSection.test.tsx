@@ -225,11 +225,18 @@ describe('TalentSection', () => {
       );
 
       // calculate and datetime should be on
-      expect(getByTestId('talent-switch-calculate').props.value).toBe(true);
-      expect(getByTestId('talent-switch-datetime').props.value).toBe(true);
+      expect(
+        getByTestId('talent-switch-calculate').props.accessibilityState.checked,
+      ).toBe(true);
+      expect(
+        getByTestId('talent-switch-datetime').props.accessibilityState.checked,
+      ).toBe(true);
 
       // render_html should be off
-      expect(getByTestId('talent-switch-render_html').props.value).toBe(false);
+      expect(
+        getByTestId('talent-switch-render_html').props.accessibilityState
+          .checked,
+      ).toBe(false);
     });
 
     it('all talents pre-selected shows all switches as enabled', () => {
@@ -242,9 +249,16 @@ describe('TalentSection', () => {
         </FormWrapper>,
       );
 
-      expect(getByTestId('talent-switch-render_html').props.value).toBe(true);
-      expect(getByTestId('talent-switch-calculate').props.value).toBe(true);
-      expect(getByTestId('talent-switch-datetime').props.value).toBe(true);
+      expect(
+        getByTestId('talent-switch-render_html').props.accessibilityState
+          .checked,
+      ).toBe(true);
+      expect(
+        getByTestId('talent-switch-calculate').props.accessibilityState.checked,
+      ).toBe(true);
+      expect(
+        getByTestId('talent-switch-datetime').props.accessibilityState.checked,
+      ).toBe(true);
     });
 
     it('no pre-selected talents shows all switches as disabled', () => {
@@ -254,9 +268,16 @@ describe('TalentSection', () => {
         </FormWrapper>,
       );
 
-      expect(getByTestId('talent-switch-render_html').props.value).toBe(false);
-      expect(getByTestId('talent-switch-calculate').props.value).toBe(false);
-      expect(getByTestId('talent-switch-datetime').props.value).toBe(false);
+      expect(
+        getByTestId('talent-switch-render_html').props.accessibilityState
+          .checked,
+      ).toBe(false);
+      expect(
+        getByTestId('talent-switch-calculate').props.accessibilityState.checked,
+      ).toBe(false);
+      expect(
+        getByTestId('talent-switch-datetime').props.accessibilityState.checked,
+      ).toBe(false);
     });
   });
 });

@@ -58,6 +58,7 @@ const openRowMenu = (
 
 // Mock ChatEmptyPlaceholder component
 jest.mock('../../ChatEmptyPlaceholder', () => ({
+  ...jest.requireActual('../../ChatEmptyPlaceholder'),
   ChatEmptyPlaceholder: jest.fn(() => null),
 }));
 

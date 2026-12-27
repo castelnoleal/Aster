@@ -1,6 +1,6 @@
 # Aster Android release guide
 
-Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.5.0, code 8, updates 0.4.0 (code 7) and 0.3.1 (code 6) in place.
+Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.6.0, code 9, updates 0.5.0 (code 8) and earlier `com.aster.ai` versions in place.
 
 ## Build through instApped
 
@@ -74,3 +74,7 @@ Nothing here publishes to Play. Every upload and rollout is a step you take.
 - This slows casual copying. It does not stop someone from unpacking the app: the bytecode can be disassembled, and text, prompts, images, web addresses and native library functions stay readable.
 - **The Aster repository is public**, so anyone can read the source even though the license does not let them reuse it. Making it private would do more than any of the above. PocketPal's MIT license still has to ship with the app.
 - No service keys are in the app. The report address is public by design and limited per sender on the server.
+
+## The document reader
+
+`android/app/src/main/assets/reader/index.html` is generated from `scripts/document-reader` (PDF.js and fflate joined into one page that has no network access). After changing it, run `npm install && npm run build` in that folder and commit the result.

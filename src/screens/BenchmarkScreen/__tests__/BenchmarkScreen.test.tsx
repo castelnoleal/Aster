@@ -8,7 +8,7 @@ import {submitBenchmark} from '../../../api/benchmark';
 import {
   act,
   fireEvent,
-  render,
+  render as baseRender,
   waitFor,
   waitForElementToBeRemoved,
 } from '../../../../jest/test-utils';
@@ -22,6 +22,9 @@ import {BenchmarkScreen} from '../BenchmarkScreen';
 import {benchmarkStore, modelStore, uiStore} from '../../../store';
 import {l10n} from '../../../locales';
 import {mockLlamaContextParams} from '../../../../jest/fixtures/models';
+
+const render = (ui: React.ReactElement) =>
+  baseRender(ui, {withNavigation: true});
 
 jest.mock('../../../api/benchmark', () => ({
   submitBenchmark: jest.fn().mockResolvedValue(undefined),

@@ -7,8 +7,10 @@ import {useTheme} from '../../hooks';
 import {chatSessionStore, uiStore} from '../../store';
 import type {Pal} from '../../types/pal';
 import {L10nContext} from '../../utils';
+import {fontStyles} from '../../utils/theme';
 import {FAMILIAR_FORMS, familiarKeyFor} from '../../utils/familiars';
 import {
+  FamiliarAura,
   FamiliarPortrait,
   type FamiliarMood,
   type FamiliarReaction,
@@ -47,6 +49,14 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
 
     return (
       <View style={compact ? styles.compact : styles.full}>
+        {compact ? null : (
+          <FamiliarAura
+            familiar={familiar}
+            form={form}
+            width={320}
+            height={210}
+          />
+        )}
         <FamiliarPortrait
           familiar={familiar}
           form={form}
@@ -54,19 +64,21 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
           mood={mood}
           hint={labels.touch}
           onReact={speak}
-          size={compact ? 48 : 122}
+          size={compact ? 54 : 122}
         />
         <View style={compact ? styles.compactControls : styles.controls}>
           <Text
             testID="familiar-line"
-            variant="labelSmall"
             numberOfLines={1}
             accessibilityLiveRegion="polite"
-            style={{
-              color: line
-                ? theme.colors.secondary
-                : theme.colors.onSurfaceVariant,
-            }}>
+            style={[
+              styles.line,
+              {
+                color: line
+                  ? theme.colors.secondary
+                  : theme.colors.onSurfaceVariant,
+              },
+            ]}>
             {line ?? `${pal.name} · ${labels.depth}`}
           </Text>
           <View
@@ -75,7 +87,7 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
               styles.options,
               {
                 backgroundColor: theme.colors.surface,
-                borderColor: theme.colors.primaryContainer,
+                borderColor: theme.colors.outline,
               },
             ]}>
             {FAMILIAR_FORMS.map(option => {
@@ -98,12 +110,15 @@ export const FamiliarForms: React.FC<FamiliarFormsProps> = observer(
                     selected && {backgroundColor: theme.colors.accent.rose},
                   ]}>
                   <Text
-                    variant="labelMedium"
-                    style={{
-                      color: selected
-                        ? theme.colors.accent.onRose
-                        : theme.colors.onSurface,
-                    }}>
+                    style={[
+                      selected ? fontStyles.bold : null,
+                      styles.optionText,
+                      {
+                        color: selected
+                          ? theme.colors.accent.onRose
+                          : theme.colors.onSurface,
+                      },
+                    ]}>
                     {labels[option]}
                   </Text>
                 </Pressable>
@@ -121,11 +136,12 @@ const styles = StyleSheet.create({
   compact: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 6,
+    gap: 13,
+    paddingTop: 8,
+    paddingBottom: 8,
   },
+  line: {fontSize: 13, lineHeight: 19},
+  optionText: {fontSize: 14, lineHeight: 20},
   controls: {alignItems: 'center', gap: 6},
   compactControls: {gap: 3},
   options: {
@@ -135,6 +151,6 @@ const styles = StyleSheet.create({
     padding: 3,
     gap: 2,
   },
-  option: {borderRadius: 18, paddingHorizontal: 16, paddingVertical: 7},
-  compactOption: {paddingHorizontal: 12, paddingVertical: 4},
+  option: {borderRadius: 18, paddingHorizontal: 15, paddingVertical: 7},
+  compactOption: {paddingHorizontal: 14, paddingVertical: 5},
 });

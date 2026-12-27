@@ -55,22 +55,19 @@ describe('SidebarContent Plus entry', () => {
   });
 
   it('has no Plus entry while no Plus feature has shipped', () => {
-    const {queryByTestId, getByTestId, getByText} = render(<TestNavigator />);
+    const {queryByTestId, getByTestId} = render(<TestNavigator />);
 
     expect(getByTestId('drawer-item-settings')).toBeTruthy();
-    expect(getByText('App Info')).toBeTruthy();
     expect(queryByTestId('drawer-item-plus')).toBeNull();
   });
 
-  it('sits between Settings and App Info once a feature ships', () => {
+  it('sits under Settings once a feature ships', () => {
     setShipOverride(['handsFreeVoice']);
     const {getAllByText} = render(<TestNavigator />);
 
     expect(
-      getAllByText(/^(Settings|Aster Pro|App Info)$/).map(
-        node => node.props.children,
-      ),
-    ).toEqual(['Settings', 'Aster Pro', 'App Info']);
+      getAllByText(/^(Settings|Aster Pro)$/).map(node => node.props.children),
+    ).toEqual(['Settings', 'Aster Pro']);
   });
 
   it('has no Plus entry in an ungated build, even with a feature shipped', () => {
@@ -80,10 +77,8 @@ describe('SidebarContent Plus entry', () => {
 
     expect(queryByTestId('drawer-item-plus')).toBeNull();
     expect(
-      getAllByText(/^(Settings|Aster Pro|App Info)$/).map(
-        node => node.props.children,
-      ),
-    ).toEqual(['Settings', 'App Info']);
+      getAllByText(/^(Settings|Aster Pro)$/).map(node => node.props.children),
+    ).toEqual(['Settings']);
   });
 
   it('closes the drawer, then opens Plus with no callback', () => {

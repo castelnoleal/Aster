@@ -6,9 +6,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   menuBtn: {
-    marginLeft: 0,
+    margin: 0,
   },
   chatBtn: {
-    marginRight: 0,
+    margin: 0,
   },
 });

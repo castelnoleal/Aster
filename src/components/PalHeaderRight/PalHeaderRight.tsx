@@ -10,7 +10,8 @@ import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 
 import {Menu} from '..';
-import {DotsVerticalIcon, ShareIcon} from '../../assets/icons';
+import {AsterIcon} from '../AsterIcon';
+import {ShareIcon} from '../../assets/icons';
 
 import {exportAllPals} from '../../utils/exportUtils';
 import {importPals} from '../../utils/importUtils';
@@ -67,7 +68,13 @@ export const PalHeaderRight = observer(() => {
         anchorPosition="bottom"
         anchor={
           <IconButton
-            icon={() => <DotsVerticalIcon fill={theme.colors.primary} />}
+            icon={() => (
+              <AsterIcon
+                name="more"
+                size={20}
+                color={theme.colors.onBackground}
+              />
+            )}
             style={styles.menuBtn}
             onPress={openMenu}
             testID="pal-menu-button"

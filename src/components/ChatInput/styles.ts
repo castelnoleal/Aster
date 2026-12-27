@@ -1,7 +1,6 @@
 import {StyleSheet} from 'react-native';
 
 import {Theme} from '../../utils/types';
-import {fontStyles} from '../../utils/theme';
 
 export const createStyles = ({
   theme,
@@ -14,62 +13,6 @@ export const createStyles = ({
     container: {
       flexDirection: 'column',
     },
-    palBtn: {
-      minHeight: 36,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 7,
-      flexShrink: 1,
-    },
-    plusButton: {
-      height: 28,
-      width: 28,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 100,
-      opacity: 0.9,
-    },
-    thinkingToggle: {
-      height: 28,
-      width: 28,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 100,
-      borderWidth: 1,
-      marginRight: 8,
-    },
-    thinkingToggleLeft: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 16,
-      borderWidth: 1,
-      paddingHorizontal: 8,
-      paddingVertical: 4,
-      marginLeft: 8,
-      // Give up width only once the pal name has none left.
-      flexShrink: 0.001,
-      minWidth: 32,
-    },
-    thinkingToggleLeftDisabled: {
-      backgroundColor: 'transparent',
-    },
-    thinkingToggleText: {
-      flexShrink: 1,
-      fontSize: 12,
-      fontWeight: '500',
-      marginLeft: 4,
-    },
-    thinkingToggleTextDisabled: {
-      // Dynamic color will be applied via theme
-    },
-    palSelector: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 4,
-      flexShrink: 1,
-      minWidth: 32,
-    },
     inputWrapper: {
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -80,7 +23,9 @@ export const createStyles = ({
       ...theme.fonts.inputTextStyle,
       color: theme.colors.inverseOnSurface,
       flex: 1,
+      minHeight: 46,
       maxHeight: 150,
+      textAlignVertical: 'top',
       paddingVertical: 0,
     },
     marginRight: {
@@ -95,25 +40,28 @@ export const createStyles = ({
     textInputArea: {
       flex: 1,
       paddingHorizontal: 18,
-      paddingTop: 20,
+      paddingTop: 18,
       paddingBottom: 8,
     },
     controlBar: {
       flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingLeft: 16,
-      paddingRight: 12,
-      paddingTop: 6,
-      paddingBottom: 12,
-      minHeight: 36,
+      alignItems: 'flex-end',
+      gap: 6,
+      paddingLeft: 14,
+      paddingRight: 14,
+      paddingTop: 2,
+      paddingBottom: 14,
     },
-    leftControls: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 10,
+    tools: {
       flex: 1,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      columnGap: 10,
     },
+    files: {gap: 8, paddingHorizontal: 14, paddingTop: 14},
+    filesNote: {fontSize: 13, lineHeight: 19, paddingHorizontal: 4},
+    filesInEdit: {marginTop: 28},
     rightControls: {
       position: 'relative',
       flexDirection: 'row',
@@ -148,23 +96,6 @@ export const createStyles = ({
       paddingHorizontal: 24,
       paddingVertical: 20,
       marginTop: isEditMode ? 28 : 0,
-    },
-    palNameWrapper: {
-      ...fontStyles.regular,
-      color: theme.colors.inverseOnSurface,
-      fontSize: 12,
-    },
-    palName: {
-      fontSize: 12,
-      color: theme.colors.inverseOnSurface,
-      ...fontStyles.semibold,
-    },
-    // New compact pal name styles for control bar
-    palNameCompact: {
-      flexShrink: 1,
-      fontSize: 14,
-      ...fontStyles.medium,
-      color: theme.colors.inverseOnSurface,
     },
     // Image preview styles
     imagePreviewContainer: {
@@ -227,10 +158,6 @@ export const createStyles = ({
       justifyContent: 'center',
       alignItems: 'center',
       marginBottom: 8,
-    },
-
-    micBeforeSend: {
-      marginRight: -16,
     },
 
     // Compact Video Button (for right side)

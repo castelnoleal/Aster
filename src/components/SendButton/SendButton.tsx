@@ -9,7 +9,7 @@ import {
 import {useTheme} from '../../hooks';
 
 import {L10nContext} from '../../utils';
-import {SendIcon} from '../../assets/icons';
+import {AsterIcon} from '../AsterIcon';
 
 export interface SendButtonPropsAdditionalProps {
   touchableOpacityProps?: TouchableOpacityProps;
@@ -48,10 +48,10 @@ export const SendButton = ({
         {backgroundColor: color ?? theme.colors.primary},
       ]}>
       {theme.icons?.sendButtonIcon?.() ?? (
-        <SendIcon
-          stroke={iconColor ?? theme.colors.onPrimary}
-          width={20}
-          height={20}
+        <AsterIcon
+          name="send"
+          size={18}
+          color={iconColor ?? theme.colors.onPrimary}
         />
       )}
     </TouchableOpacity>
@@ -60,11 +60,10 @@ export const SendButton = ({
 
 const styles = StyleSheet.create({
   sendButton: {
-    marginLeft: 12,
-    borderRadius: 11,
+    borderRadius: 10,
     // Minimum 40pt touch target for accessibility
-    minHeight: 40,
-    minWidth: 40,
+    height: 42,
+    width: 42,
     justifyContent: 'center',
     alignItems: 'center',
   },

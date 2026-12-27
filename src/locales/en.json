@@ -1162,7 +1162,11 @@
         "older": "Older"
       },
       "newChat": "New chat",
-      "savedHere": "Chats saved on this device"
+      "savedHere": "Chats saved on this device",
+      "projects": "Projects",
+      "allChats": "All chats",
+      "newProject": "New project",
+      "recent": "Recent chats"
     },
     "usageStats": {
       "tooltip": {
@@ -1385,7 +1389,7 @@
     "speculativeInitFailed": "This device could not start speculative decoding for this model — most likely there is not enough memory for the draft context. Turn off Speculative decoding under Settings → Advanced Settings and try again.",
     "loadingModel": "Loading model ...",
     "typeYourMessage": "Type your message here",
-    "messageFamiliar": "Message {{name}}",
+    "messageFamiliar": "Message {{name}}…",
     "load": "Load",
     "goToModels": "Go to Models",
     "readyToChat": "Ready to chat? Load the last used model.",
@@ -1989,9 +1993,9 @@
     "search": "Find a familiar",
     "empty": "No familiars match your search.",
     "summon": "Invite another of Aster’s own",
-    "vision": "New vision",
-    "roleplay": "New roleplay",
-    "assistant": "New assistant",
+    "vision": "With a camera",
+    "roleplay": "Roleplay",
+    "assistant": "Assistant",
     "catalog": "Online catalog",
     "back": "Return to your familiars",
     "choose": "Choose a familiar",
@@ -2016,7 +2020,10 @@
       "mirren": "Roleplay and scenes",
       "lyra": "Creative writing",
       "argus": "Live camera"
-    }
+    },
+    "newTitle": "New familiar",
+    "newNote": "Name a creature and decide how it helps you.",
+    "chooseFamiliar": "Choose familiar"
   },
   "familiarForms": {
     "depth": "Thinking depth",
@@ -2024,7 +2031,7 @@
     "moderate": "Moderate",
     "full": "Full",
     "begin": "Where shall we begin?",
-    "touch": "Tap to greet, tap again to play, hold to pet",
+    "touch": "Tap to greet, tap again to play, hold to pet, rub to tickle",
     "beginNamed": "Where shall we begin, {{name}}?"
   },
   "familiarLines": {
@@ -2032,37 +2039,43 @@
       "greet": "You called, master?",
       "leap": "At your side.",
       "twirl": "Showing off, just for you.",
-      "pet": "A little longer, please."
+      "pet": "A little longer, please.",
+      "tickle": "Ha! Not the ears!"
     },
     "cinder": {
       "greet": "The forge is lit, master.",
       "leap": "Hammer’s ready.",
       "twirl": "Mind the sparks!",
-      "pet": "Careful. I run warm."
+      "pet": "Careful. I run warm.",
+      "tickle": "Hah! Stop, I’ll sneeze sparks!"
     },
     "orison": {
       "greet": "Ask, and we shall reason.",
       "leap": "A riddle, perhaps?",
       "twirl": "Most undignified.",
-      "pet": "…Do go on."
+      "pet": "…Do go on.",
+      "tickle": "I do not… giggle. Ha."
     },
     "mirren": {
       "greet": "Who shall I be today?",
       "leap": "A new face!",
       "twirl": "Now you see me.",
-      "pet": "This one is just me."
+      "pet": "This one is just me.",
+      "tickle": "Stop! I’ll lose my shape!"
     },
     "lyra": {
       "greet": "A line is forming, master.",
       "leap": "Up we go!",
       "twirl": "That deserves a verse.",
-      "pet": "I may write about this."
+      "pet": "I may write about this.",
+      "tickle": "Ha ha, my feathers!"
     },
     "argus": {
       "greet": "I see you, master.",
       "leap": "Eyes up!",
       "twirl": "I saw all of that.",
-      "pet": "The feathers approve."
+      "pet": "The feathers approve.",
+      "tickle": "I saw that coming. Ha!"
     }
   },
   "handoff": {
@@ -2187,6 +2200,153 @@
       "done": "Pull request opened",
       "view": "View on GitHub",
       "replace": "If the file exists, the pull request replaces its contents."
+    },
+    "phone": {
+      "title": "Download a model",
+      "body": "A model that lives on this phone works without a connection, and what you write stays here.",
+      "models": "Models",
+      "ready": "{{count}} ready to use",
+      "benchmark": "Benchmark",
+      "benchmarkNote": "See how fast this phone thinks"
+    },
+    "endpoint": {
+      "kicker": "Direct connection",
+      "title": "Your model endpoint",
+      "body": "Use LM Studio, Ollama or any server with a chat completions address. Messages go straight to the server you choose.",
+      "add": "Add a server"
+    }
+  },
+  "look": {
+    "waking": "Loading…",
+    "noEngine": "No model yet",
+    "chooseModel": "Choose a model",
+    "attach": "Attach",
+    "dictate": "Dictate",
+    "talk": "Talk",
+    "voice": "Voice",
+    "needModel": "{{name}} needs a model to think with. Download one to this phone, or use an account you already have.",
+    "needModelAnyone": "Aster needs a model to think with. Download one to this phone, or use an account you already have.",
+    "download": "Download a model",
+    "account": "Use my account",
+    "readFile": "Read a file",
+    "starters": {
+      "vesper": [
+        "Summarize a note",
+        "Plan a task"
+      ],
+      "cinder": [
+        "Explain this error",
+        "Write a function"
+      ],
+      "orison": [
+        "Teach me something",
+        "Quiz me on a topic"
+      ],
+      "mirren": [
+        "Start a scene",
+        "Play a character"
+      ],
+      "lyra": [
+        "Open a story",
+        "Polish a paragraph"
+      ],
+      "argus": [
+        "Describe a picture",
+        "Compare two things"
+      ]
+    },
+    "chatOptions": "Chat options",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop",
+    "stop": "Stop"
+  },
+  "files": {
+    "choose": "File or document",
+    "photoNeedsVision": "Photos (needs a model that can see)",
+    "reading": "Reading…",
+    "remove": "Remove {{name}}",
+    "words": "{{count}} words",
+    "pages": "{{count}} pages",
+    "cut": "first part only",
+    "partial": "This file is longer than the model can hold. {{name}} will read the parts that fit your question, about {{percent}}% at a time.",
+    "defaultQuestion": "Read this and tell me what matters most.",
+    "attached": "Attached files",
+    "noText": "There are no words to read in this file. If it is a scan, use a photo of the page with a model that can see.",
+    "locked": "This file is protected with a password.",
+    "unsupported": "Aster can’t read this kind of file yet. PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, web pages and plain text work.",
+    "tooBig": "This file is larger than 50 MB.",
+    "failed": "Aster could not open this file.",
+    "picture": "This is a picture. Choose a model that can see, then add it again."
+  },
+  "settingsPage": {
+    "voice": {
+      "title": "Familiar voice",
+      "note": "Speak to your familiars, and let them read to you.",
+      "reading": "Reading voice",
+      "none": "Choose a voice",
+      "readAloud": "Read new replies aloud",
+      "preview": "Preview voice"
+    },
+    "replies": {
+      "title": "Reply controls",
+      "note": "Length, creativity and the other settings used for new replies.",
+      "open": "Adjust how replies are written"
+    },
+    "appearance": "Appearance",
+    "memory": {
+      "title": "Project memory",
+      "note": "How much of the conversation goes along with your latest message. More takes more of your phone’s memory.",
+      "lean": "Lean",
+      "balanced": "Balanced",
+      "extended": "Extended"
+    },
+    "storage": {
+      "title": "Model storage",
+      "note": "{{count}} models on this phone, {{size}}.",
+      "manage": "Manage models",
+      "unload": "Unload from memory"
+    },
+    "archive": {
+      "title": "Chat archive",
+      "note": "Keep a copy of your conversations and project folders, or bring one back.",
+      "export": "Export conversations",
+      "import": "Import conversations",
+      "legacy": "Export chats from older versions",
+      "exportFailed": "Your conversations could not be exported."
+    },
+    "infoNote": "Version, contact and privacy",
+    "more": "For the curious",
+    "notices": {
+      "title": "Updates and notices",
+      "note": "Aster can tap your shoulder. Nothing you write ever leaves your phone for this.",
+      "replies": "Tell me when a reply is ready",
+      "repliesNote": "When you left the app while a familiar was still writing.",
+      "updates": "Tell me when a new version is out",
+      "updatesNote": "Checked about twice a day.",
+      "evening": "A note from {{name}} in the evening",
+      "eveningNote": "A short hello around seven, only if you have not opened Aster that day.",
+      "blocked": "Notifications are turned off for Aster in your phone’s settings.",
+      "openSettings": "Open phone settings",
+      "check": "Check for updates",
+      "checking": "Checking…",
+      "latest": "You have the newest version.",
+      "noStore": "Updates come from Google Play. This copy was installed another way.",
+      "available": "A new version is ready.",
+      "downloading": "Downloading the update… {{percent}}%",
+      "ready": "The update is ready.",
+      "restart": "Restart and update",
+      "update": "Update now",
+      "failed": "Google Play did not answer. Try again later.",
+      "replyTitle": "{{name}} has answered",
+      "updateTitle": "A new Aster is ready",
+      "updateBody": "Open Aster to update.",
+      "eveningLines": [
+        "How was today? The page is open.",
+        "I kept your place by the fire.",
+        "One line about today, before you sleep?",
+        "Something worth remembering happened today. Tell me?"
+      ],
+      "replyBody": "Open Aster to read it."
     }
   }
 }

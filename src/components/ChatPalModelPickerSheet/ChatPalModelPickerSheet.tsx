@@ -24,6 +24,8 @@ import {SkillsDisplay} from '../SkillsDisplay';
 type Tab = 'models' | 'pals';
 
 interface ChatPalModelPickerSheetProps {
+  /** Which side opens first. */
+  startTab?: Tab;
   isVisible: boolean;
   chatInputHeight: number;
   onClose: () => void;
@@ -71,6 +73,7 @@ const ObservedSkillsDisplay = observer(({model}) => {
 
 export const ChatPalModelPickerSheet = observer(
   ({
+    startTab = 'pals',
     isVisible,
     onClose,
     onModelSelect,
@@ -78,7 +81,7 @@ export const ChatPalModelPickerSheet = observer(
     onPalSettingsSelect,
     chatInputHeight,
   }: ChatPalModelPickerSheetProps) => {
-    const [activeTab, setActiveTab] = React.useState<Tab>('models');
+    const [activeTab, setActiveTab] = React.useState<Tab>(startTab);
     const theme = useTheme();
     const l10n = useContext(L10nContext);
     const styles = createStyles({theme});
@@ -430,6 +433,12 @@ export const ChatPalModelPickerSheet = observer(
           keyExtractor={item => item.id}
           horizontal
           pagingEnabled
+          initialScrollIndex={startTab === 'models' ? 1 : 0}
+          getItemLayout={(_, index) => ({
+            length: Dimensions.get('window').width,
+            offset: Dimensions.get('window').width * index,
+            index,
+          })}
           showsHorizontalScrollIndicator={false}
           onViewableItemsChanged={onViewableItemsChanged}
           viewabilityConfig={viewabilityConfig}

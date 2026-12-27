@@ -1,16 +1,25 @@
-import React, {useContext} from 'react';
-import {Alert, Image, Pressable, StyleSheet, View} from 'react-native';
+import React, {useContext, useEffect, useRef, useState} from 'react';
+import {Alert, Image, StyleSheet, View} from 'react-native';
 import {observer} from 'mobx-react-lite';
 import {useNavigation} from '@react-navigation/native';
 import {IconButton, Text} from 'react-native-paper';
 
-import {ShareIcon, TrashIcon} from '../../../../assets/icons';
 import {Button} from '../../../../components/AsterButton';
+import {AsterIcon} from '../../../../components/AsterIcon';
 import {FamiliarEmblem} from '../../../../components/FamiliarEmblem';
-import {BlinkingFamiliar} from '../../../../components/FamiliarPortrait';
+import {
+  FamiliarPortrait,
+  type FamiliarReaction,
+} from '../../../../components/FamiliarPortrait';
+import {Arrive} from '../../../../components/Motion';
 import {useTheme} from '../../../../hooks';
 import {t} from '../../../../locales';
-import {modelStore, palStore, type Pal} from '../../../../store';
+import {
+  chatSessionStore,
+  modelStore,
+  palStore,
+  type Pal,
+} from '../../../../store';
 import {L10nContext} from '../../../../utils';
 import {activatePalWithModel} from '../../../../utils/activatePal';
 import {getContrastColor} from '../../../../utils/colorUtils';
@@ -26,6 +35,18 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
     const navigation = useNavigation();
     const copy = l10n.familiars;
     const key = familiarKeyFor(pal);
+    const [width, setWidth] = useState(300);
+    const [reaction, setReaction] = useState<{
+      kind: FamiliarReaction;
+      at: number;
+    } | null>(null);
+    const quiet = useRef<ReturnType<typeof setTimeout>>(undefined);
+    useEffect(() => () => clearTimeout(quiet.current), []);
+    const speak = (kind: FamiliarReaction) => {
+      setReaction({kind, at: Date.now()});
+      clearTimeout(quiet.current);
+      quiet.current = setTimeout(() => setReaction(null), 2600);
+    };
     const picture = pal.thumbnail_url
       ? getFullThumbnailUri(pal.thumbnail_url)
       : undefined;
@@ -74,10 +95,8 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
           styles.tile,
           {backgroundColor: colors.surface, borderColor: colors.outline},
         ]}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`${copy.edit}: ${pal.name}`}
-          onPress={onEdit}
+        <View
+          onLayout={event => setWidth(event.nativeEvent.layout.width)}
           style={[
             styles.art,
             {backgroundColor: key ? colors.accent.wine : tint},
@@ -85,7 +104,15 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
           {picture ? (
             <Image source={{uri: picture}} style={styles.picture} />
           ) : key ? (
-            <BlinkingFamiliar familiar={key} label={pal.name} />
+            <FamiliarPortrait
+              familiar={key}
+              form={chatSessionStore.formFor(pal.id)}
+              name={pal.name}
+              shape="fill"
+              size={width}
+              hint={l10n.familiarForms.touch}
+              onReact={speak}
+            />
           ) : (
             <Text
               style={[
@@ -96,12 +123,22 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
               {pal.name?.[0]?.toUpperCase()}
             </Text>
           )}
+          {key && reaction ? (
+            <Arrive
+              key={reaction.at}
+              pointerEvents="none"
+              style={[styles.speech, {backgroundColor: colors.surface}]}>
+              <Text style={styles.speechText}>
+                {l10n.familiarLines[key][reaction.kind]}
+              </Text>
+            </Arrive>
+          ) : null}
           {key ? (
-            <View style={styles.emblem}>
+            <View pointerEvents="none" style={styles.emblem}>
               <FamiliarEmblem familiar={key} size={34} />
             </View>
           ) : null}
-        </Pressable>
+        </View>
         <View style={styles.words}>
           <Text style={{color: colors.onSurfaceVariant}} variant="bodySmall">
             {key ? copy.species[key] : copy.yours}
@@ -125,13 +162,16 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
         </View>
         <View style={styles.actions}>
           <Button
-            mode="contained"
+            mode="outlined"
             testID={`familiar-chat-${pal.id}`}
             onPress={openChat}>
-            {copy.openChat}
+            {pal.id === chatSessionStore.activePalId
+              ? copy.openChat
+              : copy.chooseFamiliar}
           </Button>
           <Button
-            mode="outlined"
+            mode="text"
+            textColor={colors.onSurface}
             testID={`familiar-edit-${pal.id}`}
             onPress={onEdit}>
             {copy.edit}
@@ -143,10 +183,10 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
             size={18}
             style={styles.icon}
             icon={() => (
-              <ShareIcon
-                width={18}
-                height={18}
-                stroke={colors.onSurfaceVariant}
+              <AsterIcon
+                name="share"
+                size={18}
+                color={colors.onSurfaceVariant}
               />
             )}
             onPress={share}
@@ -157,10 +197,10 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
             size={18}
             style={styles.icon}
             icon={() => (
-              <TrashIcon
-                width={18}
-                height={18}
-                stroke={colors.onSurfaceVariant}
+              <AsterIcon
+                name="trash"
+                size={18}
+                color={colors.onSurfaceVariant}
               />
             )}
             onPress={dismiss}
@@ -172,7 +212,7 @@ export const FamiliarTile: React.FC<{pal: Pal; onEdit: () => void}> = observer(
 );
 
 const styles = StyleSheet.create({
-  tile: {borderWidth: 1, borderRadius: 16, padding: 18, gap: 14},
+  tile: {borderWidth: 1, borderRadius: 16, padding: 20, gap: 14},
   art: {
     aspectRatio: 1,
     borderRadius: 10,
@@ -182,9 +222,19 @@ const styles = StyleSheet.create({
   },
   picture: {width: '100%', height: '100%'},
   initial: {fontSize: 72, lineHeight: 90},
+  speech: {
+    position: 'absolute',
+    left: 12,
+    right: 12,
+    bottom: 12,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
+  speechText: {fontSize: 14, lineHeight: 20, textAlign: 'center'},
   emblem: {position: 'absolute', top: 8, left: 8},
   words: {gap: 5},
-  name: {fontSize: 24, lineHeight: 31, letterSpacing: -0.4},
+  name: {fontSize: 24, lineHeight: 31, letterSpacing: -0.6},
   description: {lineHeight: 22},
   actions: {flexDirection: 'row', alignItems: 'center', gap: 8},
   spacer: {flex: 1},

@@ -100,6 +100,12 @@ def screen_text():
     )
 
 
+def engine_name():
+    """The model named in the header, which appears once it is loaded."""
+    node = find(test_id='header-engine')
+    return '' if node is None else node.get('content-desc', '')
+
+
 def launch(settle=15):
     shell(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
     time.sleep(settle)
@@ -201,6 +207,8 @@ def install_new(args):
                           capture_output=True, text=True)
     if done.returncode:
         raise RuntimeError(done.stdout[-1500:] + done.stderr[-1500:])
+    # The phone's own notification question would cover the screens under test.
+    shell(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS', check=False)
 
 
 DEMO = 'am broadcast -a com.android.systemui.demo -e command '
@@ -351,10 +359,14 @@ def offline(args):
         raise RuntimeError('chat screen not shown: ' + screen_text()[:600])
     tap(find(test_id='pal-selector'))
     time.sleep(3)
+    shot('familiar-picker')
+    shell('input keyevent KEYCODE_BACK')
+    time.sleep(2)
+    if find(test_id='model-selector') is None:
+        launch(10)
+    tap(wait(test_id='model-selector'))
+    time.sleep(3)
     shot('model-picker')
-    tab = find(test_id='chat-pal-model-picker-tab-models') or find(text='^Models')
-    if tab is not None:
-        tap(tab)
     tap(wait(text=MODEL_NAME))
     end = time.time() + 240
     while time.time() < end:
@@ -363,7 +375,7 @@ def offline(args):
             if button is not None:
                 tap(button)
         field = find(test_id='chat-input')
-        if field is not None and not re.search('load|initiali', field.get('text', '') + field.get('hint', ''), re.I) and MODEL_NAME in screen_text():
+        if field is not None and MODEL_NAME in engine_name():
             break
         time.sleep(4)
     time.sleep(8)
@@ -445,6 +457,171 @@ def handoff(_args):
     return {'keyboard_open': keyboard, 'now_leading': 'Cinder'}
 
 
+def open_page(page, picture=None):
+    tap(wait(test_id='menu-button', seconds=20))
+    time.sleep(1)
+    if picture:
+        shot(picture)
+    tap(wait(test_id=f'drawer-item-{page}', seconds=20))
+    time.sleep(4)
+
+
+def scroll_to(test_id, swipes=14):
+    """Brings a control into the middle of the screen, away from the edges."""
+    height = int(re.findall(r'(\d+)x(\d+)', shell('wm size'))[-1][1])
+    for _ in range(swipes):
+        node = find(test_id=test_id)
+        if node is not None:
+            top, bottom = (int(n) for n in re.findall(r'\d+', node.get('bounds'))[1::2])
+            if bottom > top and top < height * 0.8:
+                return node
+        shell(f'input swipe 540 {int(height * 0.72)} 540 {int(height * 0.42)} 350')
+        time.sleep(1)
+    raise RuntimeError(f'could not scroll to {test_id}: ' + screen_text()[:400])
+
+
+def check_words(page):
+    words = screen_text()
+    assert not re.search(r'\bPals?\b|PocketPal|castelnoleal|Star on GitHub', words), f'old wording on {page}: {words[:400]}'
+    return words
+
+
+@phase('Reads a document')
+def documents(args):
+    """Picks a real PDF through Android's own file picker and asks about it."""
+    pdf = OUT / 'garden-notes.pdf'
+    pdf.write_bytes(make_pdf(['The greenhouse key hangs behind the blue door.', 'Water the figs on Tuesday.']))
+    adb('push', str(pdf), '/sdcard/Download/garden-notes.pdf')
+    shell('content call --uri content://media --method scan_volume --arg external_primary', check=False)
+    if find(test_id='chat-input') is None:
+        launch(20)
+    if find(test_id='attach-button') is None:
+        raise RuntimeError('no attach button: ' + screen_text()[:400])
+    tap(find(test_id='attach-button'))
+    time.sleep(1)
+    shot('attach-menu')
+    tap(wait(test_id='attach-file') if find(test_id='attach-file') is not None else wait(text='File or document'))
+    time.sleep(4)
+    shot('file-picker')
+    choice = find(text='garden-notes')
+    if choice is None:
+        for label in ('Show roots', 'Downloads'):
+            node = find(text=f'^\\s*{label}')
+            if node is not None:
+                tap(node)
+        choice = wait(text='garden-notes', seconds=30)
+    tap(choice)
+    if find(test_id='file-ready') is None and find(test_id='file-reading') is None:
+        for label in ('Select', 'Open', 'Done'):
+            node = find(text=f'^\\s*{label}\\s*$')
+            if node is not None:
+                tap(node)
+                break
+    wait(test_id='file-ready', seconds=60)
+    time.sleep(1)
+    shot('file-attached')
+    words = screen_text()
+    assert 'PDF' in words, words[:400]
+    tap(wait(test_id='chat-input'))
+    shell("input text 'Where%sis%sthe%skey'")
+    time.sleep(1)
+    tap(wait(test_id='send-button'))
+    wait(test_id='sent-files', seconds=60)
+    end = time.time() + 240
+    kept = None
+    while time.time() < end:
+        time.sleep(5)
+        _, local = pull_db('chats')
+        db = sqlite3.connect(local)
+        rows = db.execute("SELECT text, metadata FROM messages WHERE text LIKE 'Where is the key%'").fetchall()
+        done = db.execute("SELECT count(*) FROM messages WHERE type='assistant_turn' AND metadata LIKE '%timings%'").fetchone()[0]
+        db.close()
+        if rows and done >= 2:
+            kept = json.loads(rows[-1][1])['files'][0]
+            break
+    assert_no_crash()
+    shot('file-answer')
+    assert kept, 'no reply to the file: ' + screen_text()[:400]
+    assert 'greenhouse key hangs behind the blue door' in kept['text'], kept['text'][:300]
+    return {'kind': kept['kind'], 'pages': kept.get('pages'), 'text': kept['text'][:120]}
+
+
+def make_pdf(lines):
+    """A one-page PDF with plain text, written by hand."""
+    text = 'BT /F1 14 Tf 72 720 Td ' + ' '.join(f'({line}) Tj 0 -24 Td' for line in lines) + ' ET'
+    objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+               '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R '
+               '/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>',
+               f'<< /Length {len(text)} >>\nstream\n{text}\nendstream']
+    out, places = b'%PDF-1.4\n', []
+    for number, body in enumerate(objects, 1):
+        places.append(len(out))
+        out += f'{number} 0 obj\n{body}\nendobj\n'.encode()
+    start = len(out)
+    out += f'xref\n0 {len(objects) + 1}\n0000000000 65535 f \n'.encode()
+    out += b''.join(f'{place:010d} 00000 n \n'.encode() for place in places)
+    return out + f'trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{start}\n%%EOF\n'.encode()
+
+
+def notice_channels():
+    """Channels of the notices Aster is showing right now."""
+    raw = shell('dumpsys notification --noredact', check=False)
+    shown = raw[:raw.find('mArchive')] if 'mArchive' in raw else raw
+    return sorted(set(re.findall(rf'NotificationRecord\([^\n]*pkg={re.escape(PKG)}[^\n]*channel=(\w+)', shown)))
+
+
+@phase('Notices')
+def notices(_args):
+    """Leaves while a reply is being written, then lets an evening pass."""
+    shell(f'am force-stop {PKG}')
+    edit_settings({'UIStore': lambda v: v.update(noticeEvening=True, noticesAsked=True)})
+    launch(20)
+    tap(wait(test_id='model-selector'))
+    time.sleep(2)
+    tap(wait(text=MODEL_NAME))
+    end = time.time() + 120
+    while time.time() < end and MODEL_NAME not in engine_name():
+        time.sleep(3)
+    tap(wait(test_id='chat-input'))
+    shell("input text 'Tell%sme%sa%sshort%sstory'")
+    time.sleep(1)
+    tap(wait(test_id='send-button'))
+    shell('input keyevent KEYCODE_HOME')
+    end = time.time() + 120
+    while time.time() < end and 'aster_replies' not in notice_channels():
+        time.sleep(4)
+    after_reply = notice_channels()
+    shell('cmd statusbar expand-notifications', check=False)
+    time.sleep(2)
+    shot('notice-reply')
+    shell('cmd statusbar collapse', check=False)
+
+    now = int(shell('date +%s').strip())
+    shell('settings put global auto_time 0')
+    try:
+        shell(f'date @{now + 26 * 3600}')
+        time.sleep(3)
+        jobs = re.findall(rf'JOB [^\n]*?/(\d+)[^\n]*{re.escape(PKG)}/androidx\.work', shell('dumpsys jobscheduler', check=False))
+        assert jobs, 'no background work is planned'
+        end = time.time() + 90
+        while time.time() < end and 'aster_evening' not in notice_channels():
+            for job in dict.fromkeys(jobs):
+                shell(f'cmd jobscheduler run -f {PKG} {job}', check=False)
+            time.sleep(5)
+        shell('cmd statusbar expand-notifications', check=False)
+        time.sleep(2)
+        shot('notice-evening')
+        after_evening = notice_channels()
+        shell('cmd statusbar collapse', check=False)
+    finally:
+        shell(f'date @{now + 120}')
+        shell('settings put global auto_time 1')
+    assert 'aster_evening' in after_evening, f'no evening note: {after_evening}'
+    assert 'aster_replies' in after_reply, f'no notice for the finished reply: {after_reply}'
+    assert_no_crash()
+    return {'after_reply': after_reply, 'after_evening': after_evening}
+
+
 @phase('Screens open without errors')
 def screens(_args):
     shell('cmd connectivity airplane-mode disable')
@@ -453,9 +630,8 @@ def screens(_args):
     edit_settings(edit)
     launch(20)
     shot('chat-light')
-    # The chat's own menu is the last of the two menu buttons.
-    tap([n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'][-1])
-    tap(wait(text='eneration', seconds=20))
+    open_page('settings')
+    tap(scroll_to('settings-reply-controls'))
     wait(test_id='completion-settings', seconds=20)
     time.sleep(2)
     shot('reply-settings-light')
@@ -464,28 +640,38 @@ def screens(_args):
     shell('input keyevent KEYCODE_BACK')
     time.sleep(2)
     opened = []
-    for item in ('drawer-item-projects', 'drawer-item-pals', 'drawer-item-models', 'drawer-item-benchmark', 'drawer-item-settings',
-                 'drawer-item-app-info', 'drawer-item-connections'):
-        tap(wait(test_id='menu-button', seconds=20))
-        if item == 'drawer-item-projects':
-            shot('drawer-light')
-        tap(wait(test_id=item, seconds=20))
-        time.sleep(4)
+    # Five places in the drawer; the rest open from the page they belong to.
+    for page, inside in (('projects', None), ('pals', None), ('connections', 'connection-models'),
+                         ('connections', 'connection-benchmark'), ('settings', 'settings-app-info')):
+        open_page(page, 'drawer-light' if page == 'projects' else None)
+        name = page
+        if inside:
+            shot(f'screen-{page}')
+            check_words(page)
+            tap(scroll_to(inside))
+            time.sleep(4)
+            wait(test_id='page-back', seconds=20)
+            name = inside
         assert_no_crash()
-        shot(item.replace('drawer-item', 'screen'))
-        words = screen_text()
-        assert not re.search(r'\bPals?\b|PocketPal|castelnoleal|Star on GitHub', words), f'old wording on {item}: {words[:400]}'
-        if item == 'drawer-item-app-info':
+        shot(f'screen-{name}')
+        words = check_words(name)
+        if inside == 'settings-app-info':
             assert 'astercompanion@gmail.com' in words, words[:400]
-        opened.append(item)
-        header = next((n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'), None)
-        assert header is not None, f'{item} has no menu button'
-    tap(wait(test_id='menu-button', seconds=20))
-    tap(wait(test_id='drawer-item-story', seconds=20))
+        opened.append(name)
+        assert find(test_id='menu-button') is not None, f'{name} has no menu button'
+    open_page('settings')
+    for fold in ('settings-notices', 'settings-engine-toggle'):
+        node = scroll_to(fold)
+        if fold.endswith('toggle'):
+            tap(node)
+        time.sleep(1)
+        shot(f'screen-{fold}')
+    open_page('settings')
+    tap(scroll_to('settings-story'))
     wait(test_id='onboarding-screen-1', seconds=20)
     shell('input keyevent KEYCODE_BACK')
-    wait(test_id='connections-screen', seconds=20)
-    opened.append('drawer-item-story')
+    wait(test_id='header-engine', seconds=20)
+    opened.append('story')
     return opened
 
 
@@ -528,13 +714,11 @@ def store(_args):
         edit_settings({'UIStore': lambda v: v.update(colorScheme=scheme, lastFamiliarId=familiars.get('vesper'))})
         launch(25)
         shot(f'store-{scheme}-chat')
-        for item in ('projects', 'pals', 'models'):
-            tap(wait(test_id='menu-button', seconds=20))
-            time.sleep(1)
-            if item == 'projects':
-                shot(f'store-{scheme}-drawer')
-            tap(wait(test_id=f'drawer-item-{item}', seconds=20))
-            time.sleep(4)
+        for item in ('projects', 'pals', 'connections', 'settings', 'models'):
+            open_page('connections' if item == 'models' else item, f'store-{scheme}-drawer' if item == 'projects' else None)
+            if item == 'models':
+                tap(scroll_to('connection-models'))
+                time.sleep(4)
             shot(f'store-{scheme}-{item}')
             if item == 'projects':
                 tap(wait(test_id='project-folder', seconds=20))
@@ -573,7 +757,7 @@ def main():
     adb('wait-for-device')
     shell('settings put system font_scale 1.0', check=False)
     RESULTS['device'] = shell('getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.model').split()
-    for step in (upgrade, offline, voice, handoff, screens, store, clean):
+    for step in (upgrade, offline, documents, voice, handoff, notices, screens, store, clean):
         step(args)
     for leftover in OUT.glob('*.sqlite*'):
         leftover.unlink()

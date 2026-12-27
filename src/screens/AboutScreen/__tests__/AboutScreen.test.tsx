@@ -11,7 +11,10 @@ import {l10n} from '../../../locales';
 import {AboutScreen} from '../AboutScreen';
 
 const render = () =>
-  baseRender(<AboutScreen />, {withBottomSheetProvider: true});
+  baseRender(<AboutScreen />, {
+    withBottomSheetProvider: true,
+    withNavigation: true,
+  });
 
 jest.mock('react-native-device-info', () => ({
   getVersion: jest.fn().mockReturnValue('1.0.0'),

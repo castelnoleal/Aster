@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Aster AI</string>
     <string name="download_channel_name">Model downloads</string>
+    <string name="notice_channel_replies">Finished replies</string>
+    <string name="notice_channel_updates">New versions</string>
+    <string name="notice_channel_evening">Evening notes</string>
 </resources>

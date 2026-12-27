@@ -17,17 +17,14 @@ import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 import {observer} from 'mobx-react';
 import {IconButton, Text} from 'react-native-paper';
 
-import {familiarKeyFor, palTint} from '../../utils/familiars';
+import {palTint} from '../../utils/familiars';
 import {hasVideoCapability} from '../../utils/pal-capabilities';
 
-import {
-  ChevronUpIcon,
-  VideoRecorderIcon,
-  PlusIcon,
-  AtomIcon,
-} from '../../assets/icons';
+import {VideoRecorderIcon} from '../../assets/icons';
 
-import {FamiliarEmblem} from '../FamiliarEmblem';
+import {AsterIcon, type AsterIconName} from '../AsterIcon';
+import {FileChip} from '../FileChip';
+import {ToolButton} from '../ToolButton';
 import {useTheme, useVoiceCapture} from '../../hooks';
 
 import {createStyles} from './styles';
@@ -40,6 +37,7 @@ import {
   voiceModeStore,
 } from '../../store';
 
+import type {ComposerFile} from '../../utils/chatFiles';
 import {MessageType} from '../../utils/types';
 import {L10nContext, UserContext} from '../../utils';
 import {t} from '../../locales';
@@ -63,6 +61,14 @@ export interface ChatInputTopLevelProps {
   onStopPress?: () => void;
   onCancelEdit?: () => void;
   onPalBtnPress?: () => void;
+  /** Opens the model side of the picker. */
+  onModelBtnPress?: () => void;
+  /** Files being read or ready to send with the next message. */
+  files?: ComposerFile[];
+  onPickFiles?: () => void;
+  onRemoveFile?: (id: string) => void;
+  /** Said under the files, such as how much of a long one is read. */
+  filesNote?: string;
   isStopVisible?: boolean;
   /** Controls the visibility behavior of the {@link SendButton} based on the
    * `TextInput` state. Defaults to `editing`. */
@@ -147,10 +153,14 @@ export const ChatInput = observer(
     onStopPress,
     onCancelEdit,
     onPalBtnPress,
+    onModelBtnPress,
+    files = [],
+    onPickFiles,
+    onRemoveFile,
+    filesNote,
     isStopVisible,
     sendButtonVisibilityMode,
     textInputProps,
-    isPickerVisible,
     inputBackgroundColor,
     isCameraActive = false,
     onStartCamera,
@@ -178,7 +188,6 @@ export const ChatInput = observer(
     // iOS keeps the old height when only `value` is cleared: react/react-native#56291
     const clearNativeText = () => inputRef.current?.clear();
     const editBarHeight = React.useRef(new Animated.Value(0)).current;
-    const iconRotation = React.useRef(new Animated.Value(0)).current;
     const activePalId = chatSessionStore.activePalId;
     const currentActivePal = palStore.pals.find(pal => pal.id === activePalId);
 
@@ -240,14 +249,6 @@ export const ChatInput = observer(
       }
     }, [isEditMode, editBarHeight, onCancelEdit]);
 
-    React.useEffect(() => {
-      Animated.spring(iconRotation, {
-        toValue: isPickerVisible ? 1 : 0,
-        useNativeDriver: true,
-        friction: 8,
-      }).start();
-    }, [isPickerVisible, iconRotation]);
-
     const handleChangeText = (newText: string) => {
       if (isVideoCapable && onPromptTextChange) {
         onPromptTextChange(newText);
@@ -257,34 +258,35 @@ export const ChatInput = observer(
       }
     };
 
-    const handleSend = () => {
-      const trimmedValue = value.trim();
-      if (trimmedValue) {
-        // Check if model is loaded before sending
-        if (!hasActiveModel) {
-          // Trigger haptic feedback to indicate the action is blocked
-          ReactNativeHapticFeedback.trigger(
-            'notificationWarning',
-            hapticOptions,
-          );
-          // Show warning helper text
-          setShowModelWarning(true);
-          // Auto-hide after 3 seconds
-          setTimeout(() => setShowModelWarning(false), 3000);
-          return;
-        }
+    const readyFiles = files.filter(file => file.state === 'ready');
+    const isReading = files.some(file => file.state === 'reading');
 
-        clearNativeText();
-        // Include imageUris in the message object
-        onSendPress({
-          text: trimmedValue,
-          type: 'text',
-          imageUris: selectedImages.length > 0 ? selectedImages : undefined,
-        });
-        setText('');
-        // Clear selected images after sending
-        setSelectedImages([]);
+    const handleSend = () => {
+      const typed = value.trim();
+      if (isReading || (!typed && readyFiles.length === 0)) {
+        if (!typed) {
+          focusInput();
+        }
+        return;
       }
+      if (!hasActiveModel) {
+        ReactNativeHapticFeedback.trigger('notificationWarning', hapticOptions);
+        setShowModelWarning(true);
+        setTimeout(() => setShowModelWarning(false), 3000);
+        onModelBtnPress?.();
+        return;
+      }
+      clearNativeText();
+      onSendPress({
+        text: typed || l10n.files.defaultQuestion,
+        type: 'text',
+        imageUris: selectedImages.length > 0 ? selectedImages : undefined,
+        ...(readyFiles.length > 0 && {
+          metadata: {files: readyFiles.map(file => file.content)},
+        }),
+      });
+      setText('');
+      setSelectedImages([]);
     };
 
     // Handle plus button press to show image upload menu
@@ -401,8 +403,6 @@ export const ChatInput = observer(
       user &&
       !isVideoCapable && // Hide send button for video-capable pals
       (sendButtonVisibilityMode === 'always' || value.trim());
-    const isSendButtonEnabled =
-      value.trim().length > 0 && hasActiveModel && !isStopping;
     const isVoiceModeButtonVisible =
       !!onVoicePress &&
       voiceModeStore.supported &&
@@ -412,21 +412,14 @@ export const ChatInput = observer(
       !isVideoCapable &&
       !isStopVisible &&
       !isVoiceCaptureActive;
-    const sendButtonOpacity = isSendButtonEnabled ? 1 : 0.4;
-
-    const rotateInterpolate = iconRotation.interpolate({
-      inputRange: [0, 1],
-      outputRange: ['0deg', '180deg'],
-    });
 
     const tint = palTint(currentActivePal);
     const onSurfaceColor = tint?.[0] || theme.colors.text;
     const onSurfaceColorVariant = onSurfaceColor + '55'; // for disabled state or placeholder text
-    // // Plus button state
-    const isPlusButtonEnabled = !isStreaming && isVisionEnabled;
-    const plusColor = isPlusButtonEnabled
-      ? onSurfaceColor
-      : onSurfaceColorVariant;
+
+    const attachIcon = (name: AsterIconName) => (
+      <AsterIcon name={name} size={20} color={theme.colors.onSurface} />
+    );
 
     // Localize the current graded-effort tier through the same table the
     // model-settings chips use; fall back to the raw token for an unlisted one.
@@ -495,18 +488,42 @@ export const ChatInput = observer(
             </View>
           )}
 
+          {files.length > 0 && (
+            <View style={[styles.files, isEditMode && styles.filesInEdit]}>
+              {files.map(file => (
+                <FileChip
+                  key={file.id}
+                  file={file}
+                  onRemove={() => onRemoveFile?.(file.id)}
+                />
+              ))}
+              {filesNote ? (
+                <Text
+                  testID="files-note"
+                  style={[
+                    styles.filesNote,
+                    {color: theme.colors.onSurfaceVariant},
+                  ]}>
+                  {filesNote}
+                </Text>
+              ) : null}
+            </View>
+          )}
+
           {/* Text Input Area (Top Row) */}
           <View
             style={[
               styles.textInputArea,
               {
                 paddingTop: isEditMode
-                  ? selectedImages.length > 0
+                  ? selectedImages.length > 0 || files.length > 0
                     ? 8 // Reduced padding when images present in edit mode
-                    : 48 // Edit bar height (28px) + normal padding (20px)
+                    : 46 // Edit bar height (28px) + normal padding (18px)
                   : selectedImages.length > 0
                     ? 0
-                    : 20,
+                    : files.length > 0
+                      ? 10
+                      : 18,
               },
             ]}>
             {/* Subtle Prompt Label for Video Pals */}
@@ -556,82 +573,92 @@ export const ChatInput = observer(
             />
           ) : (
             <View style={styles.controlBar}>
-              {/* Left Controls */}
-              <View style={styles.leftControls}>
-                {/* Plus Button for Image Upload (only for regular chat) */}
+              <View style={styles.tools}>
+                <ToolButton
+                  testID="pal-selector"
+                  labelTestID="active-pal-name"
+                  icon="star"
+                  label={currentActivePal?.name ?? l10n.familiars.choose}
+                  accessibilityLabel={`${l10n.familiars.choose}: ${
+                    currentActivePal?.name ?? ''
+                  }`}
+                  onPress={onPalBtnPress}
+                />
+                <ToolButton
+                  testID="model-selector"
+                  icon="connections"
+                  label={
+                    modelStore.isContextLoading
+                      ? l10n.look.waking
+                      : (modelStore.activeModel?.name ?? l10n.look.chooseModel)
+                  }
+                  accessibilityLabel={`${l10n.familiars.chooseModel}: ${
+                    modelStore.activeModel?.name ?? ''
+                  }`}
+                  onPress={onModelBtnPress ?? onPalBtnPress}
+                />
                 {showImageUpload && !isVideoCapable && (
                   <Menu
                     visible={showImageUploadMenu}
                     onDismiss={() => setShowImageUploadMenu(false)}
                     anchorPosition="top"
                     anchor={
-                      <TouchableOpacity
-                        style={styles.plusButton}
-                        disabled={!isPlusButtonEnabled}
-                        onPress={
-                          isPlusButtonEnabled ? handlePlusButtonPress : () => {}
-                        }
-                        accessibilityLabel="Add image"
-                        accessibilityRole="button">
-                        <PlusIcon width={20} height={20} stroke={plusColor} />
-                      </TouchableOpacity>
+                      <ToolButton
+                        testID="attach-button"
+                        icon="attach"
+                        label={l10n.look.attach}
+                        disabled={isStreaming}
+                        onPress={handlePlusButtonPress}
+                      />
                     }>
+                    {onPickFiles ? (
+                      <Menu.Item
+                        testID="attach-file"
+                        label={l10n.files.choose}
+                        leadingIcon={() => attachIcon('file')}
+                        onPress={() => {
+                          setShowImageUploadMenu(false);
+                          onPickFiles();
+                        }}
+                      />
+                    ) : null}
                     <Menu.Item
-                      label={l10n.camera?.takePhoto || 'Camera'}
-                      icon="camera"
-                      onPress={handleTakePhoto}
+                      testID="attach-photo"
+                      label={
+                        isVisionEnabled
+                          ? l10n.common.gallery
+                          : l10n.files.photoNeedsVision
+                      }
+                      disabled={!isVisionEnabled}
+                      leadingIcon={() => attachIcon('photo')}
+                      onPress={handleSelectImages}
                     />
                     <Menu.Item
-                      label={l10n.common?.gallery || 'Gallery'}
-                      icon="image"
-                      onPress={handleSelectImages}
+                      testID="attach-camera"
+                      label={l10n.camera.takePhoto}
+                      disabled={!isVisionEnabled}
+                      leadingIcon={() => attachIcon('camera')}
+                      onPress={handleTakePhoto}
                     />
                   </Menu>
                 )}
-
-                {/* Pal Selector */}
-                <View testID="pal-selector" style={styles.palSelector}>
-                  <TouchableOpacity
-                    style={styles.palBtn}
-                    onPress={onPalBtnPress}
-                    accessibilityLabel="Select familiar"
-                    accessibilityRole="button">
-                    {familiarKeyFor(currentActivePal) ? (
-                      <FamiliarEmblem
-                        familiar={familiarKeyFor(currentActivePal)!}
-                        size={26}
-                      />
-                    ) : null}
-                    <Text
-                      testID="active-pal-name"
-                      numberOfLines={1}
-                      style={[styles.palNameCompact, {color: onSurfaceColor}]}>
-                      {currentActivePal?.name ?? l10n.familiars.choose}
-                    </Text>
-                    <Animated.View
-                      style={{
-                        transform: [{rotate: rotateInterpolate}],
-                      }}>
-                      <ChevronUpIcon
-                        width={16}
-                        height={16}
-                        stroke={onSurfaceColorVariant}
-                      />
-                    </Animated.View>
-                  </TouchableOpacity>
-                </View>
-
-                {/* Thinking Toggle Button. Graded models (axis-2) cycle
-                  off -> low -> medium -> high; effortless models toggle
-                  on/off. The label shows the current effort when graded. */}
+                {appendTranscript && <MicButton onStart={voiceCapture.start} />}
+                {isVoiceModeButtonVisible && (
+                  <VoiceModeButton onPress={() => onVoicePress?.(focusInput)} />
+                )}
+                {/* Graded models cycle off, low, medium, high; others toggle. */}
                 {showThinkingToggle && !isCameraActive && (
-                  <TouchableOpacity
+                  <ToolButton
                     testID="thinking-toggle"
-                    style={[
-                      styles.thinkingToggleLeft,
-                      isThinkingEnabled && {backgroundColor: onSurfaceColor},
-                      {borderColor: onSurfaceColorVariant},
-                    ]}
+                    labelTestID="thinking-toggle-label"
+                    icon="think"
+                    on={isThinkingEnabled}
+                    label={
+                      (supportsEffort && isThinkingEnabled
+                        ? localizedEffort
+                        : undefined) ??
+                      l10n.components.chatInput.thinkingToggle.thinkText
+                    }
                     onPress={() =>
                       supportsEffort && effortValues.length > 0
                         ? onEffortCycle?.()
@@ -642,9 +669,7 @@ export const ChatInput = observer(
                         ? t(
                             l10n.components.chatInput.thinkingToggle
                               .cycleEffort,
-                            {
-                              level: localizedEffort ?? '',
-                            },
+                            {level: localizedEffort ?? ''},
                           )
                         : isThinkingEnabled
                           ? l10n.components.chatInput.thinkingToggle
@@ -652,32 +677,11 @@ export const ChatInput = observer(
                           : l10n.components.chatInput.thinkingToggle
                               .enableThinking
                     }
-                    accessibilityRole="button">
-                    <AtomIcon
-                      width={14}
-                      height={14}
-                      stroke={
-                        isThinkingEnabled
-                          ? inputBackgroundColor
-                          : onSurfaceColorVariant
-                      }
-                      strokeWidth={2}
-                    />
-                    <Text
-                      testID="thinking-toggle-label"
-                      numberOfLines={1}
-                      style={[
-                        styles.thinkingToggleText,
-                        isThinkingEnabled
-                          ? {color: inputBackgroundColor}
-                          : {color: onSurfaceColorVariant},
-                      ]}>
-                      {supportsEffort && isThinkingEnabled && reasoningEffort
-                        ? localizedEffort
-                        : l10n.components.chatInput.thinkingToggle.thinkText}
-                    </Text>
-                  </TouchableOpacity>
+                  />
                 )}
+                {/* Reading aloud stays reachable so it can always be stopped.
+                  Renders nothing when speech is unavailable. */}
+                <VoiceChip />
               </View>
 
               {/* Right Controls */}
@@ -691,23 +695,9 @@ export const ChatInput = observer(
                   </View>
                 )}
 
-                {/* Voice chip (TTS) — always present so users can stop
-                  audio independently of text generation. Self-gates:
-                  returns null when TTS is unavailable. */}
-                <VoiceChip />
-
-                {/* Voice input (ASR) mic. Self-gates: returns null when voice
-                  input is unavailable. */}
-                {appendTranscript && (
-                  <MicButton
-                    onStart={voiceCapture.start}
-                    style={styles.micBeforeSend}
-                  />
-                )}
-
                 {/* Send/Stop Button */}
                 {isStopVisible ? (
-                  <StopButton color={onSurfaceColor} onPress={onStopPress} />
+                  <StopButton color={tint?.[0]} onPress={onStopPress} />
                 ) : isVideoCapable && !isCameraActive ? (
                   /* Compact Start Video Button for Video Pals */
                   <TouchableOpacity
@@ -730,13 +720,9 @@ export const ChatInput = observer(
                       {l10n.video.startCamera}
                     </Text>
                   </TouchableOpacity>
-                ) : isVoiceModeButtonVisible ? (
-                  <VoiceModeButton onPress={() => onVoicePress?.(focusInput)} />
                 ) : (
                   isSendButtonVisible && (
-                    <View
-                      style={{opacity: sendButtonOpacity}}
-                      pointerEvents="box-none">
+                    <View pointerEvents="box-none">
                       <SendButton
                         color={tint?.[0] ?? theme.colors.accent.key}
                         iconColor={

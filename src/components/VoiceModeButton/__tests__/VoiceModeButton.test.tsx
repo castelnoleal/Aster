@@ -40,22 +40,18 @@ describe('VoiceModeButton', () => {
     expect(queryByTestId('voice-mode-button')).toBeNull();
   });
 
-  it('starts voice mode on press, without a lock when unlocked', () => {
+  it('starts voice mode on press, when unlocked', () => {
     const onPress = jest.fn();
-    const {getByTestId, queryByTestId} = render(
-      <VoiceModeButton onPress={onPress} />,
-    );
+    const {getByTestId} = render(<VoiceModeButton onPress={onPress} />);
     fireEvent.press(getByTestId('voice-mode-button'));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(queryByTestId('voice-mode-lock')).toBeNull();
   });
 
-  it('shows a Plus badge when locked, says what it opens, and still takes the tap', () => {
+  it('says what it opens when locked, and still takes the tap', () => {
     voiceModeStore.setUnlockOverride(false);
     const onPress = jest.fn();
     const {getByTestId} = render(<VoiceModeButton onPress={onPress} />);
     const button = getByTestId('voice-mode-button');
-    expect(getByTestId('voice-mode-lock')).toBeTruthy();
     expect(button.props.accessibilityLabel).toBe('Hands-free voice, Aster Pro');
     expect(button.props.accessibilityHint).toBe(
       'Opens a short preview. Typing and dictation stay free.',
@@ -64,12 +60,12 @@ describe('VoiceModeButton', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the primary look and no hint when unlocked', () => {
+  it('has a word for a label and no hint when unlocked', () => {
     const {getByTestId} = render(<VoiceModeButton onPress={jest.fn()} />);
     const button = getByTestId('voice-mode-button');
     expect(button.props.accessibilityLabel).toBe('Start voice mode');
     expect(button.props.accessibilityHint).toBeUndefined();
-    expect(button).toHaveStyle({backgroundColor: '#322225'});
+    expect(button).toHaveTextContent('Talk');
   });
 
   it('is disabled while the model loads', () => {

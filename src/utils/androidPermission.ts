@@ -62,3 +62,20 @@ export function ensureNotificationPermission(): Promise<void> {
   notificationPermissionAsked ??= askNotificationPermission();
   return notificationPermissionAsked;
 }
+
+/** Whether Aster may show notifications, asking when the phone allows it. */
+export async function requestNotices(): Promise<boolean> {
+  if (Platform.OS !== 'android' || Number(Platform.Version) < 33) {
+    return true;
+  }
+  const permission = PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS;
+  try {
+    return (
+      (await PermissionsAndroid.request(permission)) ===
+      PermissionsAndroid.RESULTS.GRANTED
+    );
+  } catch (error) {
+    console.warn('Notification permission request failed:', error);
+    return false;
+  }
+}

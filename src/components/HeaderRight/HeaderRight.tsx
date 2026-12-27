@@ -6,9 +6,7 @@ import {Icon, IconButton, useTheme} from 'react-native-paper';
 
 import {
   // ClockFastForwardIcon,
-  DotsVerticalIcon,
   DuplicateIcon,
-  EditBoxIcon,
   EditIcon,
   GridIcon,
   SettingsIcon,
@@ -16,10 +14,11 @@ import {
   TrashIcon,
 } from '../../assets/icons';
 
+import {AsterIcon} from '../AsterIcon';
 import {Menu} from '../Menu';
 import {styles} from './styles';
 
-import {chatSessionStore, modelStore, uiStore} from '../../store';
+import {chatSessionStore, modelStore} from '../../store';
 
 import {L10nContext} from '../../utils';
 import {Model, ModelOrigin} from '../../utils/types';
@@ -31,7 +30,7 @@ import {
   exportAllChatSessions,
 } from '../../utils/exportUtils';
 
-import {RenameModal, UsageStats} from '..';
+import {RenameModal} from '..';
 import {ChatGenerationSettingsSheet} from '..';
 
 export const HeaderRight: React.FC = observer(() => {
@@ -157,9 +156,11 @@ export const HeaderRight: React.FC = observer(() => {
 
   return (
     <View style={styles.headerRightContainer}>
-      {uiStore.displayMemUsage && <UsageStats width={40} height={20} />}
       <IconButton
-        icon={() => <EditBoxIcon stroke={theme.colors.primary} />}
+        icon={() => (
+          <AsterIcon name="plus" size={20} color={theme.colors.onBackground} />
+        )}
+        accessibilityLabel={l10n.components.sidebarContent.newChat}
         testID="reset-button"
         style={styles.chatBtn}
         onPress={() => {
@@ -172,10 +173,17 @@ export const HeaderRight: React.FC = observer(() => {
         anchorPosition="bottom"
         anchor={
           <IconButton
-            icon={() => <DotsVerticalIcon fill={theme.colors.primary} />}
+            icon={() => (
+              <AsterIcon
+                name="more"
+                size={20}
+                color={theme.colors.onBackground}
+              />
+            )}
+            accessibilityLabel={l10n.look.chatOptions}
             style={styles.menuBtn}
             onPress={openMenu}
-            testID="menu-button"
+            testID="chat-menu-button"
           />
         }>
         <Menu.Item

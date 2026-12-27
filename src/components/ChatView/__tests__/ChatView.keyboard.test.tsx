@@ -8,6 +8,7 @@ import {render} from '../../../../jest/test-utils';
 jest.useFakeTimers();
 
 jest.mock('../../ChatEmptyPlaceholder', () => ({
+  ...jest.requireActual('../../ChatEmptyPlaceholder'),
   ChatEmptyPlaceholder: jest.fn(() => null),
 }));
 
@@ -86,18 +87,15 @@ describe('ChatView keyboard occlusion', () => {
 
   it('renders without crashing on Android with an empty chat (empty-state gate)', () => {
     Platform.OS = 'android';
-    const {UNSAFE_root} = render(
+    const {getByTestId, UNSAFE_root} = render(
       <ChatView messages={[]} onSendPress={jest.fn()} user={user} />,
       {withSafeArea: true, withNavigation: true, withBottomSheetProvider: true},
     );
 
-    // Empty chat is not inverted (inverted is gated on messages.length > 0).
-    const lists = chatFlatLists(UNSAFE_root);
-    expect(lists.length).toBeGreaterThan(0);
-    expect(lists.every((n: any) => n.props.inverted === false)).toBe(true);
-    // The Android dismiss-mode relaxation still applies in the empty state.
-    const modes = dismissModes(UNSAFE_root);
-    expect(modes.length).toBeGreaterThan(0);
-    expect(modes.every((m: string) => m === 'none')).toBe(true);
+    // The first page has no list: the composer sits under the greeting, in a
+    // page that keeps it above the keyboard.
+    expect(chatFlatLists(UNSAFE_root)).toHaveLength(0);
+    expect(getByTestId('chat-start-page')).toBeTruthy();
+    expect(getByTestId('chat-input')).toBeTruthy();
   });
 });

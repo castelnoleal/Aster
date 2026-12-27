@@ -5,6 +5,7 @@ import {MessageType, Theme} from '../../utils/types';
 // Inter-block gap within a single AssistantTurn row.
 export const turnBlockStyles = StyleSheet.create({
   blockSpacer: {marginTop: 4},
+  byline: {fontSize: 13, lineHeight: 19, marginBottom: -4},
 });
 
 const styles = ({
@@ -27,8 +28,8 @@ const styles = ({
       justifyContent: !currentUserIsAuthor ? 'flex-end' : 'flex-start',
       flex: 1,
       flexDirection: 'row',
-      marginBottom: message.type === 'dateHeader' ? 0 : 4 + message.offset,
-      marginLeft: 20,
+      marginBottom: message.type === 'dateHeader' ? 0 : 12 + message.offset,
+      marginHorizontal: 15,
     },
     contentContainer: {
       backgroundColor:
@@ -55,7 +56,7 @@ const styles = ({
       marginTop: 16,
     },
     pressable: {
-      maxWidth: messageWidth,
+      maxWidth: currentUserIsAuthor ? messageWidth * 0.9 : messageWidth,
     },
   });
 

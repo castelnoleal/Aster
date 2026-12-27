@@ -17,6 +17,7 @@ import type {FamiliarForm, FamiliarKey} from '../../utils/familiars';
 import {
   COMBO_MS,
   RESTING_FRAME,
+  TICKLE_TURNS,
   nextIdleBeats,
   reactionForTap,
   type Beat,
@@ -25,6 +26,7 @@ import {
   type Pose,
 } from './behaviour';
 import {FamiliarSparks} from './FamiliarSparks';
+import {ThinkingOrbit} from './ThinkingOrbit';
 
 interface FamiliarPortraitProps {
   familiar: FamiliarKey;
@@ -49,23 +51,29 @@ const FRAMES: PortraitFrame[] = [
   'smile',
   'concerned',
 ];
-const POSES: Record<Pose, {tilt: number; stretch: number}> = {
-  rest: {tilt: 0, stretch: 0},
-  tiltLeft: {tilt: -1, stretch: 0},
-  tiltRight: {tilt: 1, stretch: 0},
-  stretch: {tilt: 0, stretch: 1},
-  leanIn: {tilt: 0.4, stretch: 0.7},
+const POSES: Record<Pose, {tilt: number; stretch: number; drop: number}> = {
+  rest: {tilt: 0, stretch: 0, drop: 0},
+  tiltLeft: {tilt: -1, stretch: 0, drop: 0},
+  tiltRight: {tilt: 1, stretch: 0, drop: 0},
+  stretch: {tilt: 0, stretch: 1, drop: -0.1},
+  leanIn: {tilt: 0.4, stretch: 0.7, drop: 0},
+  nod: {tilt: 0, stretch: 0.2, drop: 0.16},
+  duck: {tilt: 0, stretch: 0, drop: 1},
+  proud: {tilt: -0.3, stretch: 1, drop: -0.16},
 };
 
 /**
  * A familiar that lives on its own and answers to touch.
  *
- * - Alone: breathes, blinks, glances, tilts its head, stretches, smiles, dozes.
+ * - Alone: rises into view, breathes, blinks, glances, tilts its head,
+ *   stretches, does a double take, hides and peeks, smiles, dozes.
  * - Tap: greets. Keep tapping: leaps, then twirls.
  * - Hold: closes its eyes and nuzzles until released.
  * - Finger moving across it: looks at and leans towards the finger.
- * - Mood: leans in while listening, muses while thinking, hops when a reply is
- *   ready, shakes when something went wrong.
+ * - Finger rubbing from side to side: is tickled.
+ * - Mood: leans in while listening, follows the lines while reading, muses
+ *   while thinking, nods along while speaking, hops when a reply is ready,
+ *   shakes when something went wrong.
  *
  * With reduced motion on it stays still and only changes expression.
  */
@@ -97,6 +105,12 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
   const hop = useRef(new Animated.Value(0)).current;
   const tilt = useRef(new Animated.Value(0)).current;
   const stretch = useRef(new Animated.Value(0)).current;
+  // How far the familiar has sunk below its frame. It starts out of sight.
+  const drop = useRef(
+    new Animated.Value(reduceMotion || shape === 'fill' ? 0 : 1),
+  ).current;
+  const lift = useRef(new Animated.Value(0)).current;
+  const ring = useRef(new Animated.Value(0)).current;
   const lean = useRef(new Animated.Value(0)).current;
   const spin = useRef(new Animated.Value(0)).current;
   const morph = useRef(new Animated.Value(0)).current;
@@ -109,6 +123,9 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
   const lastTap = useRef(0);
   const width = useRef(size);
   const bursts = useRef(0);
+  const lastSide = useRef(0);
+  const heading = useRef(0);
+  const turns = useRef(0);
   const still = !!reduceMotion || !visible;
 
   const scatter = useCallback(
@@ -135,10 +152,29 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
           friction: 6,
           useNativeDriver: true,
         }),
+        Animated.spring(drop, {
+          toValue: target.drop,
+          friction: 7,
+          useNativeDriver: true,
+        }),
       ]).start();
     },
-    [still, stretch, tilt],
+    [drop, still, stretch, tilt],
   );
+
+  /** A ring of light that opens out from the portrait. */
+  const ripple = useCallback(() => {
+    if (still) {
+      return;
+    }
+    ring.setValue(0);
+    Animated.timing(ring, {
+      toValue: 1,
+      duration: 620,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    }).start(() => ring.setValue(0));
+  }, [ring, still]);
 
   const leap = useCallback(
     (height: number) => {
@@ -200,9 +236,11 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
             ),
           );
         },
-        mood === 'thinking'
-          ? 900 + Math.random() * 700
-          : 1300 + Math.random() * 1900,
+        mood === 'reading' || mood === 'speaking'
+          ? 160 + Math.random() * 380
+          : mood === 'thinking'
+            ? 900 + Math.random() * 700
+            : 1300 + Math.random() * 1900,
       );
     };
     pause();
@@ -216,11 +254,15 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     if (previous === mood || still) {
       return;
     }
-    if (previous === 'thinking' && mood === 'idle') {
+    if (
+      (previous === 'thinking' || previous === 'speaking') &&
+      mood === 'idle'
+    ) {
       smileUntil.current = Date.now() + 1800;
       setFrame('smile');
       leap(0.7);
       scatter();
+      ripple();
     } else if (mood === 'concerned') {
       Animated.sequence(
         [1, -1, 0.6, 0].map(toValue =>
@@ -228,7 +270,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
         ),
       ).start();
     }
-  }, [leap, lean, mood, scatter, still]);
+  }, [leap, lean, mood, ripple, scatter, still]);
 
   useEffect(() => {
     if (still) {
@@ -260,6 +302,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     }
     setDeparting(previous);
     scatter();
+    ripple();
     morph.setValue(0);
     const change = Animated.timing(morph, {
       toValue: 1,
@@ -268,7 +311,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     });
     change.start(() => setDeparting(null));
     return () => change.stop();
-  }, [form, morph, scatter, still]);
+  }, [form, morph, ripple, scatter, still]);
 
   const respond = useCallback(
     (reaction: FamiliarReaction) => {
@@ -312,31 +355,59 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
 
   const released = useCallback(() => {
     lastTouch.current = Date.now();
-    Animated.spring(lean, {
-      toValue: 0,
-      friction: 5,
-      useNativeDriver: true,
-    }).start();
+    turns.current = 0;
+    heading.current = 0;
+    for (const value of [lean, lift]) {
+      Animated.spring(value, {
+        toValue: 0,
+        friction: 4,
+        useNativeDriver: true,
+      }).start();
+    }
     if (petting) {
       smileUntil.current = Date.now() + 1600;
       setPetting(false);
     }
-  }, [lean, petting]);
+  }, [lean, lift, petting]);
 
   const followed = useCallback(
     (event: GestureResponderEvent) => {
       if (petting) {
         return;
       }
-      const across = event.nativeEvent.locationX / (width.current || 1);
-      const side = Math.max(-1, Math.min(1, across * 2 - 1));
+      const reach = width.current || 1;
+      const place = (at: number) =>
+        Math.max(-1, Math.min(1, (at / reach) * 2 - 1));
+      const side = place(event.nativeEvent.locationX);
+      const change = Math.sign(side - lastSide.current);
+      if (Math.abs(side - lastSide.current) > 0.12) {
+        if (change !== 0 && change !== heading.current) {
+          heading.current = change;
+          turns.current += 1;
+          if (turns.current === TICKLE_TURNS) {
+            smileUntil.current = Date.now() + 1800;
+            scatter();
+            respond('tickle');
+          }
+        }
+        lastSide.current = side;
+      }
       lastTouch.current = Date.now();
-      setFrame(side < -0.25 ? 'left' : side > 0.25 ? 'right' : 'idle');
+      setFrame(
+        turns.current >= TICKLE_TURNS
+          ? 'smile'
+          : side < -0.25
+            ? 'left'
+            : side > 0.25
+              ? 'right'
+              : 'idle',
+      );
       if (!still) {
         lean.setValue(side);
+        lift.setValue(place(event.nativeEvent.locationY));
       }
     },
-    [lean, petting, still],
+    [lean, lift, petting, respond, scatter, still],
   );
 
   const frames = artwork ?? familiarFrames[familiar][form];
@@ -351,6 +422,14 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
     inputRange: [0, 1],
     outputRange: [0, -unit * (circle ? 12 : 3)],
   });
+  const rise = circle ? breath : Animated.add(breath, jump);
+  const height = Animated.add(
+    drop.interpolate({
+      inputRange: [-1, 1],
+      outputRange: circle ? [-size * 0.62, size * 0.62] : [-unit * 5, unit * 5],
+    }),
+    lift.interpolate({inputRange: [-1, 1], outputRange: [-unit * 4, unit * 4]}),
+  );
   const degrees = Animated.add(
     Animated.add(
       sway.interpolate({
@@ -375,6 +454,31 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
       onLayout={event => {
         width.current = event.nativeEvent.layout.width;
       }}>
+      {circle ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            {
+              borderRadius: size / 2,
+              borderWidth: 2,
+              borderColor: theme.colors.accent.rose,
+              opacity: ring.interpolate({
+                inputRange: [0, 0.05, 1],
+                outputRange: [0, 0.8, 0],
+              }),
+              transform: [
+                {
+                  scale: ring.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [1, 1.42],
+                  }),
+                },
+              ],
+            },
+          ]}
+        />
+      ) : null}
       <Pressable
         testID={`familiar-portrait-${familiar}-${form}`}
         accessibilityRole="imagebutton"
@@ -403,7 +507,7 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
             StyleSheet.absoluteFill,
             {
               transform: [
-                {translateY: circle ? breath : Animated.add(breath, jump)},
+                {translateY: Animated.add(rise, height)},
                 {
                   translateX: lean.interpolate({
                     inputRange: [-1, 1],
@@ -463,6 +567,9 @@ export const FamiliarPortrait: React.FC<FamiliarPortraitProps> = ({
           )}
         </Animated.View>
       </Pressable>
+      {circle && !still && (mood === 'thinking' || mood === 'reading') ? (
+        <ThinkingOrbit familiar={familiar} size={size} />
+      ) : null}
       {burst && (
         <FamiliarSparks
           key={burst.id}

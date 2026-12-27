@@ -47,12 +47,12 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       shadowRadius: 3.84,
       elevation: 5,
     },
-    suggestedPromptsOverlay: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      zIndex: 9,
-      backgroundColor: 'transparent',
+    startPage: {flex: 1},
+    startContent: {
+      flexGrow: 1,
+      justifyContent: 'center',
+      paddingHorizontal: 15,
+      paddingTop: 24,
     },
     inputContainer: {
       position: 'absolute',
@@ -60,7 +60,7 @@ export const createStyles = ({theme}: {theme: Theme}) =>
       left: 0,
       right: 0,
       bottom: 0,
-      paddingHorizontal: 12,
+      paddingHorizontal: 15,
       backgroundColor: theme.colors.background,
     },
     composer: {

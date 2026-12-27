@@ -1,20 +1,16 @@
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   Alert,
+  Pressable,
   SectionList,
   StatusBar,
   TouchableOpacity,
   View,
 } from 'react-native';
 import {observer} from 'mobx-react';
-import {
-  Divider,
-  Drawer,
-  IconButton,
-  Text,
-  ThemeProvider,
-} from 'react-native-paper';
-import {Button} from '../AsterButton';
+import {Divider, Drawer, Text, ThemeProvider} from 'react-native-paper';
+import {AsterIcon} from '../AsterIcon';
+import {Arrive, Press} from '../Motion';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {
   getDrawerStatusFromState,
@@ -27,24 +23,14 @@ import brand from '../../config/brand.json';
 import {buildTheme} from '../../utils/theme';
 import {createStyles} from './styles';
 import {PlusDrawerItem} from './PlusDrawerItem/PlusDrawerItem';
-import {chatSessionStore, uiStore, type SessionMetaData} from '../../store';
-import {Menu, RenameModal, Checkbox} from '..';
 import {
-  BenchmarkIcon,
-  ChatIcon,
-  CloseIcon,
-  EditIcon,
-  FolderIcon,
-  GlobeIcon,
-  HeartIcon,
-  ModelIcon,
-  PalIcon,
-  SettingsIcon,
-  ShareIcon,
-  StarIcon,
-  TrashIcon,
-  AppInfoIcon,
-} from '../../assets/icons';
+  chatSessionStore,
+  projectStore,
+  uiStore,
+  type SessionMetaData,
+} from '../../store';
+import {Menu, RenameModal, Checkbox} from '..';
+import {EditIcon, ShareIcon, StarIcon, TrashIcon} from '../../assets/icons';
 import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 import {ROUTES} from '../../utils/navigationConstants';
@@ -324,6 +310,40 @@ const SelectAllRow: React.FC<SelectAllRowProps> = ({
 
 SelectAllRow.displayName = 'SelectAllRow';
 
+const NAV = [
+  {route: ROUTES.CHAT, icon: 'chat', label: 'chat', testID: 'drawer-item-chat'},
+  {
+    route: ROUTES.PROJECTS,
+    icon: 'projects',
+    label: 'projects',
+    testID: 'drawer-item-projects',
+  },
+  {
+    route: ROUTES.PALS,
+    icon: 'familiars',
+    label: 'pals',
+    testID: 'drawer-item-pals',
+  },
+  {
+    route: ROUTES.CONNECTIONS,
+    icon: 'connections',
+    label: 'connections',
+    testID: 'drawer-item-connections',
+  },
+  {
+    route: ROUTES.SETTINGS,
+    icon: 'settings',
+    label: 'settings',
+    testID: 'drawer-item-settings',
+  },
+] as const;
+/** Pages reached from one of the five, which stays lit while they are open. */
+const PARENT: Record<string, string> = {
+  [ROUTES.MODELS]: ROUTES.CONNECTIONS,
+  [ROUTES.BENCHMARK]: ROUTES.CONNECTIONS,
+  [ROUTES.APP_INFO]: ROUTES.SETTINGS,
+};
+
 export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
   props => {
     const [menuVisible, setMenuVisible] = useState<string | null>(null);
@@ -572,201 +592,151 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
 
     const current = props.state?.routeNames[props.state.index];
 
+    const opened =
+      !!props.state && getDrawerStatusFromState(props.state) === 'open';
+    const openFolder = React.useCallback(
+      (id: string | undefined) => {
+        props.navigation.navigate(ROUTES.PROJECTS, {folder: id ?? 'all'});
+        props.navigation.closeDrawer();
+      },
+      [props.navigation],
+    );
+
     // List header with main menu items
-    const ListHeaderComponent = React.useMemo(
-      () => (
-        <View>
-          <View style={styles.brandRow}>
-            <AsterMark width={32} height={32} />
-            <Text variant="headlineMedium" style={styles.brandName}>
-              {brand.shortName}
-            </Text>
-            <IconButton
-              testID="drawer-close"
-              accessibilityLabel={l10n.common.close}
-              icon={() => (
-                <CloseIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.onSurface}
-                />
-              )}
-              onPress={() => props.navigation.closeDrawer()}
+    const ListHeaderComponent = (
+      <View>
+        <View style={styles.brandRow}>
+          <AsterMark width={34} height={34} />
+          <Text variant="headlineMedium" style={styles.brandName}>
+            {brand.shortName}
+          </Text>
+          <Pressable
+            testID="drawer-close"
+            accessibilityRole="button"
+            accessibilityLabel={l10n.common.close}
+            style={styles.close}
+            onPress={() => props.navigation.closeDrawer()}>
+            <AsterIcon
+              name="close"
+              size={18}
+              weight={2}
+              color={theme.colors.onSurface}
             />
-          </View>
-          <Button
-            mode="contained"
-            icon="plus"
-            testID="drawer-new-chat"
-            buttonColor={theme.colors.accent.rose}
-            textColor={theme.colors.accent.onRose}
-            contentStyle={styles.newChatContent}
-            style={styles.newChat}
-            onPress={() => {
-              chatSessionStore.startProjectChat(undefined);
-              navigateTo(ROUTES.CHAT);
-            }}>
-            {l10n.components.sidebarContent.newChat}
-          </Button>
-          <Drawer.Section showDivider={false}>
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.chat}
-              active={current === ROUTES.CHAT}
-              icon={() => (
-                <ChatIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.CHAT)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-chat"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.projects}
-              active={current === ROUTES.PROJECTS}
-              icon={() => (
-                <FolderIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.PROJECTS)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-projects"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.pals}
-              active={current === ROUTES.PALS}
-              icon={() => (
-                <PalIcon width={20} height={20} stroke={theme.colors.primary} />
-              )}
-              onPress={() => navigateTo(ROUTES.PALS)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-pals"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.models}
-              active={current === ROUTES.MODELS}
-              icon={() => (
-                <ModelIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.MODELS)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-models"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.benchmark}
-              active={current === ROUTES.BENCHMARK}
-              icon={() => (
-                <BenchmarkIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.BENCHMARK)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-benchmark"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.settings}
-              active={current === ROUTES.SETTINGS}
-              icon={() => (
-                <SettingsIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.SETTINGS)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-settings"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.connections}
-              active={current === ROUTES.CONNECTIONS}
-              icon={() => (
-                <GlobeIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.CONNECTIONS)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-connections"
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.story}
-              icon={() => (
-                <HeartIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => {
-                props.navigation.closeDrawer();
-                uiStore.openStory();
-              }}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-story"
-            />
-            <PlusDrawerItem
-              onPress={() => {
-                props.navigation.closeDrawer();
-                openPlus();
-              }}
-            />
-            <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.appInfo}
-              active={current === ROUTES.APP_INFO}
-              icon={() => (
-                <AppInfoIcon
-                  width={20}
-                  height={20}
-                  stroke={theme.colors.primary}
-                />
-              )}
-              onPress={() => navigateTo(ROUTES.APP_INFO)}
-              style={styles.menuDrawerItem}
-              testID="drawer-item-app-info"
-            />
-            {/* Only show Dev Tools in debug mode */}
-            {isDebugMode && (
-              <Drawer.Item
-                label="Dev Tools"
-                icon={() => (
-                  <SettingsIcon
-                    width={20}
-                    height={20}
-                    stroke={theme.colors.primary}
-                  />
-                )}
-                onPress={() => navigateTo(ROUTES.DEV_TOOLS)}
-                style={styles.menuDrawerItem}
-              />
-            )}
-          </Drawer.Section>
-          <Divider style={styles.divider} />
+          </Pressable>
         </View>
-      ),
-      [l10n, theme, styles, navigateTo, props.navigation, current],
+        <Press
+          testID="drawer-new-chat"
+          accessibilityRole="button"
+          style={styles.newChat}
+          onPress={() => {
+            chatSessionStore.startProjectChat(undefined);
+            navigateTo(ROUTES.CHAT);
+          }}>
+          <AsterIcon
+            name="plus"
+            size={18}
+            weight={2}
+            color={theme.colors.accent.onRose}
+          />
+          <Text style={styles.newChatText}>
+            {l10n.components.sidebarContent.newChat}
+          </Text>
+        </Press>
+        <View style={styles.nav}>
+          {NAV.map(({route, icon, label, testID}, index) => {
+            const active = current === route || PARENT[current ?? ''] === route;
+            return (
+              <Arrive
+                key={route}
+                x={-14}
+                y={0}
+                delay={index * 32}
+                replay={opened}>
+                <Press
+                  testID={testID}
+                  accessibilityRole="button"
+                  accessibilityState={{selected: active}}
+                  onPress={() => navigateTo(route)}
+                  style={[styles.navItem, active && styles.navActive]}>
+                  <AsterIcon
+                    name={icon}
+                    size={18}
+                    color={theme.colors.onSurface}
+                  />
+                  <Text style={styles.navText}>
+                    {l10n.components.sidebarContent.menuItems[label]}
+                  </Text>
+                </Press>
+              </Arrive>
+            );
+          })}
+          <PlusDrawerItem
+            onPress={() => {
+              props.navigation.closeDrawer();
+              openPlus();
+            }}
+          />
+          {isDebugMode && (
+            <Pressable
+              style={styles.navItem}
+              onPress={() => navigateTo(ROUTES.DEV_TOOLS)}>
+              <Text style={styles.navText}>Dev Tools</Text>
+            </Pressable>
+          )}
+        </View>
+        <Text style={styles.caption}>
+          {l10n.components.sidebarContent.projects}
+        </Text>
+        <Pressable
+          testID="drawer-all-chats"
+          accessibilityRole="button"
+          style={styles.folder}
+          onPress={() => openFolder(undefined)}>
+          <Text style={styles.folderText}>
+            {l10n.components.sidebarContent.allChats}
+          </Text>
+        </Pressable>
+        {projectStore.projects.map(project => (
+          <Pressable
+            key={project.id}
+            testID={`drawer-project-${project.id}`}
+            accessibilityRole="button"
+            style={styles.folder}
+            onPress={() => openFolder(project.id)}>
+            <AsterIcon
+              name="folder"
+              size={16}
+              color={theme.colors.onSurfaceVariant}
+            />
+            <Text numberOfLines={1} style={styles.folderText}>
+              {project.name}
+            </Text>
+          </Pressable>
+        ))}
+        <Pressable
+          testID="drawer-new-project"
+          accessibilityRole="button"
+          style={styles.folder}
+          onPress={() => {
+            props.navigation.navigate(ROUTES.PROJECTS, {create: Date.now()});
+            props.navigation.closeDrawer();
+          }}>
+          <AsterIcon
+            name="plus"
+            size={16}
+            color={theme.colors.onSurfaceVariant}
+          />
+          <Text style={styles.folderText}>
+            {l10n.components.sidebarContent.newProject}
+          </Text>
+        </Pressable>
+      </View>
     );
 
     return (
       <ThemeProvider theme={theme}>
         {/* Light status icons while the black drawer covers them. */}
-        {props.state && getDrawerStatusFromState(props.state) === 'open' && (
-          <StatusBar barStyle="light-content" />
-        )}
+        {opened && <StatusBar barStyle="light-content" />}
         <GestureHandlerRootView style={styles.sidebarContainer}>
           <View
             style={[

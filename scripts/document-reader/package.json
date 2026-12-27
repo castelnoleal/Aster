@@ -1,0 +1,8 @@
+{
+  "name": "aster-document-reader",
+  "private": true,
+  "description": "Builds the offline page that turns documents into text",
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"fflate": "0.8.4", "pdfjs-dist": "4.10.38"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}

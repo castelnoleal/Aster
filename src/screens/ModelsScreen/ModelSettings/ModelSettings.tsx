@@ -2,7 +2,8 @@ import React, {useEffect, useRef, useState, useContext} from 'react';
 import type {TextInputInstance} from 'react-native';
 import {View, Keyboard} from 'react-native';
 
-import {Text, Switch, Chip} from 'react-native-paper';
+import {Text, Chip} from 'react-native-paper';
+import {Tick} from '../../../components/Tick';
 import {Button} from '../../../components/AsterButton';
 import LinearGradient from 'react-native-linear-gradient';
 import {MaskedView} from '../../../components/libraryViews';
@@ -99,7 +100,7 @@ export const ModelSettings: React.FC<ModelSettingsProps> = ({
     <View>
       <View style={styles.switchContainer}>
         <Text>{label}</Text>
-        <Switch
+        <Tick
           testID={`${testID}-switch`}
           value={isEnabled}
           onValueChange={value => onChange(toggleName, value)}

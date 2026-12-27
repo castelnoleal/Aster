@@ -76,7 +76,9 @@ describe('LocalApiServerCard', () => {
   it('renders the stopped state with editable config', () => {
     const {getByTestId, queryByTestId} = render(<LocalApiServerCard />);
     expect(getByTestId('local-api-server-card')).toBeTruthy();
-    expect(getByTestId('local-api-server-switch').props.value).toBe(false);
+    expect(
+      getByTestId('local-api-server-switch').props.accessibilityState.checked,
+    ).toBe(false);
     expect(getByTestId('local-api-server-port-input').props.value).toBe('8080');
     expect(getByTestId('local-api-server-port-input').props.editable).not.toBe(
       false,
@@ -188,9 +190,10 @@ describe('LocalApiServerCard', () => {
       expect(
         getByText('Lets websites in your browser use this server.'),
       ).toBeTruthy();
-      expect(getByTestId('local-api-server-web-apps-switch').props.value).toBe(
-        webAppsEnabled,
-      );
+      expect(
+        getByTestId('local-api-server-web-apps-switch').props.accessibilityState
+          .checked,
+      ).toBe(webAppsEnabled);
       const warning = queryByTestId('local-api-server-web-apps-warning');
       if (warns) {
         expect(warning?.props.children).toBe(
@@ -283,7 +286,9 @@ describe('LocalApiServerCard', () => {
       fireEvent(getByTestId('local-api-server-switch'), 'onValueChange', true);
 
       expect(store.setEnabled).not.toHaveBeenCalled();
-      expect(getByTestId('local-api-server-switch').props.value).toBe(false);
+      expect(
+        getByTestId('local-api-server-switch').props.accessibilityState.checked,
+      ).toBe(false);
       expect(input.props.value).toBe('8080');
       expect(getByText(HINT)).toBeTruthy();
     });
@@ -350,7 +355,9 @@ describe('LocalApiServerCard', () => {
   it('keeps the toggle on and config locked while failed', () => {
     setState({enabled: true, status: 'failed', lastError: 'port_in_use'});
     const {getByTestId} = render(<LocalApiServerCard />);
-    expect(getByTestId('local-api-server-switch').props.value).toBe(true);
+    expect(
+      getByTestId('local-api-server-switch').props.accessibilityState.checked,
+    ).toBe(true);
     expect(getByTestId('local-api-server-port-input').props.editable).toBe(
       false,
     );
@@ -459,7 +466,9 @@ describe('LocalApiServerCard', () => {
 
       expect(store.setPort).toHaveBeenCalledWith(9090);
       expect(store.setEnabled).not.toHaveBeenCalled();
-      expect(getByTestId('local-api-server-switch').props.value).toBe(false);
+      expect(
+        getByTestId('local-api-server-switch').props.accessibilityState.checked,
+      ).toBe(false);
       expect(getByTestId('local-api-server-teaser')).toBeTruthy();
       expect(getByTestId('sheet-title').props.children).toBe(teaserTitle);
       expect(
