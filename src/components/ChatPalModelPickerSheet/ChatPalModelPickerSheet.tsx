@@ -18,7 +18,7 @@ import {t} from '../../locales';
 import type {Pal} from '../../types/pal';
 import {CloseIcon, SettingsIcon} from '../../assets/icons';
 import {FamiliarEmblem} from '../FamiliarEmblem';
-import {familiarKeyFor} from '../../utils/familiars';
+import {familiarKeyFor, inOrder} from '../../utils/familiars';
 import {SkillsDisplay} from '../SkillsDisplay';
 
 type Tab = 'models' | 'pals';
@@ -356,7 +356,10 @@ export const ChatPalModelPickerSheet = observer(
             ]}>
             {item.id === 'models'
               ? modelStore.availableModels.map(renderModelItem)
-              : [renderDisablePalItem(), ...palStore.pals.map(renderPalItem)]}
+              : [
+                  renderDisablePalItem(),
+                  ...inOrder(palStore.pals).map(renderPalItem),
+                ]}
           </BottomSheetScrollView>
         </View>
       ),

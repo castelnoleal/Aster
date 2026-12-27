@@ -20,6 +20,7 @@ import {
   preparePalForEditing,
 } from '../../utils/pal-templates';
 import {FamiliarEmblem} from '../../components/FamiliarEmblem';
+import {inOrder} from '../../utils/familiars';
 import {FamiliarTile} from './components';
 import {PalsScreen as Catalog} from './PalsScreen';
 
@@ -34,7 +35,7 @@ export const FamiliarsScreen = observer(() => {
   const columns = Math.max(1, Math.floor((width - 16) / 316));
   const cardWidth = (width - 32 - 16 * (columns - 1)) / columns;
   const needle = query.trim().toLocaleLowerCase();
-  const collection = palStore.pals.filter(item =>
+  const collection = inOrder(palStore.pals).filter(item =>
     (item.name + ' ' + (item.description || ''))
       .toLocaleLowerCase()
       .includes(needle),

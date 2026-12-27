@@ -45,6 +45,17 @@ export const familiarKeyFor = (
     ? FAMILIAR_KEYS.find(key => key === pal.name?.trim().toLowerCase())
     : undefined;
 
+/** Aster's own familiars first, Vesper leading, then the user's in their order. */
+export const inOrder = <T extends Pick<Pal, 'name' | 'source'>>(
+  pals: readonly T[],
+): T[] => {
+  const rank = (pal: T) => {
+    const key = familiarKeyFor(pal);
+    return key ? FAMILIAR_KEYS.indexOf(key) : FAMILIAR_KEYS.length;
+  };
+  return [...pals].sort((a, b) => rank(a) - rank(b));
+};
+
 /** Tint a user gave their own pal. Built-in familiars follow the app theme. */
 export const palTint = (
   pal?: Pick<Pal, 'name' | 'source' | 'color'> | null,

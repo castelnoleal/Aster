@@ -46,6 +46,7 @@ export const EngineLogo: React.FC<EngineLogoProps> = ({
     width: inner * 0.55,
     height: inner * 0.55,
     stroke: theme.colors.accent.rose,
+    color: theme.colors.accent.rose,
   };
 
   return (

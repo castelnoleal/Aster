@@ -1379,7 +1379,7 @@
   },
   "chat": {
     "conversationReset": "Conversation reset!",
-    "modelNotLoaded": "Model not loaded. Please initialize the model.",
+    "modelNotLoaded": "Load a model to start writing",
     "completionFailed": "Completion failed: ",
     "toolCallTruncated": "Tool call cut off — the model likely ran out of room. Try a larger context or a smaller request.",
     "speculativeInitFailed": "This device could not start speculative decoding for this model — most likely there is not enough memory for the draft context. Turn off Speculative decoding under Settings → Advanced Settings and try again.",
@@ -1987,7 +1987,7 @@
     "subtitle": "They answer to you alone. Open a chat, or edit one to shape what it can do.",
     "search": "Find a familiar",
     "empty": "No familiars match your search.",
-    "summon": "Call one back",
+    "summon": "Invite another of Aster’s own",
     "vision": "New vision",
     "roleplay": "New roleplay",
     "assistant": "New assistant",

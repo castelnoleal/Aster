@@ -650,8 +650,8 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
           };
         }
         return {
-          backgroundColor: theme.colors.btnPrimaryBg,
-          borderColor: theme.colors.btnPrimaryBorder,
+          backgroundColor: theme.colors.accent.key,
+          borderColor: theme.colors.accent.key,
         };
       };
 
@@ -659,7 +659,7 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
         if (isActiveModel) {
           return theme.colors.btnReadyText;
         }
-        return theme.colors.btnPrimaryText;
+        return theme.colors.accent.onKey;
       };
 
       if (isDraftOnly) {

@@ -182,7 +182,7 @@ export const createStyles = (theme: Theme) =>
     },
     primaryActionButton: {
       flex: 1,
-      borderRadius: 16, // rounded-2xl
+      borderRadius: 10,
       borderWidth: 1,
       height: 40,
     },
