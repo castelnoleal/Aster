@@ -593,9 +593,9 @@
     "orBy": "or by",
     "versionCopiedTitle": "Version copied",
     "versionCopiedDescription": "Version information has been copied to clipboard",
-    "tour": "Tour",
-    "tourDescription": "Replay the welcome screens to see what Aster AI offers.",
-    "showIntroButton": "Show intro again",
+    "tour": "Aster’s story",
+    "tourDescription": "Meet your familiars again and change what they call you.",
+    "showIntroButton": "Open Aster’s story",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "openSourceNotices": "Open-source notices",
@@ -1096,7 +1096,9 @@
         "settings": "Settings",
         "appInfo": "App Info",
         "testCompletion": "Test Completion",
-        "projects": "Projects"
+        "projects": "Projects",
+        "connections": "Connections",
+        "story": "Aster’s story"
       },
       "deleteChatTitle": "Delete Chat",
       "deleteChatMessage": "Are you sure you want to delete this chat?",
@@ -1134,12 +1136,7 @@
         "total": "Total: ",
         "usage": "Usage: "
       },
-      "byteSizes": [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bytes", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -1147,7 +1144,9 @@
         "regenerate": "Regenerate",
         "regenerateWith": "Regenerate with",
         "edit": "Edit",
-        "reportContent": "Report Content"
+        "reportContent": "Report Content",
+        "sendToGitHub": "Send to GitHub",
+        "askElsewhere": "Ask in Claude or another app"
       }
     },
     "palHeaderRight": {
@@ -1335,7 +1334,8 @@
     "settings": "Settings",
     "appInfo": "App Info",
     "testCompletion": "Test Completion",
-    "projects": "Projects"
+    "projects": "Projects",
+    "connections": "Connections"
   },
   "chat": {
     "conversationReset": "Conversation reset!",
@@ -1787,33 +1787,42 @@
     "screen1": {
       "title": "Your diary\nis alive.",
       "titleAccent": "alive.",
-      "body": "Your imagination, emotions and thoughts take shape here as familiars. They serve one master: you.",
+      "body": "A private place for your imagination, your emotions and the thoughts you have not said aloud. Here they take shape as familiars, and they serve one master: you.",
       "cta": "Open your diary",
-      "eyebrow": "Welcome to Aster"
+      "eyebrow": "Welcome to Aster",
+      "eyebrowNamed": "Welcome, {{name}}",
+      "eyebrowReturning": "Welcome back, {{name}}",
+      "highlight": "private place"
     },
     "screen2": {
       "title": "Six familiars.\nOne master.",
-      "body": "Vesper the fox leads them. Bring a thought, a feeling or a half-formed idea, and the right one will tend to it.",
+      "body": "Vesper the fox leads them. Bring a feeling, a wish or half an idea, and the right one will sit with you.",
       "highlight": "Vesper the fox leads them.",
       "cta": "Next",
       "eyebrow": "Your familiars",
-      "titleAccent": "One master."
+      "titleAccent": "One master.",
+      "eyebrowNamed": "Yours, {{name}}",
+      "eyebrowReturning": "They missed you, {{name}}"
     },
     "screen3": {
       "title": "They live\non your phone.",
       "titleAccent": "on your phone.",
-      "body": "Download a model once and they can answer without internet. Small models are quick and private, but they can be wrong.",
+      "body": "Download a model once and they can answer without internet, even on a quiet night with no signal. Small models can be wrong, so trust your own heart too.",
       "highlight": "without internet",
-      "cta": "Got it",
-      "eyebrow": "A heads-up"
+      "cta": "Next",
+      "eyebrow": "Always near",
+      "eyebrowNamed": "Always near you, {{name}}",
+      "eyebrowReturning": "Always near you, {{name}}"
     },
     "screen4": {
       "title": "Your pages\nstay here.",
       "titleAccent": "stay here.",
-      "body": "Local chats stay on this device, and you can start without an account. Online tools connect only when used.",
-      "highlight": "Local chats stay on this device",
+      "body": "What you write to a familiar on your phone stays on your phone. No account is needed. Anything online stays off until you choose to connect it.",
+      "highlight": "stays on your phone",
       "cta": "Meet your familiar",
-      "eyebrow": "Privacy"
+      "eyebrow": "Just between us",
+      "eyebrowNamed": "Just between us, {{name}}",
+      "eyebrowReturning": "Still just between us, {{name}}"
     },
     "screen5": {
       "title": "What is on your mind?",
@@ -1866,6 +1875,15 @@
           "body": "A star phoenix who helps draft stories, verse, and dialogue."
         }
       }
+    },
+    "name": {
+      "label": "What should they call you?",
+      "hint": "Optional. Your name is kept on this phone.",
+      "known": "Your familiars will know you as {{name}}."
+    },
+    "story": {
+      "finish": "Return to your diary",
+      "again": "Open “Aster’s story” from the menu whenever you want to come back here."
     }
   },
   "downloadBanner": {
@@ -1941,7 +1959,8 @@
     "moderate": "Moderate",
     "full": "Full",
     "begin": "Where shall we begin?",
-    "touch": "Tap to greet, tap again to play, hold to pet"
+    "touch": "Tap to greet, tap again to play, hold to pet",
+    "beginNamed": "Where shall we begin, {{name}}?"
   },
   "familiarLines": {
     "vesper": {
@@ -2023,5 +2042,82 @@
     "folder": "Folder",
     "unfiled": "No project",
     "saveError": "The project could not be saved. Try again."
+  },
+  "connections": {
+    "intro": "Everything in Aster works without connecting anything. Connect only what you want, and disconnect it whenever you like.",
+    "online": "Messages to these models leave your phone and go to {{company}}.",
+    "models": "Models to show in chat",
+    "modelsHint": "Pick one from the model menu in chat.",
+    "disconnect": "Disconnect",
+    "cancel": "Cancel",
+    "paste": "Paste",
+    "connect": "Connect",
+    "failed": "That did not work: {{error}}",
+    "learnMore": "Learn more",
+    "account": {
+      "title": "Your account",
+      "body": "Sign in with Google or your instApped account to bring your instApped apps in as projects. Your chats are not uploaded.",
+      "signIn": "Continue with Google or instApped",
+      "steps": "On the page that opens, sign in, check that it shows {{request}}, approve, then copy the code and paste it here.",
+      "code": "Connection code",
+      "hello": "Signed in as {{name}}",
+      "apps": "Your apps",
+      "noApps": "You have not added any apps to instApped Community yet.",
+      "openProject": "Open as project",
+      "projectNotes": "My app “{{name}}” from instApped. Help me plan, improve and describe it.",
+      "expired": "This connection lasts seven days. Sign in again to refresh it.",
+      "signOut": "Sign out",
+      "wrongCode": "That code does not match this request. Start again.",
+      "useName": "Let my familiars call me {{name}}"
+    },
+    "chatgpt": {
+      "title": "ChatGPT plan",
+      "beta": "Beta",
+      "body": "Already paying for ChatGPT? Use your own plan here. Aster adds no charge, and replies count towards your plan’s normal limits.",
+      "signIn": "Continue with ChatGPT",
+      "waiting": "Finish signing in with your browser, then come back.",
+      "connected": "Connected as {{email}}",
+      "usage": "Manage usage",
+      "welcomeTitle": "Your ChatGPT plan is connected",
+      "welcome": "Eligible requests will use your ChatGPT plan. You can manage or limit this in ChatGPT settings.",
+      "noPlan": "Plan use was not allowed for this account, so nothing was connected.",
+      "notice": "Using ChatGPT plan"
+    },
+    "claude": {
+      "title": "Claude",
+      "body": "Claude Max, Ultra and Team plans include monthly API credit at no extra cost. Claim it on claude.ai under Billing, create a key, and paste it here.",
+      "pro": "Claude Pro has no API credit, and Anthropic does not let other apps use a Pro sign-in. With Pro, hold a message in chat and choose “Ask in Claude or another app”.",
+      "key": "Claude API key",
+      "claim": "Claim plan credit",
+      "getKey": "Get a key"
+    },
+    "openai": {
+      "title": "OpenAI API key",
+      "body": "For developers with an OpenAI API account. This is billed by OpenAI per use, separately from a ChatGPT plan.",
+      "key": "OpenAI API key",
+      "getKey": "Get a key"
+    },
+    "github": {
+      "title": "GitHub",
+      "body": "Send writing or code from a chat to your repository. Aster puts it on a new branch and opens a pull request. It never changes your main branch.",
+      "tokenHelp": "Create a fine-grained token for only the repositories you want, with Contents and Pull requests set to Read and write.",
+      "token": "GitHub token",
+      "getToken": "Create a token",
+      "connected": "Connected as {{login}}",
+      "repo": "Send changes to",
+      "noRepos": "This token cannot write to any repository. Check its permissions.",
+      "chooseFirst": "Choose a repository in Connections first."
+    },
+    "send": {
+      "title": "Send to GitHub",
+      "to": "To {{repo}}",
+      "path": "File",
+      "change": "What changed",
+      "submit": "Open pull request",
+      "badPath": "Use a path like docs/idea.md.",
+      "done": "Pull request opened",
+      "view": "View on GitHub",
+      "replace": "If the file exists, the pull request replaces its contents."
+    }
   }
 }

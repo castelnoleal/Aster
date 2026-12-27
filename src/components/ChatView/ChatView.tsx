@@ -3,6 +3,7 @@ import {
   FlatList,
   FlatListProps,
   Platform,
+  Share,
   StatusBar,
   View,
   TouchableOpacity,
@@ -40,6 +41,7 @@ import {
 import ImageView from './ImageView';
 import {BannerRow} from './BannerRow';
 import {RouterLoadStatus, boundRouterLoad} from '../RouterLoadStatus';
+import {derivedText} from '../../utils/chat';
 import {palTint} from '../../utils/familiars';
 import {createStyles} from './styles';
 
@@ -59,6 +61,7 @@ import {
   NEW_CHAT_DRAFT_KEY,
   asrStore,
   chatSessionStore,
+  connectionsStore,
   modelStore,
   voiceModeStore,
 } from '../../store';
@@ -93,6 +96,8 @@ import {
   FamiliarForms,
   VideoPalEmptyPlaceholder,
   ContentReportSheet,
+  GitHubSendSheet,
+  PlanNotice,
   GreetingBubble,
   SuggestedPromptsRow,
   VoiceBar,
@@ -100,9 +105,11 @@ import {
 import {
   AlertIcon,
   CopyIcon,
+  GithubIcon,
   GridIcon,
   PencilLineIcon,
   RefreshIcon,
+  ShareIcon,
 } from '../../assets/icons';
 
 type MenuItem = {
@@ -318,6 +325,7 @@ export const ChatView = observer(
     const [menuPosition, setMenuPosition] = React.useState({x: 0, y: 0});
     const [selectedMessage, setSelectedMessage] =
       React.useState<MessageType.Any | null>(null);
+    const [gitHubText, setGitHubText] = React.useState<string>();
     const [isReportSheetVisible, setIsReportSheetVisible] =
       React.useState(false);
 
@@ -746,10 +754,13 @@ export const ChatView = observer(
       regenerateWith: regenerateWithLabel,
       edit: editLabel,
       reportContent: reportContentLabel,
+      sendToGitHub: sendToGitHubLabel,
+      askElsewhere: askElsewhereLabel,
     } = l10n.components.chatView.menuItems;
 
     const isStopping = chatSessionStore.isStopping;
     const voiceModeOpen = voiceModeStore.isOpen;
+    const gitHubConnected = !!connectionsStore.gitHubLogin;
     const menuItems = React.useMemo((): MenuItem[] => {
       if (
         !selectedMessage ||
@@ -816,6 +827,33 @@ export const ChatView = observer(
         });
       }
 
+      const text = derivedText(selectedMessage);
+      if (isAuthor && text) {
+        baseItems.push({
+          label: askElsewhereLabel,
+          onPress: () => {
+            Share.share({message: text}).catch(() => {});
+            handleMenuDismiss();
+          },
+          icon: () => <ShareIcon stroke={theme.colors.primary} />,
+          disabled: false,
+        });
+      }
+
+      if (gitHubConnected && text) {
+        baseItems.push({
+          label: sendToGitHubLabel,
+          onPress: () => {
+            setGitHubText(text);
+            handleMenuDismiss();
+          },
+          icon: () => (
+            <GithubIcon width={24} height={24} color={theme.colors.primary} />
+          ),
+          disabled: false,
+        });
+      }
+
       baseItems.push({
         label: reportContentLabel,
         onPress: () => {
@@ -844,6 +882,9 @@ export const ChatView = observer(
       regenerateWithLabel,
       editLabel,
       reportContentLabel,
+      sendToGitHubLabel,
+      askElsewhereLabel,
+      gitHubConnected,
     ]);
 
     // ============ RENDER FUNCTIONS ============
@@ -1243,6 +1284,7 @@ export const ChatView = observer(
                   }
                 />
               )}
+              <PlanNotice />
               {onVoiceModePress && voiceModeStore.isOpen ? (
                 <VoiceBar />
               ) : (
@@ -1343,6 +1385,13 @@ export const ChatView = observer(
             anchor={menuPosition}>
             {menuItems.map(renderMenuItem)}
           </Menu>
+
+          {gitHubText !== undefined ? (
+            <GitHubSendSheet
+              text={gitHubText}
+              onClose={() => setGitHubText(undefined)}
+            />
+          ) : null}
 
           {/* Content report sheet */}
           <ContentReportSheet

@@ -1,0 +1,152 @@
+import {Buffer} from 'buffer';
+
+import {fetchWithTimeout} from '../../api/http';
+
+import {clearSecret, readSecret, writeSecret} from './secrets';
+
+const API = 'https://api.github.com';
+const SECRET = 'github';
+
+export const GITHUB_TOKEN_URL =
+  'https://github.com/settings/personal-access-tokens/new';
+
+export class GitHubError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'GitHubError';
+  }
+}
+
+export interface GitHubRepo {
+  fullName: string;
+  defaultBranch: string;
+}
+
+async function call(
+  path: string,
+  options: {method?: string; body?: unknown; token?: string} = {},
+): Promise<any> {
+  const token = options.token ?? (await readSecret<string>(SECRET));
+  if (!token) {
+    throw new GitHubError(401, 'GitHub is not connected');
+  }
+  const response = await fetchWithTimeout(
+    `${API}${path}`,
+    {
+      method: options.method ?? 'GET',
+      headers: {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'Aster',
+        ...(options.body ? {'Content-Type': 'application/json'} : {}),
+      },
+      body: options.body ? JSON.stringify(options.body) : undefined,
+    },
+    {timeoutMs: 30000},
+  );
+  const body = await response.json().catch(() => undefined);
+  if (!response.ok) {
+    throw new GitHubError(
+      response.status,
+      body?.message ?? `GitHub answered ${response.status}`,
+    );
+  }
+  return body;
+}
+
+export async function connectGitHub(token: string): Promise<{login: string}> {
+  const clean = token.trim();
+  const user = await call('/user', {token: clean});
+  await writeSecret(SECRET, clean);
+  return {login: user.login};
+}
+
+export const disconnectGitHub = () => clearSecret(SECRET);
+
+/** Repositories the token can write to, most recently pushed first. */
+export async function listGitHubRepos(): Promise<GitHubRepo[]> {
+  const repos = await call('/user/repos?sort=pushed&per_page=100');
+  return repos
+    .filter((repo: any) => repo.permissions?.push && !repo.archived)
+    .map((repo: any) => ({
+      fullName: repo.full_name,
+      defaultBranch: repo.default_branch,
+    }));
+}
+
+export interface GitHubChange {
+  repo: GitHubRepo;
+  path: string;
+  content: string;
+  title: string;
+}
+
+const encodePath = (path: string) =>
+  path.split('/').map(encodeURIComponent).join('/');
+
+/** A path inside the repository, or undefined when it could point elsewhere. */
+export function cleanRepoPath(raw: string): string | undefined {
+  const parts = raw.trim().replace(/^\/+/, '').split('/');
+  return parts.some(
+    part => !part || part === '.' || part === '..' || part === '.git',
+  )
+    ? undefined
+    : parts.join('/');
+}
+
+/**
+ * Puts one file on a new branch and opens a pull request for it. The default
+ * branch is never written to: merging stays a decision made on GitHub.
+ */
+export async function proposeGitHubChange(
+  {repo, path, content, title}: GitHubChange,
+  now = new Date(),
+): Promise<{url: string}> {
+  const base = `/repos/${repo.fullName}`;
+  const stamp = now.toISOString().replace(/\D/g, '').slice(0, 14);
+  const branch = `aster/${stamp}`;
+  const head = await call(
+    `${base}/git/ref/heads/${encodePath(repo.defaultBranch)}`,
+  );
+  let existing: string | undefined;
+  try {
+    const file = await call(
+      `${base}/contents/${encodePath(path)}?ref=${encodeURIComponent(repo.defaultBranch)}`,
+    );
+    if (Array.isArray(file)) {
+      throw new GitHubError(422, `${path} is a folder`);
+    }
+    existing = file.sha;
+  } catch (error) {
+    if (!(error instanceof GitHubError) || error.status !== 404) {
+      throw error;
+    }
+  }
+  await call(`${base}/git/refs`, {
+    method: 'POST',
+    body: {ref: `refs/heads/${branch}`, sha: head.object.sha},
+  });
+  await call(`${base}/contents/${encodePath(path)}`, {
+    method: 'PUT',
+    body: {
+      message: title,
+      content: Buffer.from(content, 'utf8').toString('base64'),
+      branch,
+      ...(existing ? {sha: existing} : {}),
+    },
+  });
+  const pull = await call(`${base}/pulls`, {
+    method: 'POST',
+    body: {
+      title,
+      head: branch,
+      base: repo.defaultBranch,
+      body: 'Sent from Aster.',
+    },
+  });
+  return {url: pull.html_url};
+}

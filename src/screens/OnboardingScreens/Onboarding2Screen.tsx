@@ -1,44 +1,25 @@
 import React from 'react';
 import {observer} from 'mobx-react';
 
-import {OnboardingScaffold} from './components/OnboardingScaffold';
 import {OnboardingBottomBar} from './components/OnboardingBottomBar';
-import {OnboardingContent} from './components/OnboardingContent';
-import {ItalicAccentTitle} from './components/ItalicAccentTitle';
-import {HighlightText} from './components/HighlightText';
-import {FamiliarGallery} from './illustrations/FamiliarGallery';
+import {OnboardingScaffold} from './components/OnboardingScaffold';
+import {useStoryPage} from './story/pages';
 import {useOnboardingHandlers} from './useOnboardingHandlers';
 
 export const Onboarding2Screen: React.FC = observer(() => {
-  const {l10n, next, goBack} = useOnboardingHandlers(2);
-  const t = l10n.onboarding;
+  const {next, goBack} = useOnboardingHandlers(2);
+  const {copy, cta, hero, content} = useStoryPage(2);
   return (
     <OnboardingScaffold
       step={2}
-      hero={<FamiliarGallery />}
-      content={
-        <OnboardingContent
-          eyebrow={t.screen2.eyebrow}
-          title={
-            <ItalicAccentTitle
-              title={t.screen2.title}
-              accent={t.screen2.titleAccent}
-            />
-          }
-          body={
-            <HighlightText
-              body={t.screen2.body}
-              phrases={[t.screen2.highlight]}
-            />
-          }
-        />
-      }
+      hero={hero}
+      content={content}
       bottomBar={
         <OnboardingBottomBar
-          primaryLabel={t.screen2.cta}
+          primaryLabel={cta}
           onPrimary={next}
           onBack={goBack}
-          backAccessibilityLabel={t.back}
+          backAccessibilityLabel={copy.back}
         />
       }
     />

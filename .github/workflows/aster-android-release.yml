@@ -148,7 +148,12 @@ jobs:
           if [[ -n "$PASSPHRASE" ]]; then
             tar -C private -cz . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:PASSPHRASE -out out/private-crash-files.tar.gz.enc
           else
-            echo "::notice::No passphrase is set, so mapping and source maps were not kept from this test build."
+            # This repository's build files are public, so the crash files are
+            # sealed with a key whose other half only the owner has.
+            openssl rand -hex 32 > "$RUNNER_TEMP/seal"
+            tar -C private -cz . | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass "file:$RUNNER_TEMP/seal" -out out/private-crash-files.tar.gz.enc
+            openssl pkeyutl -encrypt -pubin -inkey release/crash-files.pub.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in "$RUNNER_TEMP/seal" -out out/private-crash-files.key.enc
+            rm -f "$RUNNER_TEMP/seal"
           fi
       - uses: actions/upload-artifact@v4
         if: always()

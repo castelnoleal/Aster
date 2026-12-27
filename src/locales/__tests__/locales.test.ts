@@ -44,6 +44,7 @@ const EXPECTED_SECTIONS = [
   'familiars',
   'familiarForms',
   'familiarLines',
+  'connections',
   'handoff',
   'projects',
 ];

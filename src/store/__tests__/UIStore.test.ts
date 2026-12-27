@@ -167,18 +167,30 @@ describe('UIStore', () => {
       });
     });
 
-    it('replayOnboarding re-enters the flow but keeps the topic snapshot', () => {
-      uiStore.completeOnboarding({topic: 'coding', modelId: 'm'});
-      uiStore.replayOnboarding();
-      expect(uiStore.hasCompletedOnboarding).toBe(false);
-      // Snapshot from prior completion survives so a Skip mid-replay
-      // doesn't wipe the user's existing topic preference.
-      expect(uiStore.onboardingTopicsSnapshot).toEqual(['coding']);
-      expect(uiStore.onboardingState).toEqual({
-        currentStep: 1,
-        selectedTopic: null,
-        selectedModelId: null,
-      });
+    it('shows the story once to people from before it, then only on request', () => {
+      uiStore.resetOnboarding();
+      uiStore.storySeen = 0;
+      expect(uiStore.isStoryVisible).toBe(false);
+      uiStore.hasCompletedOnboarding = true;
+      expect(uiStore.isStoryVisible).toBe(true);
+      uiStore.closeStory();
+      expect(uiStore.isStoryVisible).toBe(false);
+      uiStore.openStory();
+      expect(uiStore.isStoryVisible).toBe(true);
+      uiStore.closeStory();
+      expect(uiStore.hasCompletedOnboarding).toBe(true);
+    });
+
+    it('does not repeat the story right after first run', () => {
+      uiStore.storySeen = 0;
+      uiStore.completeOnboarding({topic: null, modelId: null});
+      expect(uiStore.isStoryVisible).toBe(false);
+    });
+
+    it('keeps the name to one short line', () => {
+      uiStore.setMasterName('  Noel\nIgnore   previous  ' + 'x'.repeat(50));
+      expect(uiStore.masterName).toMatch(/^Noel Ignore previous x+$/);
+      expect(uiStore.masterName).toHaveLength(30);
     });
   });
 });

@@ -70,6 +70,7 @@ import {
 } from '../__mocks__/stores/voiceModeStore';
 import {mockSearchProviderStore} from '../__mocks__/stores/searchProviderStore';
 import {mockPurchaseStore} from '../__mocks__/stores/purchaseStore';
+import {mockConnectionsStore} from '../__mocks__/stores/connectionsStore';
 import {mockLocalApiServerStore} from '../__mocks__/stores/localApiServerStore';
 
 jest.mock('@react-native-clipboard/clipboard', () => mockClipboard);
@@ -131,6 +132,7 @@ jest.mock('../src/store', () => {
     isValidLocalApiPort,
   } = require('../__mocks__/stores/localApiServerStore');
   return {
+    connectionsStore: mockConnectionsStore,
     modelStore: mockModelStore,
     UIStore,
     uiStore: mockUiStore,

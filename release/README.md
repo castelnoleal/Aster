@@ -1,6 +1,6 @@
 # Aster Android release guide
 
-Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.3.1, code 6, on `release/android-play`.
+Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.4.0, code 7, updates the published 0.3.1 (code 6) in place.
 
 ## Build through instApped
 
@@ -32,6 +32,13 @@ Decrypt the crash files when you need them:
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in private-crash-files.tar.gz.enc -out crash-files.tar.gz
 ```
 
+A build made without that passphrase seals the crash files with `release/crash-files.pub.pem` instead. With the matching private key:
+
+```
+openssl pkeyutl -decrypt -inkey aster-crash-files.key.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in private-crash-files.key.enc -out seal
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass file:seal -in private-crash-files.tar.gz.enc -out crash-files.tar.gz
+```
+
 Upload `mapping.txt` to Play Console → App bundle explorer → Downloads, so crash reports are readable. It is taken out of the bundle because this repository's build files are public.
 
 **Before each Play upload**, raise `versionCode` in `android/app/build.gradle` above the highest code Play has seen.
@@ -53,7 +60,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 ## Play Console steps
 
 1. Merge instApped's `aster-play-release` branch, add the secrets above, and run a signed build.
-2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 6, API 36 and no 16 KB warning.
+2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 7, API 36 and no 16 KB warning.
 3. **Policy and programs → App content:** complete the forms using [play-declarations.md](play-declarations.md).
 4. **Grow users → Store presence → Main store listing:** use `fastlane/metadata/android/en-US` and `release/assets/play`.
 5. After the phone checks pass, promote to closed testing if your account needs it, then request production access.

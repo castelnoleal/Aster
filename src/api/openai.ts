@@ -19,9 +19,12 @@ import {
   normalizeUrl,
   resolveTimeout,
 } from './http';
-import {bodyExtras, readFinish} from './servers';
+import {bodyExtras, profileFor, readFinish} from './servers';
 import type {FinishRead, RemoteEndpoint} from './servers';
 import type {Samplers} from '../utils/samplerParams';
+import type {ServerType} from '../utils/serverTypes';
+import {fetchChatGptModels, streamChatGptPlan} from './chatgptPlan';
+import {fetchClaudeModels, streamClaude} from './claude';
 
 /** Chat message type compatible with OpenAI API format */
 export interface OpenAIChatMessage {
@@ -221,7 +224,20 @@ export async function fetchModelsWithHeaders(
   serverUrl: string,
   apiKey?: string,
   timeoutMs?: number,
+  serverType?: ServerType,
 ): Promise<FetchModelsResult> {
+  if (serverType === 'Anthropic') {
+    return {
+      models: await fetchClaudeModels(serverUrl, apiKey, timeoutMs),
+      headers: {},
+    };
+  }
+  if (serverType === 'ChatGPT') {
+    return {
+      models: await fetchChatGptModels(serverUrl, timeoutMs),
+      headers: {},
+    };
+  }
   const url = `${normalizeUrl(serverUrl)}/v1/models`;
   const response = await fetchWithTimeout(
     url,
@@ -260,8 +276,14 @@ export async function fetchModels(
   serverUrl: string,
   apiKey?: string,
   timeoutMs?: number,
+  serverType?: ServerType,
 ): Promise<RemoteModelInfo[]> {
-  const {models} = await fetchModelsWithHeaders(serverUrl, apiKey, timeoutMs);
+  const {models} = await fetchModelsWithHeaders(
+    serverUrl,
+    apiKey,
+    timeoutMs,
+    serverType,
+  );
   return models;
 }
 
@@ -273,9 +295,10 @@ export async function testConnection(
   serverUrl: string,
   apiKey?: string,
   timeoutMs?: number,
+  serverType?: ServerType,
 ): Promise<{ok: boolean; modelCount: number; error?: string}> {
   try {
-    const models = await fetchModels(serverUrl, apiKey, timeoutMs);
+    const models = await fetchModels(serverUrl, apiKey, timeoutMs, serverType);
     return {ok: true, modelCount: models.length};
   } catch (error: any) {
     return {ok: false, modelCount: 0, error: error.message || 'Unknown error'};
@@ -471,6 +494,16 @@ export async function streamChatCompletion(
   const encodedMessages = hasLocalImageAttachment(params.messages)
     ? await encodeMessagesForRemote(params.messages)
     : params.messages;
+
+  if (serverType === 'Anthropic' || serverType === 'ChatGPT') {
+    const send = serverType === 'Anthropic' ? streamClaude : streamChatGptPlan;
+    return send(
+      {...params, messages: encodedMessages},
+      endpoint,
+      signal,
+      onToken,
+    );
+  }
 
   return new Promise<CompletionResult>((resolve, reject) => {
     if (signal?.aborted) {
@@ -709,9 +742,13 @@ export async function streamChatCompletion(
 
     // Every key beyond the transport's own comes from the server profile, and
     // the transport's keys are spread last so a profile cannot shadow one.
+    // OpenAI's reasoning models refuse a request that sets these.
+    const samplers = profileFor(serverType).fixedSampling?.test(params.model)
+      ? {...params.samplers, temperature: undefined, top_p: undefined}
+      : params.samplers;
     const requestBody = {
       ...bodyExtras(serverType, {
-        samplers: params.samplers,
+        samplers,
         reasoning: params.reasoning,
       }),
       ...transportBody,

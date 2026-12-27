@@ -14,7 +14,7 @@ import type {CompletionParams} from '../../utils/completionTypes';
 import type {ReasoningIntent} from '../../utils/completionTypes';
 import {defaultCompletionParams} from '../../utils/completionSettingsVersions';
 import {pickSamplers} from '../../utils/samplerParams';
-import {SERVER_TYPE_OPTIONS} from '../../utils/serverTypes';
+import {SHARED_WIRE_TYPES} from '../../utils/serverTypes';
 import type {ServerType} from '../../utils/serverTypes';
 
 class FakeXHR {
@@ -120,7 +120,7 @@ const MOVED_SAMPLERS = {
 
 const REASONING: ReasoningIntent = {enabled: true, effort: 'high'};
 
-describe.each(SERVER_TYPE_OPTIONS)('a turn to a %s server', serverType => {
+describe.each(SHARED_WIRE_TYPES)('a turn to a %s server', serverType => {
   // Against the table rather than a restatement of it: the wire names and the
   // reasoning keys are pinned where the table is, and a turn that dropped the
   // samplers, the reasoning intent or the server type shows up here as a body

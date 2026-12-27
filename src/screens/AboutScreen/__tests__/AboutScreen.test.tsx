@@ -86,10 +86,10 @@ describe('AboutScreen', () => {
     fireEvent.press(privacy);
     fireEvent.press(terms);
     expect(Linking.openURL).toHaveBeenCalledWith(
-      'https://github.com/castelnoleal/Aster/blob/main/docs/privacy-policy.md',
+      'https://github.com/castelnoleal/Aster/blob/HEAD/docs/privacy-policy.md',
     );
     expect(Linking.openURL).toHaveBeenCalledWith(
-      'https://github.com/castelnoleal/Aster/blob/main/docs/terms.md',
+      'https://github.com/castelnoleal/Aster/blob/HEAD/docs/terms.md',
     );
     expect(notices.props.testID).toBe('about-open-source-notices');
   });

@@ -1,9 +1,9 @@
 name: Aster release check
 # Builds and tests every release-branch commit without the upload key, then
-# keeps the reports and screenshots on the evidence/android-play branch.
+# keeps the reports and screenshots on the evidence/play branch.
 on:
   push:
-    branches: ['release/android-play']
+    branches: ['release/play']
     paths-ignore:
       - 'release/**'
       - 'docs/**'

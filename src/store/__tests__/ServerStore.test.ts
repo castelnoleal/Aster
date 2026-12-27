@@ -854,6 +854,7 @@ describe('ServerStore', () => {
         'http://localhost:1234',
         undefined,
         600000,
+        undefined,
       );
     });
 
@@ -873,6 +874,7 @@ describe('ServerStore', () => {
 
       expect(mockedFetchList).toHaveBeenCalledWith(
         'http://localhost:1234',
+        undefined,
         undefined,
         undefined,
       );
@@ -1205,6 +1207,7 @@ describe('ServerStore', () => {
         'http://localhost:1234',
         undefined,
         undefined,
+        undefined,
       );
     });
 
@@ -1234,6 +1237,7 @@ describe('ServerStore', () => {
         'http://localhost:1234',
         undefined,
         600000,
+        undefined,
       );
     });
 
@@ -1254,6 +1258,7 @@ describe('ServerStore', () => {
       expect(mockedTestConnection).toHaveBeenCalledWith(
         'http://localhost:1234',
         'sk-key',
+        undefined,
         undefined,
       );
     });

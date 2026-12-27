@@ -17,6 +17,9 @@ import {
   type TopicKey,
 } from './onboarding/types';
 
+/** Raise when the introduction changes enough that everyone should see it. */
+export const STORY_VERSION = 1;
+
 export class UIStore {
   static readonly GROUP_KEYS = {
     READY_TO_USE: 'ready_to_use',
@@ -117,6 +120,13 @@ export class UIStore {
   // before any choice.
   lastFamiliarId: string | null | undefined = undefined;
 
+  // What the familiars call the user. Never leaves the phone on its own; it is
+  // part of the prompt a chosen model reads.
+  masterName = '';
+  // Last introduction this user has seen, and whether it is open again now.
+  storySeen = 0;
+  storyOpen = false;
+
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
@@ -134,6 +144,8 @@ export class UIStore {
         'familiarForms',
         'handoffHints',
         'lastFamiliarId',
+        'masterName',
+        'storySeen',
       ],
       storage: AsyncStorage,
     });
@@ -246,6 +258,7 @@ export class UIStore {
   }) {
     runInAction(() => {
       this.hasCompletedOnboarding = true;
+      this.storySeen = STORY_VERSION;
       // Persisted snapshot stays as `TopicKey[]` for multi-tag headroom.
       // Derive from the new scalar: null → [], else [topic].
       this.onboardingTopicsSnapshot = topic === null ? [] : [topic];
@@ -262,14 +275,25 @@ export class UIStore {
     });
   }
 
-  // User-triggered replay (About → Show intro again). Re-enters the flow
-  // without nuking the persisted topic snapshot; the user's next finish
-  // will overwrite it. Distinct from `resetOnboarding` (dev/E2E nuke).
-  replayOnboarding() {
-    runInAction(() => {
-      this.hasCompletedOnboarding = false;
-      this.onboardingState = {...INITIAL_ONBOARDING_STATE};
-    });
+  setMasterName(name: string) {
+    this.masterName = name.replace(/\s+/g, ' ').trim().slice(0, 30);
+  }
+
+  /** Open on request, or once for anyone who has not met this version. */
+  get isStoryVisible(): boolean {
+    return (
+      this.hasCompletedOnboarding &&
+      (this.storyOpen || this.storySeen < STORY_VERSION)
+    );
+  }
+
+  openStory() {
+    this.storyOpen = true;
+  }
+
+  closeStory() {
+    this.storyOpen = false;
+    this.storySeen = STORY_VERSION;
   }
 
   isDownloadBannerDismissed(modelId: string): boolean {

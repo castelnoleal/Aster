@@ -14,10 +14,10 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
       shell: bash
       run: |
-        # 0.2.0 (code 3), commit 14994db: the last native build that passed its launch check.
-        # GitHub deletes that file on 8 January 2027. After that the upgrade check
-        # is reported as skipped until a newer accepted test APK is named here.
-        if gh run download 51827795748 -R castelnoleal/Aster -n Aster-R8-Android-TEST-ONLY -D old; then
+        # 0.3.1 (code 6), commit 6c5b3b7: the build published on Play, signed with
+        # the test key. GitHub deletes that file in late January 2027. After that
+        # the upgrade check is reported as skipped until a newer one is named here.
+        if gh run download 51984957049 -R castelnoleal/Aster -n Aster-0.3.1-6-6c5b3b7f-TEST-ONLY -D old; then
           find old -name '*.apk' -exec mv {} old.apk \;
         else
           echo "::warning::No previous build is available, so the in-place upgrade was NOT checked."

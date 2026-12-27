@@ -6,3 +6,4 @@ export {Onboarding4Screen} from './Onboarding4Screen';
 export {Onboarding5Screen} from './Onboarding5Screen';
 export {Onboarding6Screen} from './Onboarding6Screen';
 export {OnboardingStack} from './OnboardingStack';
+export {StoryOverlay} from './story/StoryOverlay';

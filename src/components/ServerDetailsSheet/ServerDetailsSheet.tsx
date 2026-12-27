@@ -127,7 +127,12 @@ export const ServerDetailsSheet: React.FC<ServerDetailsSheetProps> = observer(
           const timeoutMs =
             parseTimeoutMs(timeoutSecondsRef.current) ??
             savedServer?.requestTimeoutMs;
-          const result = await testConnection(trimmedUrl, key, timeoutMs);
+          const result = await testConnection(
+            trimmedUrl,
+            key,
+            timeoutMs,
+            savedServer?.serverType,
+          );
           setProbeResult({ok: result.ok, error: result.error});
         } catch (error: any) {
           setProbeResult({ok: false, error: error.message});

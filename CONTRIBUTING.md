@@ -44,7 +44,7 @@ We highly encourage testing your changes before submitting a pull request.
 
 `PLUS_STORE_GATE` is an environment variable of the command that bundles the JS, not a `.env` key.
 
-- Unset (the default): every PocketPal Plus feature is free and no purchase UI appears.
+- Unset (the default): every Plus feature is free and no purchase UI appears.
 - `true`: Plus is gated behind a purchase. Only the official store builds set it.
 - E2E builds (`E2E_BUILD=true`) are gated by default; `PLUS_STORE_GATE=false` turns that off.
 
@@ -81,13 +81,7 @@ If your changes affect the app's behavior, ensure you include or update tests as
 
 ### Translations (Localization)
 
-PocketPal uses [Weblate](https://hosted.weblate.org/translate/pocketpal-ai) for managing translations. When adding or changing user-facing strings:
-
-- **Only edit `src/locales/en.json`** (the English source file). Do not edit `ja.json`, `zh.json`, or other language files directly — they are managed by translators through Weblate and will be overwritten.
-- Use `{{placeholder}}` syntax (double braces) for dynamic values, e.g. `"Imported {{count}} sessions"`.
-- Run `yarn l10n:validate` to check that your JSON is valid and placeholders are consistent.
-
-**To contribute translations**, visit [PocketPal on Weblate](https://hosted.weblate.org/translate/pocketpal-ai) — no code changes needed.
+English copy lives in `src/locales/en.json`, the only locale file to edit for new text. Anything missing in another language falls back to English until it is translated. Run `yarn l10n:validate` after a change.
 
 ### Commit Message Guidelines
 
@@ -102,7 +96,7 @@ We follow the **Conventional Commits** specification for our commit messages to 
 
 1. Commit your changes following the commit message guidelines.
 2. Push your branch to your fork.
-3. Open a pull request from your branch in your fork to the `main` branch of this repository.
+3. Open a pull request from your branch in your fork to the default branch of this repository.
 4. Follow the pull request template and fill in all relevant details.
 
 Before opening a pull request, make sure:
@@ -116,6 +110,6 @@ Using an AI agent? Point it at [`AGENTS.md`](./AGENTS.md).
 
 ## License
 
-By contributing to PocketPal AI (this repository), you agree to license your contributions under the MIT license.
+By contributing to Aster, you agree to license your contributions under the MIT license.
 
 You also confirm that you have the right to submit the contribution, and that it does not include code or content you are not permitted to license under MIT.

@@ -3,7 +3,7 @@ name: Aster acceptance re-run
 # script changes. The app under test is not rebuilt.
 on:
   push:
-    branches: ['release/android-play']
+    branches: ['release/play']
     paths: ['scripts/release/acceptance.py', '.github/workflows/aster-acceptance-rerun.yml', '.github/actions/aster-acceptance/**']
 concurrency:
   group: aster-acceptance

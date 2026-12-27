@@ -945,6 +945,7 @@ describe('RemoteModelSheet', () => {
           'http://192.168.1.5:9931/',
           undefined,
           undefined,
+          'unknown',
         );
       });
     });

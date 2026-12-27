@@ -9,7 +9,10 @@
 import type {ReasoningIntent} from '../../../utils/completionTypes';
 import {EFFORT_LEVELS} from '../../../utils/reasoningCapability';
 import type {SamplerParam, Samplers} from '../../../utils/samplerParams';
-import {SERVER_TYPE_OPTIONS} from '../../../utils/serverTypes';
+import {
+  SERVER_TYPE_OPTIONS,
+  SHARED_WIRE_TYPES,
+} from '../../../utils/serverTypes';
 import type {ServerType} from '../../../utils/serverTypes';
 import {slotsAfterSamplerRequest} from '../../../../jest/fixtures/llamaServerWire';
 import {TRANSPORT_BODY_KEYS} from '../../openai';
@@ -197,6 +200,8 @@ const REASONING_ROWS: Record<ServerType, Row[]> = {
   Ollama: ollamaRows,
   OpenAI: openaiRows,
   vLLM: vllmRows,
+  Anthropic: silentRows,
+  ChatGPT: silentRows,
   unknown: silentRows,
 };
 
@@ -352,7 +357,7 @@ describe('bodyExtras (sampler forwarding)', () => {
   );
 });
 
-describe.each(SERVER_TYPE_OPTIONS)('the %s token limit', serverType => {
+describe.each(SHARED_WIRE_TYPES)('the %s token limit', serverType => {
   it.each([-1, 0])('omits n_predict %d, which means no limit', nPredict => {
     expect(
       samplerBody(serverType, {temperature: 0.5, n_predict: nPredict}),

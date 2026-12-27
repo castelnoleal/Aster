@@ -847,7 +847,14 @@ export const useChatSession = (
     const project = await projectStore.contextFor(message.text);
     const promptFragments = [
       ...(pal && familiarKeyFor(pal)
-        ? [FORM_INSTRUCTIONS[chatSessionStore.formFor(pal.id)]]
+        ? [
+            FORM_INSTRUCTIONS[chatSessionStore.formFor(pal.id)],
+            ...(uiStore.masterName
+              ? [
+                  `The person you serve is called ${uiStore.masterName}. Use the name warmly but sparingly.`,
+                ]
+              : []),
+          ]
         : []),
       ...(project.notes ? [project.notes] : []),
     ];

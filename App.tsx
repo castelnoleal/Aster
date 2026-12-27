@@ -57,9 +57,10 @@ import {
   SettingsScreen,
   BenchmarkScreen,
   AboutScreen,
+  ConnectionsScreen,
 } from './src/screens';
 import PalsScreen from './src/screens/PalsScreen';
-import {OnboardingStack} from './src/screens/OnboardingScreens';
+import {OnboardingStack, StoryOverlay} from './src/screens/OnboardingScreens';
 
 // Check if app is in debug mode
 const isDebugMode = __DEV__;
@@ -100,7 +101,18 @@ const SwitchPoint: React.FC<SwitchPointProps> = observer(({drawer}) => {
   if (!uiStore.hasCompletedOnboarding) {
     return <OnboardingStack />;
   }
-  return <>{drawer}</>;
+  const story = uiStore.isStoryVisible;
+  return (
+    <>
+      <View
+        style={splashStyles.fill}
+        importantForAccessibility={story ? 'no-hide-descendants' : 'auto'}
+        accessibilityElementsHidden={story}>
+        {drawer}
+      </View>
+      {story ? <StoryOverlay /> : null}
+    </>
+  );
 });
 
 const App = observer(() => {
@@ -221,6 +233,15 @@ const App = observer(() => {
                             }}
                           />
 
+                          <Drawer.Screen
+                            name={ROUTES.CONNECTIONS}
+                            component={gestureHandlerRootHOC(ConnectionsScreen)}
+                            options={{
+                              headerStyle: styles.headerWithoutDivider,
+                              title: currentL10n.screenTitles.connections,
+                            }}
+                          />
+
                           {/* Only show Dev Tools screen in debug mode */}
                           {isDebugMode && DevToolsScreen && (
                             <Drawer.Screen
@@ -310,6 +331,7 @@ const createStyles = (theme: Theme) =>
 // nothing to line up with the native launch screen. The two colours match
 // Android's splash_background so the hand-over does not flash.
 const splashStyles = StyleSheet.create({
+  fill: {flex: 1},
   light: {flex: 1, backgroundColor: '#FFF8F7'},
   dark: {flex: 1, backgroundColor: '#181516'},
 });

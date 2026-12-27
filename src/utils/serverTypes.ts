@@ -11,12 +11,21 @@ export const SERVER_TYPE_OPTIONS = [
   'Ollama',
   'OpenAI',
   'vLLM',
+  'Anthropic',
+  'ChatGPT',
   'unknown',
 ] as const;
 
 export type ServerTypeOption = (typeof SERVER_TYPE_OPTIONS)[number];
 
 export type ServerType = ServerTypeOption;
+
+/** Types that speak their own format instead of OpenAI chat completions. */
+export const OWN_WIRE_TYPES: readonly ServerType[] = ['Anthropic', 'ChatGPT'];
+
+export const SHARED_WIRE_TYPES = SERVER_TYPE_OPTIONS.filter(
+  type => !OWN_WIRE_TYPES.includes(type),
+);
 
 /**
  * Persisted records are not type-checked on hydration, and detection may fail,
@@ -34,7 +43,10 @@ export function toServerType(raw: unknown): ServerType {
  * `server-type-dropdown`; each item carries `server-type-option-<value>` so
  * e2e can both read the seeded value and pick an override.
  */
-export const SERVER_TYPE_DROPDOWN_OPTIONS = SERVER_TYPE_OPTIONS.map(option => ({
+export const SERVER_TYPE_DROPDOWN_OPTIONS = SERVER_TYPE_OPTIONS.filter(
+  // Set up by signing in on the Connections page, never by address.
+  option => option !== 'ChatGPT',
+).map(option => ({
   value: option,
   label: option,
   testID: `server-type-option-${option}`,
@@ -55,6 +67,9 @@ export function seedServerType(
   try {
     if (new URL(url).hostname.endsWith('api.openai.com')) {
       return 'OpenAI';
+    }
+    if (new URL(url).hostname === 'api.anthropic.com') {
+      return 'Anthropic';
     }
   } catch {
     // ignore malformed URL

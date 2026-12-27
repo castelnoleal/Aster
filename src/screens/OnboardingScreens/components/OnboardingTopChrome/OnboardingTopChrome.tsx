@@ -26,60 +26,65 @@ export type OnboardingChromeStep = 'splash' | 1 | 2 | 3 | 4 | 5 | 6 | null;
  *   - 6                → no Stepper + "Skip for now" (telegraphs that the
  *                        deferred action is downloading, not browsing copy)
  */
-export const OnboardingTopChrome: React.FC<{step: OnboardingChromeStep}> =
-  observer(({step}) => {
-    const theme = useTheme();
-    const insets = useSafeAreaInsets();
-    const styles = createStyles(theme, insets.top);
-    const l10n = useContext(L10nContext);
-    const t = l10n.onboarding;
+export const OnboardingTopChrome: React.FC<{
+  step: OnboardingChromeStep;
+  /** Replaces first-run skipping, for a story opened again later. */
+  onSkip?: () => void;
+}> = observer(({step, onSkip: onSkipOverride}) => {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const styles = createStyles(theme, insets.top);
+  const l10n = useContext(L10nContext);
+  const t = l10n.onboarding;
 
-    const onSkip = useCallback(() => {
-      uiStore.completeOnboarding({
-        topic: uiStore.onboardingState.selectedTopic,
-        modelId: null,
-      });
-    }, []);
-
-    if (step === null || step === 'splash') {
-      return null;
+  const onSkip = useCallback(() => {
+    if (onSkipOverride) {
+      onSkipOverride();
+      return;
     }
+    uiStore.completeOnboarding({
+      topic: uiStore.onboardingState.selectedTopic,
+      modelId: null,
+    });
+  }, [onSkipOverride]);
 
-    const showStepper = step >= 1 && step <= 4;
-    let topRight: React.ReactNode = null;
-    if (step >= 1 && step <= 5) {
-      topRight = (
-        <OnboardingSkipButton
-          label={t.skip}
-          onPress={onSkip}
-          color={showStepper ? theme.colors.accent.onWine : undefined}
-        />
-      );
-    } else if (step === 6) {
-      topRight = <OnboardingSkipButton label={t.skipForNow} onPress={onSkip} />;
-    }
+  if (step === null || step === 'splash') {
+    return null;
+  }
 
-    return (
-      <View pointerEvents="box-none" style={styles.root}>
-        <View pointerEvents="box-none" style={styles.band}>
-          {showStepper ? (
-            <View pointerEvents="none" style={styles.stepperSlot}>
-              <Stepper
-                total={4}
-                current={step as number}
-                activeColor={theme.colors.accent.rose}
-                inactiveColor={withOpacity(theme.colors.accent.onWine, 0.3)}
-                style={styles.stepperOverride}
-              />
-            </View>
-          ) : null}
-          {topRight ? (
-            <View style={styles.topRightSlot}>{topRight}</View>
-          ) : null}
-        </View>
-      </View>
+  const showStepper = step >= 1 && step <= 4;
+  let topRight: React.ReactNode = null;
+  if (step >= 1 && step <= 5) {
+    topRight = (
+      <OnboardingSkipButton
+        label={t.skip}
+        onPress={onSkip}
+        color={showStepper ? theme.colors.accent.onWine : undefined}
+      />
     );
-  });
+  } else if (step === 6) {
+    topRight = <OnboardingSkipButton label={t.skipForNow} onPress={onSkip} />;
+  }
+
+  return (
+    <View pointerEvents="box-none" style={styles.root}>
+      <View pointerEvents="box-none" style={styles.band}>
+        {showStepper ? (
+          <View pointerEvents="none" style={styles.stepperSlot}>
+            <Stepper
+              total={4}
+              current={step as number}
+              activeColor={theme.colors.accent.rose}
+              inactiveColor={withOpacity(theme.colors.accent.onWine, 0.3)}
+              style={styles.stepperOverride}
+            />
+          </View>
+        ) : null}
+        {topRight ? <View style={styles.topRightSlot}>{topRight}</View> : null}
+      </View>
+    </View>
+  );
+});
 
 /** Map a React Navigation route name to a chrome step. */
 export const chromeStepFromRouteName = (

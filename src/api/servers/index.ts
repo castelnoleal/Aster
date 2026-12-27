@@ -52,6 +52,10 @@ export interface ServerProfile {
    * is a router is decided from its models list.
    */
   hasRouter: boolean;
+  /** Models that refuse a request setting temperature or top_p. */
+  fixedSampling?: RegExp;
+  /** Absent = every listed model can chat. */
+  isChatModel?(id: string): boolean;
   /** Absent = `/v1/models` rows carry no caps worth reading. Pure. */
   readListRow?(row: RemoteModelInfo | undefined): ListDerivedCaps;
 }
@@ -277,6 +281,11 @@ export const SERVER_PROFILES = {
     hasRouter: false,
   },
   OpenAI: {
+    fixedSampling: /^(o\d|gpt-([5-9]|\d\d))/,
+    // The list mixes in speech, image and embedding models.
+    isChatModel: (id: string) =>
+      /^(gpt-|o\d|chatgpt-)/.test(id) &&
+      !/audio|realtime|transcribe|tts|image|search|instruct|embedding/.test(id),
     sendNames: BASE_SEND_NAMES,
     reasoningExtras: openaiReasoningExtras,
     hasProps: false,
@@ -285,6 +294,21 @@ export const SERVER_PROFILES = {
   vLLM: {
     sendNames: BASE_SEND_NAMES,
     reasoningExtras: vllmReasoningExtras,
+    hasProps: false,
+    hasRouter: false,
+  },
+  // These two have their own wire format (`api/claude.ts`,
+  // `api/chatgptPlan.ts`), which takes no samplers beyond a token limit.
+  Anthropic: {
+    sendNames: {},
+    reasoningExtras: noReasoningExtras,
+    hasProps: false,
+    hasRouter: false,
+    readListRow: readLlamaCppListRow,
+  },
+  ChatGPT: {
+    sendNames: {},
+    reasoningExtras: noReasoningExtras,
     hasProps: false,
     hasRouter: false,
   },

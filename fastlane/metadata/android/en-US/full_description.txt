@@ -20,7 +20,7 @@ CHOOSE YOUR MODEL
 • Browse and download GGUF models from Hugging Face, or import a file
 • Adjust temperature, context length and other settings
 • Measure speed on your phone with the built-in benchmark
-• Connect your own compatible server if you want to
+• Connect your ChatGPT plan, a Claude key or your own server if you want to
 
 ALSO INCLUDED
 • Dictation and read-aloud, with voices you can download
@@ -28,7 +28,7 @@ ALSO INCLUDED
 • Chat export, and light and dark themes
 
 PRIVACY
-You don't need an account. With a downloaded model, your chats are processed and stored on your phone. Downloading models, web search, remote servers and reports you choose to send use the internet.
+You don't need an account. With a downloaded model, your chats are processed and stored on your phone. Downloading models, web search, services you connect and reports you choose to send use the internet.
 
 WHAT YOU NEED
 A 64-bit phone with free storage. Models range from a few hundred megabytes to several gigabytes. Speed and quality depend on your phone and the model you pick.

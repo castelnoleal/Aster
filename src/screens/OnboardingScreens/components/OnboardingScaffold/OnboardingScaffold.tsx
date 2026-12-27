@@ -1,5 +1,6 @@
 import React from 'react';
 import {ScrollView, View} from 'react-native';
+import {KeyboardAvoidingView} from 'react-native-keyboard-controller';
 import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {useTheme} from '../../../../hooks';
@@ -40,13 +41,17 @@ export const OnboardingScaffold: React.FC<OnboardingScaffoldProps> = ({
   const styles = createStyles(theme);
   if (hero) {
     return (
-      <View testID={`onboarding-screen-${step}`} style={styles.root}>
+      <KeyboardAvoidingView
+        behavior="padding"
+        testID={`onboarding-screen-${step}`}
+        style={styles.root}>
         <View style={[styles.hero, {paddingTop: insets.top + HERO_CHROME}]}>
           {hero}
         </View>
         <ScrollView
           style={styles.copy}
           contentContainerStyle={styles.copyContent}
+          keyboardShouldPersistTaps="handled"
           bounces={false}>
           {content}
         </ScrollView>
@@ -55,7 +60,7 @@ export const OnboardingScaffold: React.FC<OnboardingScaffoldProps> = ({
             {bottomBar}
           </View>
         ) : null}
-      </View>
+      </KeyboardAvoidingView>
     );
   }
   return (

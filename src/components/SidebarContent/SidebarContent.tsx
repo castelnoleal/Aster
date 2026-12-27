@@ -27,6 +27,8 @@ import {
   ChatIcon,
   EditIcon,
   FolderIcon,
+  GlobeIcon,
+  HeartIcon,
   ModelIcon,
   PalIcon,
   SettingsIcon,
@@ -635,6 +637,35 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               onPress={() => navigateTo(ROUTES.SETTINGS)}
               style={styles.menuDrawerItem}
               testID="drawer-item-settings"
+            />
+            <Drawer.Item
+              label={l10n.components.sidebarContent.menuItems.connections}
+              icon={() => (
+                <GlobeIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.CONNECTIONS)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-connections"
+            />
+            <Drawer.Item
+              label={l10n.components.sidebarContent.menuItems.story}
+              icon={() => (
+                <HeartIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => {
+                props.navigation.closeDrawer();
+                uiStore.openStory();
+              }}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-story"
             />
             <PlusDrawerItem
               onPress={() => {

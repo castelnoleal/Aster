@@ -29,7 +29,7 @@ CHOOSE YOUR MODEL
 • Browse and download GGUF models from Hugging Face, or import a file
 • Adjust temperature, context length and other settings
 • Measure speed on your phone with the built-in benchmark
-• Connect your own compatible server if you want to
+• Connect your ChatGPT plan, a Claude key or your own server if you want to
 
 ALSO INCLUDED
 • Dictation and read-aloud, with voices you can download
@@ -37,7 +37,7 @@ ALSO INCLUDED
 • Chat export, and light and dark themes
 
 PRIVACY
-You don't need an account. With a downloaded model, your chats are processed and stored on your phone. Downloading models, web search, remote servers and reports you choose to send use the internet.
+You don't need an account. With a downloaded model, your chats are processed and stored on your phone. Downloading models, web search, services you connect and reports you choose to send use the internet.
 
 WHAT YOU NEED
 A 64-bit phone with free storage. Models range from a few hundred megabytes to several gigabytes. Speed and quality depend on your phone and the model you pick.
@@ -46,13 +46,13 @@ AI replies can be wrong. Check important information. To flag a reply, open its 
 
 Aster is open source and derived from PocketPal AI under the MIT license.
 
-## Release notes (0.3.1)
-• New pale-red and black look
-• Animated familiars with Light, Moderate and Full forms
-• Project folders with pinned notes and chat search
-• Aster asks before handing a chat to another familiar
-• Report content, feedback and model error reports work again
-• Newer recommended models are back in the model list
+## Release notes (0.4.0)
+• Your diary is alive: a new, warmer introduction you can reopen from the menu
+• Tell your familiars what to call you
+• Vesper the fox leads a new look, icon and launch screen
+• Familiars play, doze and react to your touch
+• Optional connections: your ChatGPT plan (beta), Claude, GitHub, and your Google or instApped account
+• Clearer icons in dark mode and better fit on small phones
 
 ## Feature captions, with alt text for each screenshot
 1. **AI chat that runs on your phone.** Alt: A chat with Vesper answering a request for three quiet Sunday ideas

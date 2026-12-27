@@ -149,6 +149,7 @@ export const RemoteModelSheet: React.FC<RemoteModelSheetProps> = observer(
             trimmedUrl,
             key,
             timeoutMs,
+            seedServerType(undefined, trimmedUrl),
           );
           setProbeResult({ok: true});
           setAvailableModels(models);

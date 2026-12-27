@@ -6,7 +6,8 @@ import {observer} from 'mobx-react';
 
 import {useTheme} from '../../hooks';
 import {createStyles} from './styles';
-import {chatSessionStore, modelStore, palStore} from '../../store';
+import {t} from '../../locales';
+import {chatSessionStore, modelStore, palStore, uiStore} from '../../store';
 import {familiarKeyFor} from '../../utils/familiars';
 import {FamiliarForms} from '../FamiliarForms';
 import {useNavigation} from '@react-navigation/native';
@@ -91,7 +92,9 @@ export const ChatEmptyPlaceholder = observer(
         <View style={[styles.container, {marginBottom: bottomComponentHeight}]}>
           <FamiliarForms pal={familiar} />
           <Text variant="headlineMedium" style={styles.begin}>
-            {l10n.familiarForms.begin}
+            {uiStore.masterName
+              ? t(l10n.familiarForms.beginNamed, {name: uiStore.masterName})
+              : l10n.familiarForms.begin}
           </Text>
         </View>
       ) : (

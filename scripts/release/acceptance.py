@@ -220,13 +220,34 @@ def seed_ui(value):
     value['colorScheme'] = 'dark'
 
 
+def read_story():
+    """Someone updating meets the new introduction once, over their open chat."""
+    wait(test_id='onboarding-screen-1', seconds=40)
+    time.sleep(2)
+    shot('story-1')
+    tap(wait(test_id='onboarding-primary'))
+    field = wait(test_id='onboarding-name')
+    tap(field)
+    shell("input text 'Noel'")
+    time.sleep(2)
+    shot('story-2-typing')
+    assert find(test_id='onboarding-primary') is not None, 'the keyboard hides the way on'
+    shell('input keyevent KEYCODE_ESCAPE', check=False)
+    for page in (2, 3, 4):
+        wait(test_id=f'onboarding-screen-{page}')
+        time.sleep(1)
+        shot(f'story-{page}')
+        tap(wait(test_id='onboarding-primary'))
+    wait(test_id='menu-button')
+
+
 @phase('Upgrade keeps chats and settings')
 def upgrade(args):
     if not pathlib.Path(args.old).exists():
         install_new(args)
         launch(25)
         shell(f'am force-stop {PKG}')
-        edit_settings({'UIStore': seed_ui})
+        edit_settings({'UIStore': lambda v: (seed_ui(v), v.update(storySeen=1))})
         raise Skipped('no previous build was available')
     adb('install', '-r', args.old)
     if not shell(f'pm path {PKG}', check=False).strip():
@@ -267,6 +288,10 @@ def upgrade(args):
     after = shell(f'dumpsys package {PKG} | grep -m1 versionCode').strip()
     launch(25)
     assert_no_crash()
+    read_story()
+    shell(f'am force-stop {PKG}')
+    launch(20)
+    assert find(test_id='onboarding-screen-1') is None, 'the story came back uninvited'
     shot('chat-dark')
     tap(wait(test_id='menu-button'))
     wait(text=re.escape(TITLE))
@@ -289,6 +314,7 @@ def upgrade(args):
     assert title == TITLE and pinned, 'chat row changed'
     assert '0.42' in kept, 'generation settings changed'
     assert ui['colorScheme'] == 'dark' and ui['hasCompletedOnboarding'], 'app settings changed'
+    assert ui['masterName'] == 'Noel', 'the name was not kept'
     return {'before': before, 'after': after, 'database_schema': [old_schema, schema]}
 
 
@@ -428,7 +454,8 @@ def screens(_args):
     launch(20)
     shot('chat-light')
     opened = []
-    for item in ('drawer-item-projects', 'drawer-item-pals', 'drawer-item-models', 'drawer-item-benchmark', 'drawer-item-settings'):
+    for item in ('drawer-item-projects', 'drawer-item-pals', 'drawer-item-models', 'drawer-item-benchmark', 'drawer-item-settings',
+                 'drawer-item-connections'):
         tap(wait(test_id='menu-button', seconds=20))
         if item == 'drawer-item-projects':
             shot('drawer-light')
@@ -439,6 +466,12 @@ def screens(_args):
         opened.append(item)
         header = next((n for n in tree() if n.get('resource-id', '').split('/')[-1] == 'menu-button'), None)
         assert header is not None, f'{item} has no menu button'
+    tap(wait(test_id='menu-button', seconds=20))
+    tap(wait(test_id='drawer-item-story', seconds=20))
+    wait(test_id='onboarding-screen-1', seconds=20)
+    shell('input keyevent KEYCODE_BACK')
+    wait(test_id='connections-screen', seconds=20)
+    opened.append('drawer-item-story')
     return opened
 
 

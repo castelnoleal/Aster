@@ -1,36 +1,65 @@
-# Aster AI
+<p align="center"><img src="release/assets/play/icon-512.png" width="112" alt="Aster fox icon"></p>
 
-**Intelligence. In your control.**
+# Aster
 
-An independently maintained, local-first mobile AI project by Castel Noleal, derived from [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai).
+**Your diary is alive.**
 
-**Release status:** Android 0.3.1 is on `release/android-play` for testing. It is not a public release until the Play testing track and physical-device checks in [release/README.md](release/README.md) pass.
+Aster is a private place for your imagination, your emotions and the thoughts you have not said aloud. They take shape as six familiars, led by Vesper the fox, and they serve one master: you.
 
-## Current foundation
+It is an Android app by Castel Noleal. The familiars think with AI models that run on your phone, so what you write to them stays there and no account is needed.
 
-- Offline GGUF inference, animated familiars with three thinking-depth forms, chat history and local project folders.
-- On-device speech recognition and synthesis on supported hardware.
-- Model downloads and local or remote inference endpoints.
-- Hardware acceleration, benchmarking and built-in tools.
+## The familiars
 
-This is a development project, not yet an independently published store release. Upstream integrations and assets are being audited before distribution. Do not use upstream store listings as Aster AI downloads.
+| | |
+| --- | --- |
+| **Vesper**, scarlet fox | Everyday questions, plans and quiet conversation |
+| **Cinder**, forge drake | Code and debugging |
+| **Orison**, sphinx | Learning and research |
+| **Mirren**, shapeshifter | Characters and scenes |
+| **Lyra**, star phoenix | Stories, verse and dialogue |
+| **Argus**, griffin | Describing what your camera sees |
 
-## Development
+Each has a Light, Moderate and Full form that sets how deeply it thinks. They blink, glance, doze and follow your finger. Tap to greet, tap again to play, hold to pet.
 
-Use Node 22.21.0 and Yarn Classic. Run `yarn install`, `yarn start` and `yarn android` or `yarn ios` with the appropriate native SDK installed. Run `yarn typecheck`, `yarn lint` and `yarn test` before release.
+## Connections, all optional
 
-## Independence roadmap
+Everything works with nothing connected. Each of these is off until you turn it on under **Connections**.
 
-See [the migration plan](docs/aster-roadmap.md) for brand, service isolation, feature development and release requirements.
+| Connection | What it does | Who pays |
+| --- | --- | --- |
+| Google or instApped account | Brings your instApped apps in as projects | Free |
+| ChatGPT plan (beta) | Chat with OpenAI's models through [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source) | Your existing ChatGPT plan |
+| Claude | Chat with Claude through Anthropic's API and your own key | Your API credit. Claude Max, Ultra and Team plans [include some each month](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) |
+| OpenAI API key | Chat with OpenAI's models by key | Your OpenAI API account |
+| GitHub | Sends writing or code from a chat to your repository as a pull request, never to the main branch | Free |
 
-## License and attribution
+Keys and tokens stay in Android's secure storage. Aster has no server of its own in between.
 
-MIT. Original PocketPal AI copyright (c) 2024 Asghar Ghorbani. See [LICENSE](LICENSE). Aster AI modifications are maintained by Castel Noleal. Third-party libraries and models retain their respective licenses. No affiliation with upstream is implied.
+## Develop
 
-## Editing Aster's identity
+Needs Node 22.21 and Yarn Classic.
 
-Edit `src/config/brand.json` for the display name, premium tier, publisher and UI colors. Edit the light, dark and monochrome vector masters in `scripts/app-icon/` for the Aster mark. Run `yarn icons:generate` before a native build and commit generated native resources. English product copy lives in `src/locales/en.json`; translated copy uses the shared brand mapping.
+```
+yarn install
+yarn start
+yarn android
+yarn typecheck && yarn lint && yarn test
+```
 
-To build from instApped, open its Owner tools and select **Build Aster release**, then enter an exact Aster commit. The build inspects one bundle, tests it on Android 16, and signs it only with the approved upload key. There is no debug-key fallback. See [release/README.md](release/README.md).
+- Name, publisher and colours: `src/config/brand.json`
+- Words: `src/locales/en.json`
+- Icon masters: `scripts/app-icon/`, then `yarn icons:generate`
+- Story pages: `src/screens/OnboardingScreens/story/`. Raise `STORY_VERSION` in `src/store/UIStore.ts` to show everyone a new one
+- Connections: `src/services/connections/`, `src/api/claude.ts`, `src/api/chatgptPlan.ts`
 
-Existing chat databases, credential keys, package identifiers, model identifiers and external provider contracts are compatibility-sensitive. Preserve them across brand edits. Historic documentation/screenshots and third-party attribution are retained in source.
+Database names, secure-storage names and the application ID `com.aster.ai` must not change: people's chats depend on them.
+
+Releases are described in [release/README.md](release/README.md).
+
+## Privacy and terms
+
+[Privacy policy](docs/privacy-policy.md) · [Terms](docs/terms.md)
+
+## License
+
+MIT. Aster's own work is copyright (c) 2026 Castel Noleal. Aster is built on PocketPal AI, copyright (c) 2024 Asghar Ghorbani, whose license is kept in [LICENSE](LICENSE). Other components are listed in the app under App Info. No affiliation is implied.

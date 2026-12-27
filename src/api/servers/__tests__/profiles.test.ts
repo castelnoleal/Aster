@@ -31,6 +31,8 @@ describe('hasRouter', () => {
     ['Ollama', false],
     ['OpenAI', false],
     ['vLLM', false],
+    ['Anthropic', false],
+    ['ChatGPT', false],
     ['unknown', false],
     ['', false],
     [undefined, false],
