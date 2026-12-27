@@ -1,0 +1,33 @@
+name: Aster test APK without a zip
+# Offers the tested APK as a plain file. Copies only: it must match its checksum.
+on:
+  push:
+    branches: ['release/files']
+permissions:
+  contents: read
+  actions: read
+env:
+  NAME: Aster-0.6.0-9-57887ff3-TEST-ONLY
+  RUN: '52164405695'
+  SHA256: ec4ae8cda7ebcd7746421bcfb6a57c6a7ad84f6cf60d379d1a5d46ec83762c5a
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: apk
+          run-id: ${{ env.RUN }}
+          github-token: ${{ github.token }}
+      - run: |
+          set -euo pipefail
+          find apk -name "$NAME.apk" -exec cp {} . \;
+          echo "$SHA256  $NAME.apk" | sha256sum --check
+          ls -l "$NAME.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.NAME }}.apk
+          archive: false
+          retention-days: 90
