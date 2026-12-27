@@ -10,6 +10,8 @@ import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReadableMap
 import com.facebook.react.bridge.UiThreadUtil
+import com.facebook.react.jstasks.HeadlessJsTaskConfig
+import com.facebook.react.jstasks.HeadlessJsTaskContext
 import com.facebook.react.module.annotations.ReactModule
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -40,6 +42,7 @@ class NoticesModule(private val react: ReactApplicationContext) :
     }
     private var listening = false
     private var writing = ""
+    private var task = 0
 
     init {
         react.addLifecycleEventListener(this)
@@ -119,7 +122,14 @@ class NoticesModule(private val react: ReactApplicationContext) :
     }
 
     override fun onHostPause() {
-        if (writing.isNotEmpty()) ReplyService.start(react, writing)
+        if (writing.isEmpty()) return
+        ReplyService.start(react, writing)
+        // React Native pauses its timers off the screen unless a task runs,
+        // and the reply waits on them. JavaScript ends the task with the reply.
+        val tasks = HeadlessJsTaskContext.getInstance(react)
+        if (!tasks.isTaskRunning(task)) {
+            task = tasks.startTask(HeadlessJsTaskConfig("AsterWriting", Arguments.createMap(), TASK_MS, true))
+        }
     }
 
     override fun onHostDestroy() = Unit
@@ -190,5 +200,7 @@ class NoticesModule(private val react: ReactApplicationContext) :
         const val EVENT = "AsterUpdate"
         private const val REQUEST = 7301
         private const val URGENT = 4
+        // Android ends the short service after about three minutes.
+        private const val TASK_MS = 185_000L
     }
 }

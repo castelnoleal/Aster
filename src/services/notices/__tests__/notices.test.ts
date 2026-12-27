@@ -1,4 +1,4 @@
-import {AppState, DeviceEventEmitter} from 'react-native';
+import {AppRegistry, AppState, DeviceEventEmitter} from 'react-native';
 import {runInAction} from 'mobx';
 
 jest.mock('../../../specs/NativeNotices', () => ({
@@ -31,6 +31,8 @@ const settle = async () => {
 };
 
 describe('notices', () => {
+  let keepAwake: (data: any) => Promise<void>;
+
   beforeEach(() => {
     native.isAllowed.mockResolvedValue(true);
     native.checkUpdate.mockResolvedValue({status: 'latest', version: 0});
@@ -52,7 +54,10 @@ describe('notices', () => {
 
   it('plans its notices and asks the phone once, with the model kept', async () => {
     jest.useFakeTimers();
+    const register = jest.spyOn(AppRegistry, 'registerHeadlessTask');
     notices.start();
+    expect(register.mock.calls[0][0]).toBe('AsterWriting');
+    keepAwake = register.mock.calls[0][1]();
     expect(native.configure).toHaveBeenCalledWith(
       expect.objectContaining({
         updates: true,
@@ -121,6 +126,30 @@ describe('notices', () => {
     expect(modelStore.enableAutoRelease).toHaveBeenCalledWith('reply');
     expect(native.setWriting).toHaveBeenLastCalledWith('');
     expect(modelStore.releaseIfAway).not.toHaveBeenCalled();
+  });
+
+  it('stays awake until the reply has ended and the model is put away', async () => {
+    let awake = true;
+    let putAway = () => {};
+    (modelStore.releaseIfAway as jest.Mock).mockReturnValueOnce(
+      new Promise<void>(resolve => {
+        putAway = resolve;
+      }),
+    );
+    at('background');
+    notices.replyStarted();
+    keepAwake({}).then(() => {
+      awake = false;
+    });
+    const ending = notices.replyFinished(true);
+    await settle();
+    expect(awake).toBe(true);
+    putAway();
+    await ending;
+    await settle();
+    expect(awake).toBe(false);
+    expect(native.setWriting).toHaveBeenLastCalledWith('');
+    at('active');
   });
 
   it('announces a finished reply only when Aster is not on the screen', async () => {

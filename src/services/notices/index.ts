@@ -1,4 +1,4 @@
-import {AppState, DeviceEventEmitter} from 'react-native';
+import {AppRegistry, AppState, DeviceEventEmitter} from 'react-native';
 import {makeAutoObservable, reaction, runInAction, when} from 'mobx';
 
 import {l10n} from '../../locales';
@@ -25,6 +25,7 @@ class Notices {
   state: UpdateState = 'idle';
   percent = 0;
   allowed = true;
+  writing = false;
   private lastCheck = 0;
   private started = false;
 
@@ -45,6 +46,12 @@ class Notices {
       return;
     }
     this.started = true;
+    // Android pauses timers off the screen unless such a task is running, and
+    // a reply waits on them. The phone starts it when someone leaves mid-reply.
+    AppRegistry.registerHeadlessTask(
+      'AsterWriting',
+      () => () => when(() => !this.writing),
+    );
     DeviceEventEmitter.addListener(
       'AsterUpdate',
       ({status, percent}: {status: string; percent: number}) =>
@@ -184,6 +191,7 @@ class Notices {
     if (!NativeNotices || !uiStore.noticeReplies) {
       return;
     }
+    this.writing = true;
     modelStore.disableAutoRelease('reply');
     NativeNotices.setWriting(t(this.copy.writing, {name: this.familiar}));
   }
@@ -193,18 +201,25 @@ class Notices {
     if (!NativeNotices) {
       return;
     }
-    NativeNotices.setWriting('');
     modelStore.enableAutoRelease('reply');
-    if (AppState.currentState === 'active') {
-      return;
+    try {
+      if (AppState.currentState === 'active') {
+        return;
+      }
+      if (completed && uiStore.noticeReplies) {
+        NativeNotices.replyReady(
+          t(this.copy.replyTitle, {name: this.familiar}),
+          this.copy.replyBody,
+        );
+      }
+      await modelStore.releaseIfAway();
+    } finally {
+      // Last, so that Aster stays awake until the model is put away.
+      NativeNotices.setWriting('');
+      runInAction(() => {
+        this.writing = false;
+      });
     }
-    if (completed && uiStore.noticeReplies) {
-      NativeNotices.replyReady(
-        t(this.copy.replyTitle, {name: this.familiar}),
-        this.copy.replyBody,
-      );
-    }
-    await modelStore.releaseIfAway();
   }
 
   private get familiar() {
