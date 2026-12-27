@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="168"
+    android:viewportHeight="168">
+    <group
+        android:translateX="28"
+        android:translateY="28">
+        <group
+            android:name="pal">
+            <group
+                android:translateX="9.6"
+                android:translateY="9">
+                <group
+                    android:scaleX="2.9"
+                    android:scaleY="2.9">
+                    <path
+                        android:name="vesper"
+                        android:fillColor="#EFA9AD"
+                        android:fillType="evenOdd"
+                        android:pathData="M4 5L13 10H19L28 5L26 19L16 28L6 19Z M10 16L14 18L10 19Z M22 16L18 18L22 19Z" />
+                </group>
+            </group>
+        </group>
+    </group>
+</vector>

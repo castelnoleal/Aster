@@ -1,0 +1,44 @@
+name: Aster device acceptance
+description: >-
+  Runs scripts/release/acceptance.py on an Android 16 emulator against the APK
+  set in out/, upgrading from the last accepted build. Writes to evidence/.
+inputs:
+  github-token:
+    description: Token that can read Aster's build artifacts
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Fetch the previous build and a small test model
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      shell: bash
+      run: |
+        # 0.3.1 (code 6), commit 6c5b3b7: the build published on Play, signed with
+        # the test key. GitHub deletes that file in late January 2027. After that
+        # the upgrade check is reported as skipped until a newer one is named here.
+        if gh run download 51984957049 -R castelnoleal/Aster -n Aster-0.3.1-6-6c5b3b7f-TEST-ONLY -D old; then
+          find old -name '*.apk' -exec mv {} old.apk \;
+        else
+          echo "::warning::No previous build is available, so the in-place upgrade was NOT checked."
+        fi
+        curl -fsSL -o SmolLM2-135M-Instruct-Q4_K_M.gguf https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
+        ls -l ./*.apk ./*.gguf || true
+    - name: Enable KVM
+      shell: bash
+      run: |
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+        sudo udevadm control --reload-rules
+        sudo udevadm trigger --name-match=kvm
+    - name: Acceptance on Android 16
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: 36
+        arch: x86_64
+        target: google_apis
+        profile: pixel_7
+        cores: 4
+        ram-size: 6144M
+        disk-size: 8G
+        disable-animations: true
+        script: python3 scripts/release/acceptance.py --apks out/test.apks --bundletool out/bundletool.jar --old old.apk --model SmolLM2-135M-Instruct-Q4_K_M.gguf --out evidence

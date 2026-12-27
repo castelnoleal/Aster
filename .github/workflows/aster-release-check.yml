@@ -1,0 +1,41 @@
+name: Aster release check
+# Builds and tests every release-branch commit without the upload key, then
+# keeps the reports and screenshots on the evidence/play branch.
+on:
+  push:
+    branches: ['release/play']
+    paths-ignore:
+      - 'release/**'
+      - 'docs/**'
+      - '**.md'
+      - 'scripts/release/acceptance.py'
+      - '.github/workflows/aster-acceptance-rerun.yml'
+concurrency:
+  group: aster-release-check
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    uses: ./.github/workflows/aster-android-release.yml
+    with:
+      source_revision: ${{ github.sha }}
+  evidence:
+    needs: release
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Save reports and screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n aster-android16-evidence -D evidence || true
+          gh run download "$GITHUB_RUN_ID" -n aster-build-files -D out || true
+          bash scripts/release/save_evidence.sh

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-28 -28 168 168">
+  <g id="pal">
+    <g transform="translate(9.6 9)">
+      <g transform="scale(2.9)">
+        <path id="vesper" d="M4 5L13 10H19L28 5L26 19L16 28L6 19Z M10 16L14 18L10 19Z M22 16L18 18L22 19Z" fill="#FFFFFF" fill-rule="evenodd"/>
+      </g>
+    </g>
+  </g>
+</svg>
