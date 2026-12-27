@@ -13,7 +13,7 @@ SHOTS = [
     ('store-dark-offline-reply', 'offline-chat', 'Aster answering a message, with Vesper and the thinking depth choice below'),
     ('store-light-chat', 'vesper', 'A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths'),
     ('store-light-project', 'project', 'A Garden plan project with a pinned note and two chats'),
-    ('store-light-pals', 'familiars', 'The familiars page with portraits of Argus the griffin and Vesper the fox'),
+    ('store-light-pals', 'familiars', 'The familiars page led by a large portrait of Vesper the fox'),
     ('store-dark-projects', 'all-chats', 'All chats grouped by project, in the dark theme'),
     ('store-light-drawer', 'menu', 'The Aster menu with Projects, Familiars, Models and recent chats'),
 ]

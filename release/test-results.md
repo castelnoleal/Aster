@@ -1,37 +1,18 @@
-# Aster 0.3.0 (code 4): test results, 26 December 2026
+# Aster 0.5.0 (code 8): test results, 27 December 2026
 
-Build tested: commit `25ce7a003cfac11f31de2a77b58f2f000e875131`, [run 51882798838](https://github.com/castelnoleal/Aster/actions/runs/51882798838). Later commits on this branch change only the test script and documents.
+Build tested: commit `1f0f77d4db9466fc034906e0b0f9abb832000f13`, run 52077364659. Later commits change only the test script, screenshots and documents.
 
 | File | SHA-256 |
 | --- | --- |
-| Unsigned AAB (not for upload) | `8616f67f7504de5507a94798ddcfef4eb122354cbd513b091490a924bf5215ae` |
-| `Aster-0.3.0-4-25ce7a00-TEST-ONLY.apk` | `ffa3ec33c1590ae07c6f6ede6cb1ddd57a505d6be5e5851891d0b549cd5b5dbc` |
-| Signed Play AAB | Not built yet: needs the upload key |
+| Signed Play AAB `Aster-0.5.0-8-1f0f77d4.aab` | `7fff8a4f0d13a86bfe0945d1789d400c48365a63a1b31347bf42065d50c25bfb` |
+| `Aster-0.5.0-8-1f0f77d4-TEST-ONLY.apk` | `5d9b3422fbbf0930729a526a84a2cad58473fbdef3b8af092eb742d4227e68c4` |
 
-## Code and bundle
+Unit tests, types, translations, lint and bundle inspection pass.
 
-- Unit tests, types, translations and lint: [pass](https://github.com/castelnoleal/Aster/actions/runs/51887858886).
-- Bundle inspection: no problems. Checks for secrets, internal addresses, debug screens, source maps and PocketPal services; 16 KB alignment; API 36; the patched AI engine.
-- Estimated download from Play: 55 to 80 MB, before any model.
-
-## Android 16 emulator ([run 51887858898](https://github.com/castelnoleal/Aster/actions/runs/51887858898))
-
-| Check | Result |
-| --- | --- |
-| Upgrade from 0.2.0 (code 3) keeps the chat, pin, generation settings and theme | Pass |
-| Offline reply in airplane mode, small 135M model | Pass |
-| Dictation setup and voice list open; Back closes the sheet | Pass |
-| Projects, Familiars, Models, Benchmark and Settings open | Pass |
-| Clean install and cold launch | Pass, 0.8 s |
-
-The first device job in the build run stopped before installing Aster because the emulator dropped its connection. The checks were repeated on the same build files.
-
-The upgrade check used two builds signed with the same public test key. It does not prove an update over a copy installed from Play.
+On an Android 16 emulator, all pass: update from 0.3.1 keeps the chat, pin, settings and theme; offline reply in airplane mode; dictation and voice sheets open and close with Back; handoff to Cinder; every page opens with no old wording or repository link; a project folder opens from its menu; clean install and launch.
 
 ## Not tested
 
-- **Infinix GT 30 Pro: nothing yet.** No physical phone was available.
-- Recording and hearing speech, the live camera, and real model downloads.
-- The signed AAB, Play's own checks, and an update over a Play-installed copy.
-- A live report to `api.instapped.com/feedback`.
-- Sign-in: this build has none.
+- A physical phone, and an update over a copy installed from Play.
+- Real sign-ins to ChatGPT, Claude, GitHub and instApped.
+- Recording speech, the live camera and full model downloads.

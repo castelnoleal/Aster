@@ -394,5 +394,71 @@
   "mode": "RGBA",
   "bytes": 172594,
   "use": "Argus, full form animation loop"
+ },
+ {
+  "file": "play/phone-screenshots/01-offline-chat.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 122723,
+  "use": "Play phone screenshot",
+  "alt": "Aster answering a message, with Vesper and the thinking depth choice below",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+ },
+ {
+  "file": "play/phone-screenshots/02-vesper.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 220130,
+  "use": "Play phone screenshot",
+  "alt": "A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+ },
+ {
+  "file": "play/phone-screenshots/03-project.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 132036,
+  "use": "Play phone screenshot",
+  "alt": "A Garden plan project with a pinned note and two chats",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+ },
+ {
+  "file": "play/phone-screenshots/04-familiars.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 687476,
+  "use": "Play phone screenshot",
+  "alt": "The familiars page led by a large portrait of Vesper the fox",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+ },
+ {
+  "file": "play/phone-screenshots/05-all-chats.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 141067,
+  "use": "Play phone screenshot",
+  "alt": "All chats grouped by project, in the dark theme",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+ },
+ {
+  "file": "play/phone-screenshots/06-menu.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 140790,
+  "use": "Play phone screenshot",
+  "alt": "The Aster menu with Projects, Familiars, Models and recent chats",
+  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
  }
 ]
