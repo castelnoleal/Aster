@@ -1,3 +1,22 @@
+Aster
+Copyright (c) 2026 Castel Noleal. All rights reserved.
+
+Aster is not open source. This repository can be read, but reading it gives no
+permission to copy, change, republish, sell or build another product from
+Aster's own work: its code, name, familiars, artwork, writing and design.
+You may install and use the app as described in docs/terms.md.
+
+To ask for permission, write to astercompanion@gmail.com.
+
+----------------------------------------------------------------------------
+
+Third-party parts
+
+Some parts of Aster were made by others and stay under their own licenses.
+Nothing above limits the rights those licenses give you in those parts.
+
+Portions of Aster come from PocketPal AI and are used under this license:
+
 MIT License
 
 Copyright (c) 2024 Asghar Ghorbani
@@ -19,3 +38,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Other components are listed in the app under App Info, Third-party notices,
+and in src/assets/licenses.

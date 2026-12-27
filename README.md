@@ -1,36 +1,62 @@
-# Aster AI
+<p align="center"><img src="https://raw.githubusercontent.com/castelnoleal/Aster/aster/release/assets/play/icon-512.png" width="112" alt="Aster fox icon"></p>
 
-**Intelligence. In your control.**
+# Aster
 
-An independently maintained, local-first mobile AI project by Castel Noleal, derived from [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai).
+**Your diary is alive.**
 
-**Migration status:** Full selected source tree and commit ancestry imported successfully. Native builds, service isolation, and release readiness are not yet verified.
+Aster is a private place for your imagination, your emotions and the thoughts you have not said aloud. They take shape as six familiars, led by Vesper the fox, and they serve one master: you.
 
-## Current foundation
+## What Aster is for
 
-- Offline GGUF inference, configurable assistants and chat history.
-- On-device speech recognition and synthesis on supported hardware.
-- Model downloads and local or remote inference endpoints.
-- Hardware acceleration, benchmarking and built-in tools.
+Most AI apps ask you to hand your thoughts to someone else's server. Aster is made for the opposite: a companion that belongs to the person using it.
 
-This is a development project, not yet an independently published store release. Upstream integrations and assets are being audited before distribution. Do not use upstream store listings as Aster AI downloads.
+- **Yours alone.** The familiars answer to you and call you what you ask them to.
+- **Private first.** Chats live on your phone, and nothing goes online unless you turn it on.
+- **Free to talk to.** Chatting costs nothing. If you already pay for ChatGPT or have a Claude key, you can use it here.
+- **Warm, not clinical.** A diary that listens and answers, not a dashboard.
 
-## Development
+It is an Android app by Castel Noleal. The familiars think with AI models that run on your phone, so what you write to them stays there and no account is needed.
 
-Use Node 22.21.0 and Yarn Classic. Run `yarn install`, `yarn start` and `yarn android` or `yarn ios` with the appropriate native SDK installed. Run `yarn typecheck`, `yarn lint` and `yarn test` before release.
+## The familiars
 
-## Independence roadmap
+| | |
+| --- | --- |
+| **Vesper**, scarlet fox | Everyday questions, plans and quiet conversation |
+| **Cinder**, forge drake | Code and debugging |
+| **Orison**, sphinx | Learning and research |
+| **Mirren**, shapeshifter | Characters and scenes |
+| **Lyra**, star phoenix | Stories, verse and dialogue |
+| **Argus**, griffin | Describing what your camera sees |
 
-See [the migration plan](docs/aster-roadmap.md) for brand, service isolation, feature development and release requirements.
+Each has a Light, Moderate and Full form that sets how deeply it thinks. They blink, glance, doze and follow your finger. Tap to greet, tap again to play, hold to pet.
 
-## License and attribution
+## Connections, all optional
 
-MIT. Original PocketPal AI copyright (c) 2024 Asghar Ghorbani. See [LICENSE](LICENSE). Aster AI modifications are maintained by Castel Noleal. Third-party libraries and models retain their respective licenses. No affiliation with upstream is implied.
+Everything works with nothing connected. Each of these is off until you turn it on under **Connections**.
 
-## Editing Aster's identity
+| Connection | What it does | Who pays |
+| --- | --- | --- |
+| Google or instApped account | Brings your instApped apps in as projects | Free |
+| ChatGPT plan (beta) | Chat with OpenAI's models through [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source) | Your existing ChatGPT plan |
+| Claude | Chat with Claude through Anthropic's API and your own key | Your API credit. Claude Max, Ultra and Team plans [include some each month](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) |
+| OpenAI API key | Chat with OpenAI's models by key | Your OpenAI API account |
+| GitHub | Sends writing or code from a chat to your repository as a pull request, never to the main branch | Free |
 
-Edit `src/config/brand.json` for the display name, premium tier, publisher and UI colors. Edit the light, dark and monochrome vector masters in `scripts/app-icon/` for the Aster mark. Run `yarn icons:generate` before a native build and commit generated native resources. English product copy lives in `src/locales/en.json`; translated copy uses the shared brand mapping.
+Keys and tokens stay in Android's secure storage. Aster has no server of its own in between.
 
-To build from instApped, open its factory's Owner tools and select **Build Aster Android**. Run the workflow with a GitHub account that can build instApped projects. The verified preview appears in the completed run after its Android 16 cold-launch check. The instApped workflow pins the native Aster source revision so maintainers can reproduce a build and select a reviewed revision for the next release.
+The current app lives on the [`aster` branch](https://github.com/castelnoleal/Aster/tree/aster). This branch is an older version.
 
-Existing chat databases, credential keys, package identifiers, model identifiers and external provider contracts are compatibility-sensitive. Preserve them across brand edits. Historic documentation/screenshots and third-party attribution are retained in source.
+## Privacy and terms
+
+[Privacy policy](https://github.com/castelnoleal/Aster/blob/aster/docs/privacy-policy.md) · [Terms](https://github.com/castelnoleal/Aster/blob/aster/docs/terms.md)
+
+## Connect with us
+
+- Email: [astercompanion@gmail.com](mailto:astercompanion@gmail.com)
+- Facebook: [facebook.com/AsterAICompanion](https://facebook.com/AsterAICompanion)
+
+## Not open source
+
+Aster is our own work, all rights reserved. The code here can be read but not copied, republished or built into another product without written permission. See [LICENSE](LICENSE).
+
+Some parts were made by others and keep their own licenses, including PocketPal AI, copyright (c) 2024 Asghar Ghorbani, under the MIT license. They are credited in [LICENSE](LICENSE) and in the app under App Info. No affiliation is implied.
