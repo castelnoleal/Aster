@@ -217,6 +217,7 @@ export const ChatInput = observer(
     // State for showing "model not loaded" helper text
     const [showModelWarning, setShowModelWarning] = React.useState(false);
     const isEditMode = chatSessionStore.isEditMode;
+    const wasEditing = React.useRef(isEditMode);
     const isStopping = chatSessionStore.isStopping;
 
     const styles = createStyles({theme, isEditMode});
@@ -245,8 +246,13 @@ export const ChatInput = observer(
           useNativeDriver: false,
           friction: 8,
         }).start();
-        onCancelEdit?.();
+        // Leaving an edit empties the composer. Merely being drawn again, as
+        // when the first message moves it to the bottom, must not.
+        if (wasEditing.current) {
+          onCancelEdit?.();
+        }
       }
+      wasEditing.current = isEditMode;
     }, [isEditMode, editBarHeight, onCancelEdit]);
 
     const handleChangeText = (newText: string) => {

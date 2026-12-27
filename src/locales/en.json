@@ -1175,12 +1175,7 @@
         "total": "Total: ",
         "usage": "Usage: "
       },
-      "byteSizes": [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bytes", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -2230,30 +2225,12 @@
     "account": "Use my account",
     "readFile": "Read a file",
     "starters": {
-      "vesper": [
-        "Summarize a note",
-        "Plan a task"
-      ],
-      "cinder": [
-        "Explain this error",
-        "Write a function"
-      ],
-      "orison": [
-        "Teach me something",
-        "Quiz me on a topic"
-      ],
-      "mirren": [
-        "Start a scene",
-        "Play a character"
-      ],
-      "lyra": [
-        "Open a story",
-        "Polish a paragraph"
-      ],
-      "argus": [
-        "Describe a picture",
-        "Compare two things"
-      ]
+      "vesper": ["Summarize a note", "Plan a task"],
+      "cinder": ["Explain this error", "Write a function"],
+      "orison": ["Teach me something", "Quiz me on a topic"],
+      "mirren": ["Start a scene", "Play a character"],
+      "lyra": ["Open a story", "Polish a paragraph"],
+      "argus": ["Describe a picture", "Compare two things"]
     },
     "chatOptions": "Chat options",
     "readAloud": "Read aloud",

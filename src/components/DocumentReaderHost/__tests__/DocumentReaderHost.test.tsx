@@ -35,10 +35,8 @@ const job = (over: Partial<ReadingJob> = {}): ReadingJob => ({
   name: 'x"y.pdf',
   limit: 10,
   wantPictures: false,
-  pieces: async function* () {
-    yield 'AAA';
-    yield 'BBB';
-  },
+  pieces: 2,
+  piece: async index => ['AAA', 'BBB'][index],
   done: jest.fn(),
   fail: jest.fn(),
   ...over,

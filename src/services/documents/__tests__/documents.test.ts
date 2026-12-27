@@ -37,8 +37,8 @@ describe('reading a document', () => {
   it('hands the file over in pieces and removes the copy', async () => {
     const pieces: string[] = [];
     readWith(async job => {
-      for await (const piece of job.pieces()) {
-        pieces.push(piece);
+      for (let index = 0; index < job.pieces; index++) {
+        pieces.push(await job.piece(index));
       }
       job.done(answer);
     });

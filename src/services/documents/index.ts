@@ -40,8 +40,9 @@ export interface ReadingJob {
   name: string;
   limit: number;
   wantPictures: boolean;
-  /** Hands over the document piece by piece as base64. */
-  pieces: () => AsyncGenerator<string>;
+  /** How many pieces the document comes in, and each one as base64. */
+  pieces: number;
+  piece: (index: number) => Promise<string>;
   done: (answer: Answer) => void;
   fail: (kind: FileProblem) => void;
 }
@@ -97,11 +98,14 @@ export const readDocument = async (
         name: document.name,
         limit: MAX_CHARS,
         wantPictures,
-        pieces: async function* () {
-          for (let at = 0; at < size; at += CHUNK) {
-            yield RNFS.read(copy, Math.min(CHUNK, size - at), at, 'base64');
-          }
-        },
+        pieces: Math.ceil(size / CHUNK),
+        piece: index =>
+          RNFS.read(
+            copy,
+            Math.min(CHUNK, size - index * CHUNK),
+            index * CHUNK,
+            'base64',
+          ),
         done: resolve,
         fail: kind => reject(new DocumentProblem(kind)),
       });

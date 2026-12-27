@@ -50,8 +50,8 @@ export const DocumentReaderHost: React.FC = () => {
     }, PATIENCE_MS);
     try {
       send('reader.begin()');
-      for await (const piece of job.pieces()) {
-        send(`reader.chunk(${JSON.stringify(piece)})`);
+      for (let index = 0; index < job.pieces; index++) {
+        send(`reader.chunk(${JSON.stringify(await job.piece(index))})`);
       }
       send(
         `reader.finish(${[job.id, job.name, job.limit, job.wantPictures]
