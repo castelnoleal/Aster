@@ -401,10 +401,10 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 122723,
+  "bytes": 181632,
   "use": "Play phone screenshot",
   "alt": "Aster answering a message, with Vesper and the thinking depth choice below",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  },
  {
   "file": "play/phone-screenshots/02-vesper.png",
@@ -412,10 +412,10 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 220130,
+  "bytes": 257575,
   "use": "Play phone screenshot",
-  "alt": "A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "alt": "The first page: Vesper, a scarlet fox, asking where to begin, above the message box",
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  },
  {
   "file": "play/phone-screenshots/03-project.png",
@@ -423,10 +423,10 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 132036,
+  "bytes": 139376,
   "use": "Play phone screenshot",
   "alt": "A Garden plan project with a pinned note and two chats",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  },
  {
   "file": "play/phone-screenshots/04-familiars.png",
@@ -434,10 +434,10 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 687476,
+  "bytes": 687678,
   "use": "Play phone screenshot",
   "alt": "The familiars page led by a large portrait of Vesper the fox",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  },
  {
   "file": "play/phone-screenshots/05-all-chats.png",
@@ -445,10 +445,10 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 141067,
+  "bytes": 150188,
   "use": "Play phone screenshot",
   "alt": "All chats grouped by project, in the dark theme",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  },
  {
   "file": "play/phone-screenshots/06-menu.png",
@@ -456,9 +456,20 @@
   "height": 2400,
   "format": "PNG",
   "mode": "RGB",
-  "bytes": 140790,
+  "bytes": 138927,
   "use": "Play phone screenshot",
-  "alt": "The Aster menu with Projects, Familiars, Models and recent chats",
-  "capturedFrom": "1f0f77d4db9466fc034906e0b0f9abb832000f13"
+  "alt": "The Aster menu with Chat, Projects, Familiars, Connections, Settings and recent chats",
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
+ },
+ {
+  "file": "play/phone-screenshots/07-connections.png",
+  "width": 1080,
+  "height": 2400,
+  "format": "PNG",
+  "mode": "RGB",
+  "bytes": 260843,
+  "use": "Play phone screenshot",
+  "alt": "Connections: models kept on the phone, a ChatGPT plan and a Claude key",
+  "capturedFrom": "57887ff38cc380f99bba1e021008063d3ee31901"
  }
 ]

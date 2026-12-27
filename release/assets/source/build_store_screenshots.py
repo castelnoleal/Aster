@@ -11,11 +11,12 @@ from PIL import Image
 
 SHOTS = [
     ('store-dark-offline-reply', 'offline-chat', 'Aster answering a message, with Vesper and the thinking depth choice below'),
-    ('store-light-chat', 'vesper', 'A new chat with Vesper, a scarlet fox, and the Light, Moderate and Full thinking depths'),
+    ('store-light-chat', 'vesper', 'The first page: Vesper, a scarlet fox, asking where to begin, above the message box'),
     ('store-light-project', 'project', 'A Garden plan project with a pinned note and two chats'),
     ('store-light-pals', 'familiars', 'The familiars page led by a large portrait of Vesper the fox'),
     ('store-dark-projects', 'all-chats', 'All chats grouped by project, in the dark theme'),
-    ('store-light-drawer', 'menu', 'The Aster menu with Projects, Familiars, Models and recent chats'),
+    ('store-light-drawer', 'menu', 'The Aster menu with Chat, Projects, Familiars, Connections, Settings and recent chats'),
+    ('store-light-connections', 'connections', 'Connections: models kept on the phone, a ChatGPT plan and a Claude key'),
 ]
 
 evidence = pathlib.Path(sys.argv[1])
