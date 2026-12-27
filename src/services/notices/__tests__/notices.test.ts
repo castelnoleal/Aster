@@ -6,6 +6,7 @@ jest.mock('../../../specs/NativeNotices', () => ({
   default: {
     isAllowed: jest.fn(),
     configure: jest.fn(),
+    setWriting: jest.fn(),
     replyReady: jest.fn(),
     openSettings: jest.fn(),
     checkUpdate: jest.fn(),
@@ -103,26 +104,45 @@ describe('notices', () => {
     expect(notices.state).toBe('failed');
   });
 
-  it('announces a finished reply only when Aster is not on the screen', () => {
-    const at = (state: string) =>
-      Object.defineProperty(AppState, 'currentState', {
-        value: state,
-        configurable: true,
-      });
+  const at = (state: string) =>
+    Object.defineProperty(AppState, 'currentState', {
+      value: state,
+      configurable: true,
+    });
+
+  it('keeps the model while a reply is written, and frees it after', async () => {
     at('active');
-    notices.replyFinished();
+    notices.replyStarted();
+    expect(modelStore.disableAutoRelease).toHaveBeenCalledWith('reply');
+    expect(native.setWriting).toHaveBeenLastCalledWith(
+      expect.stringContaining('is writing'),
+    );
+    await notices.replyFinished(true);
+    expect(modelStore.enableAutoRelease).toHaveBeenCalledWith('reply');
+    expect(native.setWriting).toHaveBeenLastCalledWith('');
+    expect(modelStore.releaseIfAway).not.toHaveBeenCalled();
+  });
+
+  it('announces a finished reply only when Aster is not on the screen', async () => {
+    at('active');
+    await notices.replyFinished(true);
     expect(native.replyReady).not.toHaveBeenCalled();
     at('background');
-    notices.replyFinished();
+    await notices.replyFinished(true);
     expect(native.replyReady).toHaveBeenCalledWith(
       expect.stringContaining('has answered'),
       'Open Aster to read it.',
     );
+    expect(modelStore.releaseIfAway).toHaveBeenCalledTimes(1);
+
+    await notices.replyFinished(false);
     runInAction(() => {
       uiStore.noticeReplies = false;
     });
-    notices.replyFinished();
+    notices.replyStarted();
+    await notices.replyFinished(true);
     expect(native.replyReady).toHaveBeenCalledTimes(1);
+    expect(modelStore.disableAutoRelease).not.toHaveBeenCalledWith('reply');
     at('active');
   });
 });

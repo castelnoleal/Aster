@@ -348,13 +348,9 @@ export const ChatScreen: React.FC = observer(() => {
             onEffortCycle: handleEffortCycle,
           }}
           textInputProps={{
-            placeholder: !modelStore.engine
-              ? modelStore.isContextLoading
-                ? l10n.chat.loadingModel
-                : l10n.chat.loadModelToWrite
-              : activePal
-                ? t(l10n.chat.messageFamiliar, {name: activePal.name})
-                : l10n.chat.typeYourMessage,
+            placeholder: activePal
+              ? t(l10n.chat.messageFamiliar, {name: activePal.name})
+              : l10n.chat.typeYourMessage,
           }}
         />
       </View>

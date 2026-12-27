@@ -12,6 +12,12 @@ import {openPlus} from '../../../services/plus/gate';
 
 import {LocalApiServerCard} from '../LocalApiServerCard';
 
+// Folded sections are drawn open here; Panel has its own test for folding.
+jest.mock('../../../components/Panel', () => {
+  const actual = jest.requireActual('../../../components/Panel');
+  return {...actual, Fold: actual.Panel};
+});
+
 jest.mock('../../../services/plus/gate', () => ({
   ...jest.requireActual('../../../services/plus/gate'),
   openPlus: jest.fn(),

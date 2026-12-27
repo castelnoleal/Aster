@@ -799,6 +799,8 @@ export const useChatSession = (
       lease.signal.addEventListener('abort', uiStop);
     }
 
+    let completed = false;
+    notices.replyStarted();
     try {
       const undone = await sendUnderLease(message, lease, opts, {
         stop: uiStop,
@@ -809,9 +811,7 @@ export const useChatSession = (
           }
         },
       });
-      if (!undone && !lease.signal.aborted) {
-        notices.replyFinished();
-      }
+      completed = !undone && !lease.signal.aborted;
       return undone;
     } finally {
       lease.signal.removeEventListener('abort', uiStop);
@@ -820,6 +820,9 @@ export const useChatSession = (
         leaseRef.current = null;
       }
       lease.end();
+      notices.replyFinished(completed).catch(error => {
+        console.warn('Could not settle after a reply:', error);
+      });
     }
   };
 

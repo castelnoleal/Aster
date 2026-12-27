@@ -2,7 +2,6 @@ import React, {useContext, useEffect, useRef, useState} from 'react';
 import {Alert, View} from 'react-native';
 
 import {observer} from 'mobx-react-lite';
-import {Card} from 'react-native-paper';
 import {Button} from '../../components/AsterButton';
 
 import {useTheme} from '../../hooks';
@@ -13,6 +12,7 @@ import {deleteAccount} from '../../services/palshub/accountDeletion';
 import type {DeleteAccountOutcome} from '../../services/palshub/accountApi';
 
 import {createStyles} from './styles';
+import {Panel} from '../../components/Panel';
 
 export const AccountCard: React.FC = observer(() => {
   const theme = useTheme();
@@ -83,22 +83,19 @@ export const AccountCard: React.FC = observer(() => {
     ]);
 
   return (
-    <Card elevation={0} style={styles.card} testID="account-card">
-      <Card.Title title={copy.title} titleStyle={styles.cardTitle} />
-      <Card.Content>
-        <View style={styles.settingItemContainer}>
-          <Button
-            testID="settings-delete-account"
-            mode="outlined"
-            textColor={theme.colors.error}
-            onPress={handlePress}
-            loading={deleting}
-            disabled={deleting}
-            style={styles.menuButton}>
-            {copy.deleteAccount}
-          </Button>
-        </View>
-      </Card.Content>
-    </Card>
+    <Panel testID="account-card" icon="key" title={copy.title}>
+      <View style={styles.settingItemContainer}>
+        <Button
+          testID="settings-delete-account"
+          mode="outlined"
+          textColor={theme.colors.error}
+          onPress={handlePress}
+          loading={deleting}
+          disabled={deleting}
+          style={styles.menuButton}>
+          {copy.deleteAccount}
+        </Button>
+      </View>
+    </Panel>
   );
 });

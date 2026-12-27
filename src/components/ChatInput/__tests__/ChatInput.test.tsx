@@ -626,7 +626,7 @@ describe('input', () => {
 
     it('sends a file by itself with a plain question', () => {
       const {getByTestId, getByText, onSendPress} = renderWith([ready]);
-      expect(getByText('PDF · 2 pages · 1 words')).toBeTruthy();
+      expect(getByText('PDF · 2 pages · 1 word')).toBeTruthy();
       fireEvent.press(getByTestId('send-button'));
       expect(onSendPress).toHaveBeenCalledWith(
         expect.objectContaining({

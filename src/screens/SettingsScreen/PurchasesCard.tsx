@@ -3,7 +3,8 @@ import {AccessibilityInfo, Platform, View} from 'react-native';
 
 import {useIsFocused} from '@react-navigation/native';
 import {observer} from 'mobx-react-lite';
-import {Card, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
+import {Panel} from '../../components/Panel';
 import {Button} from '../../components/AsterButton';
 
 import {Divider} from '../../components';
@@ -138,63 +139,60 @@ export const PurchasesCard: React.FC<PurchasesCardProps> = observer(
     };
 
     return (
-      <Card elevation={0} style={styles.card} testID="purchases-card">
-        <Card.Title title={copy.title} titleStyle={styles.cardTitle} />
-        <Card.Content>
-          <View style={styles.settingItemContainer}>
-            {records.map(record => (
-              <View
-                key={record.palId}
-                style={styles.switchContainer}
-                testID={`purchase-row-${record.palId}`}>
-                <View style={styles.textContainer}>
-                  <Text variant="titleMedium" style={styles.textLabel}>
-                    {record.title}
-                  </Text>
-                  <Text variant="labelSmall" style={styles.textDescription}>
-                    {statusText(record)}
-                  </Text>
-                </View>
+      <Panel testID="purchases-card" icon="star" title={copy.title}>
+        <View style={styles.settingItemContainer}>
+          {records.map(record => (
+            <View
+              key={record.palId}
+              style={styles.switchContainer}
+              testID={`purchase-row-${record.palId}`}>
+              <View style={styles.textContainer}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {record.title}
+                </Text>
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {statusText(record)}
+                </Text>
               </View>
-            ))}
-            {records.length > 0 && <Divider style={styles.divider} />}
-            {purchaseStore.linkConflict && (
-              <Text variant="labelSmall" style={styles.textDescription}>
-                {l10n.palsScreen.purchase.linkConflict}
-              </Text>
-            )}
-            {isReady && (
-              <Button
-                testID="settings-restore-purchases"
-                mode="outlined"
-                onPress={handleRestore}
-                loading={purchaseStore.isRestoring}
-                disabled={purchaseStore.isRestoring}
-                style={styles.menuButton}>
-                {l10n.palsScreen.purchase.restorePurchases}
-              </Button>
-            )}
-            {shownOutcome && (
-              <Text
-                testID="settings-restore-plus-outcome"
-                variant="labelSmall"
-                style={styles.textDescription}
-                accessibilityLiveRegion="polite">
-                {plusOutcomeText[shownOutcome]}
-              </Text>
-            )}
-            {ACCOUNT_LINK_ENABLED && purchaseStore.needsLink && (
-              <Button
-                testID="settings-link-purchases"
-                mode="text"
-                onPress={handleLink}
-                style={styles.menuButton}>
-                {copy.link}
-              </Button>
-            )}
-          </View>
-        </Card.Content>
-      </Card>
+            </View>
+          ))}
+          {records.length > 0 && <Divider style={styles.divider} />}
+          {purchaseStore.linkConflict && (
+            <Text variant="labelSmall" style={styles.textDescription}>
+              {l10n.palsScreen.purchase.linkConflict}
+            </Text>
+          )}
+          {isReady && (
+            <Button
+              testID="settings-restore-purchases"
+              mode="outlined"
+              onPress={handleRestore}
+              loading={purchaseStore.isRestoring}
+              disabled={purchaseStore.isRestoring}
+              style={styles.menuButton}>
+              {l10n.palsScreen.purchase.restorePurchases}
+            </Button>
+          )}
+          {shownOutcome && (
+            <Text
+              testID="settings-restore-plus-outcome"
+              variant="labelSmall"
+              style={styles.textDescription}
+              accessibilityLiveRegion="polite">
+              {plusOutcomeText[shownOutcome]}
+            </Text>
+          )}
+          {ACCOUNT_LINK_ENABLED && purchaseStore.needsLink && (
+            <Button
+              testID="settings-link-purchases"
+              mode="text"
+              onPress={handleLink}
+              style={styles.menuButton}>
+              {copy.link}
+            </Button>
+          )}
+        </View>
+      </Panel>
     );
   },
 );

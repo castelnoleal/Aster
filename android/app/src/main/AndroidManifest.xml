@@ -82,6 +82,12 @@
             android:foregroundServiceType="mediaPlayback"
             android:exported="false" />
 
+        <!-- Finishes the reply being written when Aster leaves the screen -->
+        <service
+            android:name="com.pocketpal.notices.ReplyService"
+            android:foregroundServiceType="shortService"
+            android:exported="false" />
+
         <receiver
             android:name="com.pocketpal.speech.SpeechPlaybackStopReceiver"
             android:exported="false" />

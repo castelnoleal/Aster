@@ -2253,7 +2253,9 @@
     "unsupported": "Aster can’t read this kind of file yet. PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, web pages and plain text work.",
     "tooBig": "This file is larger than 50 MB.",
     "failed": "Aster could not open this file.",
-    "picture": "This is a picture. Choose a model that can see, then add it again."
+    "picture": "This is a picture. Choose a model that can see, then add it again.",
+    "page": "1 page",
+    "word": "1 word"
   },
   "settingsPage": {
     "voice": {
@@ -2297,7 +2299,7 @@
       "title": "Updates and notices",
       "note": "Aster can tap your shoulder. Nothing you write ever leaves your phone for this.",
       "replies": "Tell me when a reply is ready",
-      "repliesNote": "When you left the app while a familiar was still writing.",
+      "repliesNote": "Your familiar goes on writing for a few minutes after you leave Aster.",
       "updates": "Tell me when a new version is out",
       "updatesNote": "Checked about twice a day.",
       "evening": "A note from {{name}} in the evening",
@@ -2323,7 +2325,8 @@
         "One line about today, before you sleep?",
         "Something worth remembering happened today. Tell me?"
       ],
-      "replyBody": "Open Aster to read it."
+      "replyBody": "Open Aster to read it.",
+      "writing": "{{name}} is writing…"
     }
   }
 }

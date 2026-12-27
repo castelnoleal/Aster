@@ -34,12 +34,6 @@ object Notices {
     fun post(context: Context, channel: String, title: String, body: String): Boolean {
         if (!allowed(context)) return false
         val manager = context.getSystemService(NotificationManager::class.java)
-        val open = context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
-            PendingIntent.getActivity(
-                context, channel.hashCode(), it,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-        }
         val builder = if (Build.VERSION.SDK_INT >= 26) {
             manager.createNotificationChannel(
                 NotificationChannel(
@@ -60,11 +54,19 @@ object Notices {
                 .setContentText(body)
                 .setStyle(Notification.BigTextStyle().bigText(body))
                 .setAutoCancel(true)
-                .setContentIntent(open)
+                .setContentIntent(opensAster(context, channel))
                 .build(),
         )
         return true
     }
+
+    fun opensAster(context: Context, channel: String): PendingIntent? =
+        context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
+            PendingIntent.getActivity(
+                context, channel.hashCode(), it,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        }
 
     fun clear(context: Context, channel: String) =
         context.getSystemService(NotificationManager::class.java).cancel(channel.hashCode())

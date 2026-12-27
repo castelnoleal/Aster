@@ -2220,6 +2220,25 @@ describe('ModelStore', () => {
       expect(modelStore.context).toBeUndefined();
     });
 
+    it('frees the model once a reply that ran on in the background ends', async () => {
+      const release = jest.fn();
+      modelStore.useAutoRelease = true;
+      modelStore.context = {release} as any;
+      modelStore.activeModelId = 'test-id';
+      modelStore.appState = 'active';
+      modelStore.disableAutoRelease('reply');
+
+      await modelStore.handleAppStateChange('background');
+      expect(release).not.toHaveBeenCalled();
+      await modelStore.releaseIfAway();
+      expect(release).not.toHaveBeenCalled();
+
+      modelStore.enableAutoRelease('reply');
+      await modelStore.releaseIfAway();
+      expect(release).toHaveBeenCalledTimes(1);
+      expect(modelStore.wasAutoReleased).toBe(true);
+    });
+
     it('should not release context when auto-release is disabled', async () => {
       // Setup
       modelStore.useAutoRelease = false;

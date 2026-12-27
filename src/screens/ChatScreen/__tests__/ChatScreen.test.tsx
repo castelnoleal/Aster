@@ -34,19 +34,17 @@ describe('ChatScreen', () => {
     llamaRN = require('llama.rn');
   });
 
-  it('renders correctly when model is not loaded', () => {
+  it('lets the person write before and while a model loads', () => {
     const {getByPlaceholderText} = render(<ChatScreen />, {
       withNavigation: true,
     });
-    expect(getByPlaceholderText(l10n.en.chat.loadModelToWrite)).toBeTruthy();
-  });
-
-  it('renders correctly when model is loading', () => {
-    modelStore.isContextLoading = true;
-    const {getByPlaceholderText} = render(<ChatScreen />, {
-      withNavigation: true,
+    expect(getByPlaceholderText(l10n.en.chat.typeYourMessage)).toBeTruthy();
+    act(() => {
+      runInAction(() => {
+        modelStore.isContextLoading = true;
+      });
     });
-    expect(getByPlaceholderText(l10n.en.chat.loadingModel)).toBeTruthy();
+    expect(getByPlaceholderText(l10n.en.chat.typeYourMessage)).toBeTruthy();
   });
 
   it('renders correctly when model is loaded', () => {

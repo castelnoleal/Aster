@@ -469,6 +469,10 @@ def open_page(page, picture=None):
 def scroll_to(test_id, swipes=14):
     """Brings a control into the middle of the screen, away from the edges."""
     height = int(re.findall(r'(\d+)x(\d+)', shell('wm size'))[-1][1])
+    # A page opens where it was left, so begin from its top.
+    for _ in range(6):
+        shell(f'input swipe 540 {int(height * 0.3)} 540 {int(height * 0.85)} 120')
+    time.sleep(1)
     for _ in range(swipes):
         node = find(test_id=test_id)
         if node is not None:
@@ -586,8 +590,14 @@ def notices(_args):
     shell("input text 'Tell%sme%sa%sshort%sstory'")
     time.sleep(1)
     tap(wait(test_id='send-button'))
+    time.sleep(1)
     shell('input keyevent KEYCODE_HOME')
-    end = time.time() + 120
+    time.sleep(12)
+    shell('cmd statusbar expand-notifications', check=False)
+    time.sleep(2)
+    shot('notice-writing')
+    shell('cmd statusbar collapse', check=False)
+    end = time.time() + 180
     while time.time() < end and 'aster_replies' not in notice_channels():
         time.sleep(4)
     after_reply = notice_channels()
@@ -602,11 +612,12 @@ def notices(_args):
         shell(f'date @{now + 26 * 3600}')
         time.sleep(3)
         jobs = re.findall(rf'JOB [^\n]*?/(\d+)[^\n]*{re.escape(PKG)}/androidx\.work', shell('dumpsys jobscheduler', check=False))
+        (OUT / 'planned-jobs.txt').write_text(shell(f'dumpsys jobscheduler | grep "{PKG}"', check=False))
         assert jobs, 'no background work is planned'
         end = time.time() + 90
         while time.time() < end and 'aster_evening' not in notice_channels():
             for job in dict.fromkeys(jobs):
-                shell(f'cmd jobscheduler run -f {PKG} {job}', check=False)
+                shell(f'cmd jobscheduler run -f -n androidx.work.systemjobscheduler {PKG} {job}', check=False)
             time.sleep(5)
         shell('cmd statusbar expand-notifications', check=False)
         time.sleep(2)

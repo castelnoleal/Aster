@@ -83,6 +83,7 @@ class MockModelStore {
   cancelDownload: jest.Mock;
   disableAutoRelease: jest.Mock;
   enableAutoRelease: jest.Mock;
+  releaseIfAway: jest.Mock;
   deleteModel: jest.Mock;
   removeModelFromList: jest.Mock;
   canDeleteProjectionModel: jest.Mock;
@@ -151,6 +152,7 @@ class MockModelStore {
       cancelDownload: false,
       disableAutoRelease: false,
       enableAutoRelease: false,
+      releaseIfAway: false,
       deleteModel: false,
       removeModelFromList: false,
       canDeleteProjectionModel: false,
@@ -245,6 +247,7 @@ class MockModelStore {
     this.cancelDownload = jest.fn();
     this.disableAutoRelease = jest.fn();
     this.enableAutoRelease = jest.fn();
+    this.releaseIfAway = jest.fn().mockResolvedValue(undefined);
     this.deleteModel = jest.fn().mockResolvedValue(Promise.resolve());
     this.removeModelFromList = jest.fn();
     this.canDeleteProjectionModel = jest.fn().mockReturnValue({

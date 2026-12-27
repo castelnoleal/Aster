@@ -176,17 +176,41 @@ class Notices {
     NativeNotices?.finishUpdate();
   }
 
-  /** Called when a reply ends. Says nothing while Aster is on the screen. */
-  replyFinished() {
-    if (AppState.currentState === 'active' || !uiStore.noticeReplies) {
+  /**
+   * A reply has begun. Should the person leave Aster now, the model stays
+   * loaded and the familiar goes on writing for as long as Android allows.
+   */
+  replyStarted() {
+    if (!NativeNotices || !uiStore.noticeReplies) {
       return;
     }
-    const name =
+    modelStore.disableAutoRelease('reply');
+    NativeNotices.setWriting(t(this.copy.writing, {name: this.familiar}));
+  }
+
+  /** A reply has ended, and the model is free again. */
+  async replyFinished(completed: boolean) {
+    if (!NativeNotices) {
+      return;
+    }
+    NativeNotices.setWriting('');
+    modelStore.enableAutoRelease('reply');
+    if (AppState.currentState === 'active') {
+      return;
+    }
+    if (completed && uiStore.noticeReplies) {
+      NativeNotices.replyReady(
+        t(this.copy.replyTitle, {name: this.familiar}),
+        this.copy.replyBody,
+      );
+    }
+    await modelStore.releaseIfAway();
+  }
+
+  private get familiar() {
+    return (
       palStore.pals.find(pal => pal.id === chatSessionStore.activePalId)
-        ?.name ?? 'Aster';
-    NativeNotices?.replyReady(
-      t(this.copy.replyTitle, {name}),
-      this.copy.replyBody,
+        ?.name ?? 'Aster'
     );
   }
 }

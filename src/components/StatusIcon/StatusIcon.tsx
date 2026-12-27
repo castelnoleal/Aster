@@ -59,7 +59,7 @@ export const StatusIcon = React.memo(
       }
     }
 
-    return currentUserIsAuthor ? (
+    return currentUserIsAuthor && statusIcon ? (
       <View style={styles.container} testID="StatusIconContainer">
         {statusIcon}
       </View>

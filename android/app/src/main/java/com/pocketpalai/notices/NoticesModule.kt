@@ -39,6 +39,7 @@ class NoticesModule(private val react: ReactApplicationContext) :
         }
     }
     private var listening = false
+    private var writing = ""
 
     init {
         react.addLifecycleEventListener(this)
@@ -63,6 +64,14 @@ class NoticesModule(private val react: ReactApplicationContext) :
             .apply()
         NoticeSchedule.updates(react, settings.getBoolean("updates") && fromPlay())
         NoticeSchedule.evening(react, settings.getBoolean("evening"))
+    }
+
+    /** From here a reply is being written. An empty title says it ended. */
+    override fun setWriting(title: String) {
+        UiThreadUtil.runOnUiThread {
+            writing = title
+            if (title.isEmpty()) ReplyService.stop()
+        }
     }
 
     override fun replyReady(title: String, body: String) {
@@ -103,12 +112,15 @@ class NoticesModule(private val react: ReactApplicationContext) :
     }
 
     override fun onHostResume() {
+        ReplyService.stop()
         Notices.seen(react)
         Notices.clear(react, Notices.REPLIES)
         Notices.clear(react, Notices.EVENING)
     }
 
-    override fun onHostPause() = Unit
+    override fun onHostPause() {
+        if (writing.isNotEmpty()) ReplyService.start(react, writing)
+    }
 
     override fun onHostDestroy() = Unit
 

@@ -3,7 +3,8 @@ import {Keyboard, View} from 'react-native';
 
 import Clipboard from '@react-native-clipboard/clipboard';
 import {observer} from 'mobx-react-lite';
-import {ActivityIndicator, Card, Text} from 'react-native-paper';
+import {ActivityIndicator, Text} from 'react-native-paper';
+import {Fold} from '../../components/Panel';
 import {Tick} from '../../components/Tick';
 import {Button} from '../../components/AsterButton';
 
@@ -113,190 +114,185 @@ export const LocalApiServerCard: React.FC = observer(() => {
 
   return (
     <>
-      <Card elevation={0} style={styles.card} testID="local-api-server-card">
-        <Card.Title title={copy.title} titleStyle={styles.cardTitle} />
-        <Card.Content>
-          <View style={styles.settingItemContainer}>
-            <View style={styles.switchContainer}>
-              <View style={styles.textContainer}>
-                <View style={styles.titleWithBadge}>
-                  <Text variant="titleMedium" style={styles.textLabel}>
-                    {copy.enable}
-                  </Text>
-                  {locked && (
-                    <View
-                      testID="local-api-server-lock"
-                      style={[
-                        styles.plusBadge,
-                        {
-                          backgroundColor: theme.colors.accent.peach,
-                          borderColor: theme.colors.surface,
-                        },
-                      ]}>
-                      <SparkleFilledIcon
-                        width={10}
-                        height={10}
-                        fill={theme.colors.onSurface}
-                      />
-                    </View>
-                  )}
-                </View>
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {copy.enableDescription}
+      <Fold testID="local-api-server-card" icon="share" title={copy.title}>
+        <View style={styles.settingItemContainer}>
+          <View style={styles.tickRow}>
+            <View style={styles.textContainer}>
+              <View style={styles.titleWithBadge}>
+                <Text variant="titleMedium" style={styles.textLabel}>
+                  {copy.enable}
                 </Text>
-              </View>
-              <Tick
-                testID="local-api-server-switch"
-                value={store.enabled}
-                onValueChange={onSwitchChange}
-                accessibilityHint={locked ? copy.lockedHint : undefined}
-              />
-            </View>
-
-            {store.status === 'starting' && (
-              <View style={styles.switchContainer}>
-                <Text variant="bodyMedium">{copy.starting}</Text>
-                <ActivityIndicator size="small" />
-              </View>
-            )}
-
-            {store.status === 'running' && store.baseUrl && (
-              <View style={styles.textContainer}>
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {copy.url}
-                </Text>
-                <View style={styles.switchContainer}>
-                  <Text
-                    variant="titleMedium"
-                    selectable
-                    testID="local-api-server-url"
-                    style={styles.textLabel}>
-                    {store.baseUrl}
-                  </Text>
-                  <Button
-                    mode="text"
-                    compact
-                    onPress={() => Clipboard.setString(store.baseUrl ?? '')}>
-                    {copy.copyUrl}
-                  </Button>
-                </View>
-                <Text variant="bodyMedium" style={styles.textDescription}>
-                  {servedModel
-                    ? t(copy.servedModel, {model: servedModel.name})
-                    : copy.noModel}
-                </Text>
-                {store.lanEnabled && !store.lanAddress && (
-                  <Text variant="labelSmall" style={styles.textDescription}>
-                    {copy.notOnWifi}
-                  </Text>
+                {locked && (
+                  <View
+                    testID="local-api-server-lock"
+                    style={[
+                      styles.plusBadge,
+                      {
+                        backgroundColor: theme.colors.accent.peach,
+                        borderColor: theme.colors.surface,
+                      },
+                    ]}>
+                    <SparkleFilledIcon
+                      width={10}
+                      height={10}
+                      fill={theme.colors.onSurface}
+                    />
+                  </View>
                 )}
               </View>
-            )}
-
-            {store.status === 'failed' && store.lastError && (
-              <Text
-                variant="bodyMedium"
-                style={styles.errorText}
-                testID="local-api-server-error">
-                {t(copy.errors[ERROR_COPY[store.lastError]], {
-                  port: store.port,
-                })}
-              </Text>
-            )}
-
-            <Divider />
-
-            {!editable && (
               <Text variant="labelSmall" style={styles.textDescription}>
-                {copy.stopToEdit}
+                {copy.enableDescription}
               </Text>
-            )}
-
-            <TextInput
-              testID="local-api-server-port-input"
-              label={copy.port}
-              value={portDraft}
-              onChangeText={onPortChange}
-              onBlur={onPortBlur}
-              keyboardType="number-pad"
-              editable={editable}
-              disabled={!editable}
-              error={portInvalid}
-              helperText={portInvalid ? copy.portInvalid : undefined}
+            </View>
+            <Tick
+              testID="local-api-server-switch"
+              value={store.enabled}
+              onValueChange={onSwitchChange}
+              accessibilityHint={locked ? copy.lockedHint : undefined}
             />
-
-            <View style={styles.switchContainer}>
-              <View style={styles.textContainer}>
-                <Text variant="titleMedium" style={styles.textLabel}>
-                  {copy.lan}
-                </Text>
-                {store.lanEnabled && (
-                  <Text variant="labelSmall" style={styles.textDescription}>
-                    {copy.lanWarning}
-                  </Text>
-                )}
-              </View>
-              <Tick
-                testID="local-api-server-lan-switch"
-                value={store.lanEnabled}
-                disabled={!editable}
-                onValueChange={value => {
-                  store.setLanEnabled(value);
-                }}
-              />
-            </View>
-
-            <View style={styles.switchContainer}>
-              <View style={styles.textContainer}>
-                <Text variant="titleMedium" style={styles.textLabel}>
-                  {copy.webApps}
-                </Text>
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {copy.webAppsDescription}
-                </Text>
-                {store.webAppsEnabled && !store.hasApiKey && (
-                  <Text
-                    variant="labelSmall"
-                    style={styles.textDescription}
-                    testID="local-api-server-web-apps-warning">
-                    {copy.webAppsWarning}
-                  </Text>
-                )}
-              </View>
-              <Tick
-                testID="local-api-server-web-apps-switch"
-                value={store.webAppsEnabled}
-                disabled={!editable}
-                onValueChange={value => {
-                  store.setWebAppsEnabled(value);
-                }}
-              />
-            </View>
-
-            <View style={styles.switchContainer}>
-              <View style={styles.textContainer}>
-                <Text variant="titleMedium" style={styles.textLabel}>
-                  {copy.apiKey}
-                </Text>
-                <Text variant="labelSmall" style={styles.textDescription}>
-                  {store.hasApiKey ? copy.apiKeySet : copy.apiKeyNotSet}
-                </Text>
-              </View>
-              <Button
-                testID="local-api-server-key-button"
-                mode="outlined"
-                disabled={!editable}
-                onPress={() =>
-                  store.hasApiKey
-                    ? store.clearApiKey()
-                    : setKeySheetVisible(true)
-                }>
-                {store.hasApiKey ? copy.clearApiKey : copy.setApiKey}
-              </Button>
-            </View>
           </View>
-        </Card.Content>
-      </Card>
+
+          {store.status === 'starting' && (
+            <View style={styles.switchContainer}>
+              <Text variant="bodyMedium">{copy.starting}</Text>
+              <ActivityIndicator size="small" />
+            </View>
+          )}
+
+          {store.status === 'running' && store.baseUrl && (
+            <View style={styles.textContainer}>
+              <Text variant="labelSmall" style={styles.textDescription}>
+                {copy.url}
+              </Text>
+              <View style={styles.switchContainer}>
+                <Text
+                  variant="titleMedium"
+                  selectable
+                  testID="local-api-server-url"
+                  style={styles.textLabel}>
+                  {store.baseUrl}
+                </Text>
+                <Button
+                  mode="text"
+                  compact
+                  onPress={() => Clipboard.setString(store.baseUrl ?? '')}>
+                  {copy.copyUrl}
+                </Button>
+              </View>
+              <Text variant="bodyMedium" style={styles.textDescription}>
+                {servedModel
+                  ? t(copy.servedModel, {model: servedModel.name})
+                  : copy.noModel}
+              </Text>
+              {store.lanEnabled && !store.lanAddress && (
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {copy.notOnWifi}
+                </Text>
+              )}
+            </View>
+          )}
+
+          {store.status === 'failed' && store.lastError && (
+            <Text
+              variant="bodyMedium"
+              style={styles.errorText}
+              testID="local-api-server-error">
+              {t(copy.errors[ERROR_COPY[store.lastError]], {
+                port: store.port,
+              })}
+            </Text>
+          )}
+
+          <Divider />
+
+          {!editable && (
+            <Text variant="labelSmall" style={styles.textDescription}>
+              {copy.stopToEdit}
+            </Text>
+          )}
+
+          <TextInput
+            testID="local-api-server-port-input"
+            label={copy.port}
+            value={portDraft}
+            onChangeText={onPortChange}
+            onBlur={onPortBlur}
+            keyboardType="number-pad"
+            editable={editable}
+            disabled={!editable}
+            error={portInvalid}
+            helperText={portInvalid ? copy.portInvalid : undefined}
+          />
+
+          <View style={styles.tickRow}>
+            <View style={styles.textContainer}>
+              <Text variant="titleMedium" style={styles.textLabel}>
+                {copy.lan}
+              </Text>
+              {store.lanEnabled && (
+                <Text variant="labelSmall" style={styles.textDescription}>
+                  {copy.lanWarning}
+                </Text>
+              )}
+            </View>
+            <Tick
+              testID="local-api-server-lan-switch"
+              value={store.lanEnabled}
+              disabled={!editable}
+              onValueChange={value => {
+                store.setLanEnabled(value);
+              }}
+            />
+          </View>
+
+          <View style={styles.tickRow}>
+            <View style={styles.textContainer}>
+              <Text variant="titleMedium" style={styles.textLabel}>
+                {copy.webApps}
+              </Text>
+              <Text variant="labelSmall" style={styles.textDescription}>
+                {copy.webAppsDescription}
+              </Text>
+              {store.webAppsEnabled && !store.hasApiKey && (
+                <Text
+                  variant="labelSmall"
+                  style={styles.textDescription}
+                  testID="local-api-server-web-apps-warning">
+                  {copy.webAppsWarning}
+                </Text>
+              )}
+            </View>
+            <Tick
+              testID="local-api-server-web-apps-switch"
+              value={store.webAppsEnabled}
+              disabled={!editable}
+              onValueChange={value => {
+                store.setWebAppsEnabled(value);
+              }}
+            />
+          </View>
+
+          <View style={styles.switchContainer}>
+            <View style={styles.textContainer}>
+              <Text variant="titleMedium" style={styles.textLabel}>
+                {copy.apiKey}
+              </Text>
+              <Text variant="labelSmall" style={styles.textDescription}>
+                {store.hasApiKey ? copy.apiKeySet : copy.apiKeyNotSet}
+              </Text>
+            </View>
+            <Button
+              testID="local-api-server-key-button"
+              mode="outlined"
+              disabled={!editable}
+              onPress={() =>
+                store.hasApiKey ? store.clearApiKey() : setKeySheetVisible(true)
+              }>
+              {store.hasApiKey ? copy.clearApiKey : copy.setApiKey}
+            </Button>
+          </View>
+        </View>
+      </Fold>
 
       <Sheet
         isVisible={keySheetVisible}

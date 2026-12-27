@@ -22,6 +22,8 @@ export interface Spec extends TurboModule {
 
   isAllowed(): Promise<boolean>;
   configure(settings: NoticeSettings): void;
+  /** Names the reply being written; an empty title says it ended. */
+  setWriting(title: string): void;
   replyReady(title: string, body: string): void;
   openSettings(): void;
 

@@ -20,8 +20,14 @@ const useDetail = () => {
   return (file: ChatFile) =>
     [
       file.kind,
-      file.pages ? t(copy.pages, {count: String(file.pages)}) : '',
-      t(copy.words, {count: wordCount(file.text).toLocaleString()}),
+      file.pages === 1
+        ? copy.page
+        : file.pages
+          ? t(copy.pages, {count: String(file.pages)})
+          : '',
+      wordCount(file.text) === 1
+        ? copy.word
+        : t(copy.words, {count: wordCount(file.text).toLocaleString()}),
       file.cut ? copy.cut : '',
     ]
       .filter(Boolean)

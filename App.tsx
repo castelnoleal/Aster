@@ -97,10 +97,11 @@ const pages = {
   SettingsScreen: page(SettingsScreen),
   AboutScreen: page(AboutScreen),
   ConnectionsScreen: page(ConnectionsScreen),
-  BenchmarkRunnerScreen: page(BenchmarkRunnerScreen),
-  PlusTestFeatureScreen: page(PlusTestFeatureScreen),
-  DevToolsScreen: DevToolsScreen && page(DevToolsScreen),
 };
+// Named only inside these conditions, so a release build leaves them out.
+const DevToolsPage = __DEV__ && DevToolsScreen ? page(DevToolsScreen) : null;
+const BenchmarkRunnerPage = __E2E__ ? page(BenchmarkRunnerScreen) : null;
+const PlusTestFeaturePage = __E2E__ ? page(PlusTestFeatureScreen) : null;
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -260,10 +261,10 @@ const App = observer(() => {
                           />
 
                           {/* Only show Dev Tools screen in debug mode */}
-                          {isDebugMode && pages.DevToolsScreen && (
+                          {isDebugMode && DevToolsPage && (
                             <Drawer.Screen
                               name={ROUTES.DEV_TOOLS}
-                              component={pages.DevToolsScreen}
+                              component={DevToolsPage}
                               options={{
                                 title: 'Dev Tools',
                               }}
@@ -278,20 +279,20 @@ const App = observer(() => {
                       flavor build (see useDeepLinking cold-launch effect
                       and android/app/src/e2e/AndroidManifest.xml).
                     */}
-                          {__E2E__ && (
+                          {__E2E__ && BenchmarkRunnerPage && (
                             <Drawer.Screen
                               name={ROUTES.BENCHMARK_RUNNER}
-                              component={pages.BenchmarkRunnerScreen}
+                              component={BenchmarkRunnerPage}
                               options={{
                                 title: 'Benchmark Runner',
                                 drawerItemStyle: {display: 'none'},
                               }}
                             />
                           )}
-                          {__E2E__ && (
+                          {__E2E__ && PlusTestFeaturePage && (
                             <Drawer.Screen
                               name={ROUTES.PLUS_TEST_FEATURE}
-                              component={pages.PlusTestFeatureScreen}
+                              component={PlusTestFeaturePage}
                               options={{
                                 title: 'Plus Test Feature',
                                 drawerItemStyle: {display: 'none'},

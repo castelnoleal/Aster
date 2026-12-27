@@ -1412,6 +1412,19 @@ class ModelStore {
     }
   };
 
+  /** What leaving the app would have done, had a reply not been running. */
+  releaseIfAway = async () => {
+    if (
+      this.appState !== 'active' &&
+      this.isAutoReleaseEnabled &&
+      this.activeModelId &&
+      this.activeModel?.origin !== ModelOrigin.REMOTE
+    ) {
+      this.markAutoReleased(this.activeModelId);
+      await this.releaseContext();
+    }
+  };
+
   /**
    * Remote models are exempt from auto-release, so a session survives
    * backgrounding, but its capability probe may not have: iOS can tear the
