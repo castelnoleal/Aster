@@ -587,10 +587,11 @@ def notices(_args):
     while time.time() < end and MODEL_NAME not in engine_name():
         time.sleep(3)
     tap(wait(test_id='chat-input'))
-    shell("input text 'Tell%sme%sa%sshort%sstory'")
+    shell("input text 'Describe%sa%srainy%sday%sin%sten%ssentences'")
     time.sleep(1)
     tap(wait(test_id='send-button'))
     time.sleep(1)
+    assert find(test_id='handoff-accept') is None, 'the question went to a handoff instead of a reply'
     shell('input keyevent KEYCODE_HOME')
     time.sleep(12)
     shell('cmd statusbar expand-notifications', check=False)
