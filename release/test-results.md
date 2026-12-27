@@ -4,6 +4,7 @@ Build tested: commit `57887ff38cc380f99bba1e021008063d3ee31901`, run 52164405695
 
 | File | SHA-256 |
 | --- | --- |
+| Signed Play AAB `Aster-0.6.0-9-57887ff3.aab` | `890a4f7042a75e7a169a2a5b03b23b99db7155d922a6d0605f7329945b511527` |
 | Unsigned bundle | `02bd31e1c937646db69af18e36bb9b4acc29b9d5ec2175ebf0e7c3382091f67b` |
 | `Aster-0.6.0-9-57887ff3-TEST-ONLY.apk` | `ec4ae8cda7ebcd7746421bcfb6a57c6a7ad84f6cf60d379d1a5d46ec83762c5a` |
 
