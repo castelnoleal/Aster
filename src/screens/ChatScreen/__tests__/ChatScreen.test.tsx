@@ -38,7 +38,7 @@ describe('ChatScreen', () => {
     const {getByPlaceholderText} = render(<ChatScreen />, {
       withNavigation: true,
     });
-    expect(getByPlaceholderText(l10n.en.chat.modelNotLoaded)).toBeTruthy();
+    expect(getByPlaceholderText(l10n.en.chat.loadModelToWrite)).toBeTruthy();
   });
 
   it('renders correctly when model is loading', () => {

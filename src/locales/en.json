@@ -1379,7 +1379,7 @@
   },
   "chat": {
     "conversationReset": "Conversation reset!",
-    "modelNotLoaded": "Load a model to start writing",
+    "modelNotLoaded": "Model not loaded. Choose one to begin.",
     "completionFailed": "Completion failed: ",
     "toolCallTruncated": "Tool call cut off — the model likely ran out of room. Try a larger context or a smaller request.",
     "speculativeInitFailed": "This device could not start speculative decoding for this model — most likely there is not enough memory for the draft context. Turn off Speculative decoding under Settings → Advanced Settings and try again.",
@@ -1444,7 +1444,8 @@
       "openLinkError": "Couldn't open this link."
     },
     "routerLoading": "Loading model…",
-    "routerLoadingPercent": "Loading model · {{percent}}%"
+    "routerLoadingPercent": "Loading model · {{percent}}%",
+    "loadModelToWrite": "Load a model to start writing"
   },
   "htmlPreview": {
     "defaultTitle": "Preview",

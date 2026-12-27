@@ -351,7 +351,7 @@ export const ChatScreen: React.FC = observer(() => {
             placeholder: !modelStore.engine
               ? modelStore.isContextLoading
                 ? l10n.chat.loadingModel
-                : l10n.chat.modelNotLoaded
+                : l10n.chat.loadModelToWrite
               : activePal
                 ? t(l10n.chat.messageFamiliar, {name: activePal.name})
                 : l10n.chat.typeYourMessage,
