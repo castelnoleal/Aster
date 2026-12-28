@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Official Aster AI app icon">
+  <img src="docs/assets/aster-icon.png" width="112" alt="Aster AI’s classic A icon">
 </p>
 
 <h1 align="center">Aster AI</h1>
