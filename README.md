@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="release/assets/play/icon-512.png" width="112" alt="Aster’s scarlet fox app icon">
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Official Aster AI app icon">
 </p>
 
 <h1 align="center">Aster AI</h1>
