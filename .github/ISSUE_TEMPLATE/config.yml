@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Write to Aster
+  - name: Private support
     url: https://facebook.com/AsterAICompanion
-    about: Questions, ideas and problems reach us here or at astercompanion@gmail.com.
+    about: For private questions, message Aster or email astercompanion@gmail.com.
+  - name: Security and privacy reports
+    url: https://github.com/castelnoleal/Aster-AI/blob/aster/SECURITY.md
+    about: See how to report a vulnerability privately.

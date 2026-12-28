@@ -1,81 +1,52 @@
-<p align="center"><img src="release/assets/play/icon-512.png" width="112" alt="Aster fox icon"></p>
+<p align="center">
+  <img src="release/assets/play/icon-512.png" width="112" alt="Aster’s scarlet fox app icon">
+</p>
 
-# Aster
+<h1 align="center">Aster AI</h1>
 
-**Your diary is alive.**
+<p align="center"><strong>Your diary is alive.</strong></p>
+<p align="center">An Android diary with six AI familiars for reflection, writing and everyday work.</p>
 
-Aster is a private place for your imagination, your emotions and the thoughts you have not said aloud. They take shape as six familiars, led by Vesper the fox, and they serve one master: you.
+<p align="center">
+  <a href="https://github.com/castelnoleal/Aster-AI/releases">Releases</a> ·
+  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="docs/privacy-policy.md">Privacy</a> ·
+  <a href="mailto:astercompanion@gmail.com">Support</a>
+</p>
 
-## What Aster is for
+## A place for your thoughts
 
-Most AI apps ask you to hand your thoughts to someone else's server. Aster is made for the opposite: a companion that belongs to the person using it.
+Write a diary entry with Vesper, work through a problem with Cinder or develop a scene with Lyra. Aster runs downloaded models on your Android device without an Aster account. Once a compatible model is installed, you can chat with it offline.
 
-- **Yours alone.** The familiars answer to you and call you what you ask them to.
-- **Private first.** Chats live on your phone, and nothing goes online unless you turn it on.
-- **Free to talk to.** Chatting costs nothing. If you already pay for ChatGPT or have a Claude key, you can use it here.
-- **Warm, not clinical.** A diary that listens and answers, not a dashboard.
-
-It is an Android app by Castel Noleal. The familiars think with AI models that run on your phone, so what you write to them stays there and no account is needed.
-
-## The familiars
-
-| | |
+| Familiar | Where to begin |
 | --- | --- |
-| **Vesper**, scarlet fox | Everyday questions, plans and quiet conversation |
-| **Cinder**, forge drake | Code and debugging |
-| **Orison**, sphinx | Learning and research |
-| **Mirren**, shapeshifter | Characters and scenes |
-| **Lyra**, star phoenix | Stories, verse and dialogue |
-| **Argus**, griffin | Describing what your camera sees |
+| **Vesper** · Scarlet fox | Reflect, plan your day or talk an idea through |
+| **Cinder** · Forge drake | Understand code and work through bugs |
+| **Orison** · Sphinx | Study a topic or break down a difficult question |
+| **Mirren** · Shapeshifter | Develop characters and explore scenes |
+| **Lyra** · Star phoenix | Write stories, verse and dialogue |
+| **Argus** · Griffin | Explore images with a compatible vision model |
 
-Each has a Light, Moderate and Full form that sets how deeply it thinks. They blink, glance, doze and follow your finger. Tap to greet, tap again to play, hold to pet.
+You can choose Light, Moderate or Full form and organize related conversations and notes in projects. Available capabilities depend on the model and your device.
 
-## Connections, all optional
+## What you control
 
-Everything works with nothing connected. Each of these is off until you turn it on under **Connections**.
+- **Where your conversation runs.** With a downloaded model, chat processing takes place on your device. If you choose an online model, that provider receives the conversation context it needs to reply.
+- **Which services you connect.** Remote models, account integrations and GitHub are optional. Downloads, online tools and reports use the internet when you use those features.
+- **What you keep.** Delete individual chats, projects, familiars and models in the app. Android backup settings affect whether chats and settings are included in a device backup.
 
-| Connection | What it does | Who pays |
-| --- | --- | --- |
-| Google or instApped account | Brings your instApped apps in as projects | Free |
-| ChatGPT plan (beta) | Chat with OpenAI's models through [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source) | Your existing ChatGPT plan |
-| Claude | Chat with Claude through Anthropic's API and your own key | Your API credit. Claude Max, Ultra and Team plans [include some each month](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans) |
-| OpenAI API key | Chat with OpenAI's models by key | Your OpenAI API account |
-| GitHub | Sends writing or code from a chat to your repository as a pull request, never to the main branch | Free |
+[See what Aster sends, when and to whom](docs/privacy-policy.md).
 
-Keys and tokens stay in Android's secure storage. Aster has no server of its own in between.
+## Help and feedback
 
-## Develop
+Read the [user guide](docs/user-guide.md) for offline setup, connected modes and troubleshooting. For a bug or feature idea you can share publicly, use the [issue forms](https://github.com/castelnoleal/Aster-AI/issues/new/choose). Email [Aster support](mailto:astercompanion@gmail.com) for anything involving a private conversation or account.
 
-Needs Node 22.21 and Yarn Classic.
+| Repository guide | Use it for |
+| --- | --- |
+| [Privacy policy](docs/privacy-policy.md) and [terms](docs/terms.md) | Data handling, third-party services and app use |
+| [Community code](CODE_OF_CONDUCT.md) and [feedback guide](CONTRIBUTING.md) | Taking part and reporting problems |
+| [Security policy](SECURITY.md) | Reporting a suspected security issue privately |
+| [Android release guide](release/README.md) | Build and release procedures |
+| [License](LICENSE) | Use of Aster’s original material and applicable third-party notices |
 
-```
-yarn install
-yarn start
-yarn android
-yarn typecheck && yarn lint && yarn test
-```
-
-- Name, publisher and colours: `src/config/brand.json`
-- Words: `src/locales/en.json`
-- Icon masters: `scripts/app-icon/`, then `yarn icons:generate`
-- Story pages: `src/screens/OnboardingScreens/story/`. Raise `STORY_VERSION` in `src/store/UIStore.ts` to show everyone a new one
-- Connections: `src/services/connections/`, `src/api/claude.ts`, `src/api/chatgptPlan.ts`
-
-Database names, secure-storage names and the application ID `com.aster.ai` must not change: people's chats depend on them.
-
-Releases are described in [release/README.md](release/README.md).
-
-## Privacy and terms
-
-[Privacy policy](docs/privacy-policy.md) · [Terms](docs/terms.md)
-
-## Connect with us
-
-- Email: [astercompanion@gmail.com](mailto:astercompanion@gmail.com)
-- Facebook: [facebook.com/AsterAICompanion](https://facebook.com/AsterAICompanion)
-
-## Not open source
-
-Aster is our own work, all rights reserved. The code here can be read but not copied, republished or built into another product without written permission. See [LICENSE](LICENSE).
-
-Some parts were made by others and keep their own licenses, including PocketPal AI, copyright (c) 2024 Asghar Ghorbani, under the MIT license. They are credited in [LICENSE](LICENSE) and in the app under App Info. No affiliation is implied.
+Aster’s original code and creative work are proprietary. Third-party components retain their own licenses.

@@ -1,18 +1,18 @@
 # Aster AI privacy policy
 
-Effective: 28 December 2026. Publisher: Castel Noleal. Contact: astercompanion@gmail.com
+Effective 28 December 2026.
 
-Aster AI runs language models on your device. You can use it without an account.
+Aster AI is an Android companion that can run language models on your device. You can use its downloaded models without an Aster account.
 
 ## What stays on your device
 
 The name you ask your familiars to use, chats, projects, project notes, familiars, settings, the words of documents you attach, recordings made for dictation and downloaded models are stored on your device. Documents are opened and read on the device, on a page with no internet access; the file itself is not kept. When you use a downloaded model, your messages are processed on your device and are not sent to us. We do not operate a chat server, show ads or use analytics or advertising identifiers.
 
-If Android backup is switched on, Android may include chats and settings in your encrypted device backup. Models are left out. You control this in Android settings.
+If Android backup is enabled, Android may include chats and settings in its encrypted device backup. Downloaded models are excluded. You can manage backup in Android settings.
 
-## When the app uses the internet
+## When information leaves your device
 
-Each of these happens only when you use the feature.
+Online tools and integrations use the internet. The table describes what each feature sends and who receives it.
 
 | Feature                                            | What is sent                                                                                                                                                                     | To                                          |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
@@ -24,8 +24,9 @@ Each of these happens only when you use the feature.
 | Web search                                         | The search words                                                                                                                                                                 | The search provider you choose              |
 | Reading a web page                                 | The page address                                                                                                                                                                 | A page-reading service, and the site itself |
 | Report content, feedback or a model error          | What you type, plus the details you leave switched on in the form, and the app version. The service sees your IP address to limit abuse                                          | Our report service at api.instapped.com     |
+| Check for app updates | An update availability check through the Google Play library | Google Play |
 
-Those providers handle data under their own policies. Keys, tokens and sign-ins are kept in Android's secure storage and are removed when you choose Disconnect or Sign out. If a familiar uses an online model, the name you gave it is part of what that model reads.
+Those providers handle data under their own policies. Keys, tokens and sign-ins are kept in Android's secure storage and are removed when you choose Disconnect or Sign out. An online model may also receive earlier messages in that chat and the name you chose to be called if it is included in the familiar’s context. Review the selected model before sending private information.
 
 ## Permissions
 
@@ -33,9 +34,11 @@ Those providers handle data under their own policies. Keys, tokens and sign-ins 
 - **Camera:** taking a picture for a vision model, scanning a server code, or the live-camera familiar. Images are not uploaded unless you send them to a remote model.
 - **Notifications and background work:** download progress, speech playback, a finished reply, a new version and, if you switch it on, a short note in the evening. These notices are made on your device. To learn of a new version, Aster asks Google Play about twice a day. Each one can be switched off in Settings.
 
-## Keeping and deleting data
+## Keeping, deleting and requesting your data
 
-You can delete a chat, project, familiar or model in the app. Uninstalling the app, or clearing its storage in Android settings, removes everything it stored on the device. Aster keeps no accounts of its own. An instApped account belongs to instApped Community: to have it deleted, write to the contact address from the email you signed up with. To ask us to delete a report you sent, write to the contact address with its text and approximate time.
+Delete a chat, project, familiar or model in the app. Uninstalling Aster or clearing its storage in Android settings removes the local copy. Manage any backup copy through Android. For information already sent to an online provider, use that provider’s data controls.
+
+Aster keeps no accounts of its own. For an instApped account deletion request, email the contact below from the address you signed up with. To request deletion of a report you sent, include its approximate date and a short description. You can also ask about data Aster holds, request access or correction, or request deletion where applicable.
 
 ## Children
 
@@ -43,4 +46,8 @@ Aster AI is not directed at children. Model replies can be wrong or unsuitable; 
 
 ## Changes
 
-We will update this page and its date when the app's behaviour changes.
+Aster will update this notice and its effective date when its data practices change.
+
+## Privacy contact
+
+Castel Noleal is the publisher and the contact for personal information handled by Aster AI. Email astercompanion@gmail.com.

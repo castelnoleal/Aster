@@ -1,6 +1,6 @@
 # Aster Android release guide
 
-Package `com.aster.ai`, chosen by the owner on 27 December 2026. Android treats it as a new app: it does not update installs of the earlier `com.castelnoleal.asterai`, and their chats stay with them. Version 0.6.0, code 9, updates 0.5.0 (code 8) and earlier `com.aster.ai` versions in place.
+The Android package is `com.aster.ai`. It updates existing installs with the same package and signing key when the version code increases. Android treats installs with an older package ID as separate apps, with their own local chat data.
 
 ## Build through instApped
 
@@ -43,7 +43,7 @@ Upload `mapping.txt` to Play Console → App bundle explorer → Downloads, so c
 
 **Before each Play upload**, raise `versionCode` in `android/app/build.gradle` above the highest code Play has seen.
 
-## Test on your Infinix GT 30 Pro
+## Test on a physical Android device
 
 Use Play's internal testing track. It installs the Play-signed app, which the TEST-ONLY APK cannot stand in for.
 
@@ -60,7 +60,7 @@ Use Play's internal testing track. It installs the Play-signed app, which the TE
 ## Play Console steps
 
 1. Merge instApped's `aster-play-release` branch, add the secrets above, and run a signed build.
-2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows version code 8, API 36 and no 16 KB warning.
+2. **Test and release → Internal testing → Create release.** Upload the `.aab`. Check that Play shows the bundle’s intended version code and target API level, and review any page-size compatibility warnings.
 3. **Policy and programs → App content:** complete the forms using [play-declarations.md](play-declarations.md).
 4. **Grow users → Store presence → Main store listing:** use `fastlane/metadata/android/en-US` and `release/assets/play`.
 5. After the phone checks pass, promote to closed testing if your account needs it, then request production access.
