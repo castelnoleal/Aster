@@ -37,4 +37,3 @@ export const ROUTES = {
     STEP_6: 'Onboarding6',
   } as const,
 } as const;
-

@@ -1177,12 +1177,7 @@
         "total": "Total: ",
         "usage": "Usage: "
       },
-      "byteSizes": [
-        "Bytes",
-        "KB",
-        "MB",
-        "GB"
-      ]
+      "byteSizes": ["Bytes", "KB", "MB", "GB"]
     },
     "chatView": {
       "menuItems": {
@@ -2232,30 +2227,12 @@
     "account": "Use my account",
     "readFile": "Read a file",
     "starters": {
-      "vesper": [
-        "Summarize a note",
-        "Plan a task"
-      ],
-      "cinder": [
-        "Explain this error",
-        "Write a function"
-      ],
-      "orison": [
-        "Teach me something",
-        "Quiz me on a topic"
-      ],
-      "mirren": [
-        "Start a scene",
-        "Play a character"
-      ],
-      "lyra": [
-        "Open a story",
-        "Polish a paragraph"
-      ],
-      "argus": [
-        "Describe a picture",
-        "Compare two things"
-      ]
+      "vesper": ["Summarize a note", "Plan a task"],
+      "cinder": ["Explain this error", "Write a function"],
+      "orison": ["Teach me something", "Quiz me on a topic"],
+      "mirren": ["Start a scene", "Play a character"],
+      "lyra": ["Open a story", "Polish a paragraph"],
+      "argus": ["Describe a picture", "Compare two things"]
     },
     "chatOptions": "Chat options",
     "readAloud": "Read aloud",
@@ -2398,7 +2375,20 @@
     "revision": "Exact checkpoint commit SHA",
     "exportJob": "Export training job",
     "exportProfile": "Export private AI profile (unencrypted)",
-    "working": "Working…"
+    "working": "Working…",
+    "worker": "Remote GPU worker",
+    "workerNotice": "Connect your own HTTPS endpoint. Approved examples are sent there only when you explicitly submit a job. The GPU operator must start training separately.",
+    "workerUrl": "Worker HTTPS URL",
+    "workerToken": "Worker access token",
+    "connectWorker": "Connect worker",
+    "disconnectWorker": "Disconnect worker",
+    "connected": "Worker connected.",
+    "submitJob": "Queue training job",
+    "sendJob": "Send the selected training and evaluation examples and checkpoint details to your connected GPU worker? This only queues the job.",
+    "continue": "Continue",
+    "queued": "Job queued:",
+    "jobId": "Training job ID",
+    "jobStatus": "Refresh job status"
   },
   "studio": {
     "title": "Aster Studio",

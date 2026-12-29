@@ -151,10 +151,14 @@ export async function proposeGitHubChange(
   return {url: pull.html_url};
 }
 
-
 /** Creates a customer-owned private repository; never enables Pages. */
-export async function createPrivateStudioRepo(name: string): Promise<GitHubRepo> {
-  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(name) || name.endsWith('.git')) {
+export async function createPrivateStudioRepo(
+  name: string,
+): Promise<GitHubRepo> {
+  if (
+    !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(name) ||
+    name.endsWith('.git')
+  ) {
     throw new GitHubError(422, 'Invalid repository name');
   }
   const repo = await call('/user/repos', {

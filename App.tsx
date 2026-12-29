@@ -57,6 +57,9 @@ import {
   AboutScreen,
   ConnectionsScreen,
 } from './src/screens';
+import {ForgeScreen} from './src/features/forge/ForgeScreen';
+import {StudioScreen} from './src/features/studio/StudioScreen';
+
 import PalsScreen from './src/screens/PalsScreen';
 import {Arrive} from './src/components/Motion';
 import {OnboardingStack, StoryOverlay} from './src/screens/OnboardingScreens';
@@ -73,9 +76,6 @@ if (__E2E__) {
   fakeStore.restore();
   plusShipOverride.restore();
 }
-
-import {ForgeScreen} from './src/features/forge/ForgeScreen';
-import {StudioScreen} from './src/features/studio/StudioScreen';
 
 const Drawer = createDrawerNavigator();
 
@@ -265,8 +265,16 @@ const App = observer(() => {
                             }}
                           />
 
-                          <Drawer.Screen name={ROUTES.FORGE} component={pages.ForgeScreen} options={{title: currentL10n.forge.title}} />
-                          <Drawer.Screen name={ROUTES.STUDIO} component={pages.StudioScreen} options={{title: currentL10n.studio.title}} />
+                          <Drawer.Screen
+                            name={ROUTES.FORGE}
+                            component={pages.ForgeScreen}
+                            options={{title: currentL10n.forge.title}}
+                          />
+                          <Drawer.Screen
+                            name={ROUTES.STUDIO}
+                            component={pages.StudioScreen}
+                            options={{title: currentL10n.studio.title}}
+                          />
 
                           {/* Only show Dev Tools screen in debug mode */}
                           {isDebugMode && DevToolsPage && (
@@ -371,4 +379,3 @@ const AppWithMigrationWrapper = observer(() => {
 });
 
 export default AppWithMigrationWrapper;
-
