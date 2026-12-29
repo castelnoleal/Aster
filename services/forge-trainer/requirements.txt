@@ -1,0 +1,7 @@
+# Install on a compatible CUDA machine; resolve and pin validated versions for production.
+torch
+transformers>=4.57,<6
+accelerate
+bitsandbytes
+peft
+datasets

@@ -74,6 +74,9 @@ if (__E2E__) {
   plusShipOverride.restore();
 }
 
+import {ForgeScreen} from './src/features/forge/ForgeScreen';
+import {StudioScreen} from './src/features/studio/StudioScreen';
+
 const Drawer = createDrawerNavigator();
 
 /** Each page settles into place when it is opened. */
@@ -89,6 +92,8 @@ const page = (Screen: React.ComponentType<any>) =>
 
 // Made once: a component made while drawing would lose its state each time.
 const pages = {
+  ForgeScreen: page(ForgeScreen),
+  StudioScreen: page(StudioScreen),
   ChatScreen: page(ChatScreen),
   ProjectsScreen: page(ProjectsScreen),
   PalsScreen: page(PalsScreen),
@@ -260,6 +265,9 @@ const App = observer(() => {
                             }}
                           />
 
+                          <Drawer.Screen name={ROUTES.FORGE} component={pages.ForgeScreen} options={{title: currentL10n.forge.title}} />
+                          <Drawer.Screen name={ROUTES.STUDIO} component={pages.StudioScreen} options={{title: currentL10n.studio.title}} />
+
                           {/* Only show Dev Tools screen in debug mode */}
                           {isDebugMode && DevToolsPage && (
                             <Drawer.Screen
@@ -363,3 +371,4 @@ const AppWithMigrationWrapper = observer(() => {
 });
 
 export default AppWithMigrationWrapper;
+

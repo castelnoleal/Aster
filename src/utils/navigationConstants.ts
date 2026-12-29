@@ -9,6 +9,8 @@ export const ROUTES = {
   SETTINGS: 'Settings',
   APP_INFO: 'App Info',
   CONNECTIONS: 'Connections',
+  FORGE: 'Forge',
+  STUDIO: 'Studio',
 
   // Dev tools route. Only available in debug mode.
   DEV_TOOLS: 'Dev Tools',
@@ -35,3 +37,4 @@ export const ROUTES = {
     STEP_6: 'Onboarding6',
   } as const,
 } as const;
+

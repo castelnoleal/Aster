@@ -150,3 +150,36 @@ export async function proposeGitHubChange(
   });
   return {url: pull.html_url};
 }
+
+
+/** Creates a customer-owned private repository; never enables Pages. */
+export async function createPrivateStudioRepo(name: string): Promise<GitHubRepo> {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$/.test(name) || name.endsWith('.git')) {
+    throw new GitHubError(422, 'Invalid repository name');
+  }
+  const repo = await call('/user/repos', {
+    method: 'POST',
+    body: {name, private: true, auto_init: true},
+  });
+  if (!repo.private) {
+    throw new GitHubError(403, 'Repository privacy could not be verified');
+  }
+  return {fullName: repo.full_name, defaultBranch: repo.default_branch};
+}
+
+/** Check live visibility before sending Studio source, then open a PR only. */
+export async function proposePrivateStudioSite(repo: GitHubRepo, html: string) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo.fullName)) {
+    throw new GitHubError(422, 'Invalid repository');
+  }
+  const current = await call('/repos/' + repo.fullName);
+  if (!current.private || !current.permissions?.push || current.archived) {
+    throw new GitHubError(403, 'A writable private repository is required');
+  }
+  return proposeGitHubChange({
+    repo: {fullName: current.full_name, defaultBranch: current.default_branch},
+    path: 'index.html',
+    content: html,
+    title: 'Aster Studio website draft',
+  });
+}

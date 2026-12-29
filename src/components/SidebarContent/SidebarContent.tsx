@@ -330,6 +330,8 @@ const NAV = [
     label: 'connections',
     testID: 'drawer-item-connections',
   },
+  {route: ROUTES.FORGE, icon: 'chip', label: 'forge', testID: 'drawer-item-forge'},
+  {route: ROUTES.STUDIO, icon: 'edit', label: 'studio', testID: 'drawer-item-studio'},
   {
     route: ROUTES.SETTINGS,
     icon: 'settings',
@@ -799,3 +801,4 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
     );
   },
 );
+
