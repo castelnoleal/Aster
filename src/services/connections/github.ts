@@ -187,3 +187,70 @@ export async function proposePrivateStudioSite(repo: GitHubRepo, html: string) {
     title: 'Aster Studio website draft',
   });
 }
+
+export type ForgeRepoFile = {path: string; sha: string; size: number};
+export async function listForgeKnowledgeFiles(
+  repository: string,
+): Promise<ForgeRepoFile[]> {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repository))
+    throw new GitHubError(422, 'Enter owner/repository.');
+  const repo = await call('/repos/' + repository);
+  const commit = await call(
+    '/repos/' +
+      repository +
+      '/commits/' +
+      encodeURIComponent(repo.default_branch),
+  );
+  const tree = await call(
+    '/repos/' +
+      repository +
+      '/git/trees/' +
+      commit.commit.tree.sha +
+      '?recursive=1',
+  );
+  if (tree.truncated)
+    throw new GitHubError(422, 'Repository is too large to safely list.');
+  return tree.tree
+    .filter(
+      (f: any) =>
+        f.type === 'blob' &&
+        typeof f.size === 'number' &&
+        f.size > 0 &&
+        f.size <= 50000 &&
+        typeof f.path === 'string' &&
+        cleanRepoPath(f.path) === f.path &&
+        !f.path.split('/').some((p: string) => p.startsWith('.')) &&
+        /\.(md|txt|csv)$/i.test(f.path),
+    )
+    .slice(0, 100)
+    .map((f: any) => ({path: f.path, sha: f.sha, size: f.size}));
+}
+
+export async function readForgeKnowledgeFile(
+  repository: string,
+  file: ForgeRepoFile,
+) {
+  if (
+    !/^[\w.-]+\/[\w.-]+$/.test(repository) ||
+    !/^[a-f0-9]{40}$/i.test(file.sha)
+  )
+    throw new GitHubError(422, 'Invalid source.');
+  const blob = await call('/repos/' + repository + '/git/blobs/' + file.sha);
+  if (
+    blob.sha !== file.sha ||
+    blob.encoding !== 'base64' ||
+    blob.size > 50000 ||
+    typeof blob.content !== 'string'
+  )
+    throw new GitHubError(422, 'Unsupported source.');
+  const bytes = Buffer.from(blob.content, 'base64');
+  if (bytes.length !== blob.size || bytes.length > 50000)
+    throw new GitHubError(422, 'Invalid source size.');
+  const text = bytes.toString('utf8');
+  if (text.includes('\u0000') || text.includes('\ufffd'))
+    throw new GitHubError(422, 'Source must be UTF-8 text.');
+  return {
+    title: repository + '/' + file.path + '@' + file.sha.slice(0, 8),
+    text,
+  };
+}
