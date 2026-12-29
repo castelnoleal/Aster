@@ -56,6 +56,21 @@ RCT_EXPORT_METHOD(getGPUInfo:(RCTPromiseResolveBlock)resolve
   }
 }
 
+RCT_EXPORT_METHOD(getThermalStatus:(RCTPromiseResolveBlock)resolve
+                  rejecter:(RCTPromiseRejectBlock)reject)
+{
+  if (@available(iOS 11.0, *)) {
+    switch ([[NSProcessInfo processInfo] thermalState]) {
+      case NSProcessInfoThermalStateNominal: resolve(@0); return;
+      case NSProcessInfoThermalStateFair: resolve(@1); return;
+      case NSProcessInfoThermalStateSerious: resolve(@3); return;
+      case NSProcessInfoThermalStateCritical: resolve(@4); return;
+      default: resolve(@(-1)); return;
+    }
+  }
+  resolve(@(-1));
+}
+
 RCT_EXPORT_METHOD(getAvailableMemory:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {

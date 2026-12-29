@@ -46,6 +46,8 @@ export interface Spec extends TurboModule {
    * @returns Promise<number> Available memory in bytes
    */
   getAvailableMemory(): Promise<number>;
+  /** OS thermal severity: 0 normal, 1 light, 2 moderate, 3+ severe, -1 unavailable. */
+  getThermalStatus(): Promise<number>;
   /**
    * Collect memory metrics and write a snapshot entry to disk.
    * Appends to Documents/memory-snapshots.json (iOS) or externalFilesDir/memory-snapshots.json (Android).

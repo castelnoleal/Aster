@@ -1,5 +1,12 @@
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import Share from 'react-native-share';
+import {
+  pick,
+  types,
+  errorCodes,
+  isErrorWithCode,
+} from '@react-native-documents/picker';
+import {localCopy} from '../../services/documents';
 import {v4 as uuid} from 'uuid';
 import {modelStore} from '../../store';
 import type {Model} from '../../utils/types';
@@ -47,4 +54,36 @@ export async function exportModel(model: Model) {
     type: 'application/octet-stream',
     failOnCancel: false,
   });
+}
+
+/** Read a small explicitly selected JSON artifact; never fetch a URL. */
+export async function pickRankerArtifact(): Promise<unknown | undefined> {
+  let selected;
+  try {
+    [selected] = await pick({type: [types.allFiles]});
+  } catch (error) {
+    if (isErrorWithCode(error) && error.code === errorCodes.OPERATION_CANCELED)
+      return undefined;
+    throw error;
+  }
+  if (!selected) return undefined;
+  const name = selected.name || 'adapter.json';
+  if (!name.toLowerCase().endsWith('.json') || (selected.size ?? 0) > 65536)
+    throw new Error('Choose a Forge adapter JSON file under 64 KB.');
+  const path = decodeURIComponent(
+    (
+      await localCopy({
+        uri: selected.uri,
+        name,
+        size: selected.size ?? undefined,
+      })
+    ).replace('file://', ''),
+  );
+  try {
+    const {size} = await RNFS.stat(path);
+    if (size > 65536) throw new Error('Adapter file is too large.');
+    return JSON.parse(await RNFS.readFile(path, 'utf8'));
+  } finally {
+    await RNFS.unlink(path).catch(() => {});
+  }
 }

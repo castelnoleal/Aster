@@ -5,6 +5,7 @@ import com.facebook.react.module.annotations.ReactModule
 import com.pocketpal.specs.NativeHardwareInfoSpec
 import android.os.Build
 import android.os.Debug
+import android.os.PowerManager
 import java.io.File
 import java.util.regex.Pattern
 import android.opengl.GLES20
@@ -223,6 +224,19 @@ class HardwareInfoModule(reactContext: ReactApplicationContext) :
       promise.resolve(cpuInfo)
     } catch (e: Exception) {
       promise.reject("ERROR", e.message)
+    }
+  }
+
+  override fun getThermalStatus(promise: Promise) {
+    try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        val power = reactApplicationContext.getSystemService(Context.POWER_SERVICE) as? PowerManager
+        promise.resolve(power?.currentThermalStatus ?: -1)
+      } else {
+        promise.resolve(-1)
+      }
+    } catch (e: Exception) {
+      promise.resolve(-1)
     }
   }
 

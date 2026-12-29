@@ -1,4 +1,11 @@
 import type {Knowledge, Profile} from './core';
+import {
+  activeWeights,
+  baselineScore,
+  rankScore,
+  words,
+  type Passage,
+} from './localLearning';
 
 export const MAX_KNOWLEDGE = 800000;
 export const MAX_SOURCE = 200000;
@@ -30,53 +37,31 @@ export function addKnowledge(
   return {...profile, knowledge: next};
 }
 
-const common = new Set([
-  'the',
-  'and',
-  'for',
-  'what',
-  'how',
-  'with',
-  'from',
-  'this',
-  'that',
-  'are',
-  'can',
-  'you',
-  'please',
-  'tell',
-  'about',
-]);
-function terms(s: string) {
-  return [
-    ...new Set(
-      (s.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || []).filter(
-        w => !common.has(w),
-      ),
-    ),
-  ].slice(0, 32);
-}
-
 /** Overlapping passages keep facts near the end of large documents searchable. */
 export function retrieve(profile: Profile, query: string) {
-  const words = terms(query);
+  const terms = words(query);
+  const weights = activeWeights(profile);
   const candidates: {title: string; text: string; score: number}[] = [];
-  function add(title: string, text: string, boost = 0) {
-    const lower = text.toLowerCase();
-    const hits = words.filter(w => lower.includes(w)).length;
-    if (hits) candidates.push({title, text, score: hits * 3 + boost});
+  function add(passage: Passage) {
+    if (baselineScore(terms, passage) > 0) {
+      candidates.push({
+        title: passage.title,
+        text: passage.text,
+        score: rankScore(terms, passage, weights),
+      });
+    }
   }
   for (const doc of profile.knowledge) {
     for (let i = 0; i < doc.text.length; i += 600) {
-      add(
-        doc.title,
-        doc.text.slice(i, i + 800),
-        words.filter(w => doc.title.toLowerCase().includes(w)).length,
-      );
+      add({title: doc.title, text: doc.text.slice(i, i + 800)});
     }
   }
   for (const e of profile.examples.filter(e => e.split === 'train')) {
-    add('Approved teaching example', e.prompt + '\n' + e.answer, 1);
+    add({
+      title: 'Approved teaching example',
+      text: e.prompt + '\n' + e.answer,
+      teaching: true,
+    });
   }
   return candidates
     .sort((a, b) => b.score - a.score)

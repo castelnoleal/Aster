@@ -1,3 +1,5 @@
+import type {RankerState} from './localLearning';
+
 export type Example = {prompt: string; answer: string; split: 'train' | 'eval'};
 export type Knowledge = {title: string; text: string};
 export type Profile = {
@@ -10,6 +12,7 @@ export type Profile = {
   modelId: string;
   knowledge: Knowledge[];
   examples: Example[];
+  ranker?: RankerState;
 };
 export function example(
   prompt: string,

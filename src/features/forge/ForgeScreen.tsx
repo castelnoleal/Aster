@@ -1,6 +1,6 @@
-import React, {useEffect, useState, useContext} from 'react';
-import {Alert, ScrollView, View} from 'react-native';
-import {Text} from 'react-native-paper';
+import React, {useEffect, useState, useContext, useRef, useMemo} from 'react';
+import {Alert, AppState, ScrollView, View} from 'react-native';
+import {Text, ProgressBar} from 'react-native-paper';
 import {observer} from 'mobx-react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {v4 as uuid} from 'uuid';
@@ -30,7 +30,25 @@ import {L10nContext} from '../../utils';
 import {useTheme} from '../../hooks';
 import type {Profile} from './core';
 import {addExample, example, jsonl, projectNotes, trainingJob} from './core';
-import {exportModel, modelPassport, shareText} from './files';
+import {
+  exportModel,
+  modelPassport,
+  shareText,
+  pickRankerArtifact,
+} from './files';
+import {
+  EPOCHS,
+  prepareRanker,
+  resumeRanker,
+  trainEpoch,
+  finishRanker,
+  currentCheckpoint,
+  validArtifact,
+  promoteRanker,
+  rollbackRanker,
+  importRanker,
+} from './localLearning';
+import {pauseReason, readTrainingSignals} from './trainingSafety';
 import {
   connectWorker,
   disconnectWorker,
@@ -78,6 +96,51 @@ export const ForgeScreen = observer(() => {
   const [correction, setCorrection] = useState('');
   const [asked, setAsked] = useState('');
   const premium = isPlusUnlocked();
+  const inFlight = useRef(false);
+  const pauseRequested = useRef(false);
+  const [trainingRunning, setTrainingRunning] = useState(false);
+  const [trainingMessage, setTrainingMessage] = useState('');
+  const [testQuestion, setTestQuestion] = useState('');
+  const [comparison, setComparison] = useState<
+    | {
+        original: Awaited<ReturnType<typeof answerOnPhone>>;
+        adapted: Awaited<ReturnType<typeof answerOnPhone>>;
+      }
+    | undefined
+  >();
+
+  const checkpoint = useMemo(() => currentCheckpoint(p), [p]);
+  const candidate = useMemo(
+    () =>
+      validArtifact(p, p.ranker?.candidate) ? p.ranker?.candidate : undefined,
+    [p],
+  );
+  const active = useMemo(
+    () => (validArtifact(p, p.ranker?.active) ? p.ranker?.active : undefined),
+    [p],
+  );
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', state => {
+      if (state !== 'active') pauseRequested.current = true;
+    });
+    const unsubscribe = navigation.addListener('blur', () => {
+      pauseRequested.current = true;
+    });
+    return () => {
+      pauseRequested.current = true;
+      subscription.remove();
+      unsubscribe();
+    };
+  }, [navigation]);
+  useEffect(() => {
+    setTrainingMessage('');
+    setComparison(undefined);
+    setTestQuestion('');
+  }, [p.id]);
+  useEffect(() => {
+    setComparison(undefined);
+  }, [p]);
+
   useEffect(() => {
     setPrivateAnswer('');
     setSources([]);
@@ -106,6 +169,8 @@ export const ForgeScreen = observer(() => {
   const update = (changes: Partial<Profile>) =>
     setP(old => ({...old, ...changes}));
   const run = async (action: () => Promise<void>) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setStatus('');
     try {
@@ -113,6 +178,7 @@ export const ForgeScreen = observer(() => {
     } catch (e) {
       setStatus(e instanceof Error ? e.message : c.failed);
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   };
@@ -130,6 +196,68 @@ export const ForgeScreen = observer(() => {
     m => m.isDownloaded && !m.serverId && m.origin !== 'remote',
   );
   const model = models.find(m => m.id === p.modelId);
+  const trainOnPhone = async () => {
+    if (!premium || !model) return;
+    pauseRequested.current = false;
+    setTrainingRunning(true);
+    setTrainingMessage(c.trainingPreparing);
+    try {
+      const initialReason = pauseReason(await readTrainingSignals());
+      if (initialReason) {
+        setTrainingMessage(initialReason);
+        return;
+      }
+      if (pauseRequested.current) {
+        setTrainingMessage(c.trainingPaused);
+        return;
+      }
+      // Allow the preparing state to paint before deriving the bounded dataset.
+      await new Promise<void>(resolve => setTimeout(resolve, 0));
+      if (pauseRequested.current) {
+        setTrainingMessage(c.trainingPaused);
+        return;
+      }
+      const data = prepareRanker(p);
+      let job = resumeRanker(p, data, checkpoint);
+      let next: Profile = {
+        ...p,
+        ranker: {...p.ranker, candidate: undefined, checkpoint: job},
+      };
+      await save(next);
+      while (job.epoch < EPOCHS) {
+        const reason = pauseRequested.current
+          ? c.trainingPaused
+          : pauseReason(await readTrainingSignals());
+        if (reason || pauseRequested.current) {
+          setTrainingMessage(reason || c.trainingPaused);
+          return;
+        }
+        job = trainEpoch(job, data);
+        next = {...next, ranker: {...next.ranker, checkpoint: job}};
+        await save(next);
+        setTrainingMessage(c.trainingEpoch + ' ' + job.epoch + '/' + EPOCHS);
+        await new Promise<void>(resolve => setTimeout(resolve, 0));
+      }
+      const finalReason = pauseRequested.current
+        ? c.trainingPaused
+        : pauseReason(await readTrainingSignals());
+      if (finalReason || pauseRequested.current) {
+        setTrainingMessage(finalReason || c.trainingPaused);
+        return;
+      }
+      const finished = finishRanker(job, data);
+      await save({
+        ...next,
+        ranker: {...next.ranker, checkpoint: undefined, candidate: finished},
+      });
+      setTrainingMessage(c.trainingComplete);
+    } catch (error) {
+      setTrainingMessage(error instanceof Error ? error.message : c.failed);
+      throw error;
+    } finally {
+      setTrainingRunning(false);
+    }
+  };
   const field = (
     label: string,
     value: string,
@@ -367,6 +495,149 @@ export const ForgeScreen = observer(() => {
             !p.name.trim() ||
             !(p.knowledge.length || p.examples.length),
         )}
+      </Panel>
+      <Panel title={c.localTrainer} note={c.localTrainerNote}>
+        <Text>{active ? c.rankerActive : c.rankerOriginal}</Text>
+        {!!p.ranker?.active && !active && <Text>{c.rankerStale}</Text>}
+        {!!checkpoint && (
+          <View>
+            <Text>
+              {c.trainingEpoch} {checkpoint.epoch}/{EPOCHS}
+            </Text>
+            <ProgressBar progress={checkpoint.epoch / EPOCHS} />
+          </View>
+        )}
+        {btn(
+          checkpoint ? c.resumeTraining : c.trainKnowledge,
+          trainOnPhone,
+          !premium ||
+            !model ||
+            !p.name.trim() ||
+            !(p.knowledge.length || p.examples.length),
+        )}
+        {trainingRunning && (
+          <Button
+            mode="outlined"
+            onPress={() => {
+              pauseRequested.current = true;
+              setTrainingMessage(c.pausingTraining);
+            }}>
+            {c.pauseTraining}
+          </Button>
+        )}
+        {!!trainingMessage && (
+          <Text accessibilityLiveRegion="polite">{trainingMessage}</Text>
+        )}
+        {!!checkpoint &&
+          btn(
+            c.discardTraining,
+            () => save({...p, ranker: {...p.ranker, checkpoint: undefined}}),
+            !premium,
+          )}
+        {candidate && (
+          <View>
+            <Text>{c.rankerReport}</Text>
+            <Text>
+              {c.trainingPairs}: {candidate.report.trainPairs} ·{' '}
+              {c.heldOutChecks}: {candidate.report.heldOut}
+            </Text>
+            <Text>
+              {c.trainingLoss}: {candidate.report.initialLoss.toFixed(4)} →{' '}
+              {candidate.report.finalLoss.toFixed(4)}
+            </Text>
+            <Text>
+              {c.rankMRR}: {(candidate.report.baselineMRR * 100).toFixed(1)}% →{' '}
+              {(candidate.report.candidateMRR * 100).toFixed(1)}%
+            </Text>
+            <Text>
+              {c.rankTop1}: {(candidate.report.baselineTop1 * 100).toFixed(1)}%
+              → {(candidate.report.candidateTop1 * 100).toFixed(1)}%
+            </Text>
+            <Text>{c.syntheticWarning}</Text>
+            {field(
+              c.testQuestion,
+              testQuestion,
+              value => {
+                setTestQuestion(value);
+                setComparison(undefined);
+              },
+              true,
+            )}
+            {btn(
+              c.compareAnswers,
+              async () => {
+                pauseRequested.current = false;
+                setComparison(undefined);
+                const reason = pauseReason(await readTrainingSignals());
+                if (reason) throw new Error(reason);
+                if (pauseRequested.current) throw new Error(c.trainingPaused);
+                const original = await answerOnPhone(
+                  {...p, ranker: undefined},
+                  testQuestion,
+                );
+                const between = pauseReason(await readTrainingSignals());
+                if (between || pauseRequested.current)
+                  throw new Error(between || c.trainingPaused);
+                const adapted = await answerOnPhone(
+                  {...p, ranker: {active: candidate}},
+                  testQuestion,
+                );
+                setComparison({original, adapted});
+              },
+              !premium || !model || !testQuestion.trim(),
+            )}
+            {comparison && (
+              <View>
+                <Text>{c.originalAnswer}</Text>
+                <Text selectable>{comparison.original.answer}</Text>
+                <Text>
+                  {c.matchedSources}:{' '}
+                  {comparison.original.sources.join(', ') || c.noMatches}
+                </Text>
+                <Text>{c.adaptedAnswer}</Text>
+                <Text selectable>{comparison.adapted.answer}</Text>
+                <Text>
+                  {c.matchedSources}:{' '}
+                  {comparison.adapted.sources.join(', ') || c.noMatches}
+                </Text>
+              </View>
+            )}
+
+            {btn(
+              c.activateRanker,
+              () => save(promoteRanker(p)),
+              !premium ||
+                candidate.report.candidateMRR < candidate.report.baselineMRR ||
+                candidate.report.candidateTop1 < candidate.report.baselineTop1,
+            )}
+          </View>
+        )}
+        {active && btn(c.undoRanker, () => save(rollbackRanker(p)), !premium)}
+        {(candidate || active) &&
+          btn(
+            c.exportRanker,
+            () =>
+              shareText(
+                'aster-knowledge-adapter.json',
+                JSON.stringify(candidate || active, null, 2),
+              ),
+            !premium,
+          )}
+        {btn(
+          c.importRanker,
+          async () => {
+            const raw = await pickRankerArtifact();
+            if (raw === undefined) return;
+            const imported = importRanker(p, raw);
+            await save({
+              ...p,
+              ranker: {...p.ranker, candidate: imported, checkpoint: undefined},
+            });
+            setTrainingMessage(c.trainingComplete);
+          },
+          !premium || !model || !p.name.trim(),
+        )}
+        <Text>{c.rankerFileNote}</Text>
       </Panel>
       <Panel title={c.askPrivate} note={c.askPrivateNote}>
         {field(c.task, query, setQuery, true)}
