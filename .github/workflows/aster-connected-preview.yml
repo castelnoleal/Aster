@@ -1,0 +1,13 @@
+name: Aster connected preview (test only)
+on:
+  push:
+    branches: ['preview/aster-connected-20261230']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    uses: ./.github/workflows/aster-android-release.yml
+    with:
+      source_revision: ${{ github.sha }}
+      sign: false
