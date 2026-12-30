@@ -64,7 +64,10 @@ async function load(
   const body = await response.json();
   return {
     name: String(body.name ?? ''),
-    builderAccess: body.builderAccess === 'write' || body.builderAccess === 'read' ? body.builderAccess : undefined,
+    builderAccess:
+      body.builderAccess === 'write' || body.builderAccess === 'read'
+        ? body.builderAccess
+        : undefined,
     apps: Array.isArray(body.apps)
       ? body.apps.map((app: any) => ({
           id: String(app.id),
@@ -101,17 +104,35 @@ export const signOutOfInstapped = async () => {
   await clearSecret(PENDING);
 };
 
-export async function callInstappedBuilder(name: string, args: Record<string, unknown>): Promise<string> {
+export async function callInstappedBuilder(
+  name: string,
+  args: Record<string, unknown>,
+): Promise<string> {
   const saved = await readSecret<{grant: string; verifier: string}>(SECRET);
   if (!saved) throw new Error('Connect your instApped account again.');
-  const response = await fetchWithTimeout(`${COMMUNITY}/api/aster/tools`,{
-    method:'POST',
-    headers:{'Content-Type':'application/json', Authorization:`Bearer ${saved.grant}`},
-    body:JSON.stringify({verifier:saved.verifier,name,args}),
-  },{timeoutMs:30000});
-  if (!response.ok) throw new Error('instApped operation failed (' + response.status + '). Reconnect if access expired or is not permitted.');
+  const response = await fetchWithTimeout(
+    `${COMMUNITY}/api/aster/tools`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${saved.grant}`,
+      },
+      body: JSON.stringify({verifier: saved.verifier, name, args}),
+    },
+    {timeoutMs: 30000},
+  );
+  if (!response.ok)
+    throw new Error(
+      'instApped operation failed (' +
+        response.status +
+        '). Reconnect if access expired or is not permitted.',
+    );
   const result = await response.json();
-  const text = Array.isArray(result.content) ? result.content.map((part: any) => String(part.text ?? '')).join('\n') : '';
-  if (result.isError || !text) throw new Error(text || 'Unexpected instApped response.');
+  const text = Array.isArray(result.content)
+    ? result.content.map((part: any) => String(part.text ?? '')).join('\n')
+    : '';
+  if (result.isError || !text)
+    throw new Error(text || 'Unexpected instApped response.');
   return text;
 }

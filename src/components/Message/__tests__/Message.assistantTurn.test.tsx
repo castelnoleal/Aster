@@ -1048,7 +1048,8 @@ describe('Message — reasoning collapse trigger', () => {
         expect(reasoningBlock).not.toHaveBeenCalled();
       } else {
         expect(reasoningBlock).toHaveBeenCalled();
-        for (const [props] of reasoningBlock.mock.calls) expect(props.autoCollapse).toBe(true);
+        for (const [props] of reasoningBlock.mock.calls)
+          expect(props.autoCollapse).toBe(true);
       }
     },
   );

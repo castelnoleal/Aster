@@ -120,7 +120,15 @@ const prepareCompletion = async ({
   connectedTools: ToolDefinition[];
 }) => {
   const baseSettings = await chatSessionStore.getCurrentCompletionSettings();
-  const sessionCompletionSettings = connectedTools.length ? {...baseSettings, tools:[...((baseSettings.tools as ToolDefinition[] | undefined) ?? []), ...connectedTools]} : baseSettings;
+  const sessionCompletionSettings = connectedTools.length
+    ? {
+        ...baseSettings,
+        tools: [
+          ...((baseSettings.tools as ToolDefinition[] | undefined) ?? []),
+          ...connectedTools,
+        ],
+      }
+    : baseSettings;
   const stopWords = toJS(modelStore.activeModel?.stopWords);
 
   // Check if we have images and if multimodal is enabled
@@ -910,10 +918,16 @@ export const useChatSession = (
       ...(project.notes ? [project.notes] : []),
     ];
 
-    const connected = opts.spoken ? [] : connectionTalents(
-      connectionsStore.gitHubLogin ? connectionsStore.gitHubRepo : undefined,
-      connectionsStore.accountExpired ? undefined : connectionsStore.account?.builderAccess,
-    );
+    const connected = opts.spoken
+      ? []
+      : connectionTalents(
+          connectionsStore.gitHubLogin
+            ? connectionsStore.gitHubRepo
+            : undefined,
+          connectionsStore.accountExpired
+            ? undefined
+            : connectionsStore.account?.builderAccess,
+        );
     connected.forEach(tool => talentRegistry.register(tool));
     const {cleanCompletionParams, messageInfo} = await prepareCompletion({
       imageUris: imageUris || [],
@@ -928,7 +942,7 @@ export const useChatSession = (
       spoken: !!opts.spoken,
       promptFragments,
       excerpts: project.excerpts,
-      connectedTools: connected.map(tool=>tool.toToolDefinition()),
+      connectedTools: connected.map(tool => tool.toToolDefinition()),
     });
 
     currentMessageInfo.current = messageInfo;
@@ -936,7 +950,10 @@ export const useChatSession = (
 
     // Allowed talent names for this Pal. The runner rejects any
     // tool call whose function.name isn't in this list.
-    const palTalents = [...(pal?.pact?.talents ?? []).map(t => t.name), ...connected.map(tool=>tool.name)];
+    const palTalents = [
+      ...(pal?.pact?.talents ?? []).map(t => t.name),
+      ...connected.map(tool => tool.name),
+    ];
 
     const completionStartTime = Date.now();
     const timeToFirstTokenMs: {value: number | null} = {value: null};

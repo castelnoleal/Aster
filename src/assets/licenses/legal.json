@@ -26,7 +26,7 @@
     },
     {
       "heading": false,
-      "text": "Online tools and integrations use the internet. The table describes what each feature sends and who receives it."
+      "text": "Online tools and integrations use the internet. Approved fetched project and repository content is kept in the chat and supplied to the selected AI model, including online models if selected. The table describes what each feature sends and who receives it."
     },
     {
       "heading": false,
@@ -42,11 +42,11 @@
     },
     {
       "heading": false,
-      "text": "• Sign in with Google or instApped\nSent: You sign in on instApped's page, not inside Aster. Aster then receives your display name and the names of your instApped apps, for seven days at a time. Your chats are not sent\nTo: instapped.com, and Google if you choose it"
+      "text": "• Sign in with Google or instApped\nSent: You sign in on instApped's page, not inside Aster. Aster receives your display name and app names for seven days. If you explicitly grant builder access, approved requests read or edit the project files/pages you can access; no entire chat is sent to instApped.\nTo: instapped.com, and Google if you choose it"
     },
     {
       "heading": false,
-      "text": "• Send to GitHub\nSent: The file you review and send, its title, and your GitHub token\nTo: GitHub"
+      "text": "• Send to GitHub\nSent: Repository inspection requests and approved file edits, titles and your GitHub token\nTo: GitHub"
     },
     {
       "heading": false,

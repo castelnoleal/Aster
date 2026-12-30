@@ -411,13 +411,23 @@ export const Message = observer(
         }
       });
 
-      const reasoning = steps.map(step => step.reasoningContent ?? '').filter(text => text.trim()).join('\n\n');
+      const reasoning = steps
+        .map(step => step.reasoningContent ?? '')
+        .filter(text => text.trim())
+        .join('\n\n');
       if (reasoning) {
         if (isActiveRun) {
           if (!steps.some(step => visibleStepContent(step).length > 0)) {
             blocks.push(
-              <Text key="thinking-status" testID="aster-thinking-status" accessibilityLiveRegion="polite"
-                style={{color: theme.colors.onSurfaceVariant, fontStyle: 'italic', paddingVertical: 10}}>
+              <Text
+                key="thinking-status"
+                testID="aster-thinking-status"
+                accessibilityLiveRegion="polite"
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  fontStyle: 'italic',
+                  paddingVertical: 10,
+                }}>
                 {l10n.components.thinkingBubble.considering}
               </Text>,
             );

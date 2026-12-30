@@ -235,10 +235,16 @@ const AccountConnection: React.FC = observer(() => {
           {own.body}
         </Text>
       )}
-      {!account || accountExpired || account.builderAccess !== 'write' ? signIn : null}
+      {!account || accountExpired || account.builderAccess !== 'write'
+        ? signIn
+        : null}
       {account && !accountExpired ? (
         <Text variant="bodySmall" style={styles.muted}>
-          {account.builderAccess === 'write' ? own.builderWrite : account.builderAccess === 'read' ? own.builderRead : own.builderNotConnected}
+          {account.builderAccess === 'write'
+            ? own.builderWrite
+            : account.builderAccess === 'read'
+              ? own.builderRead
+              : own.builderNotConnected}
         </Text>
       ) : null}
       {accountRequest ? (
