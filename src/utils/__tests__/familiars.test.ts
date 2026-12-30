@@ -17,6 +17,10 @@ describe('familiarKeyFor', () => {
 describe('suggestSpecialist', () => {
   it.each([
     ['Help me debug this stack trace', 'cinder'],
+    ['Analyze my reCast repository', 'cinder'],
+    ['My GitHub account is connected', 'cinder'],
+    ['Change my instApped builder project', 'cinder'],
+    ['Check the failed workflow', 'cinder'],
     ['Write a poem about rain', 'lyra'],
     ['Let us role-play a scene', 'mirren'],
     ['Teach me about tides', 'orison'],

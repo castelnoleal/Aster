@@ -17,8 +17,10 @@ Open **Connections** to set up a service. Aster's local chats can be used withou
 | Remote model server | Chat using a server you configure |
 | OpenAI or Claude API | Chat with an API key from the respective provider. Usage may be billed by that provider |
 | ChatGPT plan sign-in, where available | Use the beta connection shown in your version of the app. Availability depends on the provider |
-| instApped or Google sign-in through instApped | View your instApped apps as projects |
-| GitHub | Review and send a file from a conversation as a pull request |
+| instApped or Google sign-in through instApped | View apps and, after reconnecting and granting builder access, inspect saved builder projects and approve exact edits |
+| GitHub | Choose a repository, approve source inspection, and approve exact edits as a draft pull request. Manual file submission remains available. |
+
+Connected tools ask before reading or changing project data. Use a model with tool-call support; private project content can be sent to an online model and stored in the chat. When a proposed edit is too large to review, split it into smaller changes. Read-only instApped grants cannot edit; reconnect to grant write access. Building and publishing remain in instApped. GitHub draft pull requests are never merged automatically.
 
 Review the selected model before sending private information. An online model may receive prior messages and supported attachments in the same chat. An API key and a consumer subscription are separate ways to access a provider.
 

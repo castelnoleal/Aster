@@ -11,6 +11,7 @@ const PENDING = 'instapped-pending';
 
 export interface InstappedAccount {
   name: string;
+  builderAccess?: 'read' | 'write';
   apps: {id: string; name: string}[];
 }
 
@@ -31,7 +32,7 @@ export async function beginInstappedSignIn(): Promise<string> {
   const challenge = toHex(sha256(verifier));
   await writeSecret(PENDING, verifier);
   await Linking.openURL(
-    `${COMMUNITY}/aster-connect#challenge=${challenge}&edition=Aster`,
+    `${COMMUNITY}/aster-connect#challenge=${challenge}&edition=Aster&builder=1`,
   );
   return challenge.slice(0, 8);
 }
@@ -63,6 +64,7 @@ async function load(
   const body = await response.json();
   return {
     name: String(body.name ?? ''),
+    builderAccess: body.builderAccess === 'write' || body.builderAccess === 'read' ? body.builderAccess : undefined,
     apps: Array.isArray(body.apps)
       ? body.apps.map((app: any) => ({
           id: String(app.id),
@@ -98,3 +100,18 @@ export const signOutOfInstapped = async () => {
   await clearSecret(SECRET);
   await clearSecret(PENDING);
 };
+
+export async function callInstappedBuilder(name: string, args: Record<string, unknown>): Promise<string> {
+  const saved = await readSecret<{grant: string; verifier: string}>(SECRET);
+  if (!saved) throw new Error('Connect your instApped account again.');
+  const response = await fetchWithTimeout(`${COMMUNITY}/api/aster/tools`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json', Authorization:`Bearer ${saved.grant}`},
+    body:JSON.stringify({verifier:saved.verifier,name,args}),
+  },{timeoutMs:30000});
+  if (!response.ok) throw new Error('instApped operation failed (' + response.status + '). Reconnect if access expired or is not permitted.');
+  const result = await response.json();
+  const text = Array.isArray(result.content) ? result.content.map((part: any) => String(part.text ?? '')).join('\n') : '';
+  if (result.isError || !text) throw new Error(text || 'Unexpected instApped response.');
+  return text;
+}

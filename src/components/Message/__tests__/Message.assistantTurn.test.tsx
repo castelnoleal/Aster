@@ -670,7 +670,7 @@ describe('Message — AssistantTurn renderer', () => {
         />,
       );
       // One ReasoningBlock for reasoning + one TextMessage for content.
-      // Order: reasoning first, then content. Reasoning is routed
+      // Order: content first, then reasoning. Reasoning is routed
       // through ReasoningBlock, not TextMessage.
       expect(mockReasoningBlockCalls).toHaveLength(1);
       expect(mockReasoningBlockCalls[0].text).toBe('Let me think…');
@@ -987,8 +987,8 @@ describe('Message — reasoning card', () => {
     (ReasoningBlock as jest.Mock).mockImplementation(recordingReasoningBlock);
   });
 
-  it('collapses once content starts on the same partial step', () => {
-    const {getByTestId} = render(
+  it('hides reasoning completely while the answer is streaming', () => {
+    const {queryByTestId} = render(
       <Message
         message={makeDerivedTurn([
           {
@@ -1006,7 +1006,7 @@ describe('Message — reasoning card', () => {
       />,
     );
 
-    expect(getByTestId('thinking-bubble-collapsed')).toBeTruthy();
+    expect(queryByTestId('thinking-bubble-collapsed')).toBeNull();
   });
 });
 
@@ -1028,7 +1028,7 @@ describe('Message — reasoning collapse trigger', () => {
   }
 
   it.each(cases)(
-    'collapses once content starts or the step ends (active %s, partial %s, content %j)',
+    'shows reasoning only after the turn (active %s, partial %s, content %j)',
     (isActiveRun, partial, content) => {
       render(
         <Message
@@ -1044,9 +1044,11 @@ describe('Message — reasoning collapse trigger', () => {
         />,
       );
 
-      expect(reasoningBlock).toHaveBeenCalled();
-      for (const [props] of reasoningBlock.mock.calls) {
-        expect(props.autoCollapse).toBe(content !== '' || partial === false);
+      if (isActiveRun) {
+        expect(reasoningBlock).not.toHaveBeenCalled();
+      } else {
+        expect(reasoningBlock).toHaveBeenCalled();
+        for (const [props] of reasoningBlock.mock.calls) expect(props.autoCollapse).toBe(true);
       }
     },
   );

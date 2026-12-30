@@ -66,7 +66,7 @@ export const palTint = (
 const SPECIALISTS: ReadonlyArray<readonly [FamiliarKey, RegExp]> = [
   [
     'cinder',
-    /\b(web\s?(site|page|app)|frontend|backend|debug|type ?script|javascript|python|api integration|html|css|stack trace|write code|fix (the |this )?code)\b/i,
+    /\b(web\s?(site|page|app)|frontend|backend|debug(?:ging)?|type ?script|javascript|python|api integration|html|css|stack trace|write code|fix (the |this )?code|github|git\s+(?:repo|commit|branch)|repositor(?:y|ies)|repo(?:s)?|pull request|workflow|build fail(?:ed|ure)?|compile error|source code|code audit|code review|instapped|app builder|software architecture|android app|apk|aab)\b/i,
   ],
   [
     'lyra',

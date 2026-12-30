@@ -55,7 +55,7 @@ export const ThinkingBubble: React.FC<ThinkingBubbleProps> = ({
   const styles = createStyles(theme);
 
   const [bubbleState, setBubbleState] = useState<BubbleState>(
-    BubbleState.PARTIAL,
+    autoCollapse ? BubbleState.COLLAPSED : BubbleState.PARTIAL,
   );
 
   // Track animation state to optimize rendering

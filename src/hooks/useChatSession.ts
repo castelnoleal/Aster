@@ -8,6 +8,7 @@ import {randId} from '../utils';
 import {L10nContext} from '../utils';
 import {
   chatSessionStore,
+  connectionsStore,
   modelStore,
   NEW_SESSION_TITLE,
   palStore,
@@ -74,6 +75,7 @@ import {
   talentRegistry,
 } from '../services/talents';
 import type {ToolDefinition} from '../services/talents/types';
+import {connectionTalents} from '../services/talents/connectionTalents';
 import {
   agentStateReducer,
   createTriggerMarkerCache,
@@ -101,6 +103,7 @@ const prepareCompletion = async ({
   spoken,
   promptFragments,
   excerpts,
+  connectedTools,
 }: {
   imageUris: string[];
   message: MessageType.PartialText;
@@ -114,9 +117,10 @@ const prepareCompletion = async ({
   spoken: boolean;
   promptFragments: string[];
   excerpts: ProjectExcerpt[];
+  connectedTools: ToolDefinition[];
 }) => {
-  const sessionCompletionSettings =
-    await chatSessionStore.getCurrentCompletionSettings();
+  const baseSettings = await chatSessionStore.getCurrentCompletionSettings();
+  const sessionCompletionSettings = connectedTools.length ? {...baseSettings, tools:[...((baseSettings.tools as ToolDefinition[] | undefined) ?? []), ...connectedTools]} : baseSettings;
   const stopWords = toJS(modelStore.activeModel?.stopWords);
 
   // Check if we have images and if multimodal is enabled
@@ -897,6 +901,7 @@ export const useChatSession = (
       ...(pal && familiarKeyFor(pal)
         ? [
             FORM_INSTRUCTIONS[chatSessionStore.formFor(pal.id)],
+            'If a different familiar is better suited, briefly recommend them: Cinder for software, repositories and app building; Orison for study and research; Lyra for creative writing; Mirren for roleplay; Argus for live camera tasks. Do not claim another familiar has model abilities or access that have not been verified.',
             ...(uiStore.masterName
               ? [`The user's name is ${uiStore.masterName}.`]
               : []),
@@ -905,6 +910,11 @@ export const useChatSession = (
       ...(project.notes ? [project.notes] : []),
     ];
 
+    const connected = opts.spoken ? [] : connectionTalents(
+      connectionsStore.gitHubLogin ? connectionsStore.gitHubRepo : undefined,
+      connectionsStore.accountExpired ? undefined : connectionsStore.account?.builderAccess,
+    );
+    connected.forEach(tool => talentRegistry.register(tool));
     const {cleanCompletionParams, messageInfo} = await prepareCompletion({
       imageUris: imageUris || [],
       message,
@@ -918,6 +928,7 @@ export const useChatSession = (
       spoken: !!opts.spoken,
       promptFragments,
       excerpts: project.excerpts,
+      connectedTools: connected.map(tool=>tool.toToolDefinition()),
     });
 
     currentMessageInfo.current = messageInfo;
@@ -925,7 +936,7 @@ export const useChatSession = (
 
     // Allowed talent names for this Pal. The runner rejects any
     // tool call whose function.name isn't in this list.
-    const palTalents = (pal?.pact?.talents ?? []).map(t => t.name);
+    const palTalents = [...(pal?.pact?.talents ?? []).map(t => t.name), ...connected.map(tool=>tool.name)];
 
     const completionStartTime = Date.now();
     const timeToFirstTokenMs: {value: number | null} = {value: null};
