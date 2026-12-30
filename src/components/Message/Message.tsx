@@ -387,30 +387,7 @@ export const Message = observer(
       );
 
       steps.forEach((step, stepIdx) => {
-        // Reasoning and content render as separate blocks, reasoning
-        // first (matches model emission order). Each block is skipped
-        // when its source field is empty so a step with content-only or
-        // reasoning-only renders exactly one block (no phantom layout).
-        const hasReasoning =
-          step.reasoningContent !== undefined &&
-          step.reasoningContent.length > 0;
         const hasContent = visibleStepContent(step).length > 0;
-
-        if (hasReasoning) {
-          // Auto-collapse the reasoning bubble once content has begun
-          // streaming or the step has finalized. While only reasoning
-          // is streaming, the bubble stays expanded so the user sees
-          // thoughts live.
-          const autoCollapseReasoning = hasContent || step.partial === false;
-          blocks.push(
-            wrapReasoningBlock(
-              `step-${stepIdx}-reasoning`,
-              step.reasoningContent as string,
-              autoCollapseReasoning,
-            ),
-          );
-          isFirstBlock = false;
-        }
 
         if (hasContent) {
           blocks.push(wrapTextBlock(`step-${stepIdx}-text`, step));
@@ -434,6 +411,31 @@ export const Message = observer(
         }
       });
 
+      const reasoning = steps
+        .map(step => step.reasoningContent ?? '')
+        .filter(text => text.trim())
+        .join('\n\n');
+      if (reasoning) {
+        if (isActiveRun) {
+          if (!steps.some(step => visibleStepContent(step).length > 0)) {
+            blocks.push(
+              <Text
+                key="thinking-status"
+                testID="aster-thinking-status"
+                accessibilityLiveRegion="polite"
+                style={{
+                  color: theme.colors.onSurfaceVariant,
+                  fontStyle: 'italic',
+                  paddingVertical: 10,
+                }}>
+                {l10n.components.thinkingBubble.considering}
+              </Text>,
+            );
+          }
+        } else {
+          blocks.push(wrapReasoningBlock('turn-reasoning', reasoning, true));
+        }
+      }
       return blocks;
     };
 

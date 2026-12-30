@@ -42,6 +42,47 @@ FORBIDDEN_TEXT = {
 }
 
 
+def contains_hermes_hf_token(blob, pattern):
+    """Scan individual v98 strings, not concatenated/deduplicated string storage.
+
+    Keep the raw scan outside that storage. Fail closed on an unknown or malformed
+    bytecode layout so that upgrading Hermes cannot silently weaken this check.
+    """
+    if len(blob) < 128 or blob[:8] != HERMES_MAGIC or struct.unpack_from('<I', blob, 8)[0] != 98:
+        return True
+    # v98: 128-byte header, 12-byte function headers, 4-byte kinds/hashes/entries,
+    # 8-byte overflow entries. Offsets are into the shared string storage.
+    file_length, _, functions, kinds, identifiers, count, overflow, storage_size = (
+        struct.unpack_from('<8I', blob, 32)
+    )
+    table = 128 + functions * 12 + (kinds + identifiers) * 4
+    overflow_table = table + count * 4
+    storage = overflow_table + overflow * 8
+    end = storage + storage_size
+    if file_length != len(blob) or end > len(blob):
+        return True
+    if re.search(pattern, blob[:storage]) or re.search(pattern, blob[end:]):
+        return True
+    for (entry,) in struct.iter_unpack('<I', blob[table:overflow_table]):
+        utf16 = entry & 1
+        offset = (entry >> 1) & 0x7fffff
+        length = entry >> 24
+        if length == 255:
+            if offset >= overflow:
+                return True
+            offset, length = struct.unpack_from('<II', blob, overflow_table + offset * 8)
+        size = length * (1 + utf16)
+        if offset + size > storage_size:
+            return True
+        value = blob[storage + offset:storage + offset + size]
+        if utf16:
+            value = value.decode('utf-16-le', errors='surrogatepass').encode(
+                'utf-8', errors='surrogatepass')
+        if re.search(pattern, value):
+            return True
+    return False
+
+
 def load_alignments(blob):
     if blob[:4] != b'\x7fELF' or blob[4] != 2:
         return None
@@ -83,7 +124,10 @@ def main():
             problems.append(f'unexpected file: {name}')
         blob = archive.read(name)
         for label, pattern in SECRETS.items():
-            if re.search(pattern, blob):
+            found = (contains_hermes_hf_token(blob, pattern)
+                     if label == 'Hugging Face token' and name == 'base/assets/index.android.bundle'
+                     else re.search(pattern, blob))
+            if found:
                 problems.append(f'{label} in {name}')
         for label, needle in FORBIDDEN_TEXT.items():
             if needle in blob:

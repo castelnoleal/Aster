@@ -681,7 +681,8 @@
       "continue": "Continue"
     },
     "thinkingBubble": {
-      "reasoning": "Reasoning"
+      "reasoning": "View reasoning",
+      "considering": "Hmm… let me look at that."
     },
     "messageMenuButton": {
       "accessibilityLabel": "More actions",
@@ -2080,7 +2081,7 @@
     "accept": "Hand over to {{name}}",
     "decline": "Stay with {{from}}",
     "reasons": {
-      "cinder": "building and debugging software",
+      "cinder": "software, GitHub repositories and app building",
       "lyra": "writing and editing",
       "mirren": "interactive scenes and roleplay",
       "orison": "learning and research"
@@ -2133,7 +2134,7 @@
     "learnMore": "Learn more",
     "account": {
       "title": "Your account",
-      "body": "Sign in with Google or your instApped account to bring your instApped apps in as projects. Your chats are not uploaded.",
+      "body": "Sign in with Google or instApped. Allow builder access on the approval page to inspect saved projects and optionally edit them. Files may be sent to your selected online model.",
       "signIn": "Continue with Google or instApped",
       "steps": "On the page that opens, sign in, check that it shows {{request}}, approve, then copy the code and paste it here.",
       "code": "Connection code",
@@ -2141,6 +2142,9 @@
       "apps": "Your apps",
       "noApps": "You have not added any apps to instApped Community yet.",
       "openProject": "Open as project",
+      "builderWrite": "Builder access: reading and approved edits.",
+      "builderRead": "Builder access: read only. Sign in again to allow edits.",
+      "builderNotConnected": "Builder access is not enabled. Connect again to allow project access.",
       "projectNotes": "My app “{{name}}” from instApped. Help me plan, improve and describe it.",
       "expired": "This connection lasts seven days. Sign in again to refresh it.",
       "signOut": "Sign out",
@@ -2176,13 +2180,13 @@
     },
     "github": {
       "title": "GitHub",
-      "body": "Send writing or code from a chat to your repository. Aster puts it on a new branch and opens a pull request. It never changes your main branch.",
+      "body": "Choose a repository for Aster to inspect. It asks before reading files or proposing edits on a separate branch. File contents may be sent to your selected online model. It never merges to your main branch.",
       "tokenHelp": "Create a fine-grained token for only the repositories you want, with Contents and Pull requests set to Read and write.",
       "token": "GitHub token",
       "getToken": "Create a token",
       "connected": "Connected as {{login}}",
       "repo": "Send changes to",
-      "noRepos": "This token cannot write to any repository. Check its permissions.",
+      "noRepos": "No accessible repositories found. Check the token’s repository permissions.",
       "chooseFirst": "Choose a repository in Connections first."
     },
     "send": {
